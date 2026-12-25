@@ -1,0 +1,283 @@
+/* Local model for meaning search (local model): dialog of the model, settings section, Meaning button. */
+.model-prompt {
+  /* a column whose examples scroll when the window is short: the size, the network note and the
+     buttons stay visible */
+  display: flex;
+  flex-direction: column;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(86vh - 16px);
+}
+.model-prompt > * {
+  flex: none;
+}
+.model-prompt p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.model-prompt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 0 1 auto;
+  min-height: 0;
+  /* the examples shrink first (down to their min-height); past that, the whole text scrolls */
+  overflow-y: auto;
+  font-size: var(--fs-m);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* Examples of the dialog: "You type / it also finds" */
+.model-prompt-text > p {
+  flex: none;
+}
+.model-examples {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  flex: 0 1 auto;
+  min-height: 96px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+}
+.model-examples:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.model-illustration {
+  display: block;
+  justify-self: center;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.model-illustration-link {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  opacity: 0.55;
+}
+.model-illustration-pill {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+.model-illustration-pill-text {
+  color: var(--accent);
+}
+.model-illustration-query {
+  fill: var(--text);
+  font-family: var(--font);
+  font-size: 11px;
+}
+.model-illustration-card {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+.model-illustration-dot {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 0.8;
+}
+.model-illustration-subject {
+  fill: var(--text);
+  font-family: var(--font);
+  font-size: 9.5px;
+}
+/* a short window keeps the room for the examples themselves */
+@media (max-height: 680px) {
+  .model-illustration {
+    display: none;
+  }
+}
+.model-examples-title {
+  margin: 0;
+  font-size: var(--fs-s);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.model-examples-list {
+  display: grid;
+  grid-template-columns: max-content auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.model-example {
+  display: contents;
+}
+.model-example-query {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 10px 1px 8px;
+  white-space: nowrap;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--fs-s);
+  line-height: 18px;
+  color: var(--text);
+}
+.model-example-glyph {
+  flex: none;
+  color: var(--text-2);
+}
+.model-example-arrow {
+  margin-top: 6px;
+  color: var(--text-3);
+}
+.model-example-found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.model-example-subject {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  font-size: var(--fs-s);
+  line-height: 16px;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+.model-prompt .model-examples-note {
+  font-size: var(--fs-s);
+  line-height: 1.45;
+  color: var(--text-2);
+}
+/* The other AI option (MCP server), with its Settings button written as a link */
+.model-prompt .model-prompt-mcp {
+  font-size: var(--fs-s);
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.model-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.model-link:hover {
+  text-decoration-thickness: 2px;
+}
+.model-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+.model-progress {
+  display: grid;
+  gap: 4px;
+}
+.model-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+.model-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 140ms linear;
+}
+.model-progress-text {
+  font-variant-numeric: tabular-nums;
+}
+.model-prompt .dlg-actions,
+.model .dlg-actions {
+  flex-wrap: wrap;
+}
+.model-prompt .btn:focus-visible,
+.model .btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.model-status {
+  margin: 0;
+  font-size: var(--fs-m);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* AI search toggle of the search bar */
+.semantic-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  height: 28px;
+  padding: 0 10px 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-s);
+  font-weight: 500;
+  cursor: pointer;
+}
+.semantic-toggle:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+.semantic-toggle[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.semantic-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.semantic-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* not installed: off, available (a click opens the dialog of the model) */
+.semantic-toggle.is-available,
+.semantic-toggle.is-installing {
+  border-style: dashed;
+  border-color: var(--border);
+}
+.semantic-toggle.is-available:hover {
+  border-color: var(--accent);
+}
+/* install running: a thin progress line under the label */
+.semantic-toggle.is-installing {
+  position: relative;
+  overflow: hidden;
+}
+.semantic-toggle-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--border);
+  overflow: hidden;
+}
+.semantic-toggle-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 140ms linear;
+}

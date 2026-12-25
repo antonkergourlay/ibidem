@@ -1,0 +1,24 @@
+From alice@example.com Tue Mar  5 08:00:00 2024
+From: Alice <alice@example.com>
+To: bob@example.com
+Subject: From lines in the body
+Date: Tue, 05 Mar 2024 08:00:00 +0000
+Message-ID: <from-body-1@example.com>
+
+Hello Bob,
+From the archives of the project, here is the history.
+Quoted envelope without a blank line before it:
+From jane@example.org Wed Mar  6 09:00:00 2024
+must stay in this message.
+
+From here on, we do things differently (blank line before, but not an envelope).
+The end.
+
+From bob@example.com Tue Mar  5 09:00:00 2024
+From: Bob <bob@example.com>
+To: alice@example.com
+Subject: Second message
+Date: Tue, 05 Mar 2024 09:00:00 +0000
+Message-ID: <from-body-2@example.com>
+
+Second message.

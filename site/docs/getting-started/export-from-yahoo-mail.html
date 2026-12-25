@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export from Yahoo Mail | Mbox Viewer</title>
+<meta name="description" content="Export Yahoo Mail through Thunderbird over IMAP with an app password and the ImportExportTools NG add-on, then open the mbox files in Mbox Viewer.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-yahoo-mail.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-yahoo-mail.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-yahoo-mail.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-yahoo-mail.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Export from Yahoo Mail">
+<meta property="og:description" content="Export Yahoo Mail through Thunderbird over IMAP with an app password and the ImportExportTools NG add-on, then open the mbox files in Mbox Viewer.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-yahoo-mail.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Export from Yahoo Mail">
+<meta name="twitter:description" content="Export Yahoo Mail through Thunderbird over IMAP with an app password and the ImportExportTools NG add-on, then open the mbox files in Mbox Viewer.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Export from Yahoo Mail",
+  "description": "Export Yahoo Mail through Thunderbird over IMAP with an app password and the ImportExportTools NG add-on, then open the mbox files in Mbox Viewer.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-yahoo-mail.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-yahoo-mail.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Export from Yahoo Mail",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-yahoo-mail.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I export Yahoo Mail to mbox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Thunderbird does the conversion. Add the Yahoo account to Thunderbird over IMAP, let it download the folders, then export each folder as an mbox file with the ImportExportTools NG add-on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which password does Thunderbird need for Yahoo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An app password. Yahoo's IMAP settings page asks for one, and you create it on the Yahoo Account Security page with Create app password."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the Yahoo IMAP settings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The server is imap.mail.yahoo.com on port 993 with SSL. Thunderbird usually finds these values on its own when you enter a Yahoo address."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about Yahoo's own data download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yahoo documents it in View and manage data associated with your account: Download My Data in the privacy controls gives your information in JSON, and mail goes through a \"Get my data\" page. Yahoo does not state the format of the mail, so this guide relies on Thunderbird, which gives standard mbox files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my Yahoo folders kept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Thunderbird keeps one file per Yahoo folder, and each file you open becomes one mailbox in the Mbox Viewer sidebar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need ImportExportTools NG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You can also quit Thunderbird and copy the folder files out of its profile. The add-on adds a menu command and saves you from looking for the profile."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I remove the account from Thunderbird afterwards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The exported mbox files do not depend on Thunderbird. Removing the account from Thunderbird does not delete the mail on the Yahoo server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer connect to Yahoo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The app never connects to a mail server. Thunderbird does the download, and Mbox Viewer reads the files on your disk."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/getting-started/export-from-yahoo-mail.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/getting-started/export-from-yahoo-mail.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html" aria-current="page">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#getting-started">Getting started</a></li><li aria-current="page">Export from Yahoo Mail</li></ol></nav>
+    <article class="doc-article">
+      <h1>Export from Yahoo Mail</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-export-yahoo-mail-through-thunderbird">How do I export Yahoo Mail through Thunderbird?</a></li><li><a href="#what-about-yahoo-s-data-download">What about Yahoo's data download?</a></li><li><a href="#what-do-i-get-in-mbox-viewer">What do I get in Mbox Viewer?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>The Yahoo help pages describe no export of a mailbox to a standard mail file, so the dependable
+route goes through Thunderbird.
+Create a Yahoo app password, add the account to Thunderbird over IMAP, let it download the folders
+and export each folder as an mbox file with the ImportExportTools NG add-on. Then open the mbox
+files in Mbox Viewer. This guide describes Mbox Viewer 0.13.1.</p>
+<h2 id="how-do-i-export-yahoo-mail-through-thunderbird">How do I export Yahoo Mail through Thunderbird?</h2>
+<ol>
+<li>Sign in to the Yahoo Account Security page. Under <strong>External connections</strong>, select <strong>Create app
+password</strong>, enter a name such as Thunderbird and select <strong>Generate password</strong>. Yahoo describes
+these steps in
+<a href="https://help.yahoo.com/kb/SLN15241.html">Generate and manage 3rd-party app passwords</a>.</li>
+<li>Add the account to Thunderbird with your Yahoo address and the app password. If Thunderbird does
+not find the settings, enter the values from the table below.</li>
+<li>Turn on <strong>Keep messages for this account on this computer</strong> in the <strong>Synchronization &amp;
+Storage</strong> settings of the account, and wait until the folders are downloaded.</li>
+<li>Install the <a href="https://github.com/thunderbird/import-export-tools-ng">ImportExportTools NG</a>
+add-on. Right-click a folder, open <strong>ImportExportTools NG</strong>, then choose
+<strong>Folder Export (mbox)</strong> and <strong>As mbox File</strong>. To keep the subfolders, choose
+<strong>Structured With Subfolders</strong> instead.</li>
+<li>Open the exported file in Mbox Viewer. If its name has no extension, add <code>.mbox</code> first.</li>
+</ol>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Server setting, Value given by Yahoo">
+<table>
+<thead>
+<tr>
+<th>Server setting</th>
+<th>Value given by Yahoo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IMAP server</td>
+<td><code>imap.mail.yahoo.com</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td>993</td>
+</tr>
+<tr>
+<td>SSL</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Password</td>
+<td>An app password</td>
+</tr>
+</tbody></table>
+</div>
+<p>The values come from Yahoo&#39;s
+<a href="https://help.yahoo.com/kb/SLN4075.html">IMAP server settings for Yahoo Mail</a>.
+<a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a> explains how to copy the
+folder files out of the profile instead of using the add-on.</p>
+<h2 id="what-about-yahoo-s-data-download">What about Yahoo&#39;s data download?</h2>
+<p>Yahoo describes it in
+<a href="https://help.yahoo.com/kb/SLN28671.html">View and manage data associated with your account</a>. In
+the <strong>Manage Your Information</strong> section of your privacy controls, <strong>Download and view your data</strong>
+leads to <strong>Download My Data</strong>, where you choose the products and request the download. Yahoo says
+that the information comes formatted in JSON, that the download can take up to 30 days to be ready
+and that it stays available for 30 days. For mail, the page points to a &quot;Get my data&quot; page and
+does not state the format of the messages, so this guide does not rely on it. If you have such a
+download, open it and check its content. An <code>.mbox</code> file opens directly, and a folder of <code>.eml</code>
+files opens as a folder.</p>
+<h2 id="what-do-i-get-in-mbox-viewer">What do I get in Mbox Viewer?</h2>
+<p>Each exported folder becomes one mailbox named after its file, with every message and its
+attachments. Yahoo stars and read states are not read from the files, so mark important messages
+again with <a href="../../docs/sort-and-classify/tags.html">tags</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Can I export Yahoo Mail to mbox?</summary>
+        <div class="faq-answer"><p>Yes. Thunderbird does the conversion. Add the Yahoo account to Thunderbird over IMAP, let it download the folders, then export each folder as an mbox file with the ImportExportTools NG add-on.</p></div>
+      </details>
+      <details>
+        <summary>Which password does Thunderbird need for Yahoo?</summary>
+        <div class="faq-answer"><p>An app password. Yahoo&#39;s IMAP settings page asks for one, and you create it on the Yahoo Account Security page with <strong>Create app password</strong>.</p></div>
+      </details>
+      <details>
+        <summary>What are the Yahoo IMAP settings?</summary>
+        <div class="faq-answer"><p>The server is <code>imap.mail.yahoo.com</code> on port 993 with SSL. Thunderbird usually finds these values on its own when you enter a Yahoo address.</p></div>
+      </details>
+      <details>
+        <summary>What about Yahoo's own data download?</summary>
+        <div class="faq-answer"><p>Yahoo documents it in <a href="https://help.yahoo.com/kb/SLN28671.html">View and manage data associated with your account</a>: <strong>Download My Data</strong> in the privacy controls gives your information in JSON, and mail goes through a &quot;Get my data&quot; page. Yahoo does not state the format of the mail, so this guide relies on Thunderbird, which gives standard mbox files.</p></div>
+      </details>
+      <details>
+        <summary>Are my Yahoo folders kept?</summary>
+        <div class="faq-answer"><p>Yes. Thunderbird keeps one file per Yahoo folder, and each file you open becomes one mailbox in the Mbox Viewer sidebar.</p></div>
+      </details>
+      <details>
+        <summary>Do I need ImportExportTools NG?</summary>
+        <div class="faq-answer"><p>No. You can also quit Thunderbird and copy the folder files out of its profile. The add-on adds a menu command and saves you from looking for the profile.</p></div>
+      </details>
+      <details>
+        <summary>Can I remove the account from Thunderbird afterwards?</summary>
+        <div class="faq-answer"><p>Yes. The exported mbox files do not depend on Thunderbird. Removing the account from Thunderbird does not delete the mail on the Yahoo server.</p></div>
+      </details>
+      <details>
+        <summary>Does Mbox Viewer connect to Yahoo?</summary>
+        <div class="faq-answer"><p>No. The app never connects to a mail server. Thunderbird does the download, and Mbox Viewer reads the files on your disk.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a><span>One table lists, for each mail client and service, the export route to take, the files you get and how Mbox Viewer opens them.</span></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a><span>Copy a Thunderbird folder file and add .mbox, export it with ImportExportTools NG, or open a maildir folder directly in Mbox Viewer.</span></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a><span>Open an .mbox, .mbox.gz or Takeout .zip file in Mbox Viewer, follow the one-time indexing and see what the sidebar shows once it is ready.</span></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a><span>Export Outlook.com or Hotmail mail through Thunderbird over IMAP, or download single messages as .eml files, then open them in Mbox Viewer.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/getting-started/export-from-yahoo-mail.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/getting-started/export-from-yahoo-mail.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

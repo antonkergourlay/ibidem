@@ -1,0 +1,22 @@
+[
+  {
+    "key": "chrono@RUSTSEC-2026-0543",
+    "reason": "Direct dependency, unmaintained advisory without a vulnerability; moving to jiff or time is a separate decision.",
+    "until": "2027-06-01"
+  },
+  {
+    "key": "zbus_names@RUSTSEC-2026-0371",
+    "reason": "D-Bus dependency of tauri-plugin-opener and tauri-plugin-single-instance, built for Linux only and only with the desktop app (gui feature); revisited when those plugins move.",
+    "until": "2027-06-01"
+  },
+  {
+    "key": "zvariant@RUSTSEC-2026-0370",
+    "reason": "D-Bus dependency of tauri-plugin-opener and tauri-plugin-single-instance, built for Linux only and only with the desktop app (gui feature); revisited when those plugins move.",
+    "until": "2027-06-01"
+  },
+  {
+    "key": "zvariant_derive@RUSTSEC-2026-0372",
+    "reason": "D-Bus dependency of tauri-plugin-opener and tauri-plugin-single-instance, built for Linux only and only with the desktop app (gui feature); revisited when those plugins move.",
+    "until": "2027-06-01"
+  }
+]

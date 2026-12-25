@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Référence des opérateurs | Mbox Viewer</title>
+<meta name="description" content="Cette page liste chaque opérateur de recherche de Mbox Viewer avec un exemple et explique comment OR, le signe moins et les parenthèses les associent.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/operators.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/operators.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/operators.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/operators.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Référence des opérateurs">
+<meta property="og:description" content="Cette page liste chaque opérateur de recherche de Mbox Viewer avec un exemple et explique comment OR, le signe moins et les parenthèses les associent.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/search/operators.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/help-dialog.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Fenêtre Search operators de l'interface anglaise, qui liste chaque opérateur avec un exemple et son effet, puis les raccourcis clavier">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Référence des opérateurs">
+<meta name="twitter:description" content="Cette page liste chaque opérateur de recherche de Mbox Viewer avec un exemple et explique comment OR, le signe moins et les parenthèses les associent.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/help-dialog.png">
+<meta name="twitter:image:alt" content="Fenêtre Search operators de l'interface anglaise, qui liste chaque opérateur avec un exemple et son effet, puis les raccourcis clavier">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Référence des opérateurs",
+  "description": "Cette page liste chaque opérateur de recherche de Mbox Viewer avec un exemple et explique comment OR, le signe moins et les parenthèses les associent.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/search/operators.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/search/operators.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/help-dialog.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Référence des opérateurs",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/search/operators.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer utilise-t-il les mêmes opérateurs que Gmail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer reprend la plupart des opérateurs de Gmail. Il lit from:, to:, subject:, label:, has:attachment, is:unread, after:, older_than:, larger:, OR, - et { } comme Gmail. Il ajoute body:, attachment:, tag: et folder:, et il ne gère pas has:nouserlabels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il écrire OR en majuscules ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Seul OR en majuscules signifie « l'un ou l'autre », et Gmail applique la même règle. Un or en minuscules est cherché comme un mot ordinaire, et | sert de forme courte pour OR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment exclure un mot d'une recherche ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Placez un signe moins directement devant le mot ou l'opérateur. atlas -budget trouve les messages qui contiennent « atlas » mais pas « budget ». -from:noreply écarte les messages envoyés depuis une adresse comme « noreply@example.com »."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment chercher une expression exacte ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mettez l'expression entre guillemets. La requête \"compte rendu\" trouve ces deux mots côte à côte et dans cet ordre. Les guillemets droits, les guillemets courbes et les guillemets français « » fonctionnent tous."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment Mbox Viewer combine-t-il ET et OR ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OR lie plus fort que l'espace. La requête a b OR c d exige a, d et l'un des deux termes b ou c. Pour l'autre sens, ajoutez des parenthèses et écrivez (a b) OR (c d)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on chercher le domaine d'un expéditeur ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. from:example.com trouve tous les messages envoyés depuis une adresse de ce domaine. L'application indexe aussi chaque partie d'une adresse, si bien que from:john trouve « john.doe@example.com »."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que se passe-t-il avec un opérateur qui n'existe pas ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer le cherche comme du texte et affiche l'avertissement « Opérateur inconnu ». Un deux-points au milieu d'un mot, comme dans 12:30 ou dans une adresse web, reste dans le mot et ne déclenche aucun avertissement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où voir la liste des opérateurs dans l'application ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Appuyez sur ? ou cliquez sur Aide sur la recherche en bas de la barre latérale. La fenêtre Opérateurs de recherche liste chaque opérateur avec un exemple, et un clic sur un exemple le lance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment chercher dans le texte d'une pièce jointe ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utilisez attachment:. La requête attachment:facture trouve « facture » dans le texte d'une pièce jointe PDF, Office, OpenDocument, RTF, texte ou HTML, et attachment:\"bon de commande\" trouve une expression. Un mot ordinaire cherche aussi dans ce texte, et classe ces correspondances après les autres."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La longueur d'une requête est-elle limitée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. La barre de recherche de l'application accepte une requête de n'importe quelle longueur. L'outil MCP search_messages accepte au plus 2 000 caractères par requête."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/search/operators.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/search/operators.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html" aria-current="page">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#search">Recherche</a></li><li aria-current="page">Référence des opérateurs</li></ol></nav>
+    <article class="doc-article">
+      <h1>Référence des opérateurs</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#quels-operateurs-cherchent-dans-les-adresses">Quels opérateurs cherchent dans les adresses ?</a></li><li><a href="#quels-operateurs-cherchent-dans-le-texte">Quels opérateurs cherchent dans le texte ?</a></li><li><a href="#quels-operateurs-filtrent-par-etat-libelle-tag-ou-dossier">Quels opérateurs filtrent par état, libellé, tag ou dossier ?</a></li><li><a href="#quels-operateurs-filtrent-par-date-et-par-taille">Quels opérateurs filtrent par date et par taille ?</a></li><li><a href="#comment-combiner-des-termes">Comment combiner des termes ?</a></li><li><a href="#comment-un-operateur-s-applique-t-il-a-un-groupe">Comment un opérateur s'applique-t-il à un groupe ?</a></li><li><a href="#que-signifient-les-avertissements-de-recherche">Que signifient les avertissements de recherche ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer comprend les opérateurs de recherche de Gmail et en ajoute quelques-uns. Un opérateur
+est un mot suivi d&#39;un deux-points, comme <code>from:</code>, et sa valeur suit le deux-points sans espace.
+Vous pouvez associer librement les opérateurs à des mots, à <code>OR</code>, au signe moins et aux
+parenthèses. La touche <code>?</code> affiche la même liste dans l&#39;application.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/help-dialog.png" width="2560" height="1640" alt="Fenêtre Search operators de l'interface anglaise, qui liste chaque opérateur avec un exemple et son effet, puis les raccourcis clavier" loading="lazy" decoding="async">
+  <figcaption>La touche ? ouvre la fenêtre des opérateurs de recherche, et un clic sur un exemple le lance.</figcaption>
+</figure>
+<h2 id="quels-operateurs-cherchent-dans-les-adresses">Quels opérateurs cherchent dans les adresses ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Opérateur, Exemple, Trouve">
+<table>
+<thead>
+<tr>
+<th>Opérateur</th>
+<th>Exemple</th>
+<th>Trouve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>from:</code></td>
+<td><code>from:liam</code></td>
+<td>l&#39;expéditeur, par son nom ou son adresse</td>
+</tr>
+<tr>
+<td><code>to:</code></td>
+<td><code>to:emma.carter@gmail.com</code></td>
+<td>un destinataire À</td>
+</tr>
+<tr>
+<td><code>cc:</code></td>
+<td><code>cc:olivia</code></td>
+<td>un destinataire en Cc</td>
+</tr>
+<tr>
+<td><code>bcc:</code></td>
+<td><code>bcc:jack</code></td>
+<td>un destinataire en Cci, quand l&#39;en-tête figure dans le fichier</td>
+</tr>
+</tbody></table>
+</div>
+<p>L&#39;application indexe chaque adresse par morceaux. Pour « <a href="mailto:john.doe@example.com">john.doe@example.com</a> », elle indexe
+<code>john</code>, <code>doe</code>, <code>example.com</code> et l&#39;adresse complète. C&#39;est pourquoi <code>from:john</code>,
+<code>from:example.com</code> et <code>from:john.doe@example.com</code> trouvent tous le même message. Sans guillemets,
+une adresse complète trouve aussi les adresses plus longues qui finissent par les mêmes morceaux.
+Elle trouve par exemple <code>jane.john.doe@example.com</code>. Entre guillemets, <code>from:&quot;john.doe@example.com&quot;</code> trouve
+seulement cette adresse exacte.</p>
+<h2 id="quels-operateurs-cherchent-dans-le-texte">Quels opérateurs cherchent dans le texte ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Opérateur, Exemple, Trouve">
+<table>
+<thead>
+<tr>
+<th>Opérateur</th>
+<th>Exemple</th>
+<th>Trouve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>mots</td>
+<td><code>facture électricité</code></td>
+<td>tous ces mots, dans l&#39;objet, les adresses, le corps, les noms ou le texte des pièces jointes</td>
+</tr>
+<tr>
+<td><code>&quot;…&quot;</code></td>
+<td><code>&quot;compte rendu&quot;</code></td>
+<td>l&#39;expression exacte</td>
+</tr>
+<tr>
+<td><code>subject:</code></td>
+<td><code>subject:résumé</code></td>
+<td>des mots de l&#39;objet</td>
+</tr>
+<tr>
+<td><code>body:</code></td>
+<td><code>body:budget</code></td>
+<td>des mots du corps du message</td>
+</tr>
+<tr>
+<td><code>filename:</code></td>
+<td><code>filename:pdf</code></td>
+<td>un nom ou une extension de pièce jointe</td>
+</tr>
+<tr>
+<td><code>attachment:</code></td>
+<td><code>attachment:&quot;bon de commande&quot;</code></td>
+<td>des mots dans le texte d&#39;une pièce jointe</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td><code>factur*</code></td>
+<td>les mots qui commencent par « factur »</td>
+</tr>
+</tbody></table>
+</div>
+<p>Un mot ordinaire trouve aussi le texte des pièces jointes. Avec le tri par pertinence, les messages
+qui correspondent par leur objet, leurs adresses ou leur corps passent avant les messages trouvés
+seulement par une pièce jointe. <code>attachment:</code> cherche seulement dans ce texte, et la page
+<a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a> liste les formats lus.</p>
+<p>Une valeur qui contient des espaces se met entre guillemets. Tapez <code>subject:&quot;rapport hebdo&quot;</code> pour
+chercher un objet de deux mots. Une recherche par préfixe trouve tous les mots correspondants de
+la boîte mail. Le surlignage se limite aux correspondances les plus fréquentes, et l&#39;application
+le signale par un avertissement.</p>
+<h2 id="quels-operateurs-filtrent-par-etat-libelle-tag-ou-dossier">Quels opérateurs filtrent par état, libellé, tag ou dossier ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Opérateur, Exemple, Trouve">
+<table>
+<thead>
+<tr>
+<th>Opérateur</th>
+<th>Exemple</th>
+<th>Trouve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>has:attachment</code></td>
+<td><code>has:attachment from:sophie</code></td>
+<td>les messages qui ont au moins une pièce jointe</td>
+</tr>
+<tr>
+<td><code>label:</code></td>
+<td><code>label:&quot;Category Promotions&quot;</code></td>
+<td>un libellé Gmail</td>
+</tr>
+<tr>
+<td><code>is:</code></td>
+<td><code>is:unread</code></td>
+<td>les messages non lus, lus, suivis ou importants</td>
+</tr>
+<tr>
+<td><code>in:</code></td>
+<td><code>in:sent</code></td>
+<td>boîte de réception, envoyés, brouillons, spam, corbeille ou partout</td>
+</tr>
+<tr>
+<td><code>tag:</code></td>
+<td><code>tag:&quot;Client Atlas&quot;</code></td>
+<td>les messages qui portent ce tag</td>
+</tr>
+<tr>
+<td><code>folder:</code></td>
+<td><code>folder:Voyages</code></td>
+<td>les messages de ce dossier virtuel</td>
+</tr>
+<tr>
+<td><code>thread:</code></td>
+<td><code>thread:&lt;id&gt;</code></td>
+<td>les messages d&#39;une conversation</td>
+</tr>
+</tbody></table>
+</div>
+<p>La page <a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a> explique en détail <code>label:</code>,
+<code>is:</code> et <code>in:</code>. La page <a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a>
+traite de <code>folder:</code>.</p>
+<h2 id="quels-operateurs-filtrent-par-date-et-par-taille">Quels opérateurs filtrent par date et par taille ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Opérateur, Exemple, Trouve">
+<table>
+<thead>
+<tr>
+<th>Opérateur</th>
+<th>Exemple</th>
+<th>Trouve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>after:</code></td>
+<td><code>after:2026/03/01</code></td>
+<td>les messages à partir de ce jour (inclus)</td>
+</tr>
+<tr>
+<td><code>before:</code></td>
+<td><code>before:2026/04/01</code></td>
+<td>les messages antérieurs à ce jour (exclu)</td>
+</tr>
+<tr>
+<td><code>newer_than:</code></td>
+<td><code>newer_than:7d</code></td>
+<td>les messages de moins de 7 jours</td>
+</tr>
+<tr>
+<td><code>older_than:</code></td>
+<td><code>older_than:1y</code></td>
+<td>les messages de plus de 365 jours</td>
+</tr>
+<tr>
+<td><code>larger:</code></td>
+<td><code>larger:2M</code></td>
+<td>les messages de plus de 2 Mo</td>
+</tr>
+<tr>
+<td><code>smaller:</code></td>
+<td><code>smaller:500K</code></td>
+<td>les messages de moins de 500 Ko</td>
+</tr>
+</tbody></table>
+</div>
+<p>Les formats, les unités et les cas particuliers sont décrits dans la page
+<a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a>.</p>
+<h2 id="comment-combiner-des-termes">Comment combiner des termes ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Syntaxe, Exemple, Sens">
+<table>
+<thead>
+<tr>
+<th>Syntaxe</th>
+<th>Exemple</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>espace</td>
+<td><code>atlas budget</code></td>
+<td>les deux termes doivent correspondre</td>
+</tr>
+<tr>
+<td><code>OR</code> ou <code>|</code></td>
+<td><code>from:sophie OR from:jack</code></td>
+<td>l&#39;un ou l&#39;autre terme correspond</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td><code>atlas -budget</code></td>
+<td>le terme ne doit pas correspondre</td>
+</tr>
+<tr>
+<td><code>( )</code></td>
+<td><code>subject:(atlas budget)</code></td>
+<td>regroupe des termes</td>
+</tr>
+<tr>
+<td><code>{ }</code></td>
+<td><code>{from:sophie from:jack}</code></td>
+<td>au moins un des termes correspond</td>
+</tr>
+</tbody></table>
+</div>
+<p>Le mot <code>AND</code> est accepté puis ignoré, car un espace veut déjà dire « et ». Deux signes moins
+s&#39;annulent. La requête <code>--atlas</code> donne donc le même résultat que <code>atlas</code>.</p>
+<p><code>OR</code> lie plus fort que l&#39;espace, et Gmail suit la même règle. La requête <code>a b OR c d</code> se lit
+« a, et b ou c, et d ». Elle ne veut pas dire « a b, ou c d ». Pour ce second sens, écrivez
+<code>(a b) OR (c d)</code>.</p>
+<h2 id="comment-un-operateur-s-applique-t-il-a-un-groupe">Comment un opérateur s&#39;applique-t-il à un groupe ?</h2>
+<p>Un opérateur placé devant des parenthèses s&#39;applique à chaque mot nu qu&#39;elles contiennent.
+<code>subject:(atlas budget)</code> trouve les messages dont l&#39;objet contient les deux mots.
+<code>from:{sophie jack}</code> trouve les messages envoyés par Sophie ou par Jack. Un opérateur écrit dans le
+groupe garde son propre sens, si bien que <code>subject:(atlas from:olivia)</code> cherche « atlas » dans
+l&#39;objet et Olivia comme expéditrice.</p>
+<p>Les groupes s&#39;imbriquent sur 32 niveaux au plus. Au-delà, l&#39;application aplatit les niveaux
+suivants et l&#39;indique par un avertissement.</p>
+<h2 id="que-signifient-les-avertissements-de-recherche">Que signifient les avertissements de recherche ?</h2>
+<p>Mbox Viewer ne refuse jamais une requête. Il exécute ce qu&#39;il peut et liste les problèmes sous la
+barre de recherche. Une recherche affiche au plus 20 avertissements.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Avertissement, Cause">
+<table>
+<thead>
+<tr>
+<th>Avertissement</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Opérateur inconnu « <code>foo:</code> » (recherché comme texte)</td>
+<td>le mot avant le deux-points n&#39;est pas un opérateur</td>
+</tr>
+<tr>
+<td>Valeur manquante après <code>from:</code> (opérateur ignoré)</td>
+<td>rien ne suit le deux-points</td>
+</tr>
+<tr>
+<td>Valeur non prise en charge pour is : « archived » (ignorée)</td>
+<td>l&#39;opérateur n&#39;accepte pas cette valeur</td>
+</tr>
+<tr>
+<td>Date invalide pour after : « 2026/13/01 »</td>
+<td>la date n&#39;existe pas ou son format est faux</td>
+</tr>
+<tr>
+<td>Durée invalide pour newer_than : « 7 »</td>
+<td>l&#39;unité <code>d</code>, <code>w</code>, <code>m</code> ou <code>y</code> manque</td>
+</tr>
+<tr>
+<td>Taille invalide pour larger : « 1.5M »</td>
+<td>une taille doit être un nombre entier</td>
+</tr>
+<tr>
+<td>Tag inconnu : « Clients »</td>
+<td>aucun tag ne porte ce nom dans cette boîte mail</td>
+</tr>
+<tr>
+<td>Dossier inconnu : « Impôts »</td>
+<td>aucun dossier ne porte ce nom dans cette boîte mail</td>
+</tr>
+<tr>
+<td>Parenthèse non fermée</td>
+<td>une <code>(</code> n&#39;a pas de <code>)</code> correspondante</td>
+</tr>
+<tr>
+<td>Guillemets non fermés (l&#39;expression court jusqu&#39;à la fin de la requête)</td>
+<td>un <code>&quot;</code> n&#39;a pas de guillemet fermant</td>
+</tr>
+<tr>
+<td>OR sans opérande à droite (ignoré)</td>
+<td>rien ne suit <code>OR</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>has:nouserlabels</code> n&#39;est pas pris en charge. L&#39;application l&#39;ignore et le signale par un
+avertissement.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Mbox Viewer utilise-t-il les mêmes opérateurs que Gmail ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer reprend la plupart des opérateurs de Gmail. Il lit <code>from:</code>, <code>to:</code>, <code>subject:</code>, <code>label:</code>, <code>has:attachment</code>, <code>is:unread</code>, <code>after:</code>, <code>older_than:</code>, <code>larger:</code>, <code>OR</code>, <code>-</code> et <code>{ }</code> comme Gmail. Il ajoute <code>body:</code>, <code>attachment:</code>, <code>tag:</code> et <code>folder:</code>, et il ne gère pas <code>has:nouserlabels</code>.</p></div>
+      </details>
+      <details>
+        <summary>Faut-il écrire OR en majuscules ?</summary>
+        <div class="faq-answer"><p>Oui. Seul <code>OR</code> en majuscules signifie « l&#39;un ou l&#39;autre », et Gmail applique la même règle. Un <code>or</code> en minuscules est cherché comme un mot ordinaire, et <code>|</code> sert de forme courte pour <code>OR</code>.</p></div>
+      </details>
+      <details>
+        <summary>Comment exclure un mot d'une recherche ?</summary>
+        <div class="faq-answer"><p>Placez un signe moins directement devant le mot ou l&#39;opérateur. <code>atlas -budget</code> trouve les messages qui contiennent « atlas » mais pas « budget ». <code>-from:noreply</code> écarte les messages envoyés depuis une adresse comme « <a href="mailto:noreply@example.com">noreply@example.com</a> ».</p></div>
+      </details>
+      <details>
+        <summary>Comment chercher une expression exacte ?</summary>
+        <div class="faq-answer"><p>Mettez l&#39;expression entre guillemets. La requête <code>&quot;compte rendu&quot;</code> trouve ces deux mots côte à côte et dans cet ordre. Les guillemets droits, les guillemets courbes et les guillemets français « » fonctionnent tous.</p></div>
+      </details>
+      <details>
+        <summary>Comment Mbox Viewer combine-t-il ET et OR ?</summary>
+        <div class="faq-answer"><p><code>OR</code> lie plus fort que l&#39;espace. La requête <code>a b OR c d</code> exige a, d et l&#39;un des deux termes b ou c. Pour l&#39;autre sens, ajoutez des parenthèses et écrivez <code>(a b) OR (c d)</code>.</p></div>
+      </details>
+      <details>
+        <summary>Peut-on chercher le domaine d'un expéditeur ?</summary>
+        <div class="faq-answer"><p>Oui. <code>from:example.com</code> trouve tous les messages envoyés depuis une adresse de ce domaine. L&#39;application indexe aussi chaque partie d&#39;une adresse, si bien que <code>from:john</code> trouve « <a href="mailto:john.doe@example.com">john.doe@example.com</a> ».</p></div>
+      </details>
+      <details>
+        <summary>Que se passe-t-il avec un opérateur qui n'existe pas ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer le cherche comme du texte et affiche l&#39;avertissement « Opérateur inconnu ». Un deux-points au milieu d&#39;un mot, comme dans <code>12:30</code> ou dans une adresse web, reste dans le mot et ne déclenche aucun avertissement.</p></div>
+      </details>
+      <details>
+        <summary>Où voir la liste des opérateurs dans l'application ?</summary>
+        <div class="faq-answer"><p>Appuyez sur <code>?</code> ou cliquez sur <strong>Aide sur la recherche</strong> en bas de la barre latérale. La fenêtre <strong>Opérateurs de recherche</strong> liste chaque opérateur avec un exemple, et un clic sur un exemple le lance.</p></div>
+      </details>
+      <details>
+        <summary>Comment chercher dans le texte d'une pièce jointe ?</summary>
+        <div class="faq-answer"><p>Utilisez <code>attachment:</code>. La requête <code>attachment:facture</code> trouve « facture » dans le texte d&#39;une pièce jointe PDF, Office, OpenDocument, RTF, texte ou HTML, et <code>attachment:&quot;bon de commande&quot;</code> trouve une expression. Un mot ordinaire cherche aussi dans ce texte, et classe ces correspondances après les autres.</p></div>
+      </details>
+      <details>
+        <summary>La longueur d'une requête est-elle limitée ?</summary>
+        <div class="faq-answer"><p>Non. La barre de recherche de l&#39;application accepte une requête de n&#39;importe quelle longueur. L&#39;outil MCP <code>search_messages</code> accepte au plus 2 000 caractères par requête.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a><span>Tapez des mots dans la barre de recherche pour retrouver un message dans un fichier mbox. Chaque mot doit figurer, et les accents et majuscules sont ignorés.</span></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a><span>Mbox Viewer filtre les messages par date, par âge, par taille et par pièce jointe. Cette page donne les formats et les unités que chaque opérateur accepte.</span></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a><span>Cherchez les libellés Gmail d'un export Google Takeout avec les opérateurs label, is et in, ou filtrez-les depuis la section Libellés de la barre latérale.</span></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a><span>Enregistrez les résultats d'une recherche dans un dossier virtuel. Une recherche ajoute jusqu'à 500 000 messages et le dossier garde sa requête.</span></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a><span>Mbox Viewer 0.13.1 indexe le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte et HTML, et l'opérateur attachment cherche dans ce texte.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-02">2 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/search/operators.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/search/operators.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

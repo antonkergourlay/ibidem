@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annuaire des personnes | Mbox Viewer</title>
+<meta name="description" content="La vue Personnes liste tous vos correspondants, avec le nombre de messages, les dates et les conversations. Un clic sur une personne lance la recherche voulue.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/people-directory.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/people-directory.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/people-directory.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/people-directory.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Annuaire des personnes">
+<meta property="og:description" content="La vue Personnes liste tous vos correspondants, avec le nombre de messages, les dates et les conversations. Un clic sur une personne lance la recherche voulue.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/search/people-directory.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/people-directory.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="La vue People de Mbox Viewer (interface en anglais) liste les correspondants de la boîte All mail, avec le nombre de messages, les premier et dernier mois d'échange, les conversations et les pièces jointes. Olivia Bennett est sélectionnée, et sa fiche à droite montre ses chiffres et quatre boutons de recherche.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Annuaire des personnes">
+<meta name="twitter:description" content="La vue Personnes liste tous vos correspondants, avec le nombre de messages, les dates et les conversations. Un clic sur une personne lance la recherche voulue.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/people-directory.png">
+<meta name="twitter:image:alt" content="La vue People de Mbox Viewer (interface en anglais) liste les correspondants de la boîte All mail, avec le nombre de messages, les premier et dernier mois d'échange, les conversations et les pièces jointes. Olivia Bennett est sélectionnée, et sa fiche à droite montre ses chiffres et quatre boutons de recherche.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Annuaire des personnes",
+  "description": "La vue Personnes liste tous vos correspondants, avec le nombre de messages, les dates et les conversations. Un clic sur une personne lance la recherche voulue.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/search/people-directory.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/search/people-directory.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/people-directory.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Annuaire des personnes",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/search/people-directory.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment ouvrir l'annuaire des personnes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cliquez sur Personnes dans la barre latérale. L'entrée se trouve sous les libellés. La vue liste les personnes de la boîte mail ouverte, et Retour aux messages ramène à la liste des messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qui apparaît dans l'annuaire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chaque adresse vue dans le champ De, À ou Cc d'un message de la boîte apparaît. Votre propre adresse en fait partie. Une adresse correspond à une personne, avec le nom le plus souvent vu à côté."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que comptent les colonnes De et À ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De compte les messages envoyés par la personne. À compte les messages qu'elle a reçus en À ou en Cc. Messages compte chaque message où l'adresse apparaît. Ce nombre peut donc être inférieur à De plus À quand une personne est à la fois expéditrice et destinataire."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment retrouver vite une personne ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tapez quelques mots dans Filtrer les personnes. La liste garde les personnes dont le nom, l'adresse ou le domaine contient chaque mot. Les majuscules et les accents ne comptent pas. Échap vide le filtre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment voir tous les messages d'une personne ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sélectionnez la personne, puis cliquez sur Tous les messages dans sa fiche. L'application lance la recherche, ferme l'annuaire et affiche les résultats dans la liste des messages. De cette personne, À cette personne et Avec pièces jointes lancent des recherches plus précises."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment copier l'adresse d'une personne ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Survolez l'adresse dans la fiche et cliquez sur l'icône de copie qui apparaît à côté. Toutes les adresses de l'application fonctionnent ainsi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi l'annuaire met-il un moment à s'afficher la première fois ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La première fois, l'application lit chaque message de la boîte pour compter les échanges, et une ligne montre sa progression. Le résultat est conservé, donc les ouvertures suivantes sont immédiates. Il est recalculé après une nouvelle indexation de la boîte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L'annuaire modifie-t-il ma boîte mail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Il lit seulement les messages. Il n'écrit rien dans le fichier .mbox, les tags ou les dossiers virtuels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un agent IA ou un script peut-il lire l'annuaire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. L'outil MCP list_people et la commande --people renvoient la même liste. Ils comptent, trient et filtrent les personnes de la même façon que la vue."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/search/people-directory.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/search/people-directory.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html" aria-current="page">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#search">Recherche</a></li><li aria-current="page">Annuaire des personnes</li></ol></nav>
+    <article class="doc-article">
+      <h1>Annuaire des personnes</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-ouvrir-l-annuaire">Comment ouvrir l'annuaire ?</a></li><li><a href="#que-signifient-les-colonnes">Que signifient les colonnes ?</a></li><li><a href="#comment-trier-et-filtrer-la-liste">Comment trier et filtrer la liste ?</a></li><li><a href="#comment-trouver-les-messages-d-une-personne">Comment trouver les messages d'une personne ?</a></li><li><a href="#un-agent-ia-ou-un-script-peut-il-lire-l-annuaire">Un agent IA ou un script peut-il lire l'annuaire ?</a></li><li><a href="#a-quoi-sert-l-annuaire">À quoi sert l'annuaire ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>La vue Personnes liste tous les correspondants d&#39;une boîte mail. Pour chaque personne, elle
+indique le nombre de messages échangés, combien elle en a envoyé et reçu, les premier et dernier
+mois d&#39;échange, le nombre de conversations et le nombre de pièces jointes. Un clic sur une personne
+ouvre une fiche avec les recherches qui trouvent ses messages. L&#39;annuaire demande
+Mbox Viewer 0.13.0 ou une version ultérieure.</p>
+<h2 id="comment-ouvrir-l-annuaire">Comment ouvrir l&#39;annuaire ?</h2>
+<p>Cliquez sur <strong>Personnes</strong> dans la barre latérale. L&#39;entrée se trouve sous les libellés, et le
+nombre à côté indique combien de personnes compte la boîte mail ouverte. La vue remplace la liste
+des messages, et <strong>Retour aux messages</strong> y ramène.</p>
+<p>La première fois, l&#39;application lit chaque message de la boîte pour compter les échanges. Une ligne
+montre sa progression, et le reste de l&#39;application reste utilisable pendant ce temps. Les
+ouvertures suivantes sont immédiates, et l&#39;annuaire est recalculé après une nouvelle indexation de
+la boîte. Une boîte encore en cours d&#39;indexation montre ses personnes une fois l&#39;indexation
+terminée.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/people-directory.png" width="2560" height="1640" alt="La vue People de Mbox Viewer (interface en anglais) liste les correspondants de la boîte All mail, avec le nombre de messages, les premier et dernier mois d'échange, les conversations et les pièces jointes. Olivia Bennett est sélectionnée, et sa fiche à droite montre ses chiffres et quatre boutons de recherche." loading="lazy" decoding="async">
+  <figcaption>L'annuaire d'une boîte mail est trié par nombre de messages. Une personne est sélectionnée et sa fiche propose ses recherches.</figcaption>
+</figure>
+<h2 id="que-signifient-les-colonnes">Que signifient les colonnes ?</h2>
+<p>Chaque personne correspond à une adresse vue dans le champ De, À ou Cc d&#39;au moins un message. Le
+nom affiché est celui que l&#39;on voit le plus souvent avec cette adresse. La fiche liste les autres
+noms sous <strong>Aussi vue sous le nom de</strong>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Colonne, Ce qu'elle compte">
+<table>
+<thead>
+<tr>
+<th>Colonne</th>
+<th>Ce qu&#39;elle compte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Messages</strong></td>
+<td>Les messages où l&#39;adresse apparaît en De, À ou Cc</td>
+</tr>
+<tr>
+<td><strong>De</strong></td>
+<td>Les messages envoyés par la personne</td>
+</tr>
+<tr>
+<td><strong>À</strong></td>
+<td>Les messages reçus par la personne en À ou en Cc</td>
+</tr>
+<tr>
+<td><strong>Premier</strong> et <strong>Dernier</strong></td>
+<td>Les mois du plus ancien et du plus récent de ces messages</td>
+</tr>
+<tr>
+<td><strong>Conversations</strong></td>
+<td>Les conversations auxquelles appartiennent ces messages</td>
+</tr>
+<tr>
+<td><strong>Pièces jointes</strong></td>
+<td>Les pièces jointes de ces messages</td>
+</tr>
+</tbody></table>
+</div>
+<p>Un message qu&#39;une personne s&#39;est envoyé à elle-même compte une seule fois dans <strong>De</strong>. Une personne
+peut être l&#39;expéditrice de certains messages et la destinataire d&#39;autres, donc <strong>Messages</strong> peut
+être inférieur à <strong>De</strong> plus <strong>À</strong>.</p>
+<h2 id="comment-trier-et-filtrer-la-liste">Comment trier et filtrer la liste ?</h2>
+<p>Cliquez sur l&#39;en-tête d&#39;une colonne pour trier selon cette colonne, et cliquez de nouveau pour
+inverser l&#39;ordre. La liste commence par les personnes avec qui vous avez échangé le plus de
+messages. Les nombres placent les plus grands en premier, les dates placent les plus récentes en
+premier, et les noms et les adresses suivent l&#39;ordre alphabétique.</p>
+<p>Tapez quelques mots dans <strong>Filtrer les personnes</strong> pour garder les personnes dont le nom, l&#39;adresse
+ou le domaine contient chaque mot. Les majuscules et les accents ne comptent pas, donc <code>celine</code>
+trouve Céline. Le nombre en haut indique combien de personnes correspondent. Échap vide le filtre,
+et un second Échap ferme l&#39;annuaire.</p>
+<p>Les flèches Haut et Bas déplacent la sélection dans la liste, et la fiche suit.</p>
+<h2 id="comment-trouver-les-messages-d-une-personne">Comment trouver les messages d&#39;une personne ?</h2>
+<p>Sélectionnez une personne pour ouvrir sa fiche à droite. La fiche reprend les chiffres avec les
+dates exactes du premier et du dernier message, et propose quatre recherches :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Bouton, Requête lancée">
+<table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Requête lancée</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tous les messages</strong></td>
+<td><code>{from:&quot;&lt;adresse&gt;&quot; to:&quot;&lt;adresse&gt;&quot; cc:&quot;&lt;adresse&gt;&quot;}</code></td>
+</tr>
+<tr>
+<td><strong>De cette personne</strong></td>
+<td><code>from:&quot;&lt;adresse&gt;&quot;</code></td>
+</tr>
+<tr>
+<td><strong>À cette personne</strong></td>
+<td><code>{to:&quot;&lt;adresse&gt;&quot; cc:&quot;&lt;adresse&gt;&quot;} -from:&quot;&lt;adresse&gt;&quot;</code></td>
+</tr>
+<tr>
+<td><strong>Avec pièces jointes</strong></td>
+<td><code>{from:&quot;&lt;adresse&gt;&quot; to:&quot;&lt;adresse&gt;&quot; cc:&quot;&lt;adresse&gt;&quot;} has:attachment</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>L&#39;application place la requête dans la barre de recherche, l&#39;ajoute à l&#39;historique des recherches
+et revient à la liste des messages avec les résultats. Vous pouvez ensuite affiner la requête comme
+n&#39;importe quelle recherche. La <a href="../../../fr/docs/search/operators.html">référence des opérateurs</a> décrit chaque opérateur. Un
+bouton est grisé quand il ne trouverait rien. C&#39;est le cas de <strong>De cette personne</strong> pour quelqu&#39;un
+qui ne vous a jamais écrit.</p>
+<p>Pour copier l&#39;adresse d&#39;une personne, survolez-la dans la fiche et cliquez sur l&#39;icône de copie qui
+apparaît à côté.</p>
+<h2 id="un-agent-ia-ou-un-script-peut-il-lire-l-annuaire">Un agent IA ou un script peut-il lire l&#39;annuaire ?</h2>
+<p>Oui. L&#39;outil MCP <code>list_people</code> renvoie la même liste et les mêmes chiffres que la vue. Son
+paramètre <code>query</code> filtre les personnes comme le champ <strong>Filtrer les personnes</strong>, et <code>sort</code> et
+<code>order</code> les trient comme les en-têtes de colonnes. La commande <code>--people</code> affiche la même liste
+dans un terminal :</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --people &quot;All mail&quot; --query brightline --sort last
+</code></pre>
+<p>La <a href="../../../fr/docs/mcp/tools.html">référence des outils</a> liste chaque paramètre de <code>list_people</code>, et la
+<a href="../../../fr/docs/command-line/reference.html">référence des commandes</a> décrit <code>--people</code>.</p>
+<h2 id="a-quoi-sert-l-annuaire">À quoi sert l&#39;annuaire ?</h2>
+<ul>
+<li>Retrouvez les personnes à qui vous avez le plus écrit au fil des années, et quand les échanges
+ont commencé et cessé.</li>
+<li>Rassemblez en un clic tous les messages qu&#39;une personne a envoyés ou reçus.</li>
+<li>Tapez un domaine comme <code>brightline.example</code> dans le filtre pour lister toutes les personnes d&#39;une
+entreprise.</li>
+<li>Repérez les correspondants qui ont envoyé le plus de pièces jointes avant de
+<a href="../../../fr/docs/search/attachments-content.html">chercher dans leur contenu</a>.</li>
+</ul>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Comment ouvrir l'annuaire des personnes ?</summary>
+        <div class="faq-answer"><p>Cliquez sur <strong>Personnes</strong> dans la barre latérale. L&#39;entrée se trouve sous les libellés. La vue liste les personnes de la boîte mail ouverte, et <strong>Retour aux messages</strong> ramène à la liste des messages.</p></div>
+      </details>
+      <details>
+        <summary>Qui apparaît dans l'annuaire ?</summary>
+        <div class="faq-answer"><p>Chaque adresse vue dans le champ De, À ou Cc d&#39;un message de la boîte apparaît. Votre propre adresse en fait partie. Une adresse correspond à une personne, avec le nom le plus souvent vu à côté.</p></div>
+      </details>
+      <details>
+        <summary>Que comptent les colonnes De et À ?</summary>
+        <div class="faq-answer"><p>De compte les messages envoyés par la personne. À compte les messages qu&#39;elle a reçus en À ou en Cc. Messages compte chaque message où l&#39;adresse apparaît. Ce nombre peut donc être inférieur à De plus À quand une personne est à la fois expéditrice et destinataire.</p></div>
+      </details>
+      <details>
+        <summary>Comment retrouver vite une personne ?</summary>
+        <div class="faq-answer"><p>Tapez quelques mots dans <strong>Filtrer les personnes</strong>. La liste garde les personnes dont le nom, l&#39;adresse ou le domaine contient chaque mot. Les majuscules et les accents ne comptent pas. Échap vide le filtre.</p></div>
+      </details>
+      <details>
+        <summary>Comment voir tous les messages d'une personne ?</summary>
+        <div class="faq-answer"><p>Sélectionnez la personne, puis cliquez sur <strong>Tous les messages</strong> dans sa fiche. L&#39;application lance la recherche, ferme l&#39;annuaire et affiche les résultats dans la liste des messages. <strong>De cette personne</strong>, <strong>À cette personne</strong> et <strong>Avec pièces jointes</strong> lancent des recherches plus précises.</p></div>
+      </details>
+      <details>
+        <summary>Comment copier l'adresse d'une personne ?</summary>
+        <div class="faq-answer"><p>Survolez l&#39;adresse dans la fiche et cliquez sur l&#39;icône de copie qui apparaît à côté. Toutes les adresses de l&#39;application fonctionnent ainsi.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi l'annuaire met-il un moment à s'afficher la première fois ?</summary>
+        <div class="faq-answer"><p>La première fois, l&#39;application lit chaque message de la boîte pour compter les échanges, et une ligne montre sa progression. Le résultat est conservé, donc les ouvertures suivantes sont immédiates. Il est recalculé après une nouvelle indexation de la boîte.</p></div>
+      </details>
+      <details>
+        <summary>L'annuaire modifie-t-il ma boîte mail ?</summary>
+        <div class="faq-answer"><p>Non. Il lit seulement les messages. Il n&#39;écrit rien dans le fichier <code>.mbox</code>, les tags ou les dossiers virtuels.</p></div>
+      </details>
+      <details>
+        <summary>Un agent IA ou un script peut-il lire l'annuaire ?</summary>
+        <div class="faq-answer"><p>Oui. L&#39;outil MCP <code>list_people</code> et la commande <code>--people</code> renvoient la même liste. Ils comptent, trient et filtrent les personnes de la même façon que la vue.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a><span>Le panneau Filtres compte les expéditeurs, les mois et les libellés d'une recherche. Les agents IA obtiennent les mêmes comptes avec get_statistics.</span></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a><span>Cette page liste chaque opérateur de recherche de Mbox Viewer avec un exemple et explique comment OR, le signe moins et les parenthèses les associent.</span></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a><span>Copiez une adresse e-mail depuis un message ou depuis la liste dans Mbox Viewer, et voyez quels liens s'ouvrent dans le navigateur et lesquels sont ignorés.</span></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a><span>Le serveur MCP de Mbox Viewer propose 19 outils, 3 prompts et des ressources. Cette page donne leurs paramètres, leurs limites et leurs codes d'erreur.</span></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a><span>Cette page liste chaque commande de la ligne de commande de Mbox Viewer avec ses arguments, ses options, sa classe, sa sortie JSON et ses codes de sortie.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-09">9 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/search/people-directory.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/search/people-directory.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

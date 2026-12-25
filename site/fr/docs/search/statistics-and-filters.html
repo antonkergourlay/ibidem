@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques et filtres | Mbox Viewer</title>
+<meta name="description" content="Le panneau Filtres compte les expéditeurs, les mois et les libellés d'une recherche. Les agents IA obtiennent les mêmes comptes avec get_statistics.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/statistics-and-filters.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/statistics-and-filters.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/statistics-and-filters.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/statistics-and-filters.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Statistiques et filtres">
+<meta property="og:description" content="Le panneau Filtres compte les expéditeurs, les mois et les libellés d'une recherche. Les agents IA obtiennent les mêmes comptes avec get_statistics.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/search/statistics-and-filters.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/filters-panel.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Le panneau Filters de Mbox Viewer (interface en anglais) affiche les principaux expéditeurs, une bande de barres mensuelles et le nombre de messages par libellé pour une recherche sur le libellé Projects/Atlas. Une puce qui nomme ce libellé apparaît au-dessus des sept résultats.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Statistiques et filtres">
+<meta name="twitter:description" content="Le panneau Filtres compte les expéditeurs, les mois et les libellés d'une recherche. Les agents IA obtiennent les mêmes comptes avec get_statistics.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/filters-panel.png">
+<meta name="twitter:image:alt" content="Le panneau Filters de Mbox Viewer (interface en anglais) affiche les principaux expéditeurs, une bande de barres mensuelles et le nombre de messages par libellé pour une recherche sur le libellé Projects/Atlas. Une puce qui nomme ce libellé apparaît au-dessus des sept résultats.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Statistiques et filtres",
+  "description": "Le panneau Filtres compte les expéditeurs, les mois et les libellés d'une recherche. Les agents IA obtiennent les mêmes comptes avec get_statistics.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/search/statistics-and-filters.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/search/statistics-and-filters.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/filters-panel.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Statistiques et filtres",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/search/statistics-and-filters.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment ouvrir le panneau Filtres ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cliquez sur le bouton Filtres dans l'en-tête de la liste des messages. Le panneau montre les principaux expéditeurs, les mois et les libellés de la recherche en cours. Cliquez de nouveau sur le bouton pour le fermer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que fait un clic sur un filtre ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il ajoute l'opérateur correspondant à votre requête, et la liste ne garde que les messages qui correspondent aussi à ce filtre. Une puce au-dessus de la liste des messages montre le filtre ajouté, et sa croix le retire."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les comptes suivent-ils ma recherche ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Les comptes portent sur les messages qui correspondent à la requête en cours. Avec une requête vide, ils portent sur toute la boîte mail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quels comptes le panneau affiche-t-il ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il affiche les expéditeurs les plus fréquents, le nombre de messages par mois sous forme de petites barres et les libellés avec leurs comptes. Les listes les plus longues s'arrêtent aux entrées les plus fréquentes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dans quel fuseau horaire les mois sont-ils comptés ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les mois et les jours de la semaine sont comptés dans le fuseau horaire de votre ordinateur, comme les filtres after: et before:. Un clic sur un mois trouve donc les messages que sa barre compte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je compter les messages par domaine ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Appelez l'outil MCP get_statistics avec group_by réglé sur domain, ou lancez --stats <mailbox> \"<query>\" --group-by domain en ligne de commande. Le domaine est la partie de l'adresse de l'expéditeur après le @."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les filtres modifient-ils ma boîte mail ou mes tags ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Les filtres lisent l'index et modifient seulement votre requête. Ils n'écrivent rien dans le fichier .mbox, les tags ou les dossiers virtuels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi le compte d'un filtre diffère-t-il du nombre de résultats après un clic ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les deux nombres sont égaux, car un clic sur un expéditeur trouve cette adresse exacte et un clic sur un mois utilise le même fuseau horaire que le compte. S'ils diffèrent, l'index a été reconstruit ou la requête a changé entre-temps. Relancez la recherche pour rafraîchir le panneau."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un agent IA peut-il lire ces statistiques ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. get_statistics renvoie les mêmes groupes que le panneau pour n'importe quelle requête sur une boîte mail partagée. Il ne demande aucune autorisation supplémentaire, car il ne fait que lire."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/search/statistics-and-filters.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/search/statistics-and-filters.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html" aria-current="page">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#search">Recherche</a></li><li aria-current="page">Statistiques et filtres</li></ol></nav>
+    <article class="doc-article">
+      <h1>Statistiques et filtres</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-ouvrir-le-panneau-filtres">Comment ouvrir le panneau Filtres ?</a></li><li><a href="#comment-resserrer-une-recherche-avec-un-filtre">Comment resserrer une recherche avec un filtre ?</a></li><li><a href="#quelles-statistiques-un-agent-ia-ou-un-script-peut-il-obtenir">Quelles statistiques un agent IA ou un script peut-il obtenir ?</a></li><li><a href="#a-quoi-servent-les-filtres">À quoi servent les filtres ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Le panneau Filtres montre qui a écrit les messages d&#39;une recherche, quand ils ont été
+envoyés et quels libellés ils portent. Chaque ligne donne un compte, et un clic sur une ligne
+resserre la recherche. Les agents IA obtiennent les mêmes comptes avec l&#39;outil MCP
+<code>get_statistics</code>, et les scripts avec la commande <code>--stats</code>. Les comptes viennent de l&#39;index, donc
+ils s&#39;affichent tout de suite, y compris sur une grosse boîte mail.</p>
+<h2 id="comment-ouvrir-le-panneau-filtres">Comment ouvrir le panneau Filtres ?</h2>
+<p>Cliquez sur le bouton <strong>Filtres</strong> dans l&#39;en-tête de la liste des messages. Le panneau reste ouvert
+quand vous changez la recherche, et ses comptes suivent chaque nouvelle requête. Cliquez de
+nouveau sur le bouton pour le fermer.</p>
+<p>Le panneau a trois parties :</p>
+<ul>
+<li><strong>Principaux expéditeurs</strong> liste les adresses d&#39;expéditeur les plus fréquentes avec leur
+nombre de messages.</li>
+<li><strong>Mois</strong> dessine une petite barre par mois, dont la hauteur suit le nombre de messages.</li>
+<li><strong>Libellés</strong> liste les libellés Gmail des messages trouvés avec leurs comptes.</li>
+</ul>
+<p>Chaque compte porte sur les messages qui correspondent à la requête de la barre de recherche.
+Avec une requête vide, le panneau décrit toute la boîte mail.</p>
+<h2 id="comment-resserrer-une-recherche-avec-un-filtre">Comment resserrer une recherche avec un filtre ?</h2>
+<p>Cliquez sur un expéditeur, un mois ou un libellé. L&#39;application ajoute l&#39;opérateur correspondant à
+la requête et relance la recherche. Un expéditeur ajoute <code>from:&quot;&lt;address&gt;&quot;</code>, qui trouve cette
+adresse exacte et pas une adresse plus longue comme <code>john.&lt;address&gt;</code>. Un libellé ajoute
+<code>label:&quot;&lt;name&gt;&quot;</code>. Un mois ajoute <code>after:</code> et <code>before:</code> autour de lui, si bien que mars 2024 ajoute
+<code>after:2024/03/01 before:2024/04/01</code>. La nouvelle condition s&#39;ajoute aux autres avec ET, et le
+résultat ne garde que les messages qui remplissent les deux.</p>
+<p>Une puce au-dessus de la liste des messages montre chaque filtre ajouté ainsi, par exemple « De :
+<a href="mailto:olivia@example.com">olivia@example.com</a> », « Mois : mars 2024 » ou « Libellé : Projets ». Cliquez sur la croix d&#39;une
+puce pour retirer ce filtre et élargir de nouveau la recherche. Vous pouvez empiler plusieurs
+filtres, un expéditeur et un mois par exemple, et les retirer dans n&#39;importe quel ordre. Quand vous
+retirez une puce au clavier, le focus passe à la puce suivante, si bien que vous pouvez en retirer
+plusieurs à la suite.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/filters-panel.png" width="2560" height="1640" alt="Le panneau Filters de Mbox Viewer (interface en anglais) affiche les principaux expéditeurs, une bande de barres mensuelles et le nombre de messages par libellé pour une recherche sur le libellé Projects/Atlas. Une puce qui nomme ce libellé apparaît au-dessus des sept résultats." loading="lazy" decoding="async">
+  <figcaption>Un clic sur le libellé Projects/Atlas dans le panneau a ajouté le filtre et sa puce, et chaque nombre porte désormais sur les sept messages trouvés.</figcaption>
+</figure>
+<h2 id="quelles-statistiques-un-agent-ia-ou-un-script-peut-il-obtenir">Quelles statistiques un agent IA ou un script peut-il obtenir ?</h2>
+<p>L&#39;outil MCP <code>get_statistics</code> et la commande <code>--stats</code> comptent les messages d&#39;une requête selon un
+critère. Ils renvoient d&#39;abord les groupes les plus gros. Les mois et les jours de la semaine
+suivent au contraire l&#39;ordre du calendrier.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="group_by, Regroupe les messages par">
+<table>
+<thead>
+<tr>
+<th><code>group_by</code></th>
+<th>Regroupe les messages par</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sender</code></td>
+<td>Adresse de l&#39;expéditeur, en minuscules</td>
+</tr>
+<tr>
+<td><code>domain</code></td>
+<td>Domaine de l&#39;adresse de l&#39;expéditeur, comme <code>example.com</code></td>
+</tr>
+<tr>
+<td><code>month</code></td>
+<td>Mois de la date, écrit <code>YYYY-MM</code> et compté dans le fuseau horaire de l&#39;ordinateur</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>Libellé Gmail</td>
+</tr>
+<tr>
+<td><code>weekday</code></td>
+<td>Jour de la semaine, de <code>1</code> pour lundi à <code>7</code> pour dimanche, dans le même fuseau</td>
+</tr>
+</tbody></table>
+</div>
+<p>La réponse contient le nombre total de messages trouvés, <code>total</code>, et une liste <code>buckets</code> dont
+chaque élément porte une clé <code>key</code> et un compte <code>count</code>. Le paramètre <code>limit</code> fixe le nombre de
+groupes. Il accepte de 1 à 100 et vaut 20 par défaut. Pour les mois, les groupes sont les mois les
+plus récents qui ont des messages. Un message qui porte plusieurs libellés compte une fois dans
+chacun, donc la somme des libellés peut dépasser le total. Un message sans date ne compte dans
+aucun mois et aucun jour.</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --stats &quot;All mail&quot; &#39;after:2024/01/01&#39; --group-by domain
+</code></pre>
+<p>La <a href="../../../fr/docs/mcp/tools.html">Référence des outils</a> liste chaque paramètre de <code>get_statistics</code>, et la page
+<a href="../../../fr/docs/about/command-line.html">Ligne de commande</a> décrit la sortie de <code>--stats</code>.</p>
+<h2 id="a-quoi-servent-les-filtres">À quoi servent les filtres ?</h2>
+<ul>
+<li>Trouver qui vous envoie le plus de lettres d&#39;information, avec la requête
+<code>label:&quot;Category Promotions&quot;</code> et la partie <strong>Principaux expéditeurs</strong> du panneau.</li>
+<li>Repérer les mois chargés d&#39;un projet, avec une requête comme <code>atlas</code> et la bande des <strong>Mois</strong>.</li>
+<li>Vérifier quels libellés touche une recherche avant de l&#39;enregistrer comme
+<a href="../../../fr/docs/search/save-a-search-as-a-folder.html">dossier virtuel</a>.</li>
+<li>Laisser un agent répondre à « qui m&#39;écrit le plus au sujet des factures ? » avec
+<code>get_statistics</code>. Il évite ainsi de lire des centaines de messages.</li>
+</ul>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Comment ouvrir le panneau Filtres ?</summary>
+        <div class="faq-answer"><p>Cliquez sur le bouton <strong>Filtres</strong> dans l&#39;en-tête de la liste des messages. Le panneau montre les principaux expéditeurs, les mois et les libellés de la recherche en cours. Cliquez de nouveau sur le bouton pour le fermer.</p></div>
+      </details>
+      <details>
+        <summary>Que fait un clic sur un filtre ?</summary>
+        <div class="faq-answer"><p>Il ajoute l&#39;opérateur correspondant à votre requête, et la liste ne garde que les messages qui correspondent aussi à ce filtre. Une puce au-dessus de la liste des messages montre le filtre ajouté, et sa croix le retire.</p></div>
+      </details>
+      <details>
+        <summary>Les comptes suivent-ils ma recherche ?</summary>
+        <div class="faq-answer"><p>Oui. Les comptes portent sur les messages qui correspondent à la requête en cours. Avec une requête vide, ils portent sur toute la boîte mail.</p></div>
+      </details>
+      <details>
+        <summary>Quels comptes le panneau affiche-t-il ?</summary>
+        <div class="faq-answer"><p>Il affiche les expéditeurs les plus fréquents, le nombre de messages par mois sous forme de petites barres et les libellés avec leurs comptes. Les listes les plus longues s&#39;arrêtent aux entrées les plus fréquentes.</p></div>
+      </details>
+      <details>
+        <summary>Dans quel fuseau horaire les mois sont-ils comptés ?</summary>
+        <div class="faq-answer"><p>Les mois et les jours de la semaine sont comptés dans le fuseau horaire de votre ordinateur, comme les filtres <code>after:</code> et <code>before:</code>. Un clic sur un mois trouve donc les messages que sa barre compte.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je compter les messages par domaine ?</summary>
+        <div class="faq-answer"><p>Oui. Appelez l&#39;outil MCP <code>get_statistics</code> avec <code>group_by</code> réglé sur <code>domain</code>, ou lancez <code>--stats &lt;mailbox&gt; &quot;&lt;query&gt;&quot; --group-by domain</code> en ligne de commande. Le domaine est la partie de l&#39;adresse de l&#39;expéditeur après le @.</p></div>
+      </details>
+      <details>
+        <summary>Les filtres modifient-ils ma boîte mail ou mes tags ?</summary>
+        <div class="faq-answer"><p>Non. Les filtres lisent l&#39;index et modifient seulement votre requête. Ils n&#39;écrivent rien dans le fichier <code>.mbox</code>, les tags ou les dossiers virtuels.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi le compte d'un filtre diffère-t-il du nombre de résultats après un clic ?</summary>
+        <div class="faq-answer"><p>Les deux nombres sont égaux, car un clic sur un expéditeur trouve cette adresse exacte et un clic sur un mois utilise le même fuseau horaire que le compte. S&#39;ils diffèrent, l&#39;index a été reconstruit ou la requête a changé entre-temps. Relancez la recherche pour rafraîchir le panneau.</p></div>
+      </details>
+      <details>
+        <summary>Un agent IA peut-il lire ces statistiques ?</summary>
+        <div class="faq-answer"><p>Oui. <code>get_statistics</code> renvoie les mêmes groupes que le panneau pour n&#39;importe quelle requête sur une boîte mail partagée. Il ne demande aucune autorisation supplémentaire, car il ne fait que lire.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a><span>Tapez des mots dans la barre de recherche pour retrouver un message dans un fichier mbox. Chaque mot doit figurer, et les accents et majuscules sont ignorés.</span></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a><span>Cette page liste chaque opérateur de recherche de Mbox Viewer avec un exemple et explique comment OR, le signe moins et les parenthèses les associent.</span></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a><span>Cherchez les libellés Gmail d'un export Google Takeout avec les opérateurs label, is et in, ou filtrez-les depuis la section Libellés de la barre latérale.</span></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a><span>Le serveur MCP de Mbox Viewer propose 19 outils, 3 prompts et des ressources. Cette page donne leurs paramètres, leurs limites et leurs codes d'erreur.</span></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a><span>Mbox Viewer a une ligne de commande qui indexe, cherche, étiquette, exporte et extrait des messages. Cette page renvoie au guide de chaque tâche.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-02">2 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/search/statistics-and-filters.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/search/statistics-and-filters.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

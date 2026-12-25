@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Mbox Viewer on Linux | Mbox Viewer</title>
+<meta name="description" content="Install Mbox Viewer on Linux (x86_64) from the AppImage or the .deb package, make the AppImage executable and find where the app keeps its data.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-linux.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-linux.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/install-linux.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-linux.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Install Mbox Viewer on Linux">
+<meta property="og:description" content="Install Mbox Viewer on Linux (x86_64) from the AppImage or the .deb package, make the AppImage executable and find where the app keeps its data.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-linux.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install Mbox Viewer on Linux">
+<meta name="twitter:description" content="Install Mbox Viewer on Linux (x86_64) from the AppImage or the .deb package, make the AppImage executable and find where the app keeps its data.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Install Mbox Viewer on Linux",
+  "description": "Install Mbox Viewer on Linux (x86_64) from the AppImage or the .deb package, make the AppImage executable and find where the app keeps its data.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/getting-started/install-linux.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/getting-started/install-linux.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Install Mbox Viewer on Linux",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/getting-started/install-linux.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which Linux distributions does Mbox Viewer support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer runs on x86_64 distributions with glibc 2.35 or later, such as Ubuntu 22.04 or later, Debian 12 or later, Linux Mint 21 or later, Fedora 36 or later and openSUSE Tumbleweed. Older systems such as RHEL 9, Debian 11 and Ubuntu 20.04 cannot run it. Each release offers an AppImage and a .deb package."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I take the AppImage or the .deb package?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Take the .deb package on Debian, Ubuntu and their derivatives, because apt installs its dependencies and adds a menu entry. Take the AppImage on any other distribution with glibc 2.35 or later, or when you cannot install packages system-wide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the AppImage not start when I double-click it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file is not executable yet. Run chmod +x on it, or tick Allow executing file as program in the file properties, then open it again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The AppImage says that FUSE is missing. What do I install?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install the FUSE 2 library. On Ubuntu 24.04 the package is libfuse2t64, and on Ubuntu 22.04 and Debian 12 it is libfuse2. You can also start the AppImage with --appimage-extract-and-run, which needs no FUSE."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which dependency does the .deb package need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The package needs WebKitGTK 4.1 (libwebkit2gtk-4.1-0) and GTK 3 (libgtk-3-0). sudo apt install ./<file>.deb downloads them when they are missing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does Mbox Viewer keep its data on Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer keeps its indexes, tags, folders and settings in ~/.local/share/com.mboxviewer.viewer/, and its logs in the logs subfolder. When XDG_DATA_HOME is set, the folder is $XDG_DATA_HOME/com.mboxviewer.viewer/ instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Linux build signed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The AppImage and the .deb package carry no GPG signature. Compare the checksum of your download with the SHA256SUMS.txt file of the release before you install it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I update Mbox Viewer on Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install the .deb package of the new version with apt, or replace the AppImage file with the new one. Your mailboxes, tags, virtual folders and settings stay in place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I uninstall Mbox Viewer on Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run sudo apt remove mbox-viewer for the .deb package, or delete the AppImage file. To remove your data as well, delete ~/.local/share/com.mboxviewer.viewer/ and ~/.config/com.mboxviewer.viewer/."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an AI agent use Mbox Viewer on Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The MCP server works on Linux like on the other systems. Point your client at /usr/bin/mbox-viewer for the .deb package, or at the AppImage file itself."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/getting-started/install-linux.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/getting-started/install-linux.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html" aria-current="page">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#getting-started">Getting started</a></li><li aria-current="page">Install Mbox Viewer on Linux</li></ol></nav>
+    <article class="doc-article">
+      <h1>Install Mbox Viewer on Linux</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#what-do-i-download">What do I download?</a></li><li><a href="#how-do-i-install-the-deb-package">How do I install the .deb package?</a></li><li><a href="#how-do-i-make-the-appimage-executable">How do I make the AppImage executable?</a></li><li><a href="#what-if-the-appimage-needs-fuse">What if the AppImage needs FUSE?</a></li><li><a href="#what-if-the-appimage-says-that-glibc-2-35-is-not-found">What if the AppImage says that GLIBC_2.35 is not found?</a></li><li><a href="#how-do-i-check-the-download">How do I check the download?</a></li><li><a href="#which-files-does-the-app-open">Which files does the app open?</a></li><li><a href="#where-does-the-app-keep-its-data-on-linux">Where does the app keep its data on Linux?</a></li><li><a href="#how-do-i-update-or-uninstall-the-app">How do I update or uninstall the app?</a></li><li><a href="#can-i-use-the-command-line-and-ai-agents-on-linux">Can I use the command line and AI agents on Linux?</a></li><li><a href="#can-i-run-it-on-a-server-or-in-a-container">Can I run it on a server or in a container?</a></li><li><a href="#what-do-i-do-next">What do I do next?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer runs on 64-bit Linux (x86_64) with glibc 2.35 or later. Each release offers two files.
+The AppImage runs on most recent distributions without installation, and the <code>.deb</code> package installs the app on Debian, Ubuntu and
+their derivatives. Neither file is signed, so check the checksum of your download before you use it.</p>
+<h2 id="what-do-i-download">What do I download?</h2>
+<p>Download one of these files from the
+<a href="https://github.com/baptgb/mbox-viewer/releases/latest">latest release</a>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="File, Use it on, What it does">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Use it on</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Mbox Viewer_&lt;version&gt;_amd64.AppImage</code></td>
+<td>An x86_64 distribution with glibc 2.35 or later and FUSE 2</td>
+<td>It runs from wherever you save it and installs nothing.</td>
+</tr>
+<tr>
+<td><code>Mbox Viewer_&lt;version&gt;_amd64.deb</code></td>
+<td>Debian 12 or later, Ubuntu 22.04 or later, Linux Mint 21 or later</td>
+<td>It installs the app in <code>/usr/bin</code> with a menu entry and the <code>.mbox</code> file association.</td>
+</tr>
+</tbody></table>
+</div>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Item, Value">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Processor</td>
+<td>x86_64 (amd64). There is no ARM build.</td>
+</tr>
+<tr>
+<td>C library</td>
+<td>glibc 2.35 or later, as in Ubuntu 22.04, Debian 12, Fedora 36, openSUSE Tumbleweed and newer releases</td>
+</tr>
+<tr>
+<td>Interface library</td>
+<td>WebKitGTK 4.1. The AppImage bundles it, and the <code>.deb</code> package depends on it.</td>
+</tr>
+<tr>
+<td>Checksums</td>
+<td><code>SHA256SUMS.txt</code>, attached to each release</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>Free (MIT license)</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="how-do-i-install-the-deb-package">How do I install the .deb package?</h2>
+<p>Open a terminal in the folder of the download and run:</p>
+<pre tabindex="0"><code class="language-sh">sudo apt install &quot;./Mbox Viewer_&lt;version&gt;_amd64.deb&quot;
+</code></pre>
+<p>The <code>./</code> prefix tells apt to install a local file. apt then installs the packages that the
+app depends on when they are missing:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Package, Why the app needs it">
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Why the app needs it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>libwebkit2gtk-4.1-0</code></td>
+<td>WebKitGTK 4.1 draws the interface of the app.</td>
+</tr>
+<tr>
+<td><code>libgtk-3-0</code></td>
+<td>GTK 3 provides the window, the menus and the file dialogs.</td>
+</tr>
+<tr>
+<td><code>xdg-utils</code></td>
+<td><code>xdg-open</code> opens links in your browser and attachments in their default app.</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>dpkg -i</code> does not download dependencies. If you used it and the app does not start, run
+<code>sudo apt install -f</code> to add the missing packages. Start Mbox Viewer from the application menu, or
+run <code>mbox-viewer</code> in a terminal.</p>
+<h2 id="how-do-i-make-the-appimage-executable">How do I make the AppImage executable?</h2>
+<p>A downloaded file is not executable, so the AppImage does not start until you allow it once.</p>
+<ol>
+<li><p>Move the AppImage to a permanent folder such as <code>~/Applications</code>. AI agents and scripts start the
+app from that path, so keep it there.</p>
+</li>
+<li><p>Make the file executable. In a terminal, run:</p>
+<pre tabindex="0"><code class="language-sh">chmod +x ~/Applications/&quot;Mbox Viewer_&lt;version&gt;_amd64.AppImage&quot;
+</code></pre>
+<p>In GNOME Files, you can instead open <strong>Properties</strong> and turn on <strong>Executable as Program</strong>. In
+Dolphin, the option is <strong>Properties › Permissions › Is executable</strong>.</p>
+</li>
+<li><p>Double-click the file, or run it from the terminal:</p>
+<pre tabindex="0"><code class="language-sh">~/Applications/&quot;Mbox Viewer_&lt;version&gt;_amd64.AppImage&quot;
+</code></pre>
+</li>
+</ol>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> The file name contains the version. If you rename the file to a fixed name such as
+<code>~/Applications/mbox-viewer.AppImage</code>, an update replaces the file without breaking the AI agent
+configurations that point to it.</p>
+</aside>
+<h2 id="what-if-the-appimage-needs-fuse">What if the AppImage needs FUSE?</h2>
+<p>An AppImage mounts itself with FUSE 2. Recent distributions ship FUSE 3 only, and the AppImage then
+stops with a message about <code>libfuse.so.2</code>. Install the FUSE 2 library for your distribution:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Distribution, Command">
+<table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ubuntu 24.04 or later</td>
+<td><code>sudo apt install libfuse2t64</code></td>
+</tr>
+<tr>
+<td>Ubuntu 22.04, Debian 12, Linux Mint 21</td>
+<td><code>sudo apt install libfuse2</code></td>
+</tr>
+<tr>
+<td>Fedora</td>
+<td><code>sudo dnf install fuse-libs</code></td>
+</tr>
+<tr>
+<td>Arch Linux</td>
+<td><code>sudo pacman -S fuse2</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>If you cannot install packages, start the AppImage with <code>--appimage-extract-and-run</code>. It unpacks
+the app into a temporary folder for each launch and needs no FUSE.</p>
+<h2 id="what-if-the-appimage-says-that-glibc-2-35-is-not-found">What if the AppImage says that GLIBC_2.35 is not found?</h2>
+<p>The error <code>version &#39;GLIBC_2.35&#39; not found</code> means that your distribution is older than the build. The
+AppImage carries WebKitGTK and GTK, but it uses the C library of your system, and the release is
+built against glibc 2.35. RHEL, Rocky Linux and AlmaLinux 9, Debian 11, Ubuntu 20.04 and older
+openSUSE Leap releases ship an older glibc, so the app cannot run there. Run <code>ldd --version</code> to see
+the version of your system. Upgrade to a release with glibc 2.35 or later, or
+<a href="../../docs/about/build-from-source.html">build the app from source</a> on your system.</p>
+<h2 id="how-do-i-check-the-download">How do I check the download?</h2>
+<p>The Linux files are not signed. Each release includes a <code>SHA256SUMS.txt</code> file that covers the files
+of every platform, so download it into the same folder and run this command before you rename
+anything:</p>
+<pre tabindex="0"><code class="language-sh">sha256sum --ignore-missing -c SHA256SUMS.txt
+</code></pre>
+<p>The command prints <code>OK</code> next to each file that matches. A line that says <code>FAILED</code> means that the
+file is damaged or does not come from the release, so delete it. The message <code>no file was verified</code>
+means that no file in the folder has the name of a line in <code>SHA256SUMS.txt</code>. Keep the name that the
+release page gave the file, or compare the output of <code>sha256sum</code> on your file with its line by eye.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> Download Mbox Viewer only from the
+<a href="https://github.com/baptgb/mbox-viewer/releases">GitHub releases page</a>. The project does not
+publish packages in distribution repositories, and it offers no Snap or Flatpak.</p>
+</aside>
+<h2 id="which-files-does-the-app-open">Which files does the app open?</h2>
+<p>The <code>.deb</code> package associates <code>.mbox</code> files with Mbox Viewer, so a double-click on one opens it. The
+AppImage adds no association. With either file, the app accepts <code>.mbox</code> and <code>.mbx</code> files from
+<strong>File › Open…</strong> (<code>Ctrl+O</code>), from the <strong>Open</strong> button and by drag and drop. It also imports <code>.eml</code>
+and <code>.emlx</code> files and folders of them.
+<a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a> covers each way to open a file.</p>
+<h2 id="where-does-the-app-keep-its-data-on-linux">Where does the app keep its data on Linux?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="What, Location">
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Indexes, imports, settings, tags and virtual folders</td>
+<td><code>~/.local/share/com.mboxviewer.viewer/</code></td>
+</tr>
+<tr>
+<td>Logs and the MCP audit log</td>
+<td><code>~/.local/share/com.mboxviewer.viewer/logs/</code></td>
+</tr>
+<tr>
+<td>Size and position of the window</td>
+<td><code>~/.config/com.mboxviewer.viewer/</code></td>
+</tr>
+<tr>
+<td>Attachments you open (temporary)</td>
+<td><code>$XDG_RUNTIME_DIR/com.mboxviewer.viewer/attachments/</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>When the variable <code>XDG_DATA_HOME</code> is set, the data folder is <code>$XDG_DATA_HOME/com.mboxviewer.viewer/</code>,
+and when <code>XDG_CONFIG_HOME</code> is set, the window position goes to
+<code>$XDG_CONFIG_HOME/com.mboxviewer.viewer/</code>. <code>$XDG_RUNTIME_DIR</code> is usually <code>/run/user/&lt;your user id&gt;</code>,
+and only your account can read that folder. Without it, opened attachments go to
+<code>~/.cache/com.mboxviewer.viewer/attachments/</code>. The data folder also holds the storage of the web
+view that draws the interface. The AppImage and the <code>.deb</code> package use the same folders, so you can
+switch from one to the other without losing anything. <code>settings.json</code> is readable and writable by your account only, because it holds the MCP
+access token. <a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a> describes every
+file.</p>
+<h2 id="how-do-i-update-or-uninstall-the-app">How do I update or uninstall the app?</h2>
+<p>To update the <code>.deb</code> package, install the package of the new version with the same <code>apt</code> command.
+To update the AppImage, replace the file with the new one and make it executable again. Your
+mailboxes, tags, virtual folders and settings stay in place, and a new version can rebuild the
+indexes the first time you open each mailbox.</p>
+<p>To uninstall, run <code>sudo apt remove mbox-viewer</code> or delete the AppImage file. Neither step touches
+your data. Delete <code>~/.local/share/com.mboxviewer.viewer/</code> and <code>~/.config/com.mboxviewer.viewer/</code>
+afterwards to remove it, and <code>~/.cache/com.mboxviewer.viewer/</code> if it exists.</p>
+<h2 id="can-i-use-the-command-line-and-ai-agents-on-linux">Can I use the command line and AI agents on Linux?</h2>
+<p>Yes. The executable path depends on the file you installed:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="File, Executable to give to a script or an AI agent">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Executable to give to a script or an AI agent</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.deb</code> package</td>
+<td><code>/usr/bin/mbox-viewer</code></td>
+</tr>
+<tr>
+<td>AppImage</td>
+<td>The full path of the <code>.AppImage</code> file, for example <code>/home/alex/Applications/mbox-viewer.AppImage</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>The <a href="../../docs/about/command-line.html">command line</a> lists and searches your indexed mailboxes from a
+terminal. <a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a> shows how to connect an MCP
+client, and <a href="../../docs/mcp/claude-code.html">Set up Claude Code</a> works the same way on Linux.</p>
+<h2 id="can-i-run-it-on-a-server-or-in-a-container">Can I run it on a server or in a container?</h2>
+<p>Yes. A build of Mbox Viewer without a window runs on servers that have no desktop, and it needs
+neither GTK nor WebKitGTK. The official Docker image <code>ghcr.io/baptgb/mbox-viewer</code> ships that build
+for x86_64 and ARM64. <a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a> shows how to use it.</p>
+<h2 id="what-do-i-do-next">What do I do next?</h2>
+<p>Open <strong>Settings</strong> with <strong>File › Settings…</strong> (<code>Ctrl+,</code>) to pick the language, or open your first
+archive with <code>Ctrl+O</code>. The guide <a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a>
+continues from here.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Which Linux distributions does Mbox Viewer support?</summary>
+        <div class="faq-answer"><p>Mbox Viewer runs on x86_64 distributions with glibc 2.35 or later, such as Ubuntu 22.04 or later, Debian 12 or later, Linux Mint 21 or later, Fedora 36 or later and openSUSE Tumbleweed. Older systems such as RHEL 9, Debian 11 and Ubuntu 20.04 cannot run it. Each release offers an AppImage and a <code>.deb</code> package.</p></div>
+      </details>
+      <details>
+        <summary>Should I take the AppImage or the .deb package?</summary>
+        <div class="faq-answer"><p>Take the <code>.deb</code> package on Debian, Ubuntu and their derivatives, because apt installs its dependencies and adds a menu entry. Take the AppImage on any other distribution with glibc 2.35 or later, or when you cannot install packages system-wide.</p></div>
+      </details>
+      <details>
+        <summary>Why does the AppImage not start when I double-click it?</summary>
+        <div class="faq-answer"><p>The file is not executable yet. Run <code>chmod +x</code> on it, or tick <strong>Allow executing file as program</strong> in the file properties, then open it again.</p></div>
+      </details>
+      <details>
+        <summary>The AppImage says that FUSE is missing. What do I install?</summary>
+        <div class="faq-answer"><p>Install the FUSE 2 library. On Ubuntu 24.04 the package is <code>libfuse2t64</code>, and on Ubuntu 22.04 and Debian 12 it is <code>libfuse2</code>. You can also start the AppImage with <code>--appimage-extract-and-run</code>, which needs no FUSE.</p></div>
+      </details>
+      <details>
+        <summary>Which dependency does the .deb package need?</summary>
+        <div class="faq-answer"><p>The package needs WebKitGTK 4.1 (<code>libwebkit2gtk-4.1-0</code>) and GTK 3 (<code>libgtk-3-0</code>). <code>sudo apt install ./&lt;file&gt;.deb</code> downloads them when they are missing.</p></div>
+      </details>
+      <details>
+        <summary>Where does Mbox Viewer keep its data on Linux?</summary>
+        <div class="faq-answer"><p>Mbox Viewer keeps its indexes, tags, folders and settings in <code>~/.local/share/com.mboxviewer.viewer/</code>, and its logs in the <code>logs</code> subfolder. When <code>XDG_DATA_HOME</code> is set, the folder is <code>$XDG_DATA_HOME/com.mboxviewer.viewer/</code> instead.</p></div>
+      </details>
+      <details>
+        <summary>Is the Linux build signed?</summary>
+        <div class="faq-answer"><p>No. The AppImage and the <code>.deb</code> package carry no GPG signature. Compare the checksum of your download with the <code>SHA256SUMS.txt</code> file of the release before you install it.</p></div>
+      </details>
+      <details>
+        <summary>How do I update Mbox Viewer on Linux?</summary>
+        <div class="faq-answer"><p>Install the <code>.deb</code> package of the new version with apt, or replace the AppImage file with the new one. Your mailboxes, tags, virtual folders and settings stay in place.</p></div>
+      </details>
+      <details>
+        <summary>How do I uninstall Mbox Viewer on Linux?</summary>
+        <div class="faq-answer"><p>Run <code>sudo apt remove mbox-viewer</code> for the <code>.deb</code> package, or delete the AppImage file. To remove your data as well, delete <code>~/.local/share/com.mboxviewer.viewer/</code> and <code>~/.config/com.mboxviewer.viewer/</code>.</p></div>
+      </details>
+      <details>
+        <summary>Can an AI agent use Mbox Viewer on Linux?</summary>
+        <div class="faq-answer"><p>Yes. The MCP server works on Linux like on the other systems. Point your client at <code>/usr/bin/mbox-viewer</code> for the <code>.deb</code> package, or at the AppImage file itself.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a><span>Open an .mbox, .mbox.gz or Takeout .zip file in Mbox Viewer, follow the one-time indexing and see what the sidebar shows once it is ready.</span></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a><span>Mbox Viewer writes its indexes, imports, tags and logs to two folders. This page gives their paths on macOS, Windows and Linux and says what to back up.</span></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a><span>Mbox Viewer has a command line that indexes, searches, tags, exports and extracts mail from scripts. This page links the guide for each task.</span></li>
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a><span>Mbox Viewer is unsigned, so macOS and Windows block its first launch, and the Linux AppImage needs FUSE. This page gives the fix for each symptom.</span></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a><span>Connect Cursor or any stdio MCP client to Mbox Viewer with the executable path, the --mcp argument and the MBOX_VIEWER_MCP_TOKEN variable.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-07">7 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/getting-started/install-linux.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/getting-started/install-linux.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

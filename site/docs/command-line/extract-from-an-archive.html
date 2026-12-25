@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extract the messages that match a search | Mbox Viewer</title>
+<meta name="description" content="Export the messages that match a query straight from an mbox file or a Google Takeout archive, without adding it to the library and while the app stays open.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/command-line/extract-from-an-archive.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/command-line/extract-from-an-archive.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/extract-from-an-archive.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/command-line/extract-from-an-archive.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Extract the messages that match a search">
+<meta property="og:description" content="Export the messages that match a query straight from an mbox file or a Google Takeout archive, without adding it to the library and while the app stays open.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/command-line/extract-from-an-archive.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Extract the messages that match a search">
+<meta name="twitter:description" content="Export the messages that match a query straight from an mbox file or a Google Takeout archive, without adding it to the library and while the app stays open.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Extract the messages that match a search",
+  "description": "Export the messages that match a query straight from an mbox file or a Google Takeout archive, without adding it to the library and while the app stays open.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/command-line/extract-from-an-archive.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/command-line/extract-from-an-archive.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Extract the messages that match a search",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/command-line/extract-from-an-archive.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between --extract and --export?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "--export writes messages of a mailbox that is already in the library. --extract takes mail files or zip archives, indexes a private copy, exports the matches and deletes the copy, so the library never sees the files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run --extract while the app is open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It works in its own temporary folder and never writes in the data folder of the app, so it runs with the app open or closed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does --extract leave anything behind?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It deletes its work folder when it ends, also after an error or Ctrl-C. Only the export files stay, in the folder named by --out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which messages does --extract export when I give no query?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It exports every message. Without --query, each mailbox of the paths is exported whole, within the limit of 10,000 messages and 2 GiB per file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many messages can one export hold?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One file holds up to 10,000 messages and 2 GiB of messages. A larger selection is refused before any file is written, so narrow the query with after: and before: and run the command once per period."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the archive not indexed again when I extract from it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is already in the library. When every path names a mailbox that is ready, --extract exports from the existing index and indexes nothing, and its JSON says \"indexed\": false."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I do when the disk is full?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add --work-dir with a folder on a larger disk. The private copy and its index are written there instead of the system temporary folder, and they are deleted at the end."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I name the export file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. --file-name names the file when the paths hold a single mailbox. With several mailboxes, each file is named after its mailbox and --file-name is refused."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can --extract search by meaning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The private copy has no AI search data, so the query is matched by keyword. Index the archive with --index to use AI search on it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/command-line/extract-from-an-archive.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/command-line/extract-from-an-archive.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html" aria-current="page">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#command-line">Command line</a></li><li aria-current="page">Extract the messages that match a search</li></ol></nav>
+    <article class="doc-article">
+      <h1>Extract the messages that match a search</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-extract-messages-from-an-archive">How do I extract messages from an archive?</a></li><li><a href="#what-happens-to-the-archive-during-an-extraction">What happens to the archive during an extraction?</a></li><li><a href="#what-does-extract-print">What does --extract print?</a></li><li><a href="#which-limits-and-errors-apply">Which limits and errors apply?</a></li><li><a href="#how-do-i-export-from-a-mailbox-of-the-library">How do I export from a mailbox of the library?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p><code>--extract</code> exports the messages that match a query straight from mail files or zip archives.
+It does not add them to the library. It is the command to use when you need a few hundred messages
+out of a large Google Takeout export and do not want to keep the archive in Mbox Viewer.
+<code>--export</code> does the same for a mailbox that is already in the library. Both commands work while
+the app is open.</p>
+<h2 id="how-do-i-extract-messages-from-an-archive">How do I extract messages from an archive?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --extract takeout-001.zip takeout-002.zip --query &#39;from:bank after:2024/01/01&#39; \
+  --out ~/Exports --format eml_zip
+</code></pre>
+<pre tabindex="0"><code class="language-text">Exported 482 messages to /Users/alex/Exports/takeout-001_ All mail Including Spam and Trash export.zip (31.4 MB).
+</code></pre>
+<p>The command takes one or more paths, then these options:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Option, Values, Effect">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Values</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--out FOLDER</code></td>
+<td>An existing folder</td>
+<td>It receives the export files. It is required.</td>
+</tr>
+<tr>
+<td><code>--query QUERY</code></td>
+<td>A query</td>
+<td>It selects the messages to export. The default selects every message.</td>
+</tr>
+<tr>
+<td><code>--format FORMAT</code></td>
+<td><code>mbox</code> or <code>eml_zip</code></td>
+<td>It writes one <code>.mbox</code> file or one zip of <code>.eml</code> files per mailbox. The default is <code>mbox</code>.</td>
+</tr>
+<tr>
+<td><code>--file-name NAME</code></td>
+<td>A plain file name</td>
+<td>It names the file when the paths hold one mailbox.</td>
+</tr>
+<tr>
+<td><code>--overwrite</code></td>
+<td>(none)</td>
+<td>It replaces a file of the same name. Without it, an existing file stops the command with exit code 4 before any file is written.</td>
+</tr>
+<tr>
+<td><code>--entry NAME</code></td>
+<td>An entry listed by <code>--list-archive</code></td>
+<td>It opens one entry of the archive. It needs exactly one <code>.zip</code> path.</td>
+</tr>
+<tr>
+<td><code>--work-dir FOLDER</code></td>
+<td>An existing folder</td>
+<td>It holds the private copy instead of the system temporary folder.</td>
+</tr>
+<tr>
+<td><code>--progress FORMAT</code></td>
+<td><code>text</code>, <code>json</code> or <code>none</code></td>
+<td>It chooses how the progress is written to standard error.</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>(none)</td>
+<td>It prints the result as JSON.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The paths follow the rules of <a href="../../docs/command-line/index-mailboxes.html"><code>--index</code></a>. Every zip of the
+command is opened together, so the parts of a split Takeout export are joined. Two or more <code>.eml</code>
+or <code>.emlx</code> files form one mailbox, and a folder or an mbox file forms one mailbox. The query uses
+the language of the app search box, and keyword matching applies.</p>
+<h2 id="what-happens-to-the-archive-during-an-extraction">What happens to the archive during an extraction?</h2>
+<p><code>--extract</code> works in a private copy that the library never sees:</p>
+<ol>
+<li>It creates a folder named <code>mbox-viewer-extract-</code> followed by random letters, in the system
+temporary folder or in the folder named by <code>--work-dir</code>. On macOS and Linux, only your account can open it.</li>
+<li>It indexes the paths in that folder, as <code>--index</code> would, and shows the progress on standard
+error.</li>
+<li>It exports the matching messages of each mailbox into the <code>--out</code> folder.</li>
+<li>It deletes the work folder, then prints the result.</li>
+</ol>
+<p>The data folder of the app is never written, so the app can stay open and the archive does not
+appear in its sidebar. The work folder is deleted after an error or Ctrl-C too. Its files are
+deleted while the command still holds the folder, so a crash during that step leaves a folder that
+the next <code>--extract</code> deletes. A crash at the very last moment can leave an empty
+<code>mbox-viewer-extract-</code> folder that stays, and you can delete it by hand. A <code>--work-dir</code> inside the
+data folder or the logs folder of the app is refused with exit code 2.</p>
+<p>When every path names a mailbox that is already in the library and <code>ready</code>, the command skips the
+private copy. It exports from the existing index and indexes nothing. A path names a library
+mailbox when that mailbox was opened from it, and a zip counts only when every mailbox entry is in
+the library and every part of a split export is given. The id or the name of a mailbox works too.
+<code>mbox-viewer --extract &quot;All mail&quot; --query &#39;from:bank&#39; --out ~/Exports</code> is an example.</p>
+<h2 id="what-does-extract-print">What does --extract print?</h2>
+<p>Each export file gets one line of text, which the example above shows. The file is named after its mailbox,
+followed by <code> export.mbox</code> or <code> export.zip</code>. When a zip archive holds several mailboxes, each one is named
+after the archive and the entry. Characters that a file name cannot hold are replaced by <code>_</code>. With <code>--json</code>, the
+command prints:</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;indexed&quot;: true,
+  &quot;sources&quot;: [
+    { &quot;id&quot;: &quot;513b8cacaa6e27a0&quot;, &quot;name&quot;: &quot;takeout-001: All mail Including Spam and Trash&quot;, &quot;kind&quot;: &quot;archive_zip&quot;, &quot;status&quot;: &quot;ready&quot;, &quot;message_count&quot;: 182044 }
+  ],
+  &quot;exports&quot;: [
+    { &quot;path&quot;: &quot;/Users/alex/Exports/takeout-001_ All mail Including Spam and Trash export.mbox&quot;, &quot;file_name&quot;: &quot;takeout-001_ All mail Including Spam and Trash export.mbox&quot;, &quot;format&quot;: &quot;mbox&quot;, &quot;messages&quot;: 482, &quot;size&quot;: 32917504 }
+  ]
+}
+</code></pre>
+<p><code>indexed</code> is <code>false</code> when the command exported from the library. <code>sources</code> holds one mailbox
+object per mailbox. It is the same object as in <code>--list-mailboxes</code>, and the example shortens it. <code>exports</code> holds one
+<code>--export</code> result per file written. A mailbox in which nothing matches is left out. When the paths hold
+several mailboxes, a note on standard error names it.</p>
+<h2 id="which-limits-and-errors-apply">Which limits and errors apply?</h2>
+<p>The command checks every export before it writes the first file. A refusal of this table with
+exit code 1, 2 or 4 therefore leaves no export file behind, even when the paths hold several
+mailboxes.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Situation, What happens, Exit code">
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What happens</th>
+<th>Exit code</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>More than 10,000 messages match in one mailbox</td>
+<td>The command prints <code>export_too_many: Too many messages to export (max 10 000) in &quot;&lt;name&gt;&quot;</code> and asks you to narrow the query. Nothing is written.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>The matching messages of one mailbox exceed 2 GiB</td>
+<td>The command prints <code>export_too_large: The messages to export exceed 2 GiB in &quot;&lt;name&gt;&quot;</code> and asks you to narrow the query. Nothing is written.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>No message matches in any mailbox</td>
+<td><code>no message matches the query, so nothing was exported</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>An export file would replace the mail file of a mailbox in the library</td>
+<td>The command refuses it even with <code>--overwrite</code>. Nothing is written.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>--file-name</code> with several mailboxes</td>
+<td>The command names the mailboxes and asks you to leave the option out.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>An export file already exists and <code>--overwrite</code> is missing</td>
+<td><code>&lt;file&gt; already exists, so nothing was exported</code>, followed by the options that avoid it</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Two mailboxes would get the same file name</td>
+<td>The command names both mailboxes and asks you to extract them in separate runs. Names that differ only in case count as the same.</td>
+<td>4</td>
+</tr>
+<tr>
+<td>A path cannot be opened or indexed</td>
+<td>The other paths are still exported, the JSON result is printed and standard error has one line per failure.</td>
+<td>6</td>
+</tr>
+<tr>
+<td>An export fails while it is written, after another file was written</td>
+<td>The other mailboxes are still exported and the JSON result lists the files written. Standard error has one line per failed mailbox, and a last line that starts with <code>already written:</code> lists the files.</td>
+<td>6</td>
+</tr>
+<tr>
+<td>The disk of the work folder is full</td>
+<td>Standard error ends with <code>use --work-dir to extract on another disk</code>.</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Ctrl-C</td>
+<td>The work folder is deleted, and standard error lists the files already written.</td>
+<td>130</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>--out</code> must be an existing folder outside the data folder and the logs folder of the app. Even
+with <code>--overwrite</code>, the command refuses to write over the mail file of a mailbox in the library.
+The private copy needs free space for the extracted mail and its index. Point <code>--work-dir</code> at a
+larger disk when the system disk is short.</p>
+<h2 id="how-do-i-export-from-a-mailbox-of-the-library">How do I export from a mailbox of the library?</h2>
+<p><code>--export</code> writes messages of a mailbox that is already indexed. It takes exactly one selection:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Selection, What it exports">
+<table>
+<thead>
+<tr>
+<th>Selection</th>
+<th>What it exports</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--query QUERY</code></td>
+<td>It exports every message that matches the query. An empty query selects every message.</td>
+</tr>
+<tr>
+<td><code>--ids LIST</code></td>
+<td>It exports the messages whose ids are listed. Commas separate the ids.</td>
+</tr>
+<tr>
+<td><code>--ids -</code></td>
+<td>It reads the ids from standard input. The ids are separated by commas, spaces or new lines.</td>
+</tr>
+<tr>
+<td><code>--folder FOLDER</code></td>
+<td>It exports every message of a static or dynamic folder, given by name or id.</td>
+</tr>
+</tbody></table>
+</div>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --export &quot;All mail&quot; --query &#39;label:Projects/Atlas&#39; --format mbox --out ~/Exports
+mbox-viewer --export &quot;All mail&quot; --ids 1834217,1790544 --format eml_zip --out ~/Exports
+mbox-viewer --export &quot;All mail&quot; --folder Invoices --out ~/Exports
+mbox-viewer --search &quot;All mail&quot; &#39;from:olivia&#39; --json | jq -r &#39;.items[].id&#39; \
+  | mbox-viewer --export &quot;All mail&quot; --ids - --out ~/Exports --file-name olivia
+</code></pre>
+<p>The command prints <code>Exported &lt;count&gt; messages to &lt;path&gt; (&lt;size&gt;).</code>, or the result of the
+<code>export_messages</code> MCP tool with <code>--json</code>. <code>--format</code>, <code>--file-name</code> and <code>--overwrite</code> work as for
+<code>--extract</code>, and the default file name is <code>&lt;mailbox name&gt; export</code>.</p>
+<ul>
+<li>The <code>mbox</code> format writes one <code>.mbox</code> file that holds the original bytes of each message, with a
+<code>From </code> line before each one (the mboxrd variant). The <code>eml_zip</code> format writes one zip file with
+one <code>.eml</code> file per message.</li>
+<li>One export holds 10,000 messages and 2 GiB of messages at most. A larger selection stops
+<code>--export</code> with <code>export_too_many</code> or <code>export_too_large</code> and exit code 1, and no file is written.</li>
+<li>A dynamic folder exports the messages of its last refresh. Run <code>--refresh-folders</code> first when
+its query should run again.</li>
+<li>The command exits with code 1 when none of the given ids exists. Unknown ids among known ones
+are listed on standard error.</li>
+<li>The file appears under its final name only once it is complete, and the source mailbox, its tags
+and its folders never change.</li>
+</ul>
+<p><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a> describes the same export from the
+window, and the <a href="../../docs/search/operators.html">operators page</a> lists the query syntax.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>What is the difference between --extract and --export?</summary>
+        <div class="faq-answer"><p><code>--export</code> writes messages of a mailbox that is already in the library. <code>--extract</code> takes mail files or zip archives, indexes a private copy, exports the matches and deletes the copy, so the library never sees the files.</p></div>
+      </details>
+      <details>
+        <summary>Can I run --extract while the app is open?</summary>
+        <div class="faq-answer"><p>Yes. It works in its own temporary folder and never writes in the data folder of the app, so it runs with the app open or closed.</p></div>
+      </details>
+      <details>
+        <summary>Does --extract leave anything behind?</summary>
+        <div class="faq-answer"><p>No. It deletes its work folder when it ends, also after an error or Ctrl-C. Only the export files stay, in the folder named by <code>--out</code>.</p></div>
+      </details>
+      <details>
+        <summary>Which messages does --extract export when I give no query?</summary>
+        <div class="faq-answer"><p>It exports every message. Without <code>--query</code>, each mailbox of the paths is exported whole, within the limit of 10,000 messages and 2 GiB per file.</p></div>
+      </details>
+      <details>
+        <summary>How many messages can one export hold?</summary>
+        <div class="faq-answer"><p>One file holds up to 10,000 messages and 2 GiB of messages. A larger selection is refused before any file is written, so narrow the query with <code>after:</code> and <code>before:</code> and run the command once per period.</p></div>
+      </details>
+      <details>
+        <summary>Why is the archive not indexed again when I extract from it?</summary>
+        <div class="faq-answer"><p>It is already in the library. When every path names a mailbox that is ready, <code>--extract</code> exports from the existing index and indexes nothing, and its JSON says <code>&quot;indexed&quot;: false</code>.</p></div>
+      </details>
+      <details>
+        <summary>What do I do when the disk is full?</summary>
+        <div class="faq-answer"><p>Add <code>--work-dir</code> with a folder on a larger disk. The private copy and its index are written there instead of the system temporary folder, and they are deleted at the end.</p></div>
+      </details>
+      <details>
+        <summary>Can I name the export file?</summary>
+        <div class="faq-answer"><p>Yes. <code>--file-name</code> names the file when the paths hold a single mailbox. With several mailboxes, each file is named after its mailbox and <code>--file-name</code> is refused.</p></div>
+      </details>
+      <details>
+        <summary>Can --extract search by meaning?</summary>
+        <div class="faq-answer"><p>No. The private copy has no AI search data, so the query is matched by keyword. Index the archive with <code>--index</code> to use AI search on it.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a><span>Run Mbox Viewer from a terminal or a script. This page shows where the executable is, what works while the app is open and what each exit code means.</span></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a><span>Add mail files, folders and Google Takeout archives to Mbox Viewer from a terminal, keep them up to date and schedule a nightly update.</span></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a><span>List, search, count and read the messages of your mailboxes from a terminal. Save attachments and message sources, and print JSON for scripts.</span></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a><span>This page lists every command of the Mbox Viewer command line with its arguments, options, class, JSON output and exit codes.</span></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a><span>Export a folder or selected messages from Mbox Viewer as one .mbox file or as a zip of .eml files. One export holds 10,000 messages and 2 GiB.</span></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a><span>Export Gmail with Google Takeout and open the .zip directly in Mbox Viewer, split parts included, with labels, read status, stars and threads.</span></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a><span>This page lists every search operator of Mbox Viewer with an example and explains how OR, the minus sign and parentheses combine them.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-06">6 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/command-line/extract-from-an-archive.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/command-line/extract-from-an-archive.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

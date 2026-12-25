@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag and file messages from a script | Mbox Viewer</title>
+<meta name="description" content="Create tags and folders, tag and file messages by query or by id and refresh dynamic folders from a terminal, while the app stays open.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/command-line/tags-and-folders.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/command-line/tags-and-folders.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/tags-and-folders.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/command-line/tags-and-folders.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Tag and file messages from a script">
+<meta property="og:description" content="Create tags and folders, tag and file messages by query or by id and refresh dynamic folders from a terminal, while the app stays open.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/command-line/tags-and-folders.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tag and file messages from a script">
+<meta name="twitter:description" content="Create tags and folders, tag and file messages by query or by id and refresh dynamic folders from a terminal, while the app stays open.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Tag and file messages from a script",
+  "description": "Create tags and folders, tag and file messages by query or by id and refresh dynamic folders from a terminal, while the app stays open.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/command-line/tags-and-folders.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/command-line/tags-and-folders.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tag and file messages from a script",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/command-line/tags-and-folders.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I tag messages while the app is open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The tag and folder commands change only the tags file of one mailbox, under the same lock as the app. The app shows the change the next time it reads the mailbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does --add-tag create the tag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. --add-tag refuses a tag that does not exist with exit code 1. Create it first with --create-tag, which changes nothing when the tag exists."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I try a change before making it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add --dry-run to --add-tag, --remove-tag, --add-to-folder or --remove-from-folder. The command prints how many messages match and writes nothing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run the same command twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Creating a tag or a folder that exists changes nothing and exits with code 0, and adding a tag that a message already has leaves it as it is. A second run reports \"updated\": 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does --delete-tag ask for --yes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Deleting a tag takes it off every message, and that cannot be undone. Without --yes, the command says how many messages carry the tag, changes nothing and exits with code 2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I tag the messages that another command found?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pass their ids on standard input with --ids -. The ids can be separated by commas, spaces or new lines, so the output of jq -r '.items[].id' works as it is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the command line refresh dynamic folders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. --create-dynamic-folder and --set-folder-query fill the folder at once, and --refresh-folders runs the query again for the folders that are out of date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many messages can one command change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One command changes up to 500,000 messages. A query that matches more stops with folder_cap and exit code 1, and nothing is written."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I file messages into a dynamic folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A dynamic folder follows its query, so --add-to-folder and --remove-from-folder refuse it with dynamic_folder_not_editable and exit code 1. Change its query with --set-folder-query instead."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/command-line/tags-and-folders.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/command-line/tags-and-folders.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html" aria-current="page">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#command-line">Command line</a></li><li aria-current="page">Tag and file messages from a script</li></ol></nav>
+    <article class="doc-article">
+      <h1>Tag and file messages from a script</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#which-commands-are-there">Which commands are there?</a></li><li><a href="#how-do-i-create-and-change-tags">How do I create and change tags?</a></li><li><a href="#how-do-i-choose-the-messages-to-change">How do I choose the messages to change?</a></li><li><a href="#how-do-i-create-and-fill-folders">How do I create and fill folders?</a></li><li><a href="#how-do-i-work-with-dynamic-folders">How do I work with dynamic folders?</a></li><li><a href="#which-json-do-the-commands-print">Which JSON do the commands print?</a></li><li><a href="#what-can-go-wrong">What can go wrong?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>The tag and folder commands do what the tag menu and the folder menu of the app do. They create,
+rename and delete tags and folders, tag and file messages by query, by id or by folder, and refresh
+dynamic folders. They work while the app is open: each change goes through the same locked
+transaction as the app, so no change of the app or of the command line is lost. The app shows the
+change the next time it reads the mailbox. As in the app, the mailbox must be <code>ready</code>.</p>
+<h2 id="which-commands-are-there">Which commands are there?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Command, Arguments, What it does">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--create-tag</code></td>
+<td><code>&lt;mailbox&gt; &lt;name&gt;</code></td>
+<td>It creates a tag. <code>--color</code> chooses its colour.</td>
+</tr>
+<tr>
+<td><code>--update-tag</code></td>
+<td><code>&lt;mailbox&gt; &lt;tag&gt;</code></td>
+<td>It renames a tag with <code>--name</code> or changes its colour with <code>--color</code>.</td>
+</tr>
+<tr>
+<td><code>--delete-tag</code></td>
+<td><code>&lt;mailbox&gt; &lt;tag&gt; --yes</code></td>
+<td>It deletes a tag and takes it off its messages.</td>
+</tr>
+<tr>
+<td><code>--add-tag</code></td>
+<td><code>&lt;mailbox&gt; &lt;tag&gt;...</code> and a selection</td>
+<td>It adds one or more existing tags to the selected messages.</td>
+</tr>
+<tr>
+<td><code>--remove-tag</code></td>
+<td><code>&lt;mailbox&gt; &lt;tag&gt;...</code> and a selection</td>
+<td>It takes tags off the selected messages.</td>
+</tr>
+<tr>
+<td><code>--create-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;name&gt;</code></td>
+<td>It creates a static folder. With <code>--query</code>, it files the current matches.</td>
+</tr>
+<tr>
+<td><code>--create-dynamic-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;name&gt; --query QUERY</code></td>
+<td>It creates a dynamic folder that follows its query.</td>
+</tr>
+<tr>
+<td><code>--rename-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;folder&gt; &lt;new name&gt;</code></td>
+<td>It renames a static or dynamic folder.</td>
+</tr>
+<tr>
+<td><code>--delete-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;folder&gt; --yes</code></td>
+<td>It deletes a folder. Its messages stay in the mailbox.</td>
+</tr>
+<tr>
+<td><code>--add-to-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;folder&gt;</code> and a selection</td>
+<td>It files the selected messages into a static folder.</td>
+</tr>
+<tr>
+<td><code>--remove-from-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;folder&gt;</code> and a selection</td>
+<td>It takes the selected messages out of a static folder.</td>
+</tr>
+<tr>
+<td><code>--set-folder-query</code></td>
+<td><code>&lt;mailbox&gt; &lt;folder&gt; --query QUERY</code></td>
+<td>It changes the query of a dynamic folder and refreshes it.</td>
+</tr>
+<tr>
+<td><code>--refresh-folders</code></td>
+<td><code>&lt;mailbox&gt; [&lt;folder&gt;...]</code></td>
+<td>It refreshes the named dynamic folders. Without names, every out-of-date one is refreshed.</td>
+</tr>
+</tbody></table>
+</div>
+<p>A tag or a folder is named by its name, in any case, or by the id that <code>--tags-and-folders --json</code> prints. <code>--tags-and-folders</code> lists them with their counts, as <a href="../../docs/command-line/search-and-read.html">Search and read mail from a
+terminal</a> shows.</p>
+<h2 id="how-do-i-create-and-change-tags">How do I create and change tags?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --create-tag &quot;All mail&quot; urgent --color red
+mbox-viewer --update-tag &quot;All mail&quot; urgent --name Urgent --color blue
+mbox-viewer --delete-tag &quot;All mail&quot; Urgent --yes
+</code></pre>
+<pre tabindex="0"><code class="language-text">Created the tag &quot;urgent&quot;.
+Updated the tag &quot;Urgent&quot;.
+Deleted the tag &quot;Urgent&quot; (it was on 12 messages).
+</code></pre>
+<p><code>--color</code> takes a number from 0 to 15 or one of the 16 colour names of the app:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Numbers, Names">
+<table>
+<thead>
+<tr>
+<th>Numbers</th>
+<th>Names</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 to 7</td>
+<td><code>red</code>, <code>orange</code>, <code>amber</code>, <code>yellow</code>, <code>lime</code>, <code>green</code>, <code>emerald</code>, <code>teal</code></td>
+</tr>
+<tr>
+<td>8 to 15</td>
+<td><code>cyan</code>, <code>sky</code>, <code>blue</code>, <code>indigo</code>, <code>violet</code>, <code>purple</code>, <code>pink</code>, <code>rose</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Without <code>--color</code>, a new tag takes the next colour of that list. <code>--create-tag</code> with the name of an
+existing tag changes nothing, prints the existing tag and exits with code 0. Names follow the rules
+of the app. A name that is empty, too long or holds quotes or control characters stops the command
+with a <code>name_</code> error code and exit code 2, and a rename onto the name of another tag stops it with <code>tag_exists</code> and exit code 1.</p>
+<h2 id="how-do-i-choose-the-messages-to-change">How do I choose the messages to change?</h2>
+<p><code>--add-tag</code>, <code>--remove-tag</code>, <code>--add-to-folder</code> and <code>--remove-from-folder</code> take exactly one
+selection:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Selection, Messages selected">
+<table>
+<thead>
+<tr>
+<th>Selection</th>
+<th>Messages selected</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--query QUERY</code></td>
+<td>It selects every message that matches the query. <code>tag:</code> and <code>folder:</code> work in it.</td>
+</tr>
+<tr>
+<td><code>--ids LIST</code></td>
+<td>It selects the messages whose ids are listed. Commas separate the ids.</td>
+</tr>
+<tr>
+<td><code>--ids -</code></td>
+<td>It reads the ids from standard input. The ids are separated by commas, spaces or new lines.</td>
+</tr>
+<tr>
+<td><code>--folder FOLDER</code></td>
+<td>It selects the messages of a static or dynamic folder, given by name or id.</td>
+</tr>
+</tbody></table>
+</div>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --add-tag &quot;All mail&quot; urgent --query &#39;from:boss has:attachment&#39; --dry-run
+mbox-viewer --add-tag &quot;All mail&quot; urgent --query &#39;from:boss has:attachment&#39;
+mbox-viewer --remove-tag &quot;All mail&quot; urgent --ids 1834217,1790544
+mbox-viewer --add-tag &quot;All mail&quot; urgent review --folder Invoices
+</code></pre>
+<pre tabindex="0"><code class="language-text">42 messages match; nothing was changed (--dry-run).
+Tagged 42 messages with &quot;urgent&quot;.
+Took &quot;urgent&quot; off 2 messages.
+</code></pre>
+<p>One command changes up to 500,000 messages. A query that matches more stops with <code>folder_cap</code> and
+exit code 1. Ids that the mailbox does not have are listed on standard error and skipped. When
+none of the ids exists, the command exits with code 1 and changes nothing. A query that matches no
+message changes nothing and exits with code 0.</p>
+<h3 id="how-do-i-pass-ids-from-another-command">How do I pass ids from another command?</h3>
+<p><code>--ids -</code> reads the ids from standard input, so the result of a search can feed a tag or a folder:</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --similar &quot;All mail&quot; 1834217 --json | jq -r &#39;.items[].id&#39; \
+  | mbox-viewer --add-to-folder &quot;All mail&quot; Related --ids -
+</code></pre>
+<p>The input can hold up to 16 MiB of ids. An empty input or a word that is not an id stops the
+command with exit code 2 before anything is written.</p>
+<h3 id="what-does-dry-run-print">What does --dry-run print?</h3>
+<p><code>--dry-run</code> resolves the selection, counts the messages and writes nothing. With <code>--json</code>, it
+prints <code>{ &quot;matched&quot;: 42, &quot;unknown_ids&quot;: [], &quot;dry_run&quot;: true }</code>. Without <code>--dry-run</code>, the JSON is
+<code>{ &quot;updated&quot;: 42, &quot;unknown_ids&quot;: [], &quot;matched&quot;: 42 }</code>. <code>matched</code> counts the selected messages and
+<code>updated</code> counts the ones that really changed. A message that already has the tag, or already sits
+in the folder, is not counted in <code>updated</code>, so a second run reports <code>&quot;updated&quot;: 0</code> and writes
+nothing.</p>
+<h2 id="how-do-i-create-and-fill-folders">How do I create and fill folders?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --create-folder &quot;All mail&quot; Keep --query &#39;from:alice&#39;
+mbox-viewer --add-to-folder &quot;All mail&quot; Keep --ids 1834217
+mbox-viewer --remove-from-folder &quot;All mail&quot; Keep --folder Atlas
+mbox-viewer --rename-folder &quot;All mail&quot; Keep Kept
+mbox-viewer --delete-folder &quot;All mail&quot; Kept --yes
+</code></pre>
+<pre tabindex="0"><code class="language-text">Created the folder &quot;Keep&quot; and filed 2 messages in it.
+Filed 1 message in &quot;Keep&quot;.
+Took 1 message out of &quot;Keep&quot;.
+Renamed the folder &quot;Keep&quot; to &quot;Kept&quot;.
+</code></pre>
+<p><code>--create-folder</code> with <code>--query</code> records the query with the folder and files its current matches
+once. Later messages are not added on their own. Use a dynamic folder for that. When a static
+folder of that name exists, the command changes nothing and reports <code>&quot;created&quot;: false</code>. Use
+<code>--add-to-folder --query</code> to file new matches into it. <code>--delete-folder</code> without <code>--yes</code> says how
+many messages the folder holds, changes nothing and exits with code 2. The messages themselves
+always stay in the mailbox.</p>
+<h2 id="how-do-i-work-with-dynamic-folders">How do I work with dynamic folders?</h2>
+<p>A <a href="../../docs/sort-and-classify/dynamic-folders.html">dynamic folder</a> is a saved search whose messages
+follow its query.</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --create-dynamic-folder &quot;All mail&quot; Invoices --query &#39;subject:invoice has:attachment&#39;
+mbox-viewer --set-folder-query &quot;All mail&quot; Invoices --query &#39;subject:invoice -tag:paid&#39;
+mbox-viewer --refresh-folders &quot;All mail&quot;
+mbox-viewer --refresh-folders &quot;All mail&quot; Invoices
+</code></pre>
+<pre tabindex="0"><code class="language-text">Created the dynamic folder &quot;Invoices&quot; (48 messages).
+Changed the query of the dynamic folder &quot;Invoices&quot; (9 messages).
+Every dynamic folder is up to date; nothing was changed.
+</code></pre>
+<ul>
+<li><code>--create-dynamic-folder</code> and <code>--set-folder-query</code> run the query at once and store the
+messages. A query that names the folder itself, or that makes a loop of folders, stops with exit
+code 2.</li>
+<li>A dynamic folder becomes out of date when the mailbox is indexed again or when a tag or folder
+that its query names changes. <code>--refresh-folders</code> without folder names refreshes those, and
+with names it refreshes the named ones even when they are up to date. It prints the refreshed
+folders as a <code>KIND NAME COUNT DETAIL</code> table.</li>
+<li>A refresh that fails, such as a query with more than 500,000 results, keeps the previous
+messages of the folder. The JSON item carries a <code>refresh_error</code>, standard error gets a
+warning, and the exit code stays 0.</li>
+<li><code>--create-dynamic-folder</code> with the name and the query of an existing dynamic folder changes
+nothing. Another query, or the name of a static folder, stops with <code>folder_exists</code> and exit code
+1.</li>
+</ul>
+<p>The app refreshes dynamic folders on its own when you select a mailbox. The command line refreshes
+them only when you run one of these commands, and the MCP server never does.</p>
+<h2 id="which-json-do-the-commands-print">Which JSON do the commands print?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Command, --json">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th><code>--json</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--create-tag</code></td>
+<td><code>{ &quot;tag&quot;: { &quot;id&quot;, &quot;name&quot;, &quot;color&quot; }, &quot;created&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--update-tag</code></td>
+<td><code>{ &quot;tag&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--delete-tag</code></td>
+<td><code>{ &quot;tag&quot;, &quot;deleted&quot;: true }</code></td>
+</tr>
+<tr>
+<td><code>--add-tag</code>, <code>--remove-tag</code>, <code>--add-to-folder</code>, <code>--remove-from-folder</code></td>
+<td><code>{ &quot;updated&quot;, &quot;unknown_ids&quot;, &quot;matched&quot; }</code>, or <code>{ &quot;matched&quot;, &quot;unknown_ids&quot;, &quot;dry_run&quot;: true }</code> with <code>--dry-run</code></td>
+</tr>
+<tr>
+<td><code>--create-folder</code></td>
+<td><code>{ &quot;folder&quot;, &quot;created&quot; }</code>, plus <code>&quot;added&quot;</code> with <code>--query</code></td>
+</tr>
+<tr>
+<td><code>--create-dynamic-folder</code>, <code>--set-folder-query</code>, <code>--rename-folder</code></td>
+<td><code>{ &quot;folder&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--delete-folder</code></td>
+<td><code>{ &quot;folder&quot;, &quot;deleted&quot;: true }</code></td>
+</tr>
+<tr>
+<td><code>--refresh-folders</code></td>
+<td><code>{ &quot;folders&quot;: [ ... ] }</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Tag and folder objects are the items of the <code>list_tags_and_folders</code> MCP tool, which the <a href="../../docs/mcp/tools.html">Tools
+reference</a> describes. A deleted tag or folder is printed as it was before the
+deletion.</p>
+<h2 id="what-can-go-wrong">What can go wrong?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Text after mbox-viewer:, Exit code">
+<table>
+<thead>
+<tr>
+<th>Text after <code>mbox-viewer:</code></th>
+<th>Exit code</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tag_not_found: Tag not found: &lt;name&gt;</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>folder_cap: ...</code> when a selection or a dynamic folder holds more than 500,000 messages</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>dynamic_folder_not_editable: ...</code> when a command tries to file messages into a dynamic folder</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>the tags and folders of mailbox &quot;&lt;name&gt;&quot; cannot be read.</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>the mailbox &quot;&lt;name&gt;&quot; was removed from Mbox Viewer while the command ran, so nothing was changed.</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>--delete-tag would remove the tag &quot;urgent&quot; from 1,204 messages. Run the command again with --yes to confirm.</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>A <code>name_</code> code, <code>invalid_color</code>, or a <code>dynamic_folder_query_</code> code</td>
+<td>2</td>
+</tr>
+</tbody></table>
+</div>
+<p>The command line never repairs or replaces a tags file that it cannot read. Open the mailbox in
+the app to repair the file, then run the command again.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Can I tag messages while the app is open?</summary>
+        <div class="faq-answer"><p>Yes. The tag and folder commands change only the tags file of one mailbox, under the same lock as the app. The app shows the change the next time it reads the mailbox.</p></div>
+      </details>
+      <details>
+        <summary>Does --add-tag create the tag?</summary>
+        <div class="faq-answer"><p>No. <code>--add-tag</code> refuses a tag that does not exist with exit code 1. Create it first with <code>--create-tag</code>, which changes nothing when the tag exists.</p></div>
+      </details>
+      <details>
+        <summary>How do I try a change before making it?</summary>
+        <div class="faq-answer"><p>Add <code>--dry-run</code> to <code>--add-tag</code>, <code>--remove-tag</code>, <code>--add-to-folder</code> or <code>--remove-from-folder</code>. The command prints how many messages match and writes nothing.</p></div>
+      </details>
+      <details>
+        <summary>Can I run the same command twice?</summary>
+        <div class="faq-answer"><p>Yes. Creating a tag or a folder that exists changes nothing and exits with code 0, and adding a tag that a message already has leaves it as it is. A second run reports <code>&quot;updated&quot;: 0</code>.</p></div>
+      </details>
+      <details>
+        <summary>Why does --delete-tag ask for --yes?</summary>
+        <div class="faq-answer"><p>Deleting a tag takes it off every message, and that cannot be undone. Without <code>--yes</code>, the command says how many messages carry the tag, changes nothing and exits with code 2.</p></div>
+      </details>
+      <details>
+        <summary>How do I tag the messages that another command found?</summary>
+        <div class="faq-answer"><p>Pass their ids on standard input with <code>--ids -</code>. The ids can be separated by commas, spaces or new lines, so the output of <code>jq -r &#39;.items[].id&#39;</code> works as it is.</p></div>
+      </details>
+      <details>
+        <summary>Does the command line refresh dynamic folders?</summary>
+        <div class="faq-answer"><p>Yes. <code>--create-dynamic-folder</code> and <code>--set-folder-query</code> fill the folder at once, and <code>--refresh-folders</code> runs the query again for the folders that are out of date.</p></div>
+      </details>
+      <details>
+        <summary>How many messages can one command change?</summary>
+        <div class="faq-answer"><p>One command changes up to 500,000 messages. A query that matches more stops with <code>folder_cap</code> and exit code 1, and nothing is written.</p></div>
+      </details>
+      <details>
+        <summary>Can I file messages into a dynamic folder?</summary>
+        <div class="faq-answer"><p>No. A dynamic folder follows its query, so <code>--add-to-folder</code> and <code>--remove-from-folder</code> refuse it with <code>dynamic_folder_not_editable</code> and exit code 1. Change its query with <code>--set-folder-query</code> instead.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a><span>Run Mbox Viewer from a terminal or a script. This page shows where the executable is, what works while the app is open and what each exit code means.</span></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a><span>List, search, count and read the messages of your mailboxes from a terminal. Save attachments and message sources, and print JSON for scripts.</span></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a><span>This page lists every command of the Mbox Viewer command line with its arguments, options, class, JSON output and exit codes.</span></li>
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a><span>Tag messages in Mbox Viewer with a name and one of 16 colors, then find them with tag:&quot;Name&quot;. The mbox file is never modified.</span></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a><span>Save search results to a virtual folder in Mbox Viewer, add or remove messages by hand and find them with folder:&quot;Name&quot;. Folders hold up to 500,000 results.</span></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a><span>A dynamic folder in Mbox Viewer is a saved search. Its messages follow the query, and the app refreshes it after a reindex or a change of the tags it names.</span></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a><span>This page lists every search operator of Mbox Viewer with an example and explains how OR, the minus sign and parentheses combine them.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-06">6 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/command-line/tags-and-folders.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/command-line/tags-and-folders.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

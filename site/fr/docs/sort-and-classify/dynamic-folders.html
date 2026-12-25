@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossiers dynamiques | Mbox Viewer</title>
+<meta name="description" content="Un dossier dynamique de Mbox Viewer est une recherche enregistrée. Il suit sa requête et se met à jour après une réindexation ou un changement de ses tags.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/dynamic-folders.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/dynamic-folders.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/dynamic-folders.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/dynamic-folders.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Dossiers dynamiques">
+<meta property="og:description" content="Un dossier dynamique de Mbox Viewer est une recherche enregistrée. Il suit sa requête et se met à jour après une réindexation ou un changement de ses tags.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/dynamic-folders.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/edit-query-dialog.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="La fenêtre de modification de la requête du dossier Atlas files (interface en anglais) contient une requête sur le libellé Projects/Atlas et l'expéditrice Olivia. Sous le champ, une ligne indique que deux messages correspondent.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dossiers dynamiques">
+<meta name="twitter:description" content="Un dossier dynamique de Mbox Viewer est une recherche enregistrée. Il suit sa requête et se met à jour après une réindexation ou un changement de ses tags.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/edit-query-dialog.png">
+<meta name="twitter:image:alt" content="La fenêtre de modification de la requête du dossier Atlas files (interface en anglais) contient une requête sur le libellé Projects/Atlas et l'expéditrice Olivia. Sous le champ, une ligne indique que deux messages correspondent.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Dossiers dynamiques",
+  "description": "Un dossier dynamique de Mbox Viewer est une recherche enregistrée. Il suit sa requête et se met à jour après une réindexation ou un changement de ses tags.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/dynamic-folders.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/dynamic-folders.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/edit-query-dialog.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dossiers dynamiques",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/dynamic-folders.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qu'est-ce qu'un dossier dynamique ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un dossier dynamique est un dossier virtuel défini par une requête de recherche. Il contient les résultats de cette requête lors de sa dernière actualisation, et l'application l'actualise quand ces résultats ont pu changer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle différence entre un dossier dynamique et un dossier statique ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vous remplissez un dossier statique à la main, et il ne change jamais tout seul. Un dossier dynamique tire ses messages de sa requête : pour changer son contenu, vous modifiez la requête au lieu d'ajouter ou de retirer des messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un dossier dynamique s'actualise-t-il à intervalles réguliers ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Les résultats d'une requête ne changent qu'après une réindexation de la boîte mail ou une modification des tags ou des dossiers que nomme la requête. L'application surveille ces événements au lieu de relancer la recherche toutes les quelques minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment actualiser un dossier dynamique à la main ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cliquez sur le bouton d'actualisation de sa ligne dans la barre latérale, ou faites un clic droit dessus et choisissez Actualiser. Une actualisation manuelle relance toujours la requête, même quand rien ne semble avoir changé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi ne puis-je pas déposer de messages sur un dossier dynamique ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est la requête qui décide du contenu d'un dossier dynamique. L'application refuse donc le dépôt sur ce dossier. Dans Ajouter au dossier, un dossier dynamique apparaît grisé avec une explication. Modifiez la requête avec Modifier la requête… pour changer son contenu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de messages un dossier dynamique peut-il contenir ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un dossier dynamique contient jusqu'à 500 000 messages. Quand sa requête en renvoie davantage, l'actualisation échoue avec « Trop de résultats » et le dossier garde les messages de sa dernière actualisation réussie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un dossier dynamique peut-il utiliser un autre dossier dans sa requête ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Une requête comme folder:Factures -tag:payée fonctionne, et l'application actualise d'abord les dossiers dont elle dépend. Une requête ne peut pas nommer son propre dossier, et deux dossiers dynamiques ne peuvent pas dépendre l'un de l'autre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi un dossier dynamique affiche-t-il une icône d'avertissement ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sa dernière actualisation a échoué, ou son contenu n'est peut-être plus à jour. L'info-bulle de l'icône donne la raison, par exemple une requête qui renvoie trop de résultats, et Actualiser relance la requête."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Une requête avec newer_than se met-elle à jour chaque jour ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. L'application évalue newer_than: et older_than: à chaque actualisation, et le temps qui passe n'en déclenche aucune. Cliquez sur le bouton d'actualisation quand vous voulez que le dossier suive la date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un agent IA ou la ligne de commande voient-ils les dossiers dynamiques ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. L'outil MCP list_tags_and_folders, la ressource mbox://<id de la boîte>/folders et la commande --tags-and-folders donnent le type et la requête de chaque dossier. Ils lisent les messages enregistrés lors de la dernière actualisation. Le serveur MCP n'actualise jamais un dossier, et la ligne de commande n'en actualise un que si vous lancez --refresh-folders ou si vous modifiez ce dossier avec elle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je créer un dossier dynamique en ligne de commande ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Lancez mbox-viewer --create-dynamic-folder \"All mail\" Factures --query 'subject:facture'. La commande --set-folder-query change la requête, et --refresh-folders actualise les dossiers périmés. Ces commandes fonctionnent pendant que l'application est ouverte."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/sort-and-classify/dynamic-folders.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/sort-and-classify/dynamic-folders.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html" aria-current="page">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#sort-and-classify">Trier et classer</a></li><li aria-current="page">Dossiers dynamiques</li></ol></nav>
+    <article class="doc-article">
+      <h1>Dossiers dynamiques</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#quelle-difference-avec-un-dossier-statique">Quelle différence avec un dossier statique ?</a></li><li><a href="#comment-creer-un-dossier-dynamique">Comment créer un dossier dynamique ?</a></li><li><a href="#comment-modifier-la-requete">Comment modifier la requête ?</a></li><li><a href="#quand-un-dossier-dynamique-s-actualise-t-il">Quand un dossier dynamique s'actualise-t-il ?</a></li><li><a href="#pourquoi-aucune-actualisation-automatique-a-intervalles-reguliers">Pourquoi aucune actualisation automatique à intervalles réguliers ?</a></li><li><a href="#comment-actualiser-un-dossier-dynamique-a-la-main">Comment actualiser un dossier dynamique à la main ?</a></li><li><a href="#que-signifie-l-icone-d-avertissement-sur-un-dossier">Que signifie l'icône d'avertissement sur un dossier ?</a></li><li><a href="#que-peut-on-faire-d-un-dossier-dynamique">Que peut-on faire d'un dossier dynamique ?</a></li><li><a href="#ou-les-dossiers-dynamiques-sont-ils-enregistres">Où les dossiers dynamiques sont-ils enregistrés ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Un dossier dynamique est un dossier virtuel dont le contenu vient d&#39;une recherche enregistrée.
+Vous lui donnez un nom et une requête, par exemple <code>from:olivia has:attachment</code>, et le dossier
+contient tous les messages qui correspondent à cette requête. L&#39;application relance la requête
+quand les résultats ont pu changer, c&#39;est-à-dire après une réindexation de la boîte mail ou après
+une modification d&#39;un tag ou d&#39;un dossier que nomme la requête. Vous pouvez aussi l&#39;actualiser à la
+main à tout moment. Les dossiers dynamiques demandent Mbox Viewer 0.7.0 ou une version ultérieure.</p>
+<h2 id="quelle-difference-avec-un-dossier-statique">Quelle différence avec un dossier statique ?</h2>
+<p>Chaque dossier d&#39;une boîte mail est d&#39;un des deux types. Les dossiers créés avant la version 0.7.0
+sont des dossiers statiques.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label=", Dossier statique, Dossier dynamique">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Dossier statique</th>
+<th>Dossier dynamique</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ce qui décide de son contenu</td>
+<td>Vous, avec <strong>Enregistrer dans un dossier</strong>, le glisser-déposer ou <strong>Ajouter au dossier</strong></td>
+<td>Sa requête</td>
+</tr>
+<tr>
+<td>Change tout seul</td>
+<td>Jamais</td>
+<td>Après une réindexation ou une modification des tags ou des dossiers que nomme sa requête</td>
+</tr>
+<tr>
+<td>Ajout ou retrait de messages à la main</td>
+<td>Oui</td>
+<td>Non : modifiez la requête</td>
+</tr>
+<tr>
+<td>Icône dans la barre latérale</td>
+<td>L&#39;icône de dossier</td>
+<td>L&#39;icône de dossier dynamique, avec un bouton d&#39;actualisation sur la ligne</td>
+</tr>
+<tr>
+<td>Fonctionne dans une recherche <code>folder:&quot;Nom&quot;</code></td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>Peut être renommé, exporté et supprimé</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+</tbody></table>
+</div>
+<p>Les deux types sont enregistrés de la même façon. L&#39;application enregistre les messages d&#39;un
+dossier dynamique à chaque actualisation : <code>folder:&quot;Nom&quot;</code>, les nombres de la barre latérale, le
+serveur MCP et la ligne de commande fonctionnent donc sur lui exactement comme sur un dossier
+statique. La page <a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a> décrit les dossiers
+statiques.</p>
+<h2 id="comment-creer-un-dossier-dynamique">Comment créer un dossier dynamique ?</h2>
+<p>Vous pouvez partir de la barre latérale, avec ou sans recherche :</p>
+<ol>
+<li>Cliquez sur le bouton <strong>+</strong> à côté de <strong>Dossiers</strong> dans la barre latérale.</li>
+<li>Tapez le nom du dossier.</li>
+<li>Passez le type de <strong>Statique</strong> à <strong>Dynamique</strong>.</li>
+<li>Tapez la requête. <code>label:Factures -tag:payée</code> en est un exemple. La fenêtre compte les
+messages correspondants pendant la saisie.</li>
+<li>Cliquez sur <strong>Créer</strong>.</li>
+</ol>
+<p>Vous pouvez aussi partir d&#39;une recherche :</p>
+<ol>
+<li>Tapez une requête dans la barre de recherche et attendez les résultats.</li>
+<li>Cliquez sur <strong>Enregistrer dans un dossier</strong> dans l&#39;en-tête de la liste des messages.</li>
+<li>Choisissez <strong>Enregistrer la recherche comme dossier dynamique…</strong>.</li>
+<li>Vérifiez le nom proposé, puis cliquez sur <strong>Créer</strong>.</li>
+</ol>
+<p>Dans les deux cas, l&#39;application crée le dossier, lance la requête une fois et range ses résultats
+dans le dossier. La boîte mail doit être prête, c&#39;est-à-dire que son indexation doit être terminée.
+Le dossier apparaît ensuite sous <strong>Dossiers</strong> dans la barre latérale et affiche son nombre de
+messages. <strong>Enregistrer dans un dossier</strong> › <strong>Nouveau dossier…</strong> ouvre la même fenêtre que le
+bouton <strong>+</strong>, avec la requête de la recherche déjà remplie.</p>
+<h2 id="comment-modifier-la-requete">Comment modifier la requête ?</h2>
+<ol>
+<li>Faites un clic droit sur le dossier dynamique dans la barre latérale, ou cliquez sur son
+bouton <strong>…</strong>.</li>
+<li>Choisissez <strong>Modifier la requête…</strong>.</li>
+<li>Modifiez la requête. La fenêtre compte les messages correspondants pendant la saisie.</li>
+<li>Cliquez sur <strong>Enregistrer</strong>.</li>
+</ol>
+<p>L&#39;application actualise aussitôt le dossier avec la nouvelle requête. La requête accepte tous les
+opérateurs de la barre de recherche, et la <a href="../../../fr/docs/search/operators.html">liste des opérateurs</a> les
+décrit. Elle suit trois règles :</p>
+<ul>
+<li>La requête ne peut pas nommer le dossier lui-même, ni avec <code>folder:&quot;Son nom&quot;</code> ni par son
+identifiant. L&#39;application la refuse avec un message qui nomme le dossier.</li>
+<li>Une requête peut nommer d&#39;autres dossiers, statiques ou dynamiques. Quand deux dossiers
+dynamiques dépendraient l&#39;un de l&#39;autre, directement ou par une chaîne, l&#39;application refuse la
+requête et nomme un dossier de la boucle. Un changement de nom qui fermerait une telle boucle
+est refusé de la même façon.</li>
+<li>La requête ne peut pas être vide, elle compte au plus 2 000 caractères, et elle peut renvoyer au
+plus 500 000 messages. Une requête qui en trouve davantage est refusée : le dossier n&#39;est alors
+ni créé ni modifié.</li>
+</ul>
+<p>Quand la requête nomme le dossier lui-même, la fenêtre affiche le refus à la place du nombre de
+messages, et le bouton <strong>Enregistrer</strong> ou <strong>Créer</strong> reste désactivé.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/edit-query-dialog.png" width="2560" height="1640" alt="La fenêtre de modification de la requête du dossier Atlas files (interface en anglais) contient une requête sur le libellé Projects/Atlas et l'expéditrice Olivia. Sous le champ, une ligne indique que deux messages correspondent." loading="lazy" decoding="async">
+  <figcaption>Le nombre affiché sous la requête suit chaque modification, si bien que vous connaissez la taille du dossier avant de l'enregistrer.</figcaption>
+</figure>
+<h2 id="quand-un-dossier-dynamique-s-actualise-t-il">Quand un dossier dynamique s&#39;actualise-t-il ?</h2>
+<p>Un dossier dynamique ne s&#39;actualise que lorsque ses résultats ont pu changer. À chaque
+actualisation, l&#39;application note avec le dossier la génération de l&#39;index, qui change quand la
+boîte mail est réindexée. Elle note aussi les tags et les dossiers que nomment les termes <code>tag:</code> et
+<code>folder:</code> de la requête, ainsi que l&#39;heure de l&#39;actualisation.</p>
+<p>Quand vous sélectionnez une boîte mail, après une réindexation et après chaque modification d&#39;un
+tag ou d&#39;un dossier, l&#39;application compare chaque dossier dynamique avec ce qu&#39;elle a noté. Un
+dossier dont les entrées ont changé est périmé, et l&#39;application relance sa requête. Les autres
+dossiers gardent leurs messages, et aucune recherche n&#39;est lancée. La propre actualisation d&#39;un
+dossier ne le rend jamais périmé.</p>
+<p>Ces événements rendent un dossier dynamique périmé :</p>
+<ul>
+<li>la boîte mail est réindexée, par exemple après <strong>Index à reconstruire</strong> ou après une
+modification du fichier ;</li>
+<li>un tag ou un dossier que nomme la requête gagne ou perd des messages, par exemple quand vous
+posez ce tag sur un message ;</li>
+<li>un terme <code>tag:</code> ou <code>folder:</code> de la requête désigne désormais un autre tag ou un autre dossier,
+parce que l&#39;un d&#39;eux a été créé, renommé ou supprimé.</li>
+</ul>
+<p>Les autres modifications ne touchent pas le dossier. Une requête comme <code>tag:Travail</code> reste à jour
+quand vous posez un autre tag sur un message ou créez un dossier d&#39;un autre nom. Une requête sans
+<code>tag:</code> ni <code>folder:</code> ne dépend que de l&#39;index. Quand un dossier dynamique en nomme un autre,
+l&#39;application actualise d&#39;abord cet autre dossier, si bien qu&#39;une chaîne de dossiers dynamiques est
+toujours actualisée dans le bon ordre. Une boîte mail qui n&#39;est pas prête, parce qu&#39;elle est en
+cours d&#39;indexation ou que son fichier a disparu, affiche ses dossiers sans les actualiser.</p>
+<h2 id="pourquoi-aucune-actualisation-automatique-a-intervalles-reguliers">Pourquoi aucune actualisation automatique à intervalles réguliers ?</h2>
+<p>Le fichier <code>.mbox</code> est ouvert en lecture seule, et l&#39;index ne change que lorsque vous réindexez la
+boîte mail. Les tags et les dossiers ne changent que lorsque vous, ou un agent IA, les modifiez.
+Entre deux de ces événements, une requête donne toujours les mêmes messages. Une minuterie
+relancerait donc la même recherche pour rien. Sur une boîte mail de plusieurs gigaoctets, chaque
+recherche inutile peut aussi prendre du temps et consommer de la batterie.</p>
+<p>La seule exception est une requête qui dépend de la date du jour, comme <code>newer_than:30d</code> ou
+<code>older_than:1y</code>. L&#39;application évalue la date à chaque actualisation, et l&#39;horloge seule n&#39;en
+déclenche aucune. Actualisez un tel dossier à la main quand vous voulez qu&#39;il suive la date.</p>
+<h2 id="comment-actualiser-un-dossier-dynamique-a-la-main">Comment actualiser un dossier dynamique à la main ?</h2>
+<p>Deux méthodes existent :</p>
+<ul>
+<li>Cliquez sur le bouton d&#39;actualisation de la ligne du dossier dans la barre latérale. Ce bouton
+n&#39;apparaît que sur les dossiers dynamiques.</li>
+<li>Faites un clic droit sur le dossier et choisissez <strong>Actualiser</strong>.</li>
+</ul>
+<p>Une actualisation manuelle relance toujours la requête, même quand le dossier n&#39;est pas périmé. Le
+nombre de messages du dossier change à la fin de l&#39;actualisation.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/dynamic-folder-row.png" width="464" height="1528" alt="La barre latérale de Mbox Viewer (interface en anglais) liste le dossier dynamique Atlas files au-dessus du dossier statique Trips. Le pointeur survole la ligne Atlas files, qui montre son bouton d'actualisation et son bouton de menu." loading="lazy" decoding="async">
+  <figcaption>Un dossier dynamique a sa propre icône, et son bouton d'actualisation apparaît quand le pointeur survole sa ligne.</figcaption>
+</figure>
+<h2 id="que-signifie-l-icone-d-avertissement-sur-un-dossier">Que signifie l&#39;icône d&#39;avertissement sur un dossier ?</h2>
+<p>Une icône d&#39;avertissement apparaît sur un dossier dynamique dans deux cas. Survolez-la pour lire la
+raison.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Cas, Info-bulle, Que faire">
+<table>
+<thead>
+<tr>
+<th>Cas</th>
+<th>Info-bulle</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>La dernière actualisation a échoué</td>
+<td>L&#39;erreur, par exemple « Trop de résultats (612 000) pour un dossier (max 500 000) »</td>
+<td>Resserrez la requête avec <strong>Modifier la requête…</strong>, puis enregistrez-la.</td>
+</tr>
+<tr>
+<td>Le dossier est périmé et n&#39;a pas encore été actualisé</td>
+<td>Le contenu n&#39;est peut-être plus à jour</td>
+<td>Cliquez sur le bouton d&#39;actualisation.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Après un échec, le dossier garde les messages de sa dernière actualisation réussie. L&#39;erreur
+disparaît à la prochaine actualisation réussie.</p>
+<h2 id="que-peut-on-faire-d-un-dossier-dynamique">Que peut-on faire d&#39;un dossier dynamique ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément du menu contextuel, Effet">
+<table>
+<thead>
+<tr>
+<th>Élément du menu contextuel</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Actualiser</strong></td>
+<td>La requête est relancée et le contenu du dossier est mis à jour.</td>
+</tr>
+<tr>
+<td><strong>Modifier la requête…</strong></td>
+<td>La requête s&#39;ouvre avec le nombre de messages correspondants, qui change pendant la saisie.</td>
+</tr>
+<tr>
+<td><strong>Renommer</strong></td>
+<td>Le nom devient modifiable sur place. Les requêtes des autres dossiers qui le mentionnent sont réécrites.</td>
+</tr>
+<tr>
+<td><strong>Exporter en .mbox…</strong></td>
+<td>Les messages du dossier sont écrits dans un fichier <code>.mbox</code>.</td>
+</tr>
+<tr>
+<td><strong>Exporter en zip de .eml…</strong></td>
+<td>Chaque message est écrit dans un fichier <code>.eml</code>, et le tout dans un fichier zip.</td>
+</tr>
+<tr>
+<td><strong>Supprimer…</strong></td>
+<td>L&#39;application demande une confirmation, puis supprime le dossier. Les messages restent dans la boîte mail.</td>
+</tr>
+</tbody></table>
+</div>
+<p>L&#39;application refuse le dépôt de messages sur un dossier dynamique, avec un message qui invite à
+modifier la requête. Dans <strong>Ajouter au dossier</strong> et <strong>Enregistrer dans un dossier</strong>, un dossier
+dynamique apparaît grisé avec la même explication. Dans un dossier dynamique, le menu contextuel
+d&#39;un message ne propose pas <strong>Retirer du dossier « Nom »</strong>. La page
+<a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a> décrit les deux formats d&#39;export.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/folder-context-menu.png" width="2560" height="1640" alt="Le menu contextuel du dossier dynamique Atlas files est ouvert dans la barre latérale (interface en anglais). Il propose Refresh, Edit query… et Rename en haut, les deux entrées d'export au milieu et Delete… en bas." loading="lazy" decoding="async">
+  <figcaption>Un clic droit sur un dossier dynamique ouvre le menu que décrit le tableau ci-dessus.</figcaption>
+</figure>
+<h2 id="ou-les-dossiers-dynamiques-sont-ils-enregistres">Où les dossiers dynamiques sont-ils enregistrés ?</h2>
+<p>Les dossiers dynamiques sont enregistrés dans le même fichier que les dossiers statiques et les
+tags. Ce fichier s&#39;appelle <code>annotations/&lt;identifiant de la boîte mail&gt;.json</code> et se trouve dans le
+dossier de données de l&#39;application. Il contient la requête, le type, les messages de la dernière
+actualisation et ce que l&#39;application a noté lors de cette actualisation. Votre fichier <code>.mbox</code>
+n&#39;est jamais modifié.</p>
+<p>Tant qu&#39;une boîte mail a un dossier dynamique, son fichier utilise la version 2 du format. Les
+versions antérieures à 0.7.0 ne lisent pas ce format, si bien qu&#39;elles ne peuvent pas effacer par
+erreur les requêtes de vos dossiers dynamiques. Une extension Claude Desktop exportée par une version
+antérieure indique que les tags et les dossiers de cette boîte mail sont indisponibles : exportez de
+nouveau l&#39;extension depuis Mbox Viewer 0.7.0 ou une version ultérieure. La
+<a href="../../../fr/docs/about/limits.html">page des limites</a> décrit ce qui se passe si vous revenez à une version
+antérieure.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> Sauvegardez le dossier <code>annotations</code> si vos dossiers comptent pour vous. Un dossier
+dynamique peut être rempli de nouveau depuis sa requête, mais la requête elle-même n&#39;existe que
+dans ce fichier.</p>
+</aside>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Qu'est-ce qu'un dossier dynamique ?</summary>
+        <div class="faq-answer"><p>Un dossier dynamique est un dossier virtuel défini par une requête de recherche. Il contient les résultats de cette requête lors de sa dernière actualisation, et l&#39;application l&#39;actualise quand ces résultats ont pu changer.</p></div>
+      </details>
+      <details>
+        <summary>Quelle différence entre un dossier dynamique et un dossier statique ?</summary>
+        <div class="faq-answer"><p>Vous remplissez un dossier statique à la main, et il ne change jamais tout seul. Un dossier dynamique tire ses messages de sa requête : pour changer son contenu, vous modifiez la requête au lieu d&#39;ajouter ou de retirer des messages.</p></div>
+      </details>
+      <details>
+        <summary>Un dossier dynamique s'actualise-t-il à intervalles réguliers ?</summary>
+        <div class="faq-answer"><p>Non. Les résultats d&#39;une requête ne changent qu&#39;après une réindexation de la boîte mail ou une modification des tags ou des dossiers que nomme la requête. L&#39;application surveille ces événements au lieu de relancer la recherche toutes les quelques minutes.</p></div>
+      </details>
+      <details>
+        <summary>Comment actualiser un dossier dynamique à la main ?</summary>
+        <div class="faq-answer"><p>Cliquez sur le bouton d&#39;actualisation de sa ligne dans la barre latérale, ou faites un clic droit dessus et choisissez <strong>Actualiser</strong>. Une actualisation manuelle relance toujours la requête, même quand rien ne semble avoir changé.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi ne puis-je pas déposer de messages sur un dossier dynamique ?</summary>
+        <div class="faq-answer"><p>C&#39;est la requête qui décide du contenu d&#39;un dossier dynamique. L&#39;application refuse donc le dépôt sur ce dossier. Dans <strong>Ajouter au dossier</strong>, un dossier dynamique apparaît grisé avec une explication. Modifiez la requête avec <strong>Modifier la requête…</strong> pour changer son contenu.</p></div>
+      </details>
+      <details>
+        <summary>Combien de messages un dossier dynamique peut-il contenir ?</summary>
+        <div class="faq-answer"><p>Un dossier dynamique contient jusqu&#39;à 500 000 messages. Quand sa requête en renvoie davantage, l&#39;actualisation échoue avec « Trop de résultats » et le dossier garde les messages de sa dernière actualisation réussie.</p></div>
+      </details>
+      <details>
+        <summary>Un dossier dynamique peut-il utiliser un autre dossier dans sa requête ?</summary>
+        <div class="faq-answer"><p>Oui. Une requête comme <code>folder:Factures -tag:payée</code> fonctionne, et l&#39;application actualise d&#39;abord les dossiers dont elle dépend. Une requête ne peut pas nommer son propre dossier, et deux dossiers dynamiques ne peuvent pas dépendre l&#39;un de l&#39;autre.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi un dossier dynamique affiche-t-il une icône d'avertissement ?</summary>
+        <div class="faq-answer"><p>Sa dernière actualisation a échoué, ou son contenu n&#39;est peut-être plus à jour. L&#39;info-bulle de l&#39;icône donne la raison, par exemple une requête qui renvoie trop de résultats, et <strong>Actualiser</strong> relance la requête.</p></div>
+      </details>
+      <details>
+        <summary>Une requête avec newer_than se met-elle à jour chaque jour ?</summary>
+        <div class="faq-answer"><p>Non. L&#39;application évalue <code>newer_than:</code> et <code>older_than:</code> à chaque actualisation, et le temps qui passe n&#39;en déclenche aucune. Cliquez sur le bouton d&#39;actualisation quand vous voulez que le dossier suive la date.</p></div>
+      </details>
+      <details>
+        <summary>Un agent IA ou la ligne de commande voient-ils les dossiers dynamiques ?</summary>
+        <div class="faq-answer"><p>Oui. L&#39;outil MCP <code>list_tags_and_folders</code>, la ressource <code>mbox://&lt;id de la boîte&gt;/folders</code> et la commande <code>--tags-and-folders</code> donnent le type et la requête de chaque dossier. Ils lisent les messages enregistrés lors de la dernière actualisation. Le serveur MCP n&#39;actualise jamais un dossier, et la ligne de commande n&#39;en actualise un que si vous lancez <code>--refresh-folders</code> ou si vous modifiez ce dossier avec elle.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je créer un dossier dynamique en ligne de commande ?</summary>
+        <div class="faq-answer"><p>Oui. Lancez <code>mbox-viewer --create-dynamic-folder &quot;All mail&quot; Factures --query &#39;subject:facture&#39;</code>. La commande <code>--set-folder-query</code> change la requête, et <code>--refresh-folders</code> actualise les dossiers périmés. Ces commandes fonctionnent pendant que l&#39;application est ouverte.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a><span>Rangez les résultats d'une recherche dans un dossier virtuel de Mbox Viewer et ajoutez ou retirez des messages. Un dossier reçoit jusqu'à 500 000 résultats.</span></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a><span>Enregistrez les résultats d'une recherche dans un dossier virtuel. Une recherche ajoute jusqu'à 500 000 messages et le dossier garde sa requête.</span></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a><span>Exportez un dossier ou des messages sélectionnés de Mbox Viewer en fichier .mbox ou en zip de fichiers .eml. Un export contient 10 000 messages et 2 Gio.</span></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a><span>Cette page liste chaque opérateur de recherche de Mbox Viewer avec un exemple et explique comment OR, le signe moins et les parenthèses les associent.</span></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a><span>Créez des tags et des dossiers, classez des messages par requête ou par identifiant et actualisez les dossiers dynamiques, l'application restant ouverte.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-06">6 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/sort-and-classify/dynamic-folders.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/sort-and-classify/dynamic-folders.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

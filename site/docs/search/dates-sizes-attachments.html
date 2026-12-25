@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dates, sizes and attachments | Mbox Viewer</title>
+<meta name="description" content="Mbox Viewer filters messages by date, age, size and attachment. This page gives the formats and units that each of these operators accepts.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/search/dates-sizes-attachments.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/dates-sizes-attachments.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/dates-sizes-attachments.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/dates-sizes-attachments.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Dates, sizes and attachments">
+<meta property="og:description" content="Mbox Viewer filters messages by date, age, size and attachment. This page gives the formats and units that each of these operators accepts.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/search/dates-sizes-attachments.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dates, sizes and attachments">
+<meta name="twitter:description" content="Mbox Viewer filters messages by date, age, size and attachment. This page gives the formats and units that each of these operators accepts.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Dates, sizes and attachments",
+  "description": "Mbox Viewer filters messages by date, age, size and attachment. This page gives the formats and units that each of these operators accepts.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/search/dates-sizes-attachments.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/search/dates-sizes-attachments.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dates, sizes and attachments",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/search/dates-sizes-attachments.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I find the messages of one day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Combine after: with the day and before: with the next day. The query after:2026/03/12 before:2026/03/13 returns the messages of 12 March 2026. after: includes its date and before: excludes its date, so the pair covers exactly 12 March."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 12/03/2024 the 12th of March or the 3rd of December?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is 12 March 2024. When the year comes last, Mbox Viewer reads the day first and the month second. Write 2024/03/12 to avoid any doubt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which time zone do date searches use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They use the time zone of your computer. after:2026/03/12 starts at midnight local time on 12 March, and the app applies the summer or winter offset in effect on that date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is a month in newer_than and older_than?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A month is 30 days and a year is 365 days. older_than:1m finds messages sent more than 30 times 24 hours before now, as Gmail does."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I search for messages larger than 1.5 MB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, but the query needs a whole number. Type larger:1536K, because larger:1.5M is refused with a warning. The Advanced search form converts 1.5 MB to larger:1536K for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a size of 1M mean 1,000,000 bytes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. K, M and G are powers of 1024, so 1M is 1,048,576 bytes. A number without a unit is a number of bytes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a message larger than the files attached to it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The size counts the whole message as stored in the mbox file. That includes the headers, the text and the attachments in their encoded form, which takes more space than the original files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does has:attachment skip some messages with images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An image that appears inside the HTML body is not counted as an attachment. Every other attached file counts. That includes a part marked inline that the body does not display."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find every PDF in my archive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type filename:pdf. The operator matches the extension and each word of an attachment name, so filename:invoice finds \"Invoice-2024.pdf\" as well."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/search/dates-sizes-attachments.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/search/dates-sizes-attachments.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html" aria-current="page">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#search">Search</a></li><li aria-current="page">Dates, sizes and attachments</li></ol></nav>
+    <article class="doc-article">
+      <h1>Dates, sizes and attachments</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#which-date-formats-can-i-type">Which date formats can I type?</a></li><li><a href="#how-do-after-and-before-work-together">How do after and before work together?</a></li><li><a href="#how-do-i-search-by-age">How do I search by age?</a></li><li><a href="#how-do-i-filter-by-size">How do I filter by size?</a></li><li><a href="#how-do-i-find-messages-with-attachments">How do I find messages with attachments?</a></li><li><a href="#how-do-i-search-attachment-names">How do I search attachment names?</a></li><li><a href="#can-i-mix-these-filters-in-one-query">Can I mix these filters in one query?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer filters messages by date, by age, by size and by attachment with eight operators.
+Dates use your computer&#39;s time zone, <code>after:</code> includes its date and <code>before:</code> excludes it. Sizes
+use <code>K</code>, <code>M</code> and <code>G</code> in powers of 1024 and must be whole numbers. Every filter below combines
+with words and other operators. The query <code>from:sophie has:attachment after:2026/01/01</code> uses
+three of them.</p>
+<h2 id="which-date-formats-can-i-type">Which date formats can I type?</h2>
+<p><code>after:</code> and <code>before:</code> accept seven formats. Day and month take one or two digits, the year
+takes four, and a date uses a single kind of separator.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Format, Example, Meaning">
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>YYYY/MM/DD</code></td>
+<td><code>after:2026/03/12</code></td>
+<td>12 March 2026</td>
+</tr>
+<tr>
+<td><code>YYYY-MM-DD</code></td>
+<td><code>after:2026-03-12</code></td>
+<td>12 March 2026</td>
+</tr>
+<tr>
+<td><code>DD/MM/YYYY</code></td>
+<td><code>after:12/03/2026</code></td>
+<td>12 March 2026 (day first)</td>
+</tr>
+<tr>
+<td><code>DD-MM-YYYY</code></td>
+<td><code>after:12-03-2026</code></td>
+<td>12 March 2026 (day first)</td>
+</tr>
+<tr>
+<td><code>YYYY/MM</code></td>
+<td><code>after:2026/03</code></td>
+<td>1 March 2026</td>
+</tr>
+<tr>
+<td><code>YYYY-MM</code></td>
+<td><code>after:2026-03</code></td>
+<td>1 March 2026</td>
+</tr>
+<tr>
+<td><code>YYYY</code></td>
+<td><code>after:2026</code></td>
+<td>1 January 2026</td>
+</tr>
+</tbody></table>
+</div>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> A date with the year last is always read day first. <code>03/12/2026</code> means 3 December
+2026 and does not mean 12 March. Write the year first when you share a query with someone used to the US order.</p>
+</aside>
+<h2 id="how-do-after-and-before-work-together">How do after and before work together?</h2>
+<p><code>after:</code> keeps messages from midnight at the start of its date. <code>before:</code> keeps messages up to
+midnight at the start of its date, and that day is left out. Midnight is local time on your
+computer.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="To find, Type">
+<table>
+<thead>
+<tr>
+<th>To find</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>one day</td>
+<td><code>after:2026/03/12 before:2026/03/13</code></td>
+</tr>
+<tr>
+<td>one month</td>
+<td><code>after:2026/03 before:2026/04</code></td>
+</tr>
+<tr>
+<td>one year</td>
+<td><code>after:2025 before:2026</code></td>
+</tr>
+<tr>
+<td>everything since a date</td>
+<td><code>after:2026/01/01</code></td>
+</tr>
+<tr>
+<td>everything before a date</td>
+<td><code>before:2020</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>The app takes the date of a message from its <code>Date</code> header. When that header is missing or
+unreadable, it uses the date on the <code>From </code> line that starts each message in the mbox file.</p>
+<h2 id="how-do-i-search-by-age">How do I search by age?</h2>
+<p><code>newer_than:</code> and <code>older_than:</code> count back from the current time. The value is a whole number
+followed by a unit, and the unit can be lowercase or uppercase.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Unit, Length, Example">
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Length</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>d</code></td>
+<td>1 day (24 hours)</td>
+<td><code>newer_than:7d</code></td>
+</tr>
+<tr>
+<td><code>w</code></td>
+<td>7 days</td>
+<td><code>newer_than:2w</code></td>
+</tr>
+<tr>
+<td><code>m</code></td>
+<td>30 days</td>
+<td><code>older_than:6m</code></td>
+</tr>
+<tr>
+<td><code>y</code></td>
+<td>365 days</td>
+<td><code>older_than:3y</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>newer_than:7d</code> keeps messages from the last 7 times 24 hours. It does not start at midnight. An
+archive exported years ago may return nothing for <code>newer_than:</code>, because the age is measured
+from today.</p>
+<h2 id="how-do-i-filter-by-size">How do I filter by size?</h2>
+<p><code>larger:</code> keeps messages strictly bigger than the value, and <code>smaller:</code> keeps messages strictly
+smaller. The size covers the whole message as stored in the mbox file and includes the headers and the
+encoded attachments.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Value, Bytes">
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>500</code></td>
+<td>500</td>
+</tr>
+<tr>
+<td><code>500K</code></td>
+<td>512,000</td>
+</tr>
+<tr>
+<td><code>2M</code></td>
+<td>2,097,152</td>
+</tr>
+<tr>
+<td><code>1G</code></td>
+<td>1,073,741,824</td>
+</tr>
+</tbody></table>
+</div>
+<p>The units ignore case, and a trailing <code>B</code> or <code>o</code> is accepted, so <code>10MB</code> and <code>10Mo</code> equal <code>10M</code>.
+The value must be a whole number. <code>larger:1.5M</code> returns the warning
+&quot;Invalid size for larger: “1.5M”&quot; and the filter is ignored. In the <strong>Advanced search</strong> form,
+pick <strong>greater than</strong> or <strong>less than</strong>, then <strong>MB</strong>, <strong>KB</strong> or <strong>bytes</strong>. The form converts a
+decimal value for you, so 1.5 <strong>MB</strong> becomes <code>larger:1536K</code>.</p>
+<p>The list shows the size of each message next to its date. A message over 64 MiB is indexed on
+its first 64 MiB only, but its real size is kept for <code>larger:</code> and <code>smaller:</code>.</p>
+<h2 id="how-do-i-find-messages-with-attachments">How do I find messages with attachments?</h2>
+<p><code>has:attachment</code> keeps messages that carry at least one attachment. <code>-has:attachment</code> keeps
+the others. In the list, a paperclip marks these messages.</p>
+<p>An image shown inside the HTML body is not an attachment for the search. The app counts it only
+when the body does not reference it. Every other file part counts. That includes a part marked inline that the body does not
+display.</p>
+<h2 id="how-do-i-search-attachment-names">How do I search attachment names?</h2>
+<p><code>filename:</code> searches the names of the attachments. The app indexes the full name and each word in it. Any character that is not a letter or a
+digit separates two words.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Query, Finds an attachment named">
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Finds an attachment named</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>filename:pdf</code></td>
+<td><code>Invoice-2024.pdf</code>, <code>scan.PDF</code></td>
+</tr>
+<tr>
+<td><code>filename:invoice</code></td>
+<td><code>Invoice-2024.pdf</code>, <code>invoice_march.xlsx</code></td>
+</tr>
+<tr>
+<td><code>filename:2024</code></td>
+<td><code>Invoice-2024.pdf</code></td>
+</tr>
+<tr>
+<td><code>filename:invoic*</code></td>
+<td><code>Invoice-2024.pdf</code>, <code>invoicing.docx</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>A plain word search also looks in the attachment names. Use <code>filename:</code> when the word would
+otherwise match too many subjects and bodies.</p>
+<h2 id="can-i-mix-these-filters-in-one-query">Can I mix these filters in one query?</h2>
+<p>Yes. Every operator on this page combines with the others and with plain words.</p>
+<ul>
+<li><code>has:attachment larger:5M older_than:1y</code> lists the messages over 5 MiB with attachments from more than a year ago.</li>
+<li><code>from:brightline filename:pdf after:2026</code> finds this year&#39;s PDFs from one sender.</li>
+<li><code>{filename:jpg filename:png} -in:sent</code> finds received images.</li>
+</ul>
+<p>To keep such a result, <a href="../../docs/search/save-a-search-as-a-folder.html">save the search as a folder</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>How do I find the messages of one day?</summary>
+        <div class="faq-answer"><p>Combine <code>after:</code> with the day and <code>before:</code> with the next day. The query <code>after:2026/03/12 before:2026/03/13</code> returns the messages of 12 March 2026. <code>after:</code> includes its date and <code>before:</code> excludes its date, so the pair covers exactly 12 March.</p></div>
+      </details>
+      <details>
+        <summary>Is 12/03/2024 the 12th of March or the 3rd of December?</summary>
+        <div class="faq-answer"><p>It is 12 March 2024. When the year comes last, Mbox Viewer reads the day first and the month second. Write <code>2024/03/12</code> to avoid any doubt.</p></div>
+      </details>
+      <details>
+        <summary>Which time zone do date searches use?</summary>
+        <div class="faq-answer"><p>They use the time zone of your computer. <code>after:2026/03/12</code> starts at midnight local time on 12 March, and the app applies the summer or winter offset in effect on that date.</p></div>
+      </details>
+      <details>
+        <summary>How long is a month in newer_than and older_than?</summary>
+        <div class="faq-answer"><p>A month is 30 days and a year is 365 days. <code>older_than:1m</code> finds messages sent more than 30 times 24 hours before now, as Gmail does.</p></div>
+      </details>
+      <details>
+        <summary>Can I search for messages larger than 1.5 MB?</summary>
+        <div class="faq-answer"><p>Yes, but the query needs a whole number. Type <code>larger:1536K</code>, because <code>larger:1.5M</code> is refused with a warning. The <strong>Advanced search</strong> form converts 1.5 MB to <code>larger:1536K</code> for you.</p></div>
+      </details>
+      <details>
+        <summary>Does a size of 1M mean 1,000,000 bytes?</summary>
+        <div class="faq-answer"><p>No. <code>K</code>, <code>M</code> and <code>G</code> are powers of 1024, so <code>1M</code> is 1,048,576 bytes. A number without a unit is a number of bytes.</p></div>
+      </details>
+      <details>
+        <summary>Why is a message larger than the files attached to it?</summary>
+        <div class="faq-answer"><p>The size counts the whole message as stored in the mbox file. That includes the headers, the text and the attachments in their encoded form, which takes more space than the original files.</p></div>
+      </details>
+      <details>
+        <summary>Why does has:attachment skip some messages with images?</summary>
+        <div class="faq-answer"><p>An image that appears inside the HTML body is not counted as an attachment. Every other attached file counts. That includes a part marked inline that the body does not display.</p></div>
+      </details>
+      <details>
+        <summary>How do I find every PDF in my archive?</summary>
+        <div class="faq-answer"><p>Type <code>filename:pdf</code>. The operator matches the extension and each word of an attachment name, so <code>filename:invoice</code> finds &quot;Invoice-2024.pdf&quot; as well.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/search/operators.html">Operators reference</a><span>This page lists every search operator of Mbox Viewer with an example and explains how OR, the minus sign and parentheses combine them.</span></li>
+        <li><a href="../../docs/search/search-basics.html">Search basics</a><span>Type words in the search bar to find messages in an mbox file. Every word must match, and accents and case are ignored.</span></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a><span>Save the results of a search to a virtual folder with Save to folder. One search adds up to 500,000 messages, and the folder keeps its query.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/search/dates-sizes-attachments.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/search/dates-sizes-attachments.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

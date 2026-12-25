@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a problem | Mbox Viewer</title>
+<meta name="description" content="Report a bug in Mbox Viewer on GitHub with the version, the system, the steps and the right log lines. Ask questions in GitHub Discussions.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/report-a-problem.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/report-a-problem.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/troubleshooting/report-a-problem.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/report-a-problem.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Report a problem">
+<meta property="og:description" content="Report a bug in Mbox Viewer on GitHub with the version, the system, the steps and the right log lines. Ask questions in GitHub Discussions.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/report-a-problem.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report a problem">
+<meta name="twitter:description" content="Report a bug in Mbox Viewer on GitHub with the version, the system, the steps and the right log lines. Ask questions in GitHub Discussions.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Report a problem",
+  "description": "Report a bug in Mbox Viewer on GitHub with the version, the system, the steps and the right log lines. Ask questions in GitHub Discussions.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/troubleshooting/report-a-problem.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/troubleshooting/report-a-problem.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Report a problem",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/troubleshooting/report-a-problem.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where do I report a bug in Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open an issue at https://github.com/baptgb/mbox-viewer/issues. You need a free GitHub account to create one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I ask a question about Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ask it in GitHub Discussions at https://github.com/baptgb/mbox-viewer/discussions. Issues are for bugs and precise requests, while Discussions suit questions and ideas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the version of Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Mbox Viewer › About Mbox Viewer on macOS or Help › About Mbox Viewer on Windows. The first line of each session in the log file also starts with the version."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I attach my mbox file to an issue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. An mbox file holds your mail, and a GitHub issue is public. Describe the message that causes the problem instead, or build a small test file with fake messages that reproduces it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are the log files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The logs folder is ~/Library/Logs/com.mboxviewer.viewer/ on macOS and %LOCALAPPDATA%\\com.mboxviewer.viewer\\logs\\ on Windows. It holds Mbox Viewer.log and, when you use an AI agent, mcp-server.log and mcp-audit.jsonl."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the log files contain my emails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The logs never contain message bodies. They can contain file paths, mailbox names and, in the audit log, the search queries of the agent, so read them before you paste them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What makes a bug report useful?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A useful report gives the version, the system, the exact steps, what you expected and what happened. The exact text of any error message and the last lines of the log complete it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I propose a new feature?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Start a discussion in GitHub Discussions and describe the problem the feature would solve. Mbox Viewer opens, searches and sorts mbox files, and it does not send mail or sync accounts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer send crash reports by itself?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The app has no telemetry and sends no crash report. It connects to the network only when you click something or turn an option on, and none of these connections carries a log. The maintainer learns about a problem only when someone reports it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/troubleshooting/report-a-problem.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/troubleshooting/report-a-problem.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html" aria-current="page">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#troubleshooting">Troubleshooting</a></li><li aria-current="page">Report a problem</li></ol></nav>
+    <article class="doc-article">
+      <h1>Report a problem</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#should-i-open-an-issue-or-a-discussion">Should I open an issue or a discussion?</a></li><li><a href="#what-should-the-issue-contain">What should the issue contain?</a></li><li><a href="#where-are-the-log-files">Where are the log files?</a></li><li><a href="#what-must-i-leave-out">What must I leave out?</a></li><li><a href="#what-happens-after-i-report">What happens after I report?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Report a bug in Mbox Viewer by opening an issue at
+<a href="https://github.com/baptgb/mbox-viewer/issues">github.com/baptgb/mbox-viewer/issues</a>. Ask
+questions and suggest ideas in
+<a href="https://github.com/baptgb/mbox-viewer/discussions">GitHub Discussions</a>. The app has no telemetry,
+so a report is the only way the maintainer learns about a problem. A good report gives the version,
+your system, the steps to reproduce and the relevant log lines. It never includes your mail.</p>
+<h2 id="should-i-open-an-issue-or-a-discussion">Should I open an issue or a discussion?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Your case, Where to post">
+<table>
+<thead>
+<tr>
+<th>Your case</th>
+<th>Where to post</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The app crashes, shows an error or gives a wrong result.</td>
+<td><a href="https://github.com/baptgb/mbox-viewer/issues">Issues</a></td>
+</tr>
+<tr>
+<td>A page of this documentation is wrong.</td>
+<td><a href="https://github.com/baptgb/mbox-viewer/issues">Issues</a></td>
+</tr>
+<tr>
+<td>You do not know how to do something.</td>
+<td><a href="https://github.com/baptgb/mbox-viewer/discussions">Discussions</a></td>
+</tr>
+<tr>
+<td>You want to suggest a feature.</td>
+<td><a href="https://github.com/baptgb/mbox-viewer/discussions">Discussions</a></td>
+</tr>
+</tbody></table>
+</div>
+<p>Search the existing issues first. If one describes your problem, add your version and system to it
+instead of opening a new one.</p>
+<h2 id="what-should-the-issue-contain">What should the issue contain?</h2>
+<p>Copy this outline into the issue and fill in each line:</p>
+<pre tabindex="0"><code class="language-text">Version: 0.4.1 (Mbox Viewer › About Mbox Viewer, or Help › About Mbox Viewer)
+System: macOS 15.1 on Apple Silicon / Windows 11 x64
+Source of the mbox file: Gmail Takeout / Thunderbird / Apple Mail / other
+Size of the file and number of messages: 2.3 GB, about 180,000 messages
+Steps:
+  1. ...
+  2. ...
+Expected result: ...
+Actual result: ...
+Exact error message: ...
+Log lines: (the last lines of the log, after you have read them)
+</code></pre>
+<p>The exact error text matters. Mbox Viewer shows each error with a stable wording, and
+&quot;Indexing failed: …&quot; and &quot;Unknown operator “foo:” (searched as text)&quot; are two examples. Copy the
+text as it appears.</p>
+<p>For a search problem, give the query you typed and the warning chips shown under the search bar.
+For an AI agent problem, name the client and the error code that the agent received. Claude
+Desktop, Claude Code and Cursor are common clients, and <code>invalid_token</code> is a common code.</p>
+<h2 id="where-are-the-log-files">Where are the log files?</h2>
+<p>The app writes its logs to one folder per system. Include only the lines around the problem.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="What, macOS, Windows">
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Logs folder</td>
+<td><code>~/Library/Logs/com.mboxviewer.viewer/</code></td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\logs\</code></td>
+</tr>
+<tr>
+<td>App log</td>
+<td><code>Mbox Viewer.log</code> in the logs folder</td>
+<td><code>Mbox Viewer.log</code> in the logs folder</td>
+</tr>
+<tr>
+<td>MCP server log</td>
+<td><code>mcp-server.log</code> in the logs folder</td>
+<td><code>mcp-server.log</code> in the logs folder</td>
+</tr>
+<tr>
+<td>MCP audit log</td>
+<td><code>mcp-audit.jsonl</code> in the logs folder</td>
+<td><code>mcp-audit.jsonl</code> in the logs folder</td>
+</tr>
+<tr>
+<td>Claude Desktop log of the server</td>
+<td><code>~/Library/Logs/Claude/mcp-server-mbox-viewer.log</code></td>
+<td><code>%APPDATA%\Claude\logs\mcp-server-mbox-viewer.log</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>On macOS, open the logs folder from Finder with <strong>Go › Go to Folder…</strong> and paste the path. On
+Windows, paste the path into the address bar of File Explorer. The button <strong>Show audit log</strong> in
+<strong>Settings › MCP server (AI agents)</strong> shows the audit log in Finder or File Explorer.</p>
+<h2 id="what-must-i-leave-out">What must I leave out?</h2>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> GitHub issues and discussions are public. Never attach an <code>.mbox</code> file, an index, the
+<code>annotations</code> folder or a screenshot of a real message.</p>
+</aside>
+<p>Also leave out these items:</p>
+<ul>
+<li>The MCP access token. It is a 64-character hexadecimal string in your client configuration and
+in the <code>MBOX_VIEWER_MCP_TOKEN</code> variable. If you posted it by mistake, click
+<strong>Regenerate token…</strong> in Settings.</li>
+<li>Personal paths and names in the logs. The logs never contain message bodies, but they contain
+file paths, and the audit log contains the search queries of the agent. Replace them with
+placeholders.</li>
+<li>Email addresses and subjects. Describe the structure of a problem message instead. &quot;An HTML
+message with 3 inline images and a 40 MB attachment&quot; tells enough.</li>
+</ul>
+<p>When the bug depends on a specific message, try to build a small mbox file with fake content that
+reproduces it. An mbox file is plain text. Each message starts with a line such as
+<code>From sender@example.com Mon Jan  1 00:00:00 2024</code>, followed by its headers and its body.</p>
+<h2 id="what-happens-after-i-report">What happens after I report?</h2>
+<p>The maintainer reads the issue and may ask for more details. Fixes ship in a new release on the
+<a href="https://github.com/baptgb/mbox-viewer/releases">releases page</a>, and the changelog in the
+repository lists each fix. Subscribe to the issue on GitHub to get a notification when it changes.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Where do I report a bug in Mbox Viewer?</summary>
+        <div class="faq-answer"><p>Open an issue at <a href="https://github.com/baptgb/mbox-viewer/issues">https://github.com/baptgb/mbox-viewer/issues</a>. You need a free GitHub account to create one.</p></div>
+      </details>
+      <details>
+        <summary>Where do I ask a question about Mbox Viewer?</summary>
+        <div class="faq-answer"><p>Ask it in GitHub Discussions at <a href="https://github.com/baptgb/mbox-viewer/discussions">https://github.com/baptgb/mbox-viewer/discussions</a>. Issues are for bugs and precise requests, while Discussions suit questions and ideas.</p></div>
+      </details>
+      <details>
+        <summary>How do I find the version of Mbox Viewer?</summary>
+        <div class="faq-answer"><p>Open <strong>Mbox Viewer › About Mbox Viewer</strong> on macOS or <strong>Help › About Mbox Viewer</strong> on Windows. The first line of each session in the log file also starts with the version.</p></div>
+      </details>
+      <details>
+        <summary>Should I attach my mbox file to an issue?</summary>
+        <div class="faq-answer"><p>No. An mbox file holds your mail, and a GitHub issue is public. Describe the message that causes the problem instead, or build a small test file with fake messages that reproduces it.</p></div>
+      </details>
+      <details>
+        <summary>Where are the log files?</summary>
+        <div class="faq-answer"><p>The logs folder is <code>~/Library/Logs/com.mboxviewer.viewer/</code> on macOS and <code>%LOCALAPPDATA%\com.mboxviewer.viewer\logs\</code> on Windows. It holds <code>Mbox Viewer.log</code> and, when you use an AI agent, <code>mcp-server.log</code> and <code>mcp-audit.jsonl</code>.</p></div>
+      </details>
+      <details>
+        <summary>Do the log files contain my emails?</summary>
+        <div class="faq-answer"><p>No. The logs never contain message bodies. They can contain file paths, mailbox names and, in the audit log, the search queries of the agent, so read them before you paste them.</p></div>
+      </details>
+      <details>
+        <summary>What makes a bug report useful?</summary>
+        <div class="faq-answer"><p>A useful report gives the version, the system, the exact steps, what you expected and what happened. The exact text of any error message and the last lines of the log complete it.</p></div>
+      </details>
+      <details>
+        <summary>Can I propose a new feature?</summary>
+        <div class="faq-answer"><p>Yes. Start a discussion in GitHub Discussions and describe the problem the feature would solve. Mbox Viewer opens, searches and sorts mbox files, and it does not send mail or sync accounts.</p></div>
+      </details>
+      <details>
+        <summary>Does Mbox Viewer send crash reports by itself?</summary>
+        <div class="faq-answer"><p>No. The app has no telemetry and sends no crash report. It connects to the network only when you click something or turn an option on, and none of these connections carries a log. The maintainer learns about a problem only when someone reports it.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a><span>Mbox Viewer is unsigned, so macOS and Windows block its first launch, and the Linux AppImage needs FUSE. This page gives the fix for each symptom.</span></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a><span>Fix a mailbox stuck in Queued, marked File changed, File not found or Index needs rebuilding, or indexed with fewer messages than expected.</span></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a><span>Fix an AI agent that cannot reach Mbox Viewer. Each error code of the MCP server is listed with its cause, its fix and the log to read.</span></li>
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a><span>Mbox Viewer works offline and keeps your mail on your computer. See what it stores, what it blocks and what an AI agent can read.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-07">7 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/troubleshooting/report-a-problem.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/troubleshooting/report-a-problem.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

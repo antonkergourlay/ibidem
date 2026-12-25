@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics and filters | Mbox Viewer</title>
+<meta name="description" content="The Filters panel counts the senders, months and labels of a search, and a click narrows it. AI agents get the same counts with get_statistics.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/search/statistics-and-filters.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/statistics-and-filters.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/statistics-and-filters.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/statistics-and-filters.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Statistics and filters">
+<meta property="og:description" content="The Filters panel counts the senders, months and labels of a search, and a click narrows it. AI agents get the same counts with get_statistics.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/search/statistics-and-filters.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/filters-panel.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="The Filters panel of Mbox Viewer shows the top senders, a strip of monthly bars and the label counts of a search on the Projects/Atlas label. A chip that names this label sits above the seven results.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Statistics and filters">
+<meta name="twitter:description" content="The Filters panel counts the senders, months and labels of a search, and a click narrows it. AI agents get the same counts with get_statistics.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/filters-panel.png">
+<meta name="twitter:image:alt" content="The Filters panel of Mbox Viewer shows the top senders, a strip of monthly bars and the label counts of a search on the Projects/Atlas label. A chip that names this label sits above the seven results.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Statistics and filters",
+  "description": "The Filters panel counts the senders, months and labels of a search, and a click narrows it. AI agents get the same counts with get_statistics.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/search/statistics-and-filters.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/search/statistics-and-filters.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/filters-panel.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Statistics and filters",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/search/statistics-and-filters.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I open the Filters panel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click the Filters button in the header of the message list. The panel shows the top senders, the months and the labels of the current search. Click the button again to close it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a click on a filter do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It adds the matching operator to your query, so the list keeps only the messages that also match that filter. A chip above the message list shows the added filter, and its cross removes it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the counts follow my search?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The counts cover the messages that match the current query. With an empty query, they cover the whole mailbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which counts does the panel show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It shows the most frequent senders, the number of messages per month as a strip of small bars and the labels with their counts. The longest lists stop at the most frequent entries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "In which time zone are the months counted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The months and the weekdays are counted in the time zone of your computer, like the after: and before: filters. A click on a month therefore finds the messages that its bar counts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I count messages by domain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call the MCP tool get_statistics with group_by set to domain, or run --stats <mailbox> \"<query>\" --group-by domain on the command line. The domain is the part of the sender address after the @."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do filters change my mailbox or my tags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Filters only read the index and change your query. They write nothing to the .mbox file, the tags or the virtual folders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a filter count differ from the number of results after a click?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The two numbers match, because a sender click finds that exact address and a month click uses the same time zone as the count. When they differ, the index was rebuilt or the query changed in between, so run the search again to refresh the panel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an AI agent read these statistics?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. get_statistics returns the same buckets as the panel for any query of a shared mailbox. It needs no extra permission, because it only reads."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/search/statistics-and-filters.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/search/statistics-and-filters.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html" aria-current="page">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#search">Search</a></li><li aria-current="page">Statistics and filters</li></ol></nav>
+    <article class="doc-article">
+      <h1>Statistics and filters</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-open-the-filters-panel">How do I open the Filters panel?</a></li><li><a href="#how-do-i-narrow-a-search-with-a-filter">How do I narrow a search with a filter?</a></li><li><a href="#which-statistics-can-an-ai-agent-or-a-script-get">Which statistics can an AI agent or a script get?</a></li><li><a href="#what-are-filters-good-for">What are filters good for?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>The Filters panel shows who wrote the messages of a search, when they were sent and which labels
+they carry. Each line gives a count, and a click on a line narrows the search to it. The same
+counts are available to AI agents through the MCP tool <code>get_statistics</code> and to scripts through the
+<code>--stats</code> command. The counts come from the index, so they appear at once on a large mailbox too.</p>
+<h2 id="how-do-i-open-the-filters-panel">How do I open the Filters panel?</h2>
+<p>Click the <strong>Filters</strong> button in the header of the message list. The panel stays open while you
+change the search, and its counts follow each new query. Click the button again to close it.</p>
+<p>The panel has three parts:</p>
+<ul>
+<li><strong>Top senders</strong> lists the most frequent sender addresses with their message counts.</li>
+<li><strong>Months</strong> draws one small bar per month, and the height of each bar follows its message count.</li>
+<li><strong>Labels</strong> lists the Gmail labels of the matching messages with their counts.</li>
+</ul>
+<p>Every count covers the messages that match the query in the search bar. With an empty query, the
+panel describes the whole mailbox.</p>
+<h2 id="how-do-i-narrow-a-search-with-a-filter">How do I narrow a search with a filter?</h2>
+<p>Click a sender, a month or a label. The app adds the matching operator to the query and runs the
+search again. A sender adds <code>from:&quot;&lt;address&gt;&quot;</code>, which matches that exact address and not a longer
+one such as <code>john.&lt;address&gt;</code>. A label adds <code>label:&quot;&lt;name&gt;&quot;</code>. A month adds
+<code>after:</code> and <code>before:</code> around it, so March 2024 adds <code>after:2024/03/01 before:2024/04/01</code>. The new condition joins the
+others with AND, so the result keeps only the messages that match both.</p>
+<p>A chip above the message list shows each filter added this way, such as &quot;From:
+<a href="mailto:olivia@example.com">olivia@example.com</a>&quot;, &quot;Month: March 2024&quot; or &quot;Label: Projects&quot;. Click the cross of a chip to remove
+that filter and widen the search again. You can stack several filters, for example one sender and
+one month, and remove them in any order. When you remove a chip with the keyboard, the focus moves
+to the next chip, so you can remove several in a row.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/filters-panel.png" width="2560" height="1640" alt="The Filters panel of Mbox Viewer shows the top senders, a strip of monthly bars and the label counts of a search on the Projects/Atlas label. A chip that names this label sits above the seven results." loading="lazy" decoding="async">
+  <figcaption>A click on the Projects/Atlas label in the panel added the filter and its chip, and every count now covers the seven matching messages.</figcaption>
+</figure>
+<h2 id="which-statistics-can-an-ai-agent-or-a-script-get">Which statistics can an AI agent or a script get?</h2>
+<p>The MCP tool <code>get_statistics</code> and the <code>--stats</code> command count the messages of a query by one
+dimension. They return the largest groups first. Months and weekdays come in calendar order
+instead.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="group_by, Groups the messages by">
+<table>
+<thead>
+<tr>
+<th><code>group_by</code></th>
+<th>Groups the messages by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sender</code></td>
+<td>The sender address, in lowercase</td>
+</tr>
+<tr>
+<td><code>domain</code></td>
+<td>The domain of the sender address, such as <code>example.com</code></td>
+</tr>
+<tr>
+<td><code>month</code></td>
+<td>The month of the date, written <code>YYYY-MM</code> and counted in the time zone of the computer</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>The Gmail label</td>
+</tr>
+<tr>
+<td><code>weekday</code></td>
+<td>The day of the week, from <code>1</code> for Monday to <code>7</code> for Sunday, in the same time zone</td>
+</tr>
+</tbody></table>
+</div>
+<p>The answer holds the <code>total</code> number of matching messages and a list of <code>buckets</code>, each with a
+<code>key</code> and a <code>count</code>. The <code>limit</code> parameter sets the number of buckets. It accepts 1 to 100 and
+defaults to 20. For months, the buckets are the most recent months that have messages. A message
+with several labels counts once in each of its labels, so the label counts can add up to more than
+the total. A message without a date counts in no month and no weekday.</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --stats &quot;All mail&quot; &#39;after:2024/01/01&#39; --group-by domain
+</code></pre>
+<p>The <a href="../../docs/mcp/tools.html">Tools reference</a> lists every parameter of <code>get_statistics</code>, and the
+<a href="../../docs/about/command-line.html">command line page</a> shows the output of <code>--stats</code>.</p>
+<h2 id="what-are-filters-good-for">What are filters good for?</h2>
+<ul>
+<li>Find who sends you the most newsletters with the query <code>label:&quot;Category Promotions&quot;</code> and the
+<strong>Top senders</strong> part of the panel.</li>
+<li>Spot the busy months of a project with a query such as <code>atlas</code> and the Months strip.</li>
+<li>Check which labels a search touches before you save it as a
+<a href="../../docs/search/save-a-search-as-a-folder.html">virtual folder</a>.</li>
+<li>Let an agent answer &quot;who writes to me most about invoices?&quot; with <code>get_statistics</code> instead of
+reading hundreds of messages.</li>
+</ul>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>How do I open the Filters panel?</summary>
+        <div class="faq-answer"><p>Click the <strong>Filters</strong> button in the header of the message list. The panel shows the top senders, the months and the labels of the current search. Click the button again to close it.</p></div>
+      </details>
+      <details>
+        <summary>What does a click on a filter do?</summary>
+        <div class="faq-answer"><p>It adds the matching operator to your query, so the list keeps only the messages that also match that filter. A chip above the message list shows the added filter, and its cross removes it.</p></div>
+      </details>
+      <details>
+        <summary>Do the counts follow my search?</summary>
+        <div class="faq-answer"><p>Yes. The counts cover the messages that match the current query. With an empty query, they cover the whole mailbox.</p></div>
+      </details>
+      <details>
+        <summary>Which counts does the panel show?</summary>
+        <div class="faq-answer"><p>It shows the most frequent senders, the number of messages per month as a strip of small bars and the labels with their counts. The longest lists stop at the most frequent entries.</p></div>
+      </details>
+      <details>
+        <summary>In which time zone are the months counted?</summary>
+        <div class="faq-answer"><p>The months and the weekdays are counted in the time zone of your computer, like the <code>after:</code> and <code>before:</code> filters. A click on a month therefore finds the messages that its bar counts.</p></div>
+      </details>
+      <details>
+        <summary>Can I count messages by domain?</summary>
+        <div class="faq-answer"><p>Yes. Call the MCP tool <code>get_statistics</code> with <code>group_by</code> set to <code>domain</code>, or run <code>--stats &lt;mailbox&gt; &quot;&lt;query&gt;&quot; --group-by domain</code> on the command line. The domain is the part of the sender address after the @.</p></div>
+      </details>
+      <details>
+        <summary>Do filters change my mailbox or my tags?</summary>
+        <div class="faq-answer"><p>No. Filters only read the index and change your query. They write nothing to the <code>.mbox</code> file, the tags or the virtual folders.</p></div>
+      </details>
+      <details>
+        <summary>Why does a filter count differ from the number of results after a click?</summary>
+        <div class="faq-answer"><p>The two numbers match, because a sender click finds that exact address and a month click uses the same time zone as the count. When they differ, the index was rebuilt or the query changed in between, so run the search again to refresh the panel.</p></div>
+      </details>
+      <details>
+        <summary>Can an AI agent read these statistics?</summary>
+        <div class="faq-answer"><p>Yes. <code>get_statistics</code> returns the same buckets as the panel for any query of a shared mailbox. It needs no extra permission, because it only reads.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/search/search-basics.html">Search basics</a><span>Type words in the search bar to find messages in an mbox file. Every word must match, and accents and case are ignored.</span></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a><span>This page lists every search operator of Mbox Viewer with an example and explains how OR, the minus sign and parentheses combine them.</span></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a><span>Search the Gmail labels kept in a Google Takeout mbox with label:, is: and in:, and filter by label from the Labels section of the sidebar.</span></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a><span>The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.</span></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a><span>Mbox Viewer has a command line that indexes, searches, tags, exports and extracts mail from scripts. This page links the guide for each task.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/search/statistics-and-filters.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/search/statistics-and-filters.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

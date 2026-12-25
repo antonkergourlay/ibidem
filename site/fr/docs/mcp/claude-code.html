@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurer Claude Code | Mbox Viewer</title>
+<meta name="description" content="Branchez Claude Code sur Mbox Viewer avec une seule commande claude mcp add copiée depuis les Paramètres, puis vérifiez la connexion avec /mcp.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/claude-code.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/mcp/claude-code.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/claude-code.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/mcp/claude-code.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Configurer Claude Code">
+<meta property="og:description" content="Branchez Claude Code sur Mbox Viewer avec une seule commande claude mcp add copiée depuis les Paramètres, puis vérifiez la connexion avec /mcp.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/claude-code.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Configurer Claude Code">
+<meta name="twitter:description" content="Branchez Claude Code sur Mbox Viewer avec une seule commande claude mcp add copiée depuis les Paramètres, puis vérifiez la connexion avec /mcp.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Configurer Claude Code",
+  "description": "Branchez Claude Code sur Mbox Viewer avec une seule commande claude mcp add copiée depuis les Paramètres, puis vérifiez la connexion avec /mcp.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/mcp/claude-code.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/mcp/claude-code.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Configurer Claude Code",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/mcp/claude-code.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Où trouver la commande pour Claude Code ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ouvrez Autres façons de se connecter dans la section Serveur MCP (agents IA) des Paramètres et cliquez sur Copier pour Claude Code. La commande copiée contient déjà votre jeton et le chemin de l'application."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "À quoi sert l'option --scope user ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elle enregistre Mbox Viewer pour tous les projets de votre ordinateur. Sans elle, Claude Code n'enregistre le serveur que pour le projet en cours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment vérifier que Claude Code voit le serveur ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lancez claude mcp list dans un terminal, ou tapez /mcp dans une session de Claude Code. L'entrée mbox-viewer apparaît avec l'état de sa connexion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer doit-il être ouvert pendant que Claude Code l'utilise ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Claude Code lance son propre exemplaire du serveur, qui lit sur le disque les index de l'application. Chaque boîte mail doit avoir été ouverte et indexée au moins une fois dans Mbox Viewer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La commande échoue dans PowerShell sous Windows. Que faire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exécutez la même commande depuis cmd.exe. Quand Claude Code a été installé avec npm, le script claude.ps1 de PowerShell peut avaler le -- qui sépare les options de la commande du serveur."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi le bouton Copier pour Claude Code est-il grisé ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le bouton reste grisé tant que le serveur est éteint. Sous Windows, il l'est aussi quand le chemin de l'application contient \", %, $ ou un accent grave. Cochez Activer le serveur MCP, ou installez Mbox Viewer dans un dossier dont le chemin ne contient aucun de ces caractères."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que faire après avoir régénéré le jeton ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Supprimez l'ancienne entrée avec claude mcp remove --scope user mbox-viewer, puis copiez et exécutez la nouvelle commande. Ouvrez ensuite une nouvelle session de Claude Code, car un changement de jeton demande de redémarrer le client."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où Claude Code garde-t-il le jeton ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Code stocke le jeton en clair dans ~/.claude.json, et la commande reste aussi dans l'historique de votre shell. Tout programme lancé sous votre compte peut lire ces deux fichiers. Cliquez sur Régénérer le jeton… si vous pensez que le jeton a fuité."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où voir les erreurs du serveur dans Claude Code ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tapez /mcp dans une session pour voir l'état du serveur, ou lancez Claude Code avec claude --debug pour lire ses messages. Un serveur qui s'arrête avant la poignée de main MCP écrit la raison sur sa sortie d'erreur."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/mcp/claude-code.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/mcp/claude-code.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html" aria-current="page">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#mcp">Agents IA (MCP)</a></li><li aria-current="page">Configurer Claude Code</li></ol></nav>
+    <article class="doc-article">
+      <h1>Configurer Claude Code</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#que-faut-il-avant-de-commencer">Que faut-il avant de commencer ?</a></li><li><a href="#etape-1-copier-la-commande">Étape 1 : copier la commande</a></li><li><a href="#etape-2-l-executer-dans-un-terminal">Étape 2 : l'exécuter dans un terminal</a></li><li><a href="#que-signifie-chaque-partie-de-la-commande">Que signifie chaque partie de la commande ?</a></li><li><a href="#que-demander-a-claude-code">Que demander à Claude Code ?</a></li><li><a href="#quelles-sont-les-particularites-de-windows">Quelles sont les particularités de Windows ?</a></li><li><a href="#comment-mettre-a-jour-ou-retirer-le-serveur">Comment mettre à jour ou retirer le serveur ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Claude Code se branche sur Mbox Viewer avec une seule commande <code>claude mcp add</code>, que vous copiez
+depuis la fenêtre Paramètres. Cette commande enregistre le serveur sous le nom <code>mbox-viewer</code> pour
+tous vos projets et lui transmet votre jeton d&#39;accès dans une variable d&#39;environnement. Claude
+Code peut ensuite chercher et lire dans les boîtes mail que vous avez partagées.</p>
+<h2 id="que-faut-il-avant-de-commencer">Que faut-il avant de commencer ?</h2>
+<ul>
+<li>Il vous faut Mbox Viewer 0.4.0 ou plus récent, et Claude Code sur le même ordinateur.</li>
+<li>Le serveur MCP doit être activé. Ouvrez les <strong>Paramètres</strong>, allez dans
+<strong>Serveur MCP (agents IA)</strong> et cochez <strong>Activer le serveur MCP</strong>.</li>
+<li>Au moins une boîte mail doit être cochée sous <strong>Boîtes mail visibles par l&#39;agent</strong> et
+entièrement indexée.</li>
+<li>Sur macOS, l&#39;application doit tourner depuis le dossier Applications. La commande copiée
+contient le chemin de l&#39;exemplaire en cours d&#39;exécution. Un exemplaire ouvert depuis l&#39;image
+disque ou depuis Téléchargements tourne depuis un chemin temporaire, comme l&#39;explique la page
+<a href="../../../fr/docs/getting-started/install-macos.html">Installer sur macOS</a>.</li>
+</ul>
+<h2 id="etape-1-copier-la-commande">Étape 1 : copier la commande</h2>
+<ol>
+<li>Dans la section <strong>Serveur MCP (agents IA)</strong>, ouvrez <strong>Autres façons de se connecter</strong>.</li>
+<li>Cliquez sur <strong>Copier pour Claude Code</strong>. L&#39;application affiche le message
+« Configuration copiée ».</li>
+</ol>
+<p>Sur macOS, la commande copiée a cette forme :</p>
+<pre tabindex="0"><code class="language-sh">claude mcp add --scope user mbox-viewer -e MBOX_VIEWER_MCP_TOKEN=&lt;token&gt; -- &#39;/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer&#39; --mcp
+</code></pre>
+<p>Sous Windows, le chemin est entre guillemets doubles au lieu d&#39;apostrophes. L&#39;application met le
+chemin entre guillemets selon votre shell, et vous n&#39;avez jamais à retoucher la commande.</p>
+<h2 id="etape-2-l-executer-dans-un-terminal">Étape 2 : l&#39;exécuter dans un terminal</h2>
+<p>Collez la commande dans un terminal et exécutez-la. Vérifiez ensuite le résultat :</p>
+<pre tabindex="0"><code class="language-sh">claude mcp list
+</code></pre>
+<p>La liste affiche <code>mbox-viewer</code>. Dans une session de Claude Code, la commande <code>/mcp</code> montre le
+même serveur avec son état. Si une session était déjà ouverte, démarrez-en une nouvelle, car la
+première installation demande de redémarrer le client.</p>
+<h2 id="que-signifie-chaque-partie-de-la-commande">Que signifie chaque partie de la commande ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Partie, Rôle">
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--scope user</code></td>
+<td>Rend le serveur disponible dans tous les projets. Sans cette option, Claude Code ne l&#39;enregistre que pour le projet en cours.</td>
+</tr>
+<tr>
+<td><code>mbox-viewer</code></td>
+<td>Le nom du serveur dans Claude Code.</td>
+</tr>
+<tr>
+<td><code>-e MBOX_VIEWER_MCP_TOKEN=&lt;token&gt;</code></td>
+<td>La variable d&#39;environnement qui porte le jeton d&#39;accès.</td>
+</tr>
+<tr>
+<td><code>--</code></td>
+<td>La fin des options de Claude Code. Tout ce qui suit forme la commande du serveur.</td>
+</tr>
+<tr>
+<td>Le chemin entre guillemets</td>
+<td>L&#39;exécutable de l&#39;exemplaire de Mbox Viewer que vous utilisez.</td>
+</tr>
+<tr>
+<td><code>--mcp</code></td>
+<td>L&#39;argument qui démarre l&#39;exécutable en serveur MCP. Le serveur n&#39;ouvre alors aucune fenêtre.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="que-demander-a-claude-code">Que demander à Claude Code ?</h2>
+<p>Claude Code lit les instructions du serveur et commence par appeler <code>list_mailboxes</code> pour obtenir
+les identifiants de vos boîtes mail. Vous pouvez lui demander de retrouver les factures reçues en
+2024, de résumer une conversation ou de compter les messages d&#39;un expéditeur. Il écrit ses
+requêtes avec les mêmes opérateurs que la barre de recherche de l&#39;application. La
+<a href="../../../fr/docs/mcp/tools.html">Référence des outils</a> liste tout ce qu&#39;il peut appeler.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> Claude Code envoie ce qu&#39;il lit à son fournisseur de modèle. Un e-mail peut aussi
+contenir des instructions destinées à l&#39;agent (injection de prompt). Relisez donc ce que Claude
+Code propose avant d&#39;accepter une modification de tags, de dossiers ou de fichiers.</p>
+</aside>
+<h2 id="quelles-sont-les-particularites-de-windows">Quelles sont les particularités de Windows ?</h2>
+<ul>
+<li>Si Claude Code a été installé avec npm et que la commande échoue dans PowerShell, exécutez-la
+depuis <code>cmd.exe</code>. Le script <code>claude.ps1</code> installé par npm peut avaler le <code>--</code>.</li>
+<li>Si le chemin de l&#39;application contient <code>&quot;</code>, <code>%</code>, <code>$</code> ou un accent grave, il ne peut pas être
+écrit sans risque dans une ligne de commande. Le bouton <strong>Copier pour Claude Code</strong> reste alors
+grisé. Installez Mbox Viewer dans un autre dossier pour obtenir la commande.</li>
+</ul>
+<h2 id="comment-mettre-a-jour-ou-retirer-le-serveur">Comment mettre à jour ou retirer le serveur ?</h2>
+<p>Après <strong>Régénérer le jeton…</strong>, le jeton gardé par Claude Code ne fonctionne plus et les outils
+répondent <code>invalid_token</code>. Supprimez l&#39;entrée, puis ajoutez-la de nouveau avec la nouvelle
+commande :</p>
+<pre tabindex="0"><code class="language-sh">claude mcp remove --scope user mbox-viewer
+</code></pre>
+<p>Faites de même si vous déplacez l&#39;application dans un autre dossier, puisque la commande contient
+son chemin. Une mise à jour de Mbox Viewer au même endroit ne demande aucun changement, car la
+commande lance l&#39;exemplaire installé.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Où trouver la commande pour Claude Code ?</summary>
+        <div class="faq-answer"><p>Ouvrez <strong>Autres façons de se connecter</strong> dans la section <strong>Serveur MCP (agents IA)</strong> des Paramètres et cliquez sur <strong>Copier pour Claude Code</strong>. La commande copiée contient déjà votre jeton et le chemin de l&#39;application.</p></div>
+      </details>
+      <details>
+        <summary>À quoi sert l'option --scope user ?</summary>
+        <div class="faq-answer"><p>Elle enregistre Mbox Viewer pour tous les projets de votre ordinateur. Sans elle, Claude Code n&#39;enregistre le serveur que pour le projet en cours.</p></div>
+      </details>
+      <details>
+        <summary>Comment vérifier que Claude Code voit le serveur ?</summary>
+        <div class="faq-answer"><p>Lancez <code>claude mcp list</code> dans un terminal, ou tapez <code>/mcp</code> dans une session de Claude Code. L&#39;entrée <code>mbox-viewer</code> apparaît avec l&#39;état de sa connexion.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer doit-il être ouvert pendant que Claude Code l'utilise ?</summary>
+        <div class="faq-answer"><p>Non. Claude Code lance son propre exemplaire du serveur, qui lit sur le disque les index de l&#39;application. Chaque boîte mail doit avoir été ouverte et indexée au moins une fois dans Mbox Viewer.</p></div>
+      </details>
+      <details>
+        <summary>La commande échoue dans PowerShell sous Windows. Que faire ?</summary>
+        <div class="faq-answer"><p>Exécutez la même commande depuis <code>cmd.exe</code>. Quand Claude Code a été installé avec npm, le script <code>claude.ps1</code> de PowerShell peut avaler le <code>--</code> qui sépare les options de la commande du serveur.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi le bouton Copier pour Claude Code est-il grisé ?</summary>
+        <div class="faq-answer"><p>Le bouton reste grisé tant que le serveur est éteint. Sous Windows, il l&#39;est aussi quand le chemin de l&#39;application contient <code>&quot;</code>, <code>%</code>, <code>$</code> ou un accent grave. Cochez <strong>Activer le serveur MCP</strong>, ou installez Mbox Viewer dans un dossier dont le chemin ne contient aucun de ces caractères.</p></div>
+      </details>
+      <details>
+        <summary>Que faire après avoir régénéré le jeton ?</summary>
+        <div class="faq-answer"><p>Supprimez l&#39;ancienne entrée avec <code>claude mcp remove --scope user mbox-viewer</code>, puis copiez et exécutez la nouvelle commande. Ouvrez ensuite une nouvelle session de Claude Code, car un changement de jeton demande de redémarrer le client.</p></div>
+      </details>
+      <details>
+        <summary>Où Claude Code garde-t-il le jeton ?</summary>
+        <div class="faq-answer"><p>Claude Code stocke le jeton en clair dans <code>~/.claude.json</code>, et la commande reste aussi dans l&#39;historique de votre shell. Tout programme lancé sous votre compte peut lire ces deux fichiers. Cliquez sur <strong>Régénérer le jeton…</strong> si vous pensez que le jeton a fuité.</p></div>
+      </details>
+      <details>
+        <summary>Où voir les erreurs du serveur dans Claude Code ?</summary>
+        <div class="faq-answer"><p>Tapez <code>/mcp</code> dans une session pour voir l&#39;état du serveur, ou lancez Claude Code avec <code>claude --debug</code> pour lire ses messages. Un serveur qui s&#39;arrête avant la poignée de main MCP écrit la raison sur sa sortie d&#39;erreur.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a><span>Le serveur MCP local de Mbox Viewer permet à Claude Desktop, Claude Code, Cursor ou un autre agent IA de chercher dans les boîtes mail que vous choisissez.</span></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a><span>Le serveur MCP de Mbox Viewer propose 19 outils, 3 prompts et des ressources. Cette page donne leurs paramètres, leurs limites et leurs codes d'erreur.</span></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a><span>Le serveur MCP ne partage que les boîtes mail cochées, reste en lecture seule sauf autorisation et n'écrit de fichiers que dans un dossier choisi.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-02">2 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/mcp/claude-code.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/mcp/claude-code.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

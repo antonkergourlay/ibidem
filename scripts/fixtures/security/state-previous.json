@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-07",
+  "previousDate": "2026-12-06",
+  "findings": {
+    "rustls@GHSA-qg5g-gv98-5ffh": { "firstSeen": "2026-11-20", "severity": "high", "sources": ["cargo-deny", "osv", "dependabot"] },
+    "libssl3@CVE-2024-13176": { "firstSeen": "2026-12-01", "severity": "medium", "sources": ["trivy"] },
+    "idna@RUSTSEC-2024-0421": { "firstSeen": "2026-11-20", "severity": "medium", "sources": ["cargo-deny", "osv"] }
+  },
+  "fixed": []
+}

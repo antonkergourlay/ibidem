@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Mbox Viewer from a terminal | Mbox Viewer</title>
+<meta name="description" content="Run Mbox Viewer from a terminal or a script. This page shows where the executable is, what works while the app is open and what each exit code means.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/command-line/overview.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/command-line/overview.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/overview.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/command-line/overview.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Use Mbox Viewer from a terminal">
+<meta property="og:description" content="Run Mbox Viewer from a terminal or a script. This page shows where the executable is, what works while the app is open and what each exit code means.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/command-line/overview.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Use Mbox Viewer from a terminal">
+<meta name="twitter:description" content="Run Mbox Viewer from a terminal or a script. This page shows where the executable is, what works while the app is open and what each exit code means.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Use Mbox Viewer from a terminal",
+  "description": "Run Mbox Viewer from a terminal or a script. This page shows where the executable is, what works while the app is open and what each exit code means.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/command-line/overview.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/command-line/overview.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Use Mbox Viewer from a terminal",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/command-line/overview.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the command line a separate program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is the app executable started with a command flag such as --search. It opens no window, needs no token and reads the same data folder as the app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run a command while the app is open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, most commands do. Reading, searching, exporting, extracting and every tag and folder command work while the app runs. The commands that change the mailbox list, the indexes, the settings or the AI search model stop with exit code 5 and change nothing until the app is closed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does --wait do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It makes a command that needs the app to be closed wait for the data folder instead of stopping with exit code 5. Give a duration from 1s to 7d, as --wait 6h does. The command starts as soon as the app quits, and it stops with exit code 5 when the time runs out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know whether a command worked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Read its exit code. 0 means success, 1 to 4 mean that nothing was done, 5 means that the data folder was busy and 6 means that a job ran and failed for at least one mailbox. Errors are written to standard error after mbox-viewer:."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does standard output stay empty when a command fails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scripts can then trust standard output whenever the exit code is 0. The only exception is exit code 6, where the JSON result is still printed so that a script sees which mailboxes succeeded and which failed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I press Ctrl-C?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A long command cancels its jobs cleanly, and the work it had not started yet is cancelled too. It then exits with code 130, and a mailbox that had an index keeps it. A second Ctrl-C stops the command at once, and the next command or app start cleans what it left."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the progress go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It goes to standard error, so standard output keeps only the result. --progress json writes one JSON object per line for a program, and --progress none writes nothing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my cmd.exe prompt come back before the output?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Windows executable is a windowed program, and an interactive cmd.exe does not wait for it. Run it through start \"\" /wait, or use Start-Process -Wait in PowerShell, as shown on this page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which version added the complete command line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Version 0.10.0 or later can index, extract, tag, change the settings and install the AI search model. Version 0.5.1 or later can search and read. Run mbox-viewer --version to see the version you have."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/command-line/overview.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/command-line/overview.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html" aria-current="page">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#command-line">Command line</a></li><li aria-current="page">Use Mbox Viewer from a terminal</li></ol></nav>
+    <article class="doc-article">
+      <h1>Use Mbox Viewer from a terminal</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#where-is-the-executable">Where is the executable?</a></li><li><a href="#is-there-a-build-without-a-window">Is there a build without a window?</a></li><li><a href="#how-is-a-command-line-built">How is a command line built?</a></li><li><a href="#which-commands-work-while-the-app-is-open">Which commands work while the app is open?</a></li><li><a href="#which-exit-codes-does-it-return">Which exit codes does it return?</a></li><li><a href="#how-is-the-progress-shown">How is the progress shown?</a></li><li><a href="#what-happens-when-i-press-ctrl-c">What happens when I press Ctrl-C?</a></li><li><a href="#how-do-i-run-it-from-cmd-exe-or-powershell">How do I run it from cmd.exe or PowerShell?</a></li><li><a href="#does-the-command-line-use-the-mcp-permissions">Does the command line use the MCP permissions?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer 0.13.1 has a command line that does almost everything the window does. It
+indexes mail files and archives, searches and reads messages, tags and files them, exports and
+extracts messages, changes the settings and installs the AI search model. Every command prints
+readable text by default and one JSON document with <code>--json</code>, so you can use it in shell scripts,
+scheduled jobs and other programs. This page explains what every command has in common. The other
+pages of this section cover one task each, and the <a href="../../docs/command-line/reference.html">reference</a> lists
+every command with its options, its JSON and its exit codes.</p>
+<h2 id="where-is-the-executable">Where is the executable?</h2>
+<p>The command line is the app executable started with a command flag. It opens no window.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="System, Executable">
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Executable</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td><code>/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%LOCALAPPDATA%\Mbox Viewer\mbox-viewer.exe</code> in a default installation</td>
+</tr>
+<tr>
+<td>Linux, <code>.deb</code> package</td>
+<td><code>/usr/bin/mbox-viewer</code></td>
+</tr>
+<tr>
+<td>Linux, AppImage</td>
+<td>The <code>.AppImage</code> file itself, for example <code>~/Applications/mbox-viewer.AppImage</code></td>
+</tr>
+<tr>
+<td>Docker image, headless build</td>
+<td><code>docker run --rm -v mbox-viewer-state:/state ghcr.io/baptgb/mbox-viewer:0.13.1</code>, as <a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a> explains</td>
+</tr>
+</tbody></table>
+</div>
+<p>The examples of this section write <code>mbox-viewer</code>. On macOS, an alias saves typing:</p>
+<pre tabindex="0"><code class="language-sh">alias mbox-viewer=&#39;/Applications/Mbox\ Viewer.app/Contents/MacOS/mbox-viewer&#39;
+</code></pre>
+<p><code>mbox-viewer --paths</code> prints the path of the executable that runs, next to the data folder, the
+logs and the model folder.</p>
+<h2 id="is-there-a-build-without-a-window">Is there a build without a window?</h2>
+<p>Yes. The same executable can be built without the desktop app, with <code>cargo build --release --no-default-features</code> in the <code>src-tauri</code> folder of the source code. That build keeps every
+command and the MCP server, and it needs no graphics library, so it runs on servers. The official
+<a href="../../docs/command-line/docker.html">Docker image</a> ships it.</p>
+<ul>
+<li><code>mbox-viewer --version</code> prints <code>mbox-viewer 0.13.1 (headless)</code> in that build.</li>
+<li>When it starts without a command, or with only a file path, it stops with exit code 2 and points
+to <code>--help</code>.</li>
+<li>Every other command behaves as in the desktop app.</li>
+</ul>
+<h2 id="how-is-a-command-line-built">How is a command line built?</h2>
+<p>The first argument is the command. The mailbox comes next, then the objects the command works on
+(a tag, a folder, a message id or an attachment index). Options follow in any order.</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --add-tag &quot;All mail&quot; urgent --query &#39;from:boss has:attachment&#39; --dry-run
+</code></pre>
+<ul>
+<li>An option with a value accepts both <code>--limit 20</code> and <code>--limit=20</code>.</li>
+<li>A number outside its range is refused instead of being rounded to the nearest limit.</li>
+<li>An option given twice, an option of another command, a missing argument and an extra argument
+stop the command with exit code 2.</li>
+<li><code>--</code> ends the options, so that a query word can start with <code>--</code>.</li>
+<li>A first argument that does not start with <code>--</code> opens the app as usual, so
+<code>mbox-viewer Inbox.mbox</code> still opens a file in the window. The headless build stops with exit
+code 2 instead.</li>
+</ul>
+<p><code>mbox-viewer --help</code> lists every command by group. <code>mbox-viewer --help add-tag</code> prints the usage,
+the options, the JSON shape and the exit codes of one command, with or without the leading <code>--</code>.</p>
+<h3 id="how-do-i-name-a-mailbox">How do I name a mailbox?</h3>
+<p>Most commands take a <code>&lt;mailbox&gt;</code> argument. Mbox Viewer looks for it in this order, and case does
+not matter for names:</p>
+<ol>
+<li>It takes the mailbox whose 16-character id is exactly the argument.</li>
+<li>It takes the only mailbox whose name equals the argument.</li>
+<li>When the argument is the path of an existing file or folder, it takes the mailbox that was
+opened from that path. The path of one part of a split Google Takeout archive also works.</li>
+<li>It takes the only mailbox whose name starts with the argument.</li>
+</ol>
+<p>When the argument matches several mailboxes, the command lists the candidates and exits with code
+2. A zip archive that holds several mailboxes is such a case, so pass the name of the mailbox
+instead. <code>mbox-viewer --list-mailboxes</code> prints the id, the name and the path of every mailbox.</p>
+<h3 id="how-do-i-write-a-query">How do I write a query?</h3>
+<p>A query uses the language of the app search box, with operators such as <code>from:</code>,
+<code>has:attachment</code>, <code>after:</code>, <code>label:</code>, <code>tag:</code> and <code>folder:</code>. Quote it, because the shell treats
+<code>(</code>, <code>)</code>, <code>$</code> and <code>!</code> as special characters. Single quotes keep them intact in bash and zsh. In
+PowerShell and <code>cmd.exe</code>, use double quotes. An empty query selects every message. The
+<a href="../../docs/search/operators.html">operators page</a> lists the whole syntax.</p>
+<h2 id="which-commands-work-while-the-app-is-open">Which commands work while the app is open?</h2>
+<p>Every command belongs to one of five classes. The class decides what the command may change and
+whether it can run while the app is open.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Class, Commands, What it changes, While the app is open">
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Commands</th>
+<th>What it changes</th>
+<th>While the app is open</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Info</td>
+<td><code>--paths</code>, <code>--help</code>, <code>--version</code></td>
+<td>Nothing, and it reads no mail</td>
+<td>It works.</td>
+</tr>
+<tr>
+<td>Read</td>
+<td><code>--search</code>, <code>--count</code>, <code>--message</code>, <code>--raw</code>, <code>--export</code>, <code>--settings</code>, <code>--model-status</code> and the other reading commands</td>
+<td>Nothing in the data folder. <code>--raw --out</code>, <code>--save-attachment</code> and <code>--export</code> write one file in the place you name.</td>
+<td>It works. A mailbox that the app is indexing answers <code>mailbox_not_ready</code>.</td>
+</tr>
+<tr>
+<td>Tags and folders</td>
+<td>The 13 commands of <a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></td>
+<td>Only the tags and folders of one mailbox</td>
+<td>It works. The app shows the change the next time it reads the mailbox.</td>
+</tr>
+<tr>
+<td>Needs the app to be closed</td>
+<td><code>--index</code>, <code>--update</code>, <code>--reindex</code>, <code>--remove</code>, <code>--embed</code>, <code>--set-settings</code>, <code>--share</code>, <code>--unshare</code>, <code>--regenerate-mcp-token</code>, <code>--install-model</code>, <code>--reinstall-model</code>, <code>--uninstall-model</code></td>
+<td>The mailbox list, the indexes, the settings or the AI search model</td>
+<td>It exits with code 5 and changes nothing, unless <code>--wait</code> is given.</td>
+</tr>
+<tr>
+<td>Private copy</td>
+<td><code>--extract</code></td>
+<td>Only its own temporary work folder and the export files</td>
+<td>It works, and it leaves nothing in the library.</td>
+</tr>
+</tbody></table>
+</div>
+<p>A tag and folder command takes the same lock on the tags file as the app, so the app and the
+command line can change tags at the same time without losing a change. A command that needs the
+app to be closed takes the data folder for itself while it runs. While it holds the folder, the
+app does not start and shows a message that names the command, its process number and its start
+time.</p>
+<h3 id="what-does-the-busy-message-say">What does the busy message say?</h3>
+<p>When the app holds the data folder, a command that needs it closed prints this on standard error
+and exits with code 5:</p>
+<pre tabindex="0"><code class="language-text">mbox-viewer: the data folder /Users/alex/Library/Application Support/com.mboxviewer.viewer is in use by Mbox Viewer (process 4242). --reindex changes the mailbox list and the indexes, so it runs only while the app is closed. Quit Mbox Viewer and run the command again, or add --wait &lt;duration&gt; to start as soon as it quits.
+</code></pre>
+<p>For <code>--index</code>, a second line gives the command that opens the file in the running app instead.
+When another command holds the folder, the message names that command, as in <code>the command &quot;mbox-viewer --index&quot; (process 5151, started at 14:02)</code>, and asks you to wait for it to end.</p>
+<h3 id="how-do-i-wait-for-the-app-to-close">How do I wait for the app to close?</h3>
+<p>Add <code>--wait</code> with a duration to any command that needs the app to be closed. The duration is a
+number followed by <code>s</code>, <code>m</code>, <code>h</code> or <code>d</code>. It goes from <code>1s</code> to <code>7d</code>.</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --update --wait 6h
+</code></pre>
+<p>The command prints <code>mbox-viewer: waiting for Mbox Viewer (process 4242) to release the data folder…</code> and starts as soon as the folder is free. When the duration runs out, it prints <code>the data folder is still in use after waiting 6h, so nothing was changed.</code> and exits with code 5. Ctrl-C
+during the wait stops the command at once, and nothing was started.</p>
+<p>The command reads the mailbox list once it holds the data folder. <code>--update</code> without a mailbox
+therefore also checks a mailbox that you added in the app during the wait. When you quit the app,
+it first stops its running jobs, such as an indexing or a model download. It waits for them for at
+most 5 seconds and then releases the data folder.</p>
+<h2 id="which-exit-codes-does-it-return">Which exit codes does it return?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Code, Meaning, Example">
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>The command succeeded.</td>
+<td>A search with no match, a tag that already exists, or a reader such as <code>head</code> that stops early</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Something was not found or not ready, or the app refused the change. Nothing was changed.</td>
+<td>An unknown mailbox, message, tag or folder, a mailbox that is not <code>ready</code>, a missing AI search model, an unreadable tags file, or an export above 10,000 messages or 2 GiB</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The command line is wrong.</td>
+<td>An unknown option, a name that matches several mailboxes, a name that is not valid, or a missing <code>--yes</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>The data folder of the app cannot be read. Nothing was changed.</td>
+<td>An unreadable data folder or a corrupt <code>mailboxes.json</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>The output cannot be written.</td>
+<td>A full disk, or a file that exists without <code>--overwrite</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>The app or another command uses the data folder. Nothing was changed.</td>
+<td><code>--reindex</code> while the app runs, or a <code>--wait</code> that ran out</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A job ran and failed for at least one target. The result is still printed.</td>
+<td>A file that cannot be indexed or does not exist, a full disk during an extraction, a mailbox that could not be prepared for AI search, or a model download that failed</td>
+</tr>
+<tr>
+<td>130, 143, 129</td>
+<td>Ctrl-C, SIGTERM or SIGHUP interrupted the command. The jobs were cancelled cleanly.</td>
+<td>Ctrl-C during <code>--index</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Every error writes its text to standard error after <code>mbox-viewer:</code>. Standard output stays empty,
+except with exit code 6, where the JSON result still lists every target with its outcome. A script
+can therefore test the exit code and parse standard output only when the code is 0 or 6:</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --update --json --progress none &gt; update.json
+case $? in
+  0) echo &quot;up to date&quot; ;;
+  5) echo &quot;the app is open, try again later&quot; ;;
+  6) echo &quot;some mailboxes failed, see update.json&quot; ;;
+  *) echo &quot;the command failed&quot; &gt;&amp;2 ;;
+esac
+</code></pre>
+<h2 id="how-is-the-progress-shown">How is the progress shown?</h2>
+<p>The commands that run long jobs (<code>--index</code>, <code>--update</code>, <code>--reindex</code>, <code>--embed</code>,
+<code>--install-model</code>, <code>--reinstall-model</code> and <code>--extract</code>) write their progress to standard error.
+<code>--progress</code> chooses the format.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Value, What standard error shows">
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>What standard error shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>text</code></td>
+<td>In a terminal, one line is shown and updated in place. It reads like <code>Indexing &quot;Takeout&quot; (extracting): 1.2 GB of 4.7 GB, 25%</code>. When standard error goes to a file or a pipe, it writes one line per phase and per 10 percent step. This is the default.</td>
+</tr>
+<tr>
+<td><code>json</code></td>
+<td>The command writes one JSON object per line in the form <code>{&quot;event&quot;: ..., &quot;payload&quot;: ...}</code>. The events are <code>indexing-progress</code>, <code>mailbox-updated</code>, <code>model-status</code> and <code>embedding-progress</code>.</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>The command writes no progress. Errors and notes are still written.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Sizes in the progress lines and in the tables use binary units with one decimal, so a 5 GB file
+reads <code>4.7 GB</code>. Counts are grouped with commas, so 48213 messages read <code>48,213</code>. The JSON output
+keeps plain numbers.
+Standard output only receives the result, whatever <code>--progress</code> says. A scheduled job usually
+passes <code>--progress none --json</code> and keeps the result in a file.</p>
+<h2 id="what-happens-when-i-press-ctrl-c">What happens when I press Ctrl-C?</h2>
+<p>Read, tag and folder commands stop at once, because each of their writes is complete or absent.
+A command that runs jobs reacts in two steps:</p>
+<ol>
+<li>The first Ctrl-C cancels every job and prints <code>mbox-viewer: cancelling, press Ctrl-C again to stop at once</code>. The work that the command had not started yet, such as the next path of an
+<code>--index</code> or the AI search preparation that follows an indexing, starts cancelled and does
+nothing. The command waits for the jobs to stop, releases the data folder and exits with
+code 130 (143 for SIGTERM, 129 for SIGHUP). Standard error says what was cancelled. For
+example, <code>interrupted: indexing of &quot;Takeout&quot; was cancelled. Its previous index is kept.</code></li>
+<li>A second Ctrl-C ends the command at once, even while the first one is still cancelling. The
+next command that needs the data folder, or the next app start, removes the unfinished index.
+An unfinished model download resumes the next time.</li>
+</ol>
+<p>A mailbox that had an index keeps it. A mailbox indexed for the first time is marked cancelled,
+and <code>--reindex</code> indexes it again. On Windows, Ctrl-C and Ctrl-Break count as SIGINT, and closing
+the console window counts as SIGHUP.</p>
+<h2 id="how-do-i-run-it-from-cmd-exe-or-powershell">How do I run it from cmd.exe or PowerShell?</h2>
+<p>On Windows, the executable is a windowed program. An interactive <code>cmd.exe</code> prompt does not wait
+for it and does not set <code>%ERRORLEVEL%</code> to its exit code, so the prompt can come back before the
+output. PowerShell waits only when you pipe or redirect the output. A batch file, Git Bash and
+other POSIX shells wait on their own.</p>
+<p>In <code>cmd.exe</code>, run the executable through <code>start &quot;&quot; /wait</code>. The empty <code>&quot;&quot;</code> is the window title that
+<code>start</code> expects before a quoted path, and <code>/wait</code> makes the prompt wait for the exit code:</p>
+<pre tabindex="0"><code class="language-bat">start &quot;&quot; /wait &quot;%LOCALAPPDATA%\Mbox Viewer\mbox-viewer.exe&quot; --list-mailboxes --json &gt; out.json
+echo %ERRORLEVEL%
+</code></pre>
+<p>In PowerShell, <code>Start-Process</code> waits, writes the output to a file and returns the exit code:</p>
+<pre tabindex="0"><code class="language-powershell">$exe = &quot;$env:LOCALAPPDATA\Mbox Viewer\mbox-viewer.exe&quot;
+$p = Start-Process -FilePath $exe -ArgumentList &#39;--list-mailboxes&#39;,&#39;--json&#39; -NoNewWindow -Wait -PassThru -RedirectStandardOutput out.json
+$p.ExitCode
+</code></pre>
+<p>An argument that holds a space needs its own double quotes inside the single quotes. For example,
+write <code>&#39;&quot;All mail&quot;&#39;</code> for the mailbox <code>All mail</code>. You can also pipe the output into <code>Out-String</code>,
+as <code>&amp; $exe --list-mailboxes | Out-String</code> does. PowerShell then waits and sets <code>$LASTEXITCODE</code>.
+Windows PowerShell 5.1 decodes a pipe or a <code>&gt;</code> redirection with the console code page, which
+garbles accented letters. Run <code>[Console]::OutputEncoding = [System.Text.Encoding]::UTF8</code> first to
+avoid that. <code>-RedirectStandardOutput</code> writes the bytes unchanged.</p>
+<h2 id="does-the-command-line-use-the-mcp-permissions">Does the command line use the MCP permissions?</h2>
+<p>No. The command line answers the person at the keyboard and runs under your own account. It needs
+no MCP token, sees every mailbox of the sidebar and writes nothing to the MCP audit log. The
+settings that limit AI assistants, such as the shared mailboxes and the write permission, apply to
+<a href="../../docs/mcp/overview.html">the MCP server</a> only.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Is the command line a separate program?</summary>
+        <div class="faq-answer"><p>No. It is the app executable started with a command flag such as <code>--search</code>. It opens no window, needs no token and reads the same data folder as the app.</p></div>
+      </details>
+      <details>
+        <summary>Can I run a command while the app is open?</summary>
+        <div class="faq-answer"><p>Yes, most commands do. Reading, searching, exporting, extracting and every tag and folder command work while the app runs. The commands that change the mailbox list, the indexes, the settings or the AI search model stop with exit code 5 and change nothing until the app is closed.</p></div>
+      </details>
+      <details>
+        <summary>What does --wait do?</summary>
+        <div class="faq-answer"><p>It makes a command that needs the app to be closed wait for the data folder instead of stopping with exit code 5. Give a duration from <code>1s</code> to <code>7d</code>, as <code>--wait 6h</code> does. The command starts as soon as the app quits, and it stops with exit code 5 when the time runs out.</p></div>
+      </details>
+      <details>
+        <summary>How do I know whether a command worked?</summary>
+        <div class="faq-answer"><p>Read its exit code. 0 means success, 1 to 4 mean that nothing was done, 5 means that the data folder was busy and 6 means that a job ran and failed for at least one mailbox. Errors are written to standard error after <code>mbox-viewer:</code>.</p></div>
+      </details>
+      <details>
+        <summary>Why does standard output stay empty when a command fails?</summary>
+        <div class="faq-answer"><p>Scripts can then trust standard output whenever the exit code is 0. The only exception is exit code 6, where the JSON result is still printed so that a script sees which mailboxes succeeded and which failed.</p></div>
+      </details>
+      <details>
+        <summary>What happens when I press Ctrl-C?</summary>
+        <div class="faq-answer"><p>A long command cancels its jobs cleanly, and the work it had not started yet is cancelled too. It then exits with code 130, and a mailbox that had an index keeps it. A second Ctrl-C stops the command at once, and the next command or app start cleans what it left.</p></div>
+      </details>
+      <details>
+        <summary>Where does the progress go?</summary>
+        <div class="faq-answer"><p>It goes to standard error, so standard output keeps only the result. <code>--progress json</code> writes one JSON object per line for a program, and <code>--progress none</code> writes nothing.</p></div>
+      </details>
+      <details>
+        <summary>Why does my cmd.exe prompt come back before the output?</summary>
+        <div class="faq-answer"><p>The Windows executable is a windowed program, and an interactive <code>cmd.exe</code> does not wait for it. Run it through <code>start &quot;&quot; /wait</code>, or use <code>Start-Process -Wait</code> in PowerShell, as shown on this page.</p></div>
+      </details>
+      <details>
+        <summary>Which version added the complete command line?</summary>
+        <div class="faq-answer"><p>Version 0.10.0 or later can index, extract, tag, change the settings and install the AI search model. Version 0.5.1 or later can search and read. Run <code>mbox-viewer --version</code> to see the version you have.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a><span>List, search, count and read the messages of your mailboxes from a terminal. Save attachments and message sources, and print JSON for scripts.</span></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a><span>Add mail files, folders and Google Takeout archives to Mbox Viewer from a terminal, keep them up to date and schedule a nightly update.</span></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a><span>Export the messages that match a query straight from an mbox file or a Google Takeout archive, without adding it to the library and while the app stays open.</span></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a><span>Create tags and folders, tag and file messages by query or by id and refresh dynamic folders from a terminal, while the app stays open.</span></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a><span>Read and change the settings of Mbox Viewer, share mailboxes with AI assistants, print the MCP configuration and install the AI search model from a terminal.</span></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a><span>This page lists every command of the Mbox Viewer command line with its arguments, options, class, JSON output and exit codes.</span></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a><span>Run the Mbox Viewer command line and MCP server in Docker. This page covers the image tags, the /state volume, indexing, search, the AI model and backups.</span></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a><span>Run Mbox Viewer on a schedule with cron, systemd, launchd or GitHub Actions, with examples for archive checks, GDPR extracts and jq pipelines.</span></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a><span>Mbox Viewer writes its indexes, imports, tags and logs to two folders. This page gives their paths on macOS, Windows and Linux and says what to back up.</span></li>
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a><span>Mbox Viewer is unsigned, so macOS and Windows block its first launch, and the Linux AppImage needs FUSE. This page gives the fix for each symptom.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-07">7 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/command-line/overview.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/command-line/overview.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

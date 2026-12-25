@@ -1,0 +1,23 @@
+From 1234567890123456789@xxx Mon Jan 01 00:00:00 +0000 2024
+From: Gmail <g@example.com>
+Subject: Gmail Takeout envelope
+
+One.
+
+From - Mon Jan 01 00:00:00 2024
+From: Thunderbird <t@example.com>
+Subject: Thunderbird envelope
+
+Two.
+
+From MAILER-DAEMON Fri Jul  8 12:08:34 2011
+From: Mail Delivery System <MAILER-DAEMON@example.com>
+Subject: MAILER-DAEMON envelope
+
+Three.
+
+From user@example.com Sat Jan  3 01:05:34 1996
+From: User <user@example.com>
+Subject: Classic envelope
+
+Four.

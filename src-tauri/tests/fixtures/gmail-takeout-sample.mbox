@@ -1,0 +1,628 @@
+From 1780000000000000001@xxx Mon Jan 08 09:15:00 +0000 2024
+X-GM-THRID: 1781000000000000001
+X-Gmail-Labels: Inbox,Important,Projects/Atlas
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Mon, 08 Jan 2024 10:15:00 +0100
+From: Alice Martin <alice.martin@example.fr>
+To: Sam Owner <sam.owner@example.net>
+Cc: Bob Dupont <bob.dupont@example.com>
+Subject: Atlas project kickoff meeting
+Message-ID: <atlas-1@example.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hi Sam,
+
+Can you confirm you will attend the Atlas project kickoff meeting
+on Thursday at 2pm? Agenda: budget, schedule, hiring.
+
+Alice
+
+From 1780000000000000002@xxx Mon Jan 08 10:02:00 +0000 2024
+X-GM-THRID: 1781000000000000001
+X-Gmail-Labels: Sent,Projects/Atlas
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Mon, 08 Jan 2024 11:02:00 +0100
+From: Sam Owner <sam.owner@example.net>
+To: Alice Martin <alice.martin@example.fr>
+Cc: Bob Dupont <bob.dupont@example.com>
+Subject: Re: Atlas project kickoff meeting
+Message-ID: <atlas-2@example.net>
+In-Reply-To: <atlas-1@example.fr>
+References: <atlas-1@example.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hi Alice,
+
+Thursday 2pm works for me, I will be there.
+
+Sam
+
+On Mon, Jan 8, 2024 at 10:15 AM, Alice Martin wrote:
+> Can you confirm you will attend?
+
+From 1780000000000000003@xxx Mon Jan 08 11:30:00 +0000 2024
+X-GM-THRID: 1781000000000000001
+X-Gmail-Labels: Inbox,Projects/Atlas
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Mon, 08 Jan 2024 12:30:00 +0100
+From: Bob Dupont <bob.dupont@example.com>
+To: Alice Martin <alice.martin@example.fr>, Sam Owner <sam.owner@example.net>
+Subject: Re: Atlas project kickoff meeting
+Message-ID: <atlas-3@example.com>
+In-Reply-To: <atlas-2@example.net>
+References: <atlas-1@example.fr> <atlas-2@example.net>
+Content-Type: multipart/mixed; boundary="mix-0003"
+
+--mix-0003
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+I can only join from 3pm, sorry.
+>From my side the budget is ready.
+Bob
+--mix-0003
+Content-Type: application/pdf; name="budget-atlas-2024.pdf"
+Content-Disposition: attachment; filename="budget-atlas-2024.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbXS9Db3VudCAwPj5lbmRvYmoKdHJhaWxlcjw8L1Jvb3QgMSAw
+IFI+PgolJUVPRgo=
+--mix-0003--
+
+From 1780000000000000004@xxx Tue Jan 09 08:45:00 +0000 2024
+X-GM-THRID: 1781000000000000001
+X-Gmail-Labels: Inbox,Important,Projects/Atlas
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Tue, 09 Jan 2024 09:45:00 +0100
+From: Alice Martin <alice.martin@example.fr>
+To: Sam Owner <sam.owner@example.net>, Bob Dupont <bob.dupont@example.com>
+Subject: Re: Atlas project kickoff meeting
+Message-ID: <atlas-4@example.fr>
+In-Reply-To: <atlas-3@example.com>
+References: <atlas-1@example.fr> <atlas-2@example.net> <atlas-3@example.com>
+Content-Type: multipart/alternative; boundary="alt-0004"
+
+--alt-0004
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Perfect, thanks everyone. Minutes to follow after the kickoff.
+Alice
+--alt-0004
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<p>Perfect, thanks everyone.</p><p>Minutes to follow after the <b>kickoff</b>.</p><p>Alice</p>
+--alt-0004--
+
+From 1780000000000000005@xxx Mon Feb 12 16:00:00 +0000 2024
+X-GM-THRID: 1781000000000000002
+X-Gmail-Labels: Inbox,Work
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Mon, 12 Feb 2024 17:00:00 +0100
+From: David Smith <david.smith@example.co.uk>
+To: Sam Owner <sam.owner@example.net>
+Subject: Quarterly report Q3
+Message-ID: <q3-1@example.co.uk>
+Content-Type: multipart/mixed; boundary="mix-0005"
+
+--mix-0005
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hi Sam,
+
+Please find attached the quarterly report for Q3.
+Revenue is up 12%.
+
+Best,
+David
+--mix-0005
+Content-Type: application/pdf; name="report-q3.pdf"
+Content-Disposition: attachment; filename="report-q3.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbXS9Db3VudCAwPj5lbmRvYmoKdHJhaWxlcjw8L1Jvb3QgMSAw
+IFI+PgolJUVPRgo=
+--mix-0005--
+
+From 1780000000000000006@xxx Tue Feb 13 09:20:00 +0000 2024
+X-GM-THRID: 1781000000000000002
+X-Gmail-Labels: Sent,Work
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Tue, 13 Feb 2024 10:20:00 +0100
+From: Sam Owner <sam.owner@example.net>
+To: David Smith <david.smith@example.co.uk>
+Subject: Re: Quarterly report Q3
+Message-ID: <q3-2@example.net>
+In-Reply-To: <q3-1@example.co.uk>
+References: <q3-1@example.co.uk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Thanks David, great numbers. Can we discuss the forecast on Friday?
+Sam
+
+From 1780000000000000007@xxx Tue Feb 13 17:05:00 +0000 2024
+X-GM-THRID: 1781000000000000002
+X-Gmail-Labels: Inbox,Work
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Tue, 13 Feb 2024 18:05:00 +0100
+From: David Smith <david.smith@example.co.uk>
+To: Sam Owner <sam.owner@example.net>
+Subject: Re: Quarterly report Q3
+Message-ID: <q3-3@example.co.uk>
+In-Reply-To: <q3-2@example.net>
+References: <q3-1@example.co.uk> <q3-2@example.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Friday works. I'll send an invite for 10am.
+David
+
+From 1780000000000000008@xxx Sat Mar 02 19:30:00 +0000 2024
+X-GM-THRID: 1781000000000000003
+X-Gmail-Labels: Inbox,Family
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sat, 02 Mar 2024 20:30:00 +0100
+From: =?UTF-8?B?Q2xhaXJlIExlZsOodnJl?= <claire.lefevre@example.org>
+To: Sam Owner <sam.owner@example.net>
+Subject: Holiday photos
+Message-ID: <photos-1@example.org>
+Content-Type: multipart/mixed; boundary="mix-0008"
+
+--mix-0008
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hi!
+
+Here are a few photos of the beach in Biarritz. We had a great time!
+
+Love,
+Claire
+--mix-0008
+Content-Type: image/jpeg; name="beach-photo.jpg"
+Content-Disposition: attachment; filename="beach-photo.jpg"
+Content-Transfer-Encoding: base64
+
+/9j/4AAQSkZJRgABAQAAAQABAAD/2Q==
+--mix-0008
+Content-Type: image/png; name="sunset.png"
+Content-Disposition: attachment; filename="sunset.png"
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9
+awAAAABJRU5ErkJggg==
+--mix-0008--
+
+From 1780000000000000009@xxx Sun Mar 03 10:00:00 +0000 2024
+X-GM-THRID: 1781000000000000003
+X-Gmail-Labels: Sent,Family
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sun, 03 Mar 2024 11:00:00 +0100
+From: Sam Owner <sam.owner@example.net>
+To: =?UTF-8?B?Q2xhaXJlIExlZsOodnJl?= <claire.lefevre@example.org>
+Subject: Re: Holiday photos
+Message-ID: <photos-2@example.net>
+In-Reply-To: <photos-1@example.org>
+References: <photos-1@example.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Gorgeous! The sunset is stunning.
+Sam
+
+From 1780000000000000010@xxx Wed Apr 10 18:00:00 +0000 2024
+X-GM-THRID: 1781000000000000004
+X-Gmail-Labels: Inbox
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Wed, 10 Apr 2024 19:00:00 +0100
+From: =?UTF-8?B?RW1tYSBHYXJjw61h?= <emma.garcia@example.es>
+To: Sam Owner <sam.owner@example.net>
+Subject: Dinner on Saturday?
+Message-ID: <diner-1@example.es>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hi Sam, how about dinner at our place on Saturday night? Paella on the menu.
+Emma
+
+From 1780000000000000011@xxx Wed Apr 10 20:15:00 +0000 2024
+X-GM-THRID: 1781000000000000004
+X-Gmail-Labels: Sent
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Wed, 10 Apr 2024 21:15:00 +0100
+From: Sam Owner <sam.owner@example.net>
+To: =?UTF-8?B?RW1tYSBHYXJjw61h?= <emma.garcia@example.es>
+Subject: Re: Dinner on Saturday?
+Message-ID: <diner-2@example.net>
+In-Reply-To: <diner-1@example.es>
+References: <diner-1@example.es>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+With pleasure! I'll bring dessert (tarte tatin).
+Sam
+
+From 1780000000000000012@xxx Thu Apr 11 08:00:00 +0000 2024
+X-GM-THRID: 1781000000000000004
+X-Gmail-Labels: Inbox
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Thu, 11 Apr 2024 09:00:00 +0100
+From: =?UTF-8?B?RW1tYSBHYXJjw61h?= <emma.garcia@example.es>
+To: Sam Owner <sam.owner@example.net>
+Subject: Re: Dinner on Saturday?
+Message-ID: <diner-3@example.es>
+In-Reply-To: <diner-2@example.net>
+References: <diner-1@example.es> <diner-2@example.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Great, see you at 8pm. Address: 12 Lilac Street, Lyon.
+Emma
+
+From 1780000000000000013@xxx Fri May 03 07:00:00 +0000 2024
+X-GM-THRID: 1781000000000000101
+X-Gmail-Labels: Category Promotions,Newsletters
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Fri, 03 May 2024 08:00:00 +0100
+From: Tech Weekly <newsletter@techweekly.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Top 10 tech trends of 2024
+Message-ID: <news-1@techweekly.example>
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html><head><title>Top 10 tech trends of 2024</title><style>.x{color:#333}</style></head><body><h1>Top 10 tech trends of 2024</h1><p>In this issue: artificial intelligence, Rust and WebAssembly.</p><p><a href="https://techweekly.example/unsubscribe">Unsubscribe</a></p></body></html>
+
+From 1780000000000000014@xxx Mon May 06 07:00:00 +0000 2024
+X-GM-THRID: 1781000000000000102
+X-Gmail-Labels: Category Promotions,Newsletters
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Mon, 06 May 2024 08:00:00 +0100
+From: Tech Weekly <newsletter@techweekly.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Cybersecurity: good habits
+Message-ID: <news-2@techweekly.example>
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html><head><title>Cybersecurity: good habits</title><style>.x{color:#333}</style></head><body><h1>Cybersecurity: good habits</h1><p>In this issue: passwords, two-factor authentication.</p><p><a href="https://techweekly.example/unsubscribe">Unsubscribe</a></p></body></html>
+
+From 1780000000000000015@xxx Thu May 09 07:00:00 +0000 2024
+X-GM-THRID: 1781000000000000103
+X-Gmail-Labels: Category Promotions,Newsletters
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Thu, 09 May 2024 08:00:00 +0100
+From: Tech Weekly <newsletter@techweekly.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Special report: the sovereign cloud
+Message-ID: <news-3@techweekly.example>
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html><head><title>Special report: the sovereign cloud</title><style>.x{color:#333}</style></head><body><h1>Special report: the sovereign cloud</h1><p>In this issue: European hosting and GDPR.</p><p><a href="https://techweekly.example/unsubscribe">Unsubscribe</a></p></body></html>
+
+From 1780000000000000016@xxx Sun May 12 07:00:00 +0000 2024
+X-GM-THRID: 1781000000000000104
+X-Gmail-Labels: Category Promotions,Newsletters
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sun, 12 May 2024 08:00:00 +0100
+From: Tech Weekly <newsletter@techweekly.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Rust 1.80 is out
+Message-ID: <news-4@techweekly.example>
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html><head><title>Rust 1.80 is out</title><style>.x{color:#333}</style></head><body><h1>Rust 1.80 is out</h1><p>In this issue: what is new in the compiler and Cargo.</p><p><a href="https://techweekly.example/unsubscribe">Unsubscribe</a></p></body></html>
+
+From 1780000000000000017@xxx Wed May 15 07:00:00 +0000 2024
+X-GM-THRID: 1781000000000000105
+X-Gmail-Labels: Category Promotions,Newsletters
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Wed, 15 May 2024 08:00:00 +0100
+From: Tech Weekly <newsletter@techweekly.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Your weekly digest
+Message-ID: <news-5@techweekly.example>
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html><head><title>Your weekly digest</title><style>.x{color:#333}</style></head><body><h1>Your weekly digest</h1><p>In this issue: the most read articles of the week.</p><p><a href="https://techweekly.example/unsubscribe">Unsubscribe</a></p></body></html>
+
+From 1780000000000000018@xxx Sat Jun 01 10:00:00 +0000 2024
+X-GM-THRID: 1781000000000000006
+X-Gmail-Labels: Inbox,GitHub
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sat, 01 Jun 2024 11:00:00 +0100
+From: GitHub <notifications@github.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: [atlas] Fix crash on empty mbox (#42)
+Message-ID: <atlas/issues/42/1@github.example>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+@octocat commented:
+
+Opening a mbox file with zero messages crashes the viewer.
+
+-- 
+Reply to this email directly or view it on GitHub.
+
+From 1780000000000000019@xxx Sat Jun 01 11:00:00 +0000 2024
+X-GM-THRID: 1781000000000000006
+X-Gmail-Labels: Inbox,GitHub
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sat, 01 Jun 2024 12:00:00 +0100
+From: GitHub <notifications@github.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Re: [atlas] Fix crash on empty mbox (#42)
+Message-ID: <atlas/issues/42/2@github.example>
+In-Reply-To: <atlas/issues/42/1@github.example>
+References: <atlas/issues/42/1@github.example>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+@alice-m commented:
+
+I can reproduce on macOS 14 with an empty file.
+
+-- 
+Reply to this email directly or view it on GitHub.
+
+From 1780000000000000020@xxx Sat Jun 01 12:00:00 +0000 2024
+X-GM-THRID: 1781000000000000006
+X-Gmail-Labels: Inbox,GitHub
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sat, 01 Jun 2024 13:00:00 +0100
+From: GitHub <notifications@github.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Re: [atlas] Fix crash on empty mbox (#42)
+Message-ID: <atlas/issues/42/3@github.example>
+In-Reply-To: <atlas/issues/42/2@github.example>
+References: <atlas/issues/42/1@github.example> <atlas/issues/42/2@github.example>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+@bob-d commented:
+
+Fixed in #43, the splitter now returns no message for empty input.
+
+-- 
+Reply to this email directly or view it on GitHub.
+
+From 1780000000000000021@xxx Sat Jun 01 13:00:00 +0000 2024
+X-GM-THRID: 1781000000000000006
+X-Gmail-Labels: Inbox,GitHub
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sat, 01 Jun 2024 14:00:00 +0100
+From: GitHub <notifications@github.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Re: [atlas] Fix crash on empty mbox (#42)
+Message-ID: <atlas/issues/42/4@github.example>
+In-Reply-To: <atlas/issues/42/3@github.example>
+References: <atlas/issues/42/1@github.example> <atlas/issues/42/2@github.example> <atlas/issues/42/3@github.example>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+@octocat commented:
+
+Closed via #43. Thanks!
+
+-- 
+Reply to this email directly or view it on GitHub.
+
+From 1780000000000000022@xxx Sat Jul 06 12:00:00 +0000 2024
+X-GM-THRID: 1781000000000000201
+X-Gmail-Labels: Category Social
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sat, 06 Jul 2024 13:00:00 +0100
+From: Social Network <notification@social.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: =?UTF-8?B?RW1tYSBHYXJjw61hIGxpa2VkIHlvdXIgcGhvdG8=?=
+Message-ID: <social-1@social.example>
+Content-Type: multipart/alternative; boundary="alt-0022"
+
+--alt-0022
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Emma García liked your photo.
+--alt-0022
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<p>Emma García liked your photo.</p>
+--alt-0022--
+
+From 1780000000000000023@xxx Sun Jul 07 12:00:00 +0000 2024
+X-GM-THRID: 1781000000000000202
+X-Gmail-Labels: Category Social
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sun, 07 Jul 2024 13:00:00 +0100
+From: Social Network <notification@social.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: You have 3 new invitations
+Message-ID: <social-2@social.example>
+Content-Type: multipart/alternative; boundary="alt-0023"
+
+--alt-0023
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+You have 3 new invitations.
+--alt-0023
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<p>You have 3 new invitations.</p>
+--alt-0023--
+
+From 1780000000000000024@xxx Mon Jul 08 12:00:00 +0000 2024
+X-GM-THRID: 1781000000000000203
+X-Gmail-Labels: Category Social
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Mon, 08 Jul 2024 13:00:00 +0100
+From: Social Network <notification@social.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Bob Dupont commented on your post: "Well done!"
+Message-ID: <social-3@social.example>
+Content-Type: multipart/alternative; boundary="alt-0024"
+
+--alt-0024
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Bob Dupont commented on your post: "Well done!"
+--alt-0024
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<p>Bob Dupont commented on your post: "Well done!"</p>
+--alt-0024--
+
+From 1780000000000000025@xxx Tue Aug 20 14:00:00 +0000 2024
+X-GM-THRID: 1781000000000000301
+X-Gmail-Labels: Inbox,Purchases
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Tue, 20 Aug 2024 15:00:00 +0100
+From: Online Shop <orders@shop.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Order #1234 confirmed
+Message-ID: <order-1234@shop.example>
+Content-Type: multipart/mixed; boundary="mix-0025"
+
+--mix-0025
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Thank you for your order #1234: wireless headphones, €89.90.
+Expected delivery on August 23.
+--mix-0025
+Content-Type: application/pdf; name="invoice-1234.pdf"
+Content-Disposition: attachment; filename="invoice-1234.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbXS9Db3VudCAwPj5lbmRvYmoKdHJhaWxlcjw8L1Jvb3QgMSAw
+IFI+PgolJUVPRgo=
+--mix-0025--
+
+From 1780000000000000026@xxx Wed Aug 21 09:00:00 +0000 2024
+X-GM-THRID: 1781000000000000302
+X-Gmail-Labels: Purchases
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Wed, 21 Aug 2024 10:00:00 +0100
+From: Online Shop <orders@shop.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Your parcel is on its way
+Message-ID: <ship-1234@shop.example>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Your order #1234 has been shipped. Tracking number: FR123456789.
+
+From 1780000000000000027@xxx Sun Aug 25 10:00:00 +0000 2024
+X-GM-THRID: 1781000000000000303
+X-Gmail-Labels: Purchases,Category Promotions
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sun, 25 Aug 2024 11:00:00 +0100
+From: Online Shop <orders@shop.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: Your opinion matters
+Message-ID: <review-1234@shop.example>
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<p>What do you think of your <i>wireless headphones</i>? Leave a review!</p>
+
+From 1780000000000000028@xxx Sun Sep 01 03:33:00 +0000 2024
+X-GM-THRID: 1781000000000000401
+X-Gmail-Labels: Spam
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sun, 01 Sep 2024 04:33:00 +0100
+From: Winner Dept <prize@lottery.example>
+To: Sam Owner <sam.owner@example.net>
+Subject: You have WON 1,000,000 $$$
+Message-ID: <win-1@lottery.example>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Congratulations! Send us your bank details to claim your prize.
+
+From 1780000000000000029@xxx Tue Sep 10 11:00:00 +0000 2024
+X-GM-THRID: 1781000000000000402
+X-Gmail-Labels: Drafts
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Tue, 10 Sep 2024 12:00:00 +0100
+From: Sam Owner <sam.owner@example.net>
+To: David Smith <david.smith@example.co.uk>
+Subject: Lunch tomorrow?
+Message-ID: <draft-1@example.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hi David, are you free for lunch tomorrow around noon?
+
+From 1780000000000000030@xxx Sun Sep 15 15:45:00 +0000 2024
+X-GM-THRID: 1781000000000000403
+X-Gmail-Labels: Archived,Important
+Delivered-To: sam.owner@example.net
+MIME-Version: 1.0
+Date: Sun, 15 Sep 2024 16:45:00 +0100
+From: Bob Dupont <bob.dupont@example.com>
+To: Sam Owner <sam.owner@example.net>
+Subject: Archive: lease agreement
+Message-ID: <lease-1@example.com>
+Content-Type: multipart/mixed; boundary="mix-0030"
+
+--mix-0030
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Here is the signed lease agreement, to keep.
+--mix-0030
+Content-Type: application/pdf; name="lease-agreement.pdf"
+Content-Disposition: attachment; filename="lease-agreement.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbXS9Db3VudCAwPj5lbmRvYmoKdHJhaWxlcjw8L1Jvb3QgMSAw
+IFI+PgolJUVPRgo=
+--mix-0030--
+

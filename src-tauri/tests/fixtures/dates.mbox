@@ -1,0 +1,25 @@
+From someone@example.com Tue Aug 13 14:15:16 2024
+From: Someone <someone@example.com>
+To: other@example.com
+Subject: No Date header
+Message-ID: <date-missing@example.com>
+
+No Date, falling back to the envelope.
+
+From someone@example.com Wed Aug 14 07:08:09 2024
+From: Someone <someone@example.com>
+To: other@example.com
+Subject: Invalid date
+Date: sometime around noon
+Message-ID: <date-invalid@example.com>
+
+Unreadable date, falling back to the envelope.
+
+From someone@example.com Thu Aug 15 00:00:00 2024
+From: Someone <someone@example.com>
+To: other@example.com
+Subject: Valid date with time zone
+Date: Tue, 05 Mar 2024 14:30:00 +0100
+Message-ID: <date-valid@example.com>
+
+The header date takes precedence over the envelope.

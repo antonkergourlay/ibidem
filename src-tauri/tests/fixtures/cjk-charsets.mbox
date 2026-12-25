@@ -1,0 +1,54 @@
+From yamada@example.jp Mon Jun  3 08:00:00 2024
+From: =?ISO-2022-JP?B?GyRCOzNFRBsoQg==?= <yamada@example.jp>
+To: me@example.net
+Subject: =?ISO-2022-JP?B?GyRCN29MPhsoQg==?=
+Message-ID: <iso2022jp-1@example.jp>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-2022-JP
+Content-Transfer-Encoding: 7bit
+
+$B$3$s$K$A$O!"@$3&!#(B
+
+From wang@example.cn Mon Jun  3 09:00:00 2024
+From: =?GB2312?B?zfXOsA==?= <wang@example.cn>
+To: me@example.net
+Subject: =?GB2312?B?1vfM4g==?=
+Message-ID: <gb2312-1@example.cn>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=GB2312
+Content-Transfer-Encoding: 8bit
+
+ÄãºÃÊÀ½ç
+
+From sato@example.jp Mon Jun  3 10:00:00 2024
+From: =?Shift_JIS?B?jbKToQ==?= <sato@example.jp>
+To: me@example.net
+Subject: =?Shift_JIS?B?gqiSbYLngrk=?=
+Message-ID: <sjis-1@example.jp>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=Shift_JIS
+Content-Transfer-Encoding: 8bit
+
+‚ ‚è‚ª‚Æ‚¤‚²‚´‚¢‚Ü‚·
+
+From kim@example.kr Mon Jun  3 11:00:00 2024
+From: =?EUC-KR?B?sei5zrz2?= <kim@example.kr>
+To: me@example.net
+Subject: =?EUC-KR?B?vsizuw==?=
+Message-ID: <euckr-1@example.kr>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=EUC-KR
+Content-Transfer-Encoding: 8bit
+
+¾È³çÇÏ¼¼¿ä
+
+From chen@example.tw Mon Jun  3 12:00:00 2024
+From: =?Big5?B?s6+s/KzC?= <chen@example.tw>
+To: me@example.net
+Subject: =?Big5?B?s3Gqvg==?=
+Message-ID: <big5-1@example.tw>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=Big5
+Content-Transfer-Encoding: 8bit
+
+ÁÂÁÂ§AªºÀ°¦£

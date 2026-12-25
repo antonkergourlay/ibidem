@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal d'audit | Mbox Viewer</title>
+<meta name="description" content="Mbox Viewer note chaque requête MCP dans mcp-audit.jsonl avec l'outil, la boîte mail, les arguments et le résultat. Le contenu des messages n'y figure jamais.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/audit-log.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/mcp/audit-log.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/audit-log.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/mcp/audit-log.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Journal d'audit">
+<meta property="og:description" content="Mbox Viewer note chaque requête MCP dans mcp-audit.jsonl avec l'outil, la boîte mail, les arguments et le résultat. Le contenu des messages n'y figure jamais.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/audit-log.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Journal d'audit">
+<meta name="twitter:description" content="Mbox Viewer note chaque requête MCP dans mcp-audit.jsonl avec l'outil, la boîte mail, les arguments et le résultat. Le contenu des messages n'y figure jamais.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Journal d'audit",
+  "description": "Mbox Viewer note chaque requête MCP dans mcp-audit.jsonl avec l'outil, la boîte mail, les arguments et le résultat. Le contenu des messages n'y figure jamais.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/mcp/audit-log.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/mcp/audit-log.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Journal d'audit",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/mcp/audit-log.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Où se trouve le journal d'audit MCP ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le journal d'audit est le fichier mcp-audit.jsonl du dossier de journaux de l'application. Sur macOS, ce dossier est ~/Library/Logs/com.mboxviewer.viewer/, et sous Windows c'est %LOCALAPPDATA%\\com.mboxviewer.viewer\\logs\\."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment ouvrir le journal d'audit depuis l'application ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cliquez sur Afficher le journal d'audit en bas de la section Serveur MCP (agents IA) des Paramètres. L'application montre le fichier dans le Finder ou l'Explorateur, et elle le crée d'abord s'il n'existe pas encore."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le journal d'audit contient-il mes e-mails ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le journal ne contient jamais le corps des messages, leurs sujets, leurs extraits ni le jeton. Il consigne en revanche les requêtes de recherche et les identifiants de messages envoyés par l'agent, qui peuvent révéler ce que vous avez demandé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je désactiver le journal d'audit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le serveur consigne chaque requête et refuse une requête qu'il ne peut pas consigner. Un disque plein ou un fichier verrouillé bloque donc l'agent au lieu de laisser un trou dans le journal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle taille le journal d'audit peut-il atteindre ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le fichier tourne à 10 Mio. Le serveur le renomme en mcp-audit.1.jsonl et commence un nouveau fichier. Le dossier de journaux garde donc au plus 20 Mio environ de lignes d'audit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi certaines modifications apparaissent-elles deux fois dans le journal ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un outil qui modifie quelque chose écrit une ligne d'intention avec \"result\": \"started\" avant d'agir, puis une seconde ligne avec son résultat. Si la ligne de résultat manque, la modification a peut-être eu lieu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelqu'un peut-il modifier le journal d'audit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Tout programme lancé sous votre compte peut modifier le fichier. Le journal est donc une trace et pas une preuve. Sur macOS, seul votre compte peut lire et modifier ce fichier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les requêtes refusées sont-elles consignées elles aussi ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Une requête refusée parce que le serveur est éteint, que le jeton est faux ou que la boîte mail n'est pas partagée reçoit une ligne avec son code d'erreur, par exemple mcp_disabled ou mailbox_not_allowed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "À quoi sert mcp-server.log ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est le journal de diagnostic du processus serveur, rangé dans le même dossier de journaux. Il contient les problèmes de démarrage et les erreurs internes. Il ne contient jamais le contenu des messages, les arguments ni le jeton."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/mcp/audit-log.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/mcp/audit-log.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html" aria-current="page">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#mcp">Agents IA (MCP)</a></li><li aria-current="page">Journal d'audit</li></ol></nav>
+    <article class="doc-article">
+      <h1>Journal d'audit</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#ou-se-trouve-le-journal-d-audit">Où se trouve le journal d'audit ?</a></li><li><a href="#a-quoi-ressemble-une-ligne">À quoi ressemble une ligne ?</a></li><li><a href="#que-consigne-le-journal-et-que-laisse-t-il-de-cote">Que consigne le journal, et que laisse-t-il de côté ?</a></li><li><a href="#comment-les-modifications-sont-elles-consignees">Comment les modifications sont-elles consignées ?</a></li><li><a href="#quelle-taille-le-fichier-atteint-il">Quelle taille le fichier atteint-il ?</a></li><li><a href="#comment-suivre-le-journal-pendant-que-l-agent-travaille">Comment suivre le journal pendant que l'agent travaille ?</a></li><li><a href="#quels-autres-journaux-peuvent-aider">Quels autres journaux peuvent aider ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer consigne chaque requête d&#39;un agent IA dans le fichier <code>mcp-audit.jsonl</code>. Chaque ligne
+indique l&#39;heure, l&#39;outil, la boîte mail, un résumé des arguments et le résultat ou le code
+d&#39;erreur. Le contenu des messages et le jeton n&#39;y figurent jamais. Le bouton
+<strong>Afficher le journal d&#39;audit</strong> des Paramètres ouvre le dossier qui contient ce fichier.</p>
+<h2 id="ou-se-trouve-le-journal-d-audit">Où se trouve le journal d&#39;audit ?</h2>
+<p>Le fichier se trouve dans le dossier de journaux de l&#39;application.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Système, Journal d'audit">
+<table>
+<thead>
+<tr>
+<th>Système</th>
+<th>Journal d&#39;audit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td><code>~/Library/Logs/com.mboxviewer.viewer/mcp-audit.jsonl</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\logs\mcp-audit.jsonl</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Pour le retrouver depuis l&#39;application, ouvrez les <strong>Paramètres</strong>, allez dans
+<strong>Serveur MCP (agents IA)</strong> et cliquez sur <strong>Afficher le journal d&#39;audit</strong>. L&#39;application montre
+le fichier dans le Finder ou l&#39;Explorateur. Elle ne l&#39;ouvre jamais avec une autre application.</p>
+<h2 id="a-quoi-ressemble-une-ligne">À quoi ressemble une ligne ?</h2>
+<p>Chaque ligne est un objet JSON. Une recherche donne par exemple :</p>
+<pre tabindex="0"><code class="language-json">{&quot;ts&quot;:&quot;2026-12-02T09:14:03.512Z&quot;,&quot;tool&quot;:&quot;search_messages&quot;,&quot;mailbox&quot;:&quot;3f2a9c0d1b4e5f67&quot;,&quot;args_summary&quot;:{&quot;limit&quot;:20,&quot;query&quot;:&quot;from:olivia has:attachment&quot;},&quot;result&quot;:{&quot;returned&quot;:12,&quot;total&quot;:12},&quot;error&quot;:null}
+</code></pre>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Champ, Contenu">
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ts</code></td>
+<td>L&#39;heure de la requête en UTC, à la milliseconde</td>
+</tr>
+<tr>
+<td><code>tool</code></td>
+<td>Le nom de l&#39;outil, ou <code>resources/list</code>, <code>resources/templates/list</code> ou <code>resources/read</code> pour une requête de ressource</td>
+</tr>
+<tr>
+<td><code>mailbox</code></td>
+<td>L&#39;identifiant de la boîte mail, ou <code>null</code> quand la requête n&#39;en nomme aucune</td>
+</tr>
+<tr>
+<td><code>args_summary</code></td>
+<td>Un court résumé des arguments</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>Un résumé du résultat, ou <code>null</code> après une erreur</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>Le code d&#39;erreur, ou <code>null</code> après un succès</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="que-consigne-le-journal-et-que-laisse-t-il-de-cote">Que consigne le journal, et que laisse-t-il de côté ?</h2>
+<p>Le résumé des arguments garde les valeurs suivantes.</p>
+<ul>
+<li>La requête de recherche ou le préfixe d&#39;expéditeur est coupé à 200 caractères et débarrassé des
+caractères de contrôle.</li>
+<li>Le journal garde le nombre d&#39;identifiants de messages et les 20 premiers d&#39;entre eux.</li>
+<li>Il garde aussi les noms ou identifiants de tags et de dossiers, le nom de fichier et les
+limites.</li>
+</ul>
+<p>Le résumé du résultat garde des comptes. Il note par exemple le nombre de résultats, l&#39;indicateur
+<code>created</code> d&#39;un nouveau tag ou dossier, ou le nom et la taille d&#39;un fichier enregistré.</p>
+<p>Le journal ne contient jamais le corps des messages, leurs sujets, leurs extraits, le jeton ni la
+ligne de commande du serveur.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Remarque :</strong> les requêtes de recherche peuvent quand même révéler ce que vous avez demandé à
+l&#39;agent. Une requête comme <code>from:doctor subject:results</code> apparaît dans le journal telle qu&#39;elle
+a été envoyée.</p>
+</aside>
+<h2 id="comment-les-modifications-sont-elles-consignees">Comment les modifications sont-elles consignées ?</h2>
+<p>Cinq outils modifient les tags et les dossiers, et <code>save_attachment</code> écrit un fichier. Chacun de
+ces six outils écrit une ligne d&#39;intention avec <code>&quot;result&quot;: &quot;started&quot;</code> avant d&#39;agir.
+Une seconde ligne avec le résultat suit.</p>
+<ul>
+<li>Si le serveur ne peut pas écrire la ligne d&#39;intention, il refuse l&#39;appel avant d&#39;agir.</li>
+<li>Si seule la ligne de résultat échoue, la ligne d&#39;intention a déjà consigné la modification.
+L&#39;agent reçoit alors le vrai résultat.</li>
+<li>Une lecture dont la ligne ne peut pas être écrite est retenue, et l&#39;agent reçoit l&#39;erreur
+<code>internal</code>.</li>
+</ul>
+<p>Le journal échoue donc en position fermée. Un disque plein ou un dossier de journaux impossible à
+écrire bloque l&#39;agent plutôt que de laisser une requête hors du journal.</p>
+<h2 id="quelle-taille-le-fichier-atteint-il">Quelle taille le fichier atteint-il ?</h2>
+<p>Le serveur fait tourner le fichier quand il atteint 10 Mio. Il le renomme en <code>mcp-audit.1.jsonl</code>,
+qui remplace le fichier précédent de même nom, et commence un nouveau <code>mcp-audit.jsonl</code>. Chaque
+client démarre son propre processus serveur, et tous écrivent dans le même fichier. Le fichier de
+verrou <code>mcp-audit.lock</code> se trouve dans le même dossier. Il garde leurs lignes et la rotation en
+ordre.</p>
+<p>Une ligne fait au plus 4 Kio. Une requête aux arguments démesurés garde son heure, son outil, sa
+boîte mail et son erreur, et son <code>args_summary</code> devient <code>{&quot;truncated&quot;: true}</code>. Un client ne peut donc
+pas chasser les lignes précédentes des deux fichiers avec quelques requêtes énormes.</p>
+<h2 id="comment-suivre-le-journal-pendant-que-l-agent-travaille">Comment suivre le journal pendant que l&#39;agent travaille ?</h2>
+<p>Suivez le fichier dans un terminal. Sur macOS, lancez :</p>
+<pre tabindex="0"><code class="language-sh">tail -f ~/Library/Logs/com.mboxviewer.viewer/mcp-audit.jsonl
+</code></pre>
+<p>Sous Windows, lancez cette commande dans PowerShell :</p>
+<pre tabindex="0"><code class="language-powershell">Get-Content -Wait &quot;$env:LOCALAPPDATA\com.mboxviewer.viewer\logs\mcp-audit.jsonl&quot;
+</code></pre>
+<h2 id="quels-autres-journaux-peuvent-aider">Quels autres journaux peuvent aider ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Journal, Emplacement, Contenu">
+<table>
+<thead>
+<tr>
+<th>Journal</th>
+<th>Emplacement</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mcp-server.log</code></td>
+<td>Le dossier de journaux de l&#39;application</td>
+<td>Les problèmes de démarrage et les erreurs internes du serveur. Au démarrage, un fichier de plus de 5 Mio est renommé en <code>mcp-server.1.log</code>.</td>
+</tr>
+<tr>
+<td>Claude Desktop</td>
+<td><code>~/Library/Logs/Claude/</code> sur macOS, <code>%APPDATA%\Claude\logs\</code> sous Windows</td>
+<td>Les messages du serveur tels que Claude Desktop les voit, dans <code>mcp-server-mbox-viewer.log</code> ou, pour l&#39;extension, dans un fichier qui porte le nom de Mbox Viewer.</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>La commande <code>/mcp</code> et <code>claude --debug</code></td>
+<td>L&#39;état et les messages du serveur.</td>
+</tr>
+</tbody></table>
+</div>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> le journal d&#39;audit n&#39;est pas infalsifiable. Tout programme lancé sous votre compte
+peut le modifier ou le supprimer. Sur macOS, seul votre compte peut lire et modifier ce fichier.</p>
+</aside>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Où se trouve le journal d'audit MCP ?</summary>
+        <div class="faq-answer"><p>Le journal d&#39;audit est le fichier <code>mcp-audit.jsonl</code> du dossier de journaux de l&#39;application. Sur macOS, ce dossier est <code>~/Library/Logs/com.mboxviewer.viewer/</code>, et sous Windows c&#39;est <code>%LOCALAPPDATA%\com.mboxviewer.viewer\logs\</code>.</p></div>
+      </details>
+      <details>
+        <summary>Comment ouvrir le journal d'audit depuis l'application ?</summary>
+        <div class="faq-answer"><p>Cliquez sur <strong>Afficher le journal d&#39;audit</strong> en bas de la section <strong>Serveur MCP (agents IA)</strong> des Paramètres. L&#39;application montre le fichier dans le Finder ou l&#39;Explorateur, et elle le crée d&#39;abord s&#39;il n&#39;existe pas encore.</p></div>
+      </details>
+      <details>
+        <summary>Le journal d'audit contient-il mes e-mails ?</summary>
+        <div class="faq-answer"><p>Non. Le journal ne contient jamais le corps des messages, leurs sujets, leurs extraits ni le jeton. Il consigne en revanche les requêtes de recherche et les identifiants de messages envoyés par l&#39;agent, qui peuvent révéler ce que vous avez demandé.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je désactiver le journal d'audit ?</summary>
+        <div class="faq-answer"><p>Non. Le serveur consigne chaque requête et refuse une requête qu&#39;il ne peut pas consigner. Un disque plein ou un fichier verrouillé bloque donc l&#39;agent au lieu de laisser un trou dans le journal.</p></div>
+      </details>
+      <details>
+        <summary>Quelle taille le journal d'audit peut-il atteindre ?</summary>
+        <div class="faq-answer"><p>Le fichier tourne à 10 Mio. Le serveur le renomme en <code>mcp-audit.1.jsonl</code> et commence un nouveau fichier. Le dossier de journaux garde donc au plus 20 Mio environ de lignes d&#39;audit.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi certaines modifications apparaissent-elles deux fois dans le journal ?</summary>
+        <div class="faq-answer"><p>Un outil qui modifie quelque chose écrit une ligne d&#39;intention avec <code>&quot;result&quot;: &quot;started&quot;</code> avant d&#39;agir, puis une seconde ligne avec son résultat. Si la ligne de résultat manque, la modification a peut-être eu lieu.</p></div>
+      </details>
+      <details>
+        <summary>Quelqu'un peut-il modifier le journal d'audit ?</summary>
+        <div class="faq-answer"><p>Oui. Tout programme lancé sous votre compte peut modifier le fichier. Le journal est donc une trace et pas une preuve. Sur macOS, seul votre compte peut lire et modifier ce fichier.</p></div>
+      </details>
+      <details>
+        <summary>Les requêtes refusées sont-elles consignées elles aussi ?</summary>
+        <div class="faq-answer"><p>Oui. Une requête refusée parce que le serveur est éteint, que le jeton est faux ou que la boîte mail n&#39;est pas partagée reçoit une ligne avec son code d&#39;erreur, par exemple <code>mcp_disabled</code> ou <code>mailbox_not_allowed</code>.</p></div>
+      </details>
+      <details>
+        <summary>À quoi sert mcp-server.log ?</summary>
+        <div class="faq-answer"><p>C&#39;est le journal de diagnostic du processus serveur, rangé dans le même dossier de journaux. Il contient les problèmes de démarrage et les erreurs internes. Il ne contient jamais le contenu des messages, les arguments ni le jeton.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a><span>Le serveur MCP ne partage que les boîtes mail cochées, reste en lecture seule sauf autorisation et n'écrit de fichiers que dans un dossier choisi.</span></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a><span>Le serveur MCP de Mbox Viewer propose 19 outils, 3 prompts et des ressources. Cette page donne leurs paramètres, leurs limites et leurs codes d'erreur.</span></li>
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a><span>Le serveur MCP local de Mbox Viewer permet à Claude Desktop, Claude Code, Cursor ou un autre agent IA de chercher dans les boîtes mail que vous choisissez.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-02">2 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/mcp/audit-log.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/mcp/audit-log.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

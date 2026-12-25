@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Mbox Viewer on Windows | Mbox Viewer</title>
+<meta name="description" content="Install Mbox Viewer on Windows 10 or 11 (x64) without administrator rights, and get past the SmartScreen warning that the unsigned installer triggers.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-windows.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-windows.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/install-windows.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-windows.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Install Mbox Viewer on Windows">
+<meta property="og:description" content="Install Mbox Viewer on Windows 10 or 11 (x64) without administrator rights, and get past the SmartScreen warning that the unsigned installer triggers.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-windows.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install Mbox Viewer on Windows">
+<meta name="twitter:description" content="Install Mbox Viewer on Windows 10 or 11 (x64) without administrator rights, and get past the SmartScreen warning that the unsigned installer triggers.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Install Mbox Viewer on Windows",
+  "description": "Install Mbox Viewer on Windows 10 or 11 (x64) without administrator rights, and get past the SmartScreen warning that the unsigned installer triggers.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/getting-started/install-windows.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/getting-started/install-windows.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Install Mbox Viewer on Windows",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/getting-started/install-windows.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which versions of Windows does Mbox Viewer support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer supports Windows 10 and Windows 11 on x64 processors. Each release offers one Windows installer named Mbox Viewer_<version>_x64-setup.exe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need administrator rights to install Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The installer installs the app for the current Windows user only. It never asks for administrator rights, so it also works on a computer where your account is a standard user."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Windows say that it protected my PC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Windows SmartScreen shows \"Windows protected your PC\" because the installer is not signed with an Authenticode certificate. Click More info, check that the app name is the installer you downloaded, then click Run anyway."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is WebView2 and why does the installer download it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WebView2 is the Microsoft runtime that draws the interface of Mbox Viewer. Windows 11 and most Windows 10 installations already have it. When it is missing, the installer downloads it, and only that step needs an Internet connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer send my mail anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Mbox Viewer has no account and no telemetry, and your mailboxes and their indexes stay on your computer. It connects to the network only when you click something or turn an option on. Privacy and offline use lists every connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I update Mbox Viewer on Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download the installer of the new version and run it. Your mailboxes, tags, virtual folders and settings are kept, and a new version may rebuild the search indexes when you open each mailbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I uninstall Mbox Viewer on Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Settings › Apps, select Mbox Viewer and choose Uninstall. To remove the indexes, settings, tags, folders and logs as well, tick Delete the application data in the uninstaller or delete %LOCALAPPDATA%\\com.mboxviewer.viewer\\ afterwards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I double-click a second mbox file while the app is open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The running window opens the file. Mbox Viewer runs as a single instance, so a second double-click hands the file to the window that is already open instead of starting a second copy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check that the installer is genuine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare its SHA-256 checksum with the SHA256SUMS.txt file attached to the release. In PowerShell, run Get-FileHash -Algorithm SHA256 on the installer and compare the hash with the line for that file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the installer be used in French?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The installer is available in English and French. The app itself follows the Windows display language, and you can pick English or Français later in Settings."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/getting-started/install-windows.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/getting-started/install-windows.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html" aria-current="page">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#getting-started">Getting started</a></li><li aria-current="page">Install Mbox Viewer on Windows</li></ol></nav>
+    <article class="doc-article">
+      <h1>Install Mbox Viewer on Windows</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#what-do-i-download">What do I download?</a></li><li><a href="#how-do-i-install-the-app">How do I install the app?</a></li><li><a href="#how-do-i-check-the-download">How do I check the download?</a></li><li><a href="#which-files-does-the-app-open">Which files does the app open?</a></li><li><a href="#where-does-the-app-keep-its-data-on-windows">Where does the app keep its data on Windows?</a></li><li><a href="#how-do-i-update-or-uninstall-the-app">How do I update or uninstall the app?</a></li><li><a href="#is-there-anything-special-for-ai-agents-on-windows">Is there anything special for AI agents on Windows?</a></li><li><a href="#what-do-i-do-next">What do I do next?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer runs on Windows 10 and Windows 11 (x64). You install it with a setup program that
+needs no administrator rights. The installer is not signed, so SmartScreen shows a warning the
+first time, and two clicks get past it.</p>
+<h2 id="what-do-i-download">What do I download?</h2>
+<p>Download <code>Mbox Viewer_&lt;version&gt;_x64-setup.exe</code> from the
+<a href="https://github.com/baptgb/mbox-viewer/releases/latest">latest release</a>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Item, Value">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows versions</td>
+<td>Windows 10 and Windows 11</td>
+</tr>
+<tr>
+<td>Processor</td>
+<td>x64</td>
+</tr>
+<tr>
+<td>File</td>
+<td><code>Mbox Viewer_&lt;version&gt;_x64-setup.exe</code></td>
+</tr>
+<tr>
+<td>Installation scope</td>
+<td>Current user, no administrator rights</td>
+</tr>
+<tr>
+<td>Installer languages</td>
+<td>English and French</td>
+</tr>
+<tr>
+<td>Checksums</td>
+<td><code>SHA256SUMS.txt</code>, attached to each release</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>Free (MIT license)</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="how-do-i-install-the-app">How do I install the app?</h2>
+<ol>
+<li>Run <code>Mbox Viewer_&lt;version&gt;_x64-setup.exe</code> from your Downloads folder.</li>
+<li>If SmartScreen shows &quot;Windows protected your PC&quot;, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li>Follow the installer. It installs Mbox Viewer for your Windows account only.</li>
+<li>If the WebView2 runtime is missing, the installer downloads it. This is the only step that
+needs an Internet connection.</li>
+<li>Start Mbox Viewer from the Start menu.</li>
+</ol>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> The installer is unsigned because the project has no Authenticode certificate.
+Download it only from the
+<a href="https://github.com/baptgb/mbox-viewer/releases">GitHub releases page</a> and check its
+checksum if you got it from anywhere else.</p>
+</aside>
+<h2 id="how-do-i-check-the-download">How do I check the download?</h2>
+<p>Each release includes a <code>SHA256SUMS.txt</code> file. Open PowerShell and run this command, then compare
+the hash with the line of <code>SHA256SUMS.txt</code> for the same file:</p>
+<pre tabindex="0"><code class="language-powershell">Get-FileHash -Algorithm SHA256 &quot;$env:USERPROFILE\Downloads\Mbox Viewer_*_x64-setup.exe&quot;
+</code></pre>
+<h2 id="which-files-does-the-app-open">Which files does the app open?</h2>
+<p>The installer associates <code>.mbox</code> files with Mbox Viewer, so a double-click on one opens it. The
+app accepts <code>.mbox</code> and <code>.mbx</code> files from <strong>File › Open…</strong> (<code>Ctrl+O</code>), from the <strong>Open</strong> button
+and by drag and drop. It also imports the <code>.eml</code> files you open or drop the same way, and the folders you drop onto the
+window. Windows hides file extensions by default. If a Thunderbird or Apple Mail
+export has no extension, show the extensions in File Explorer before you rename the file.
+<a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a> covers each way to open a file.</p>
+<h2 id="where-does-the-app-keep-its-data-on-windows">Where does the app keep its data on Windows?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="What, Location">
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Indexes, settings, tags and virtual folders</td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\</code></td>
+</tr>
+<tr>
+<td>Logs and the MCP audit log</td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\logs\</code></td>
+</tr>
+<tr>
+<td>Attachments you open (temporary)</td>
+<td><code>%TEMP%\mbox-viewer-attachments\</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>The data lives in the local profile rather than the roaming one, because the indexes are large
+and can be rebuilt. <a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a>
+describes every file.</p>
+<h2 id="how-do-i-update-or-uninstall-the-app">How do I update or uninstall the app?</h2>
+<p>To update, run the installer of the new version. Your mailboxes, tags, virtual folders and
+settings stay in place. A new version can rebuild the indexes the first time you open each
+mailbox. If you use the Claude Desktop extension, export it again from Settings after the update.</p>
+<p>To uninstall, open <strong>Settings › Apps</strong>, select <strong>Mbox Viewer</strong> and choose <strong>Uninstall</strong>. By default
+the uninstaller leaves your data in place. Tick <strong>Delete the application data</strong> in the uninstaller,
+or delete <code>%LOCALAPPDATA%\com.mboxviewer.viewer\</code> afterwards, to remove it.</p>
+<h2 id="is-there-anything-special-for-ai-agents-on-windows">Is there anything special for AI agents on Windows?</h2>
+<p>An AI agent starts Mbox Viewer from the path of its executable, which is named <code>mbox-viewer.exe</code>. If that path
+contains <code>&quot;</code>, <code>%</code>, <code>$</code> or a backtick, it cannot be quoted safely in a command line. Settings then
+offers only <strong>Export the Claude Desktop extension</strong> and <strong>Copy for Claude Desktop</strong>. Install the
+app in a folder without these characters if you need the command-line options. The extension is
+installed as described in <a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a>.</p>
+<h2 id="what-do-i-do-next">What do I do next?</h2>
+<p>Open <strong>Settings</strong> with <strong>File › Settings…</strong> (<code>Ctrl+,</code>) to pick the language, or open your first
+archive with <code>Ctrl+O</code>. The guide <a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a>
+continues from here.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Which versions of Windows does Mbox Viewer support?</summary>
+        <div class="faq-answer"><p>Mbox Viewer supports Windows 10 and Windows 11 on x64 processors. Each release offers one Windows installer named <code>Mbox Viewer_&lt;version&gt;_x64-setup.exe</code>.</p></div>
+      </details>
+      <details>
+        <summary>Do I need administrator rights to install Mbox Viewer?</summary>
+        <div class="faq-answer"><p>No. The installer installs the app for the current Windows user only. It never asks for administrator rights, so it also works on a computer where your account is a standard user.</p></div>
+      </details>
+      <details>
+        <summary>Why does Windows say that it protected my PC?</summary>
+        <div class="faq-answer"><p>Windows SmartScreen shows &quot;Windows protected your PC&quot; because the installer is not signed with an Authenticode certificate. Click <strong>More info</strong>, check that the app name is the installer you downloaded, then click <strong>Run anyway</strong>.</p></div>
+      </details>
+      <details>
+        <summary>What is WebView2 and why does the installer download it?</summary>
+        <div class="faq-answer"><p>WebView2 is the Microsoft runtime that draws the interface of Mbox Viewer. Windows 11 and most Windows 10 installations already have it. When it is missing, the installer downloads it, and only that step needs an Internet connection.</p></div>
+      </details>
+      <details>
+        <summary>Does Mbox Viewer send my mail anywhere?</summary>
+        <div class="faq-answer"><p>No. Mbox Viewer has no account and no telemetry, and your mailboxes and their indexes stay on your computer. It connects to the network only when you click something or turn an option on. <a href="../../docs/about/privacy.html">Privacy and offline use</a> lists every connection.</p></div>
+      </details>
+      <details>
+        <summary>How do I update Mbox Viewer on Windows?</summary>
+        <div class="faq-answer"><p>Download the installer of the new version and run it. Your mailboxes, tags, virtual folders and settings are kept, and a new version may rebuild the search indexes when you open each mailbox.</p></div>
+      </details>
+      <details>
+        <summary>How do I uninstall Mbox Viewer on Windows?</summary>
+        <div class="faq-answer"><p>Open <strong>Settings › Apps</strong>, select <strong>Mbox Viewer</strong> and choose <strong>Uninstall</strong>. To remove the indexes, settings, tags, folders and logs as well, tick <strong>Delete the application data</strong> in the uninstaller or delete <code>%LOCALAPPDATA%\com.mboxviewer.viewer\</code> afterwards.</p></div>
+      </details>
+      <details>
+        <summary>What happens when I double-click a second mbox file while the app is open?</summary>
+        <div class="faq-answer"><p>The running window opens the file. Mbox Viewer runs as a single instance, so a second double-click hands the file to the window that is already open instead of starting a second copy.</p></div>
+      </details>
+      <details>
+        <summary>How do I check that the installer is genuine?</summary>
+        <div class="faq-answer"><p>Compare its SHA-256 checksum with the <code>SHA256SUMS.txt</code> file attached to the release. In PowerShell, run <code>Get-FileHash -Algorithm SHA256</code> on the installer and compare the hash with the line for that file.</p></div>
+      </details>
+      <details>
+        <summary>Can the installer be used in French?</summary>
+        <div class="faq-answer"><p>Yes. The installer is available in English and French. The app itself follows the Windows display language, and you can pick <strong>English</strong> or <strong>Français</strong> later in Settings.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a><span>Open an .mbox, .mbox.gz or Takeout .zip file in Mbox Viewer, follow the one-time indexing and see what the sidebar shows once it is ready.</span></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a><span>Mbox Viewer writes its indexes, imports, tags and logs to two folders. This page gives their paths on macOS, Windows and Linux and says what to back up.</span></li>
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a><span>Install Mbox Viewer on macOS 10.15 or later from the .dmg, then clear the Gatekeeper warning on first launch with one Terminal command.</span></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a><span>Install Mbox Viewer on Linux (x86_64) from the AppImage or the .deb package, make the AppImage executable and find where the app keeps its data.</span></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a><span>Connect Claude Desktop to Mbox Viewer in three steps. Export the .mcpb extension from Settings, install it with a double-click and paste the token.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-07">7 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/getting-started/install-windows.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/getting-started/install-windows.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

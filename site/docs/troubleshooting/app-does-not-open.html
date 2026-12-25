@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The app does not open | Mbox Viewer</title>
+<meta name="description" content="Mbox Viewer is unsigned, so macOS and Windows block its first launch, and the Linux AppImage needs FUSE. This page gives the fix for each symptom.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/app-does-not-open.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/app-does-not-open.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/troubleshooting/app-does-not-open.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/app-does-not-open.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="The app does not open">
+<meta property="og:description" content="Mbox Viewer is unsigned, so macOS and Windows block its first launch, and the Linux AppImage needs FUSE. This page gives the fix for each symptom.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/app-does-not-open.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The app does not open">
+<meta name="twitter:description" content="Mbox Viewer is unsigned, so macOS and Windows block its first launch, and the Linux AppImage needs FUSE. This page gives the fix for each symptom.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "The app does not open",
+  "description": "Mbox Viewer is unsigned, so macOS and Windows block its first launch, and the Linux AppImage needs FUSE. This page gives the fix for each symptom.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/troubleshooting/app-does-not-open.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/troubleshooting/app-does-not-open.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The app does not open",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/troubleshooting/app-does-not-open.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does macOS say that Mbox Viewer is damaged?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "macOS says this because the app is signed ad hoc only and the download carries the quarantine flag. The app is intact. Run xattr -cr \"/Applications/Mbox Viewer.app\" in Terminal, then open the app again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Windows show \"Windows protected your PC\"?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Windows SmartScreen shows this warning because the installer has no Authenticode signature. Click More info, then Run anyway. The warning appears for the installer only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need administrator rights to install Mbox Viewer on Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The installer puts the app in your user account without administrator rights. It needs an Internet connection only when the WebView2 runtime is missing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does nothing happen when I start Mbox Viewer a second time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only one copy of Mbox Viewer runs at a time. A second launch brings the window of the running copy to the front and quits. Check the windows behind the active one, or click the app icon in the Dock or the taskbar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which systems can run Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer runs on macOS 10.15 Catalina or later, on Intel and Apple Silicon Macs. It also runs on Windows 10 and Windows 11 in their x64 editions, and on x86_64 Linux distributions with glibc 2.35 or later, such as Ubuntu 22.04 and Debian 12."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the Linux AppImage not start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The AppImage is either not executable or missing FUSE 2. Run chmod +x on the file, then install libfuse2 (libfuse2t64 on Ubuntu 24.04), or start it with --appimage-extract-and-run."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the window blank on Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some graphics drivers fail with the GPU renderer of WebKitGTK. Start the app with the variable WEBKIT_DISABLE_DMABUF_RENDERER=1. The command WEBKIT_DISABLE_DMABUF_RENDERER=1 mbox-viewer does it for the .deb package."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a double-click on my mail file not open Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app is associated with the .mbox extension only. A Thunderbird folder file or the mbox file inside an Apple Mail export has no extension, so copy it and rename the copy to something like Inbox.mbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the log file of the app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The log file is Mbox Viewer.log in the logs folder. That folder is ~/Library/Logs/com.mboxviewer.viewer/ on macOS, %LOCALAPPDATA%\\com.mboxviewer.viewer\\logs\\ on Windows and ~/.local/share/com.mboxviewer.viewer/logs/ on Linux."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does reinstalling the app delete my tags and folders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Reinstalling replaces the app only. The indexes, the settings, the tags and the virtual folders stay in the data folder, which the installer does not touch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I do if none of these fixes work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open an issue on GitHub with your app version, your system version, the steps you took and the last lines of the log file. Report a problem gives the full list of details to include."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Mbox Viewer say that a command is using its data folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A command of the command line, such as mbox-viewer --index or mbox-viewer --update, holds the data folder, and the app cannot use it at the same time. The message names the command, its process number and its start time. Wait for the command to finish or stop it with Ctrl-C, then open Mbox Viewer again."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/troubleshooting/app-does-not-open.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/troubleshooting/app-does-not-open.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html" aria-current="page">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#troubleshooting">Troubleshooting</a></li><li aria-current="page">The app does not open</li></ol></nav>
+    <article class="doc-article">
+      <h1>The app does not open</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#which-symptom-do-i-see">Which symptom do I see?</a></li><li><a href="#how-do-i-fix-is-damaged-on-macos">How do I fix &quot;is damaged&quot; on macOS?</a></li><li><a href="#how-do-i-allow-the-app-without-terminal-on-macos">How do I allow the app without Terminal on macOS?</a></li><li><a href="#how-do-i-get-past-smartscreen-on-windows">How do I get past SmartScreen on Windows?</a></li><li><a href="#how-do-i-start-the-appimage-on-linux">How do I start the AppImage on Linux?</a></li><li><a href="#why-does-a-second-launch-do-nothing">Why does a second launch do nothing?</a></li><li><a href="#which-files-does-the-app-open">Which files does the app open?</a></li><li><a href="#where-do-i-find-the-log-file">Where do I find the log file?</a></li><li><a href="#what-if-the-app-still-does-not-start">What if the app still does not start?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>When Mbox Viewer does not start, the cause is almost always the operating system. The app is not
+signed with an Apple Developer ID or a Windows Authenticode certificate, so macOS Gatekeeper and
+Windows SmartScreen block its first launch until you allow it once. On Windows the app also needs
+the WebView2 runtime to draw its window. On Linux, the AppImage must be made executable and needs
+FUSE 2. Find your symptom in the table below and apply the fix.
+Later launches work normally.</p>
+<h2 id="which-symptom-do-i-see">Which symptom do I see?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Symptom, Cause, Fix">
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS says that &quot;Mbox Viewer&quot; is damaged and can&#39;t be opened.</td>
+<td>The download carries the quarantine flag and the app is signed ad hoc only.</td>
+<td>Run the <code>xattr</code> command shown below.</td>
+</tr>
+<tr>
+<td>macOS refuses to open the app from an unidentified developer.</td>
+<td>Gatekeeper blocks unsigned apps on their first launch.</td>
+<td>Allow the app once with one of the methods below.</td>
+</tr>
+<tr>
+<td>Windows shows &quot;Windows protected your PC&quot; when you run the installer.</td>
+<td>The installer has no Authenticode signature.</td>
+<td>Click <strong>More info</strong>, then <strong>Run anyway</strong>.</td>
+</tr>
+<tr>
+<td>The Windows installer stops while it downloads a component.</td>
+<td>The WebView2 runtime is missing and the computer is offline.</td>
+<td>Connect to the Internet and run the installer again.</td>
+</tr>
+<tr>
+<td>A double-click on the Linux AppImage does nothing.</td>
+<td>The downloaded file is not executable.</td>
+<td>Run <code>chmod +x</code> on the file, as shown below.</td>
+</tr>
+<tr>
+<td>The AppImage stops with a message about <code>libfuse.so.2</code> or FUSE.</td>
+<td>The distribution has no FUSE 2 library.</td>
+<td>Install the FUSE 2 package, or use <code>--appimage-extract-and-run</code>.</td>
+</tr>
+<tr>
+<td>The AppImage stops with <code>version &#39;GLIBC_2.35&#39; not found</code>.</td>
+<td>The distribution is older than Ubuntu 22.04 or Debian 12, so its glibc is too old.</td>
+<td>Upgrade to a release with glibc 2.35 or later, or build the app from source.</td>
+</tr>
+<tr>
+<td>The <code>.deb</code> package does not install because <code>libwebkit2gtk-4.1-0</code> is missing.</td>
+<td>The distribution is too old, or the package was installed with <code>dpkg -i</code>.</td>
+<td>Use <code>sudo apt install</code> on Ubuntu 22.04, Debian 12 or later.</td>
+</tr>
+<tr>
+<td>The window opens but stays blank on Linux.</td>
+<td>The graphics driver fails with the GPU renderer of WebKitGTK.</td>
+<td>Start the app with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code>.</td>
+</tr>
+<tr>
+<td>A second launch shows nothing new.</td>
+<td>Mbox Viewer is already running.</td>
+<td>Switch to the open window.</td>
+</tr>
+<tr>
+<td>A double-click on a mail file opens another program.</td>
+<td>The file has no <code>.mbox</code> extension.</td>
+<td>Rename a copy of the file to <code>Name.mbox</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="how-do-i-fix-is-damaged-on-macos">How do I fix &quot;is damaged&quot; on macOS?</h2>
+<p>Open Terminal and run this command:</p>
+<pre tabindex="0"><code class="language-sh">xattr -cr &quot;/Applications/Mbox Viewer.app&quot;
+</code></pre>
+<p>The command removes the quarantine flag that macOS adds to downloaded files. It changes nothing
+else, and the app opens normally afterwards. If you keep the app in another folder, replace the
+path with the real location of <code>Mbox Viewer.app</code>.</p>
+<h2 id="how-do-i-allow-the-app-without-terminal-on-macos">How do I allow the app without Terminal on macOS?</h2>
+<p>The method depends on your macOS version:</p>
+<ol>
+<li>On macOS 14 and earlier, Control-click the app in Applications and choose <strong>Open</strong>. Then click
+<strong>Open</strong> again in the dialog.</li>
+<li>On macOS 15 and later, try to open the app once and close the warning. Then open
+<strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</li>
+</ol>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> Run the app from the Applications folder and not from the disk image. A copy started from
+the <code>.dmg</code> disappears when you eject it. An AI agent configured from that copy then stops
+working until you <a href="../../docs/mcp/claude-desktop.html">set up Claude Desktop</a> again from Applications.</p>
+</aside>
+<h2 id="how-do-i-get-past-smartscreen-on-windows">How do I get past SmartScreen on Windows?</h2>
+<p>Run <code>Mbox Viewer_&lt;version&gt;_x64-setup.exe</code>. When SmartScreen shows &quot;Windows protected your PC&quot;,
+click <strong>More info</strong> and then <strong>Run anyway</strong>. The installer works for your account only and asks
+for no administrator rights.</p>
+<p>The installer checks for the <strong>WebView2</strong> runtime, which draws the window of the app. Windows 11
+and most Windows 10 installations already have it. When it is missing, the installer downloads
+it, so the computer needs an Internet connection during that step. If the installer failed
+offline, connect the computer and run the installer again.</p>
+<h2 id="how-do-i-start-the-appimage-on-linux">How do I start the AppImage on Linux?</h2>
+<p>A downloaded AppImage is not executable. Make it executable once, then start it:</p>
+<pre tabindex="0"><code class="language-sh">chmod +x ~/Applications/&quot;Mbox Viewer_&lt;version&gt;_amd64.AppImage&quot;
+~/Applications/&quot;Mbox Viewer_&lt;version&gt;_amd64.AppImage&quot;
+</code></pre>
+<p>An AppImage mounts itself with FUSE 2. When the terminal shows a message such as
+<code>dlopen(): error loading libfuse.so.2</code>, install the FUSE 2 library of your distribution:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Distribution, Command">
+<table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ubuntu 24.04 or later</td>
+<td><code>sudo apt install libfuse2t64</code></td>
+</tr>
+<tr>
+<td>Ubuntu 22.04, Debian 12, Linux Mint 21</td>
+<td><code>sudo apt install libfuse2</code></td>
+</tr>
+<tr>
+<td>Fedora</td>
+<td><code>sudo dnf install fuse-libs</code></td>
+</tr>
+<tr>
+<td>Arch Linux</td>
+<td><code>sudo pacman -S fuse2</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>When you cannot install packages, add <code>--appimage-extract-and-run</code> after the file name. The
+AppImage then unpacks itself into a temporary folder at each launch and needs no FUSE.</p>
+<p>If the window opens but stays white or grey, the graphics driver fails with the GPU renderer of
+WebKitGTK. This happens with some NVIDIA drivers. Start the app with this variable set:</p>
+<pre tabindex="0"><code class="language-sh">WEBKIT_DISABLE_DMABUF_RENDERER=1 ~/Applications/&quot;Mbox Viewer_&lt;version&gt;_amd64.AppImage&quot;
+</code></pre>
+<p>With the <code>.deb</code> package, run <code>WEBKIT_DISABLE_DMABUF_RENDERER=1 mbox-viewer</code> instead.
+<a href="../../docs/getting-started/install-linux.html">Install on Linux</a> covers both files in detail.</p>
+<h2 id="why-does-a-second-launch-do-nothing">Why does a second launch do nothing?</h2>
+<p>Mbox Viewer runs as a single copy. When you start it while it is already running, the new process
+brings the existing window to the front, passes it any <code>.mbox</code> file you double-clicked, and quits.
+Check the windows behind the active one. You can also click the app icon in the Dock on macOS, in
+the taskbar on Windows or in the dock or panel of your Linux desktop.</p>
+<p>A second safeguard protects the data folder. The app takes a lock on the <code>.lock</code> file of its data
+folder at startup and writes the note <code>.lock-owner.json</code> that names it. If another process holds
+that lock, the app opens no window and shows a message instead. When that process is a
+<a href="../../docs/command-line/overview.html">command line</a> command that changes the mailbox list, such as
+<code>mbox-viewer --index</code>, the message names the command, its process number and its start time. Wait
+for the command to finish or stop it, then open Mbox Viewer again. When the message says that
+another Mbox Viewer process uses the folder, quit every Mbox Viewer process in Activity Monitor,
+Task Manager or the system monitor of Linux, then start the app again.</p>
+<h2 id="which-files-does-the-app-open">Which files does the app open?</h2>
+<p>The app opens files with the <code>.mbox</code> or <code>.mbx</code> extension. A double-click works for <code>.mbox</code> files
+on both systems because the installer associates that extension with Mbox Viewer. The app also
+imports <code>.eml</code> and <code>.emlx</code> files and folders of them, as described in
+<a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a>. A file with any
+other extension is refused with a message that names the file.</p>
+<p>Thunderbird stores each folder as an mbox file without an extension, and an Apple Mail export
+contains a file named <code>mbox</code>. Copy such a file and add <code>.mbox</code> to the name of the copy. A Thunderbird
+<code>Inbox</code> file becomes <code>Inbox.mbox</code>. The pages <a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a>
+and <a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a> give the details.</p>
+<h2 id="where-do-i-find-the-log-file">Where do I find the log file?</h2>
+<p>The app writes <code>Mbox Viewer.log</code> in its logs folder. The first line of each session gives the app
+version and the data folder. It reads like <code>Mbox Viewer 0.13.1, data: …</code>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="What, macOS, Windows, Linux">
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>macOS</th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Logs folder</td>
+<td><code>~/Library/Logs/com.mboxviewer.viewer/</code></td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\logs\</code></td>
+<td><code>~/.local/share/com.mboxviewer.viewer/logs/</code></td>
+</tr>
+<tr>
+<td>Data folder</td>
+<td><code>~/Library/Application Support/com.mboxviewer.viewer/</code></td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\</code></td>
+<td><code>~/.local/share/com.mboxviewer.viewer/</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>To open the logs folder on macOS, choose <strong>Go › Go to Folder…</strong> in Finder and paste the path. On
+Windows, paste the path into the address bar of File Explorer. On Linux, press <code>Ctrl+L</code> in the file
+manager and paste the path. The <code>.local</code> folder is hidden, and <code>Ctrl+H</code> shows hidden folders.</p>
+<h2 id="what-if-the-app-still-does-not-start">What if the app still does not start?</h2>
+<p>Check that your system is supported. Mbox Viewer needs macOS 10.15 Catalina or later, Windows 10
+or 11 in an x64 edition, or an x86_64 Linux distribution with glibc 2.35 or later. On Linux, starting
+the app from a terminal shows its error messages directly. If your system qualifies and the fixes above did not help, open an issue
+as described in <a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a>. Attach the last lines of
+<code>Mbox Viewer.log</code>, and never attach your mail files.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Why does macOS say that Mbox Viewer is damaged?</summary>
+        <div class="faq-answer"><p>macOS says this because the app is signed ad hoc only and the download carries the quarantine flag. The app is intact. Run <code>xattr -cr &quot;/Applications/Mbox Viewer.app&quot;</code> in Terminal, then open the app again.</p></div>
+      </details>
+      <details>
+        <summary>Why does Windows show &quot;Windows protected your PC&quot;?</summary>
+        <div class="faq-answer"><p>Windows SmartScreen shows this warning because the installer has no Authenticode signature. Click <strong>More info</strong>, then <strong>Run anyway</strong>. The warning appears for the installer only.</p></div>
+      </details>
+      <details>
+        <summary>Do I need administrator rights to install Mbox Viewer on Windows?</summary>
+        <div class="faq-answer"><p>No. The installer puts the app in your user account without administrator rights. It needs an Internet connection only when the WebView2 runtime is missing.</p></div>
+      </details>
+      <details>
+        <summary>Why does nothing happen when I start Mbox Viewer a second time?</summary>
+        <div class="faq-answer"><p>Only one copy of Mbox Viewer runs at a time. A second launch brings the window of the running copy to the front and quits. Check the windows behind the active one, or click the app icon in the Dock or the taskbar.</p></div>
+      </details>
+      <details>
+        <summary>Which systems can run Mbox Viewer?</summary>
+        <div class="faq-answer"><p>Mbox Viewer runs on macOS 10.15 Catalina or later, on Intel and Apple Silicon Macs. It also runs on Windows 10 and Windows 11 in their x64 editions, and on x86_64 Linux distributions with glibc 2.35 or later, such as Ubuntu 22.04 and Debian 12.</p></div>
+      </details>
+      <details>
+        <summary>Why does the Linux AppImage not start?</summary>
+        <div class="faq-answer"><p>The AppImage is either not executable or missing FUSE 2. Run <code>chmod +x</code> on the file, then install <code>libfuse2</code> (<code>libfuse2t64</code> on Ubuntu 24.04), or start it with <code>--appimage-extract-and-run</code>.</p></div>
+      </details>
+      <details>
+        <summary>Why is the window blank on Linux?</summary>
+        <div class="faq-answer"><p>Some graphics drivers fail with the GPU renderer of WebKitGTK. Start the app with the variable <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code>. The command <code>WEBKIT_DISABLE_DMABUF_RENDERER=1 mbox-viewer</code> does it for the <code>.deb</code> package.</p></div>
+      </details>
+      <details>
+        <summary>Why does a double-click on my mail file not open Mbox Viewer?</summary>
+        <div class="faq-answer"><p>The app is associated with the <code>.mbox</code> extension only. A Thunderbird folder file or the <code>mbox</code> file inside an Apple Mail export has no extension, so copy it and rename the copy to something like <code>Inbox.mbox</code>.</p></div>
+      </details>
+      <details>
+        <summary>Where is the log file of the app?</summary>
+        <div class="faq-answer"><p>The log file is <code>Mbox Viewer.log</code> in the logs folder. That folder is <code>~/Library/Logs/com.mboxviewer.viewer/</code> on macOS, <code>%LOCALAPPDATA%\com.mboxviewer.viewer\logs\</code> on Windows and <code>~/.local/share/com.mboxviewer.viewer/logs/</code> on Linux.</p></div>
+      </details>
+      <details>
+        <summary>Does reinstalling the app delete my tags and folders?</summary>
+        <div class="faq-answer"><p>No. Reinstalling replaces the app only. The indexes, the settings, the tags and the virtual folders stay in the data folder, which the installer does not touch.</p></div>
+      </details>
+      <details>
+        <summary>What do I do if none of these fixes work?</summary>
+        <div class="faq-answer"><p>Open an issue on GitHub with your app version, your system version, the steps you took and the last lines of the log file. <a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a> gives the full list of details to include.</p></div>
+      </details>
+      <details>
+        <summary>Why does Mbox Viewer say that a command is using its data folder?</summary>
+        <div class="faq-answer"><p>A command of the command line, such as <code>mbox-viewer --index</code> or <code>mbox-viewer --update</code>, holds the data folder, and the app cannot use it at the same time. The message names the command, its process number and its start time. Wait for the command to finish or stop it with Ctrl-C, then open Mbox Viewer again.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a><span>Install Mbox Viewer on macOS 10.15 or later from the .dmg, then clear the Gatekeeper warning on first launch with one Terminal command.</span></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a><span>Install Mbox Viewer on Windows 10 or 11 (x64) without administrator rights, and get past the SmartScreen warning that the unsigned installer triggers.</span></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a><span>Install Mbox Viewer on Linux (x86_64) from the AppImage or the .deb package, make the AppImage executable and find where the app keeps its data.</span></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a><span>Open an .mbox, .mbox.gz or Takeout .zip file in Mbox Viewer, follow the one-time indexing and see what the sidebar shows once it is ready.</span></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a><span>Report a bug in Mbox Viewer on GitHub with the version, the system, the steps and the right log lines. Ask questions in GitHub Discussions.</span></li>
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a><span>Run Mbox Viewer from a terminal or a script. This page shows where the executable is, what works while the app is open and what each exit code means.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-06">6 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/troubleshooting/app-does-not-open.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/troubleshooting/app-does-not-open.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

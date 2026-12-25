@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporter depuis Fastmail | Mbox Viewer</title>
+<meta name="description" content="Exportez un dossier Fastmail depuis Settings › Migration, ou un compte entier avec Thunderbird, puis ouvrez le résultat dans Mbox Viewer.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-fastmail.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-fastmail.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-fastmail.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-fastmail.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Exporter depuis Fastmail">
+<meta property="og:description" content="Exportez un dossier Fastmail depuis Settings › Migration, ou un compte entier avec Thunderbird, puis ouvrez le résultat dans Mbox Viewer.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-fastmail.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exporter depuis Fastmail">
+<meta name="twitter:description" content="Exportez un dossier Fastmail depuis Settings › Migration, ou un compte entier avec Thunderbird, puis ouvrez le résultat dans Mbox Viewer.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Exporter depuis Fastmail",
+  "description": "Exportez un dossier Fastmail depuis Settings › Migration, ou un compte entier avec Thunderbird, puis ouvrez le résultat dans Mbox Viewer.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-fastmail.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-fastmail.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Exporter depuis Fastmail",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-fastmail.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Fastmail propose-t-il un export ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Fastmail exporte le courrier avec New mail export dans l'onglet Export de Settings › Migration. Vous téléchargez le résultat sous forme de fichier .zip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Fastmail peut-il exporter tous les dossiers d'un coup ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Fastmail exporte un dossier à la fois, et il faut donc répéter l'export pour chaque dossier. Un dossier qui ne contient que des sous-dossiers échoue, et ses sous-dossiers doivent être exportés un par un."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un export Fastmail a-t-il une taille maximale ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Fastmail limite un export à 4 Go à la fois. Choisissez une période plus courte quand un dossier est plus gros, ou passez par Thunderbird."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer peut-il ouvrir directement le zip de Fastmail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seulement si le zip contient des fichiers .mbox. Mbox Viewer ouvre un .zip qui contient des fichiers .mbox ou .mbox.gz. Pour tout autre contenu, décompressez le zip et ouvrez le dossier ou les fichiers qu'il contient."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel mot de passe Thunderbird demande-t-il pour Fastmail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il demande un mot de passe d'application. Fastmail précise que les applications tierces ne peuvent pas utiliser votre mot de passe Fastmail habituel, et il faut donc en créer un dans les réglages de Fastmail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle méthode est la plus rapide pour un gros compte ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Thunderbird est la plus rapide. Il télécharge tous les dossiers du compte d'un coup, alors que l'export de Fastmail avance dossier par dossier et s'arrête à 4 Go par export."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes dossiers Fastmail sont-ils conservés ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Chaque dossier exporté, ou chaque dossier de Thunderbird, devient une boîte mail dans la barre latérale de Mbox Viewer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer se connecte-t-il à Fastmail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. L'application ne se connecte jamais à un serveur de messagerie. Fastmail ou Thunderbird fait le téléchargement, et Mbox Viewer lit les fichiers présents sur votre disque."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/getting-started/export-from-fastmail.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/getting-started/export-from-fastmail.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html" aria-current="page">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#getting-started">Premiers pas</a></li><li aria-current="page">Exporter depuis Fastmail</li></ol></nav>
+    <article class="doc-article">
+      <h1>Exporter depuis Fastmail</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-utiliser-l-export-de-fastmail">Comment utiliser l'export de Fastmail ?</a></li><li><a href="#comment-ouvrir-le-zip-de-fastmail-dans-mbox-viewer">Comment ouvrir le zip de Fastmail dans Mbox Viewer ?</a></li><li><a href="#comment-exporter-le-compte-entier-avec-thunderbird">Comment exporter le compte entier avec Thunderbird ?</a></li><li><a href="#qu-est-ce-que-j-obtiens-dans-mbox-viewer">Qu'est-ce que j'obtiens dans Mbox Viewer ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Fastmail exporte le courrier dossier par dossier depuis <strong>Settings › Migration</strong>, et vous
+téléchargez chaque export sous forme de fichier <code>.zip</code>. Décompressez le zip et ouvrez son contenu
+dans Mbox Viewer. Pour un compte entier, Thunderbird en IMAP va plus vite. Il télécharge tous les
+dossiers, et le module ImportExportTools NG exporte chacun d&#39;eux en fichier mbox. Les intitulés
+cités ici sont ceux de l&#39;interface anglaise de Fastmail. Ce guide décrit Mbox Viewer 0.13.1.</p>
+<h2 id="comment-utiliser-l-export-de-fastmail">Comment utiliser l&#39;export de Fastmail ?</h2>
+<p>Fastmail décrit son export dans
+<a href="https://www.fastmail.help/hc/en-us/articles/360060590573-Download-all-your-data">Download all your data</a>
+(en anglais) :</p>
+<ol>
+<li>Ouvrez <strong>Settings › Migration</strong> et sélectionnez l&#39;onglet <strong>Export</strong>.</li>
+<li>Sélectionnez <strong>New mail export</strong>.</li>
+<li>Choisissez le dossier et la période à l&#39;écran.</li>
+<li>Quand l&#39;export est prêt, téléchargez le fichier <code>.zip</code>.</li>
+</ol>
+<p>Fastmail fixe ces règles :</p>
+<ul>
+<li>Un export couvre un seul dossier. Répétez les étapes pour chaque dossier voulu.</li>
+<li>L&#39;export d&#39;un dossier qui ne contient que des sous-dossiers échoue. Exportez ses sous-dossiers un
+par un.</li>
+<li>Un export est limité à 4 Go.</li>
+</ul>
+<h2 id="comment-ouvrir-le-zip-de-fastmail-dans-mbox-viewer">Comment ouvrir le zip de Fastmail dans Mbox Viewer ?</h2>
+<p>La page de Fastmail ne précise pas le format des messages contenus dans le zip. Ouvrez le zip dans
+le Finder ou l&#39;Explorateur de fichiers pour voir ce qu&#39;il contient :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Le zip contient, Que faire">
+<table>
+<thead>
+<tr>
+<th>Le zip contient</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Des fichiers <code>.mbox</code></td>
+<td>Ouvrez le <code>.zip</code> directement dans Mbox Viewer, qui ouvre chaque fichier <code>.mbox</code> qu&#39;il contient dans une boîte mail</td>
+</tr>
+<tr>
+<td>Des fichiers <code>.eml</code></td>
+<td>Décompressez le zip et déposez le dossier obtenu sur la fenêtre de Mbox Viewer</td>
+</tr>
+<tr>
+<td>Un autre format</td>
+<td>Suivez la méthode Thunderbird ci-dessous</td>
+</tr>
+</tbody></table>
+</div>
+<p>Un dossier de fichiers <code>.eml</code> devient une boîte mail qui porte le nom du dossier, comme le décrit
+<a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a>.</p>
+<h2 id="comment-exporter-le-compte-entier-avec-thunderbird">Comment exporter le compte entier avec Thunderbird ?</h2>
+<ol>
+<li>Créez un mot de passe d&#39;application dans les réglages de Fastmail. Fastmail précise dans
+<a href="https://www.fastmail.help/hc/en-us/articles/1500000278342-Server-names-and-ports">Server names and ports</a>
+(en anglais) que les applications tierces ne peuvent pas utiliser votre mot de passe habituel.</li>
+<li>Ajoutez le compte à Thunderbird avec votre adresse Fastmail et ce mot de passe d&#39;application. Si
+Thunderbird ne trouve pas les paramètres, utilisez les valeurs du tableau ci-dessous.</li>
+<li>Activez l&#39;option qui conserve les messages du compte sur cet ordinateur, dans les paramètres de
+synchronisation et d&#39;espace disque du compte. Attendez que les dossiers soient téléchargés.</li>
+<li>Installez le module <a href="https://github.com/thunderbird/import-export-tools-ng">ImportExportTools NG</a>.
+Faites un clic droit sur un dossier, ouvrez <strong>ImportExportTools NG</strong>, puis choisissez
+<strong>Exporter les dossiers (mbox)</strong> et <strong>Sous forme de fichier mbox</strong>.</li>
+<li>Ouvrez le fichier exporté dans Mbox Viewer. S&#39;il n&#39;a pas d&#39;extension, ajoutez d&#39;abord <code>.mbox</code> à
+son nom.</li>
+</ol>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Paramètre du serveur, Valeur donnée par Fastmail">
+<table>
+<thead>
+<tr>
+<th>Paramètre du serveur</th>
+<th>Valeur donnée par Fastmail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Serveur IMAP</td>
+<td><code>imap.fastmail.com</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td>993</td>
+</tr>
+<tr>
+<td>Chiffrement</td>
+<td>SSL/TLS</td>
+</tr>
+<tr>
+<td>Mot de passe</td>
+<td>Un mot de passe d&#39;application</td>
+</tr>
+</tbody></table>
+</div>
+<p>La page <a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a> explique
+comment copier les fichiers des dossiers depuis le profil au lieu d&#39;utiliser le module.</p>
+<h2 id="qu-est-ce-que-j-obtiens-dans-mbox-viewer">Qu&#39;est-ce que j&#39;obtiens dans Mbox Viewer ?</h2>
+<p>Chaque dossier exporté devient une boîte mail avec ses messages et leurs pièces jointes. Les
+indicateurs et les couleurs de Fastmail ne font pas partie des messages. Classez donc de nouveau les
+messages avec les <a href="../../../fr/docs/sort-and-classify/tags.html">tags</a> et les
+<a href="../../../fr/docs/sort-and-classify/virtual-folders.html">dossiers virtuels</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Fastmail propose-t-il un export ?</summary>
+        <div class="faq-answer"><p>Oui. Fastmail exporte le courrier avec <strong>New mail export</strong> dans l&#39;onglet <strong>Export</strong> de <strong>Settings › Migration</strong>. Vous téléchargez le résultat sous forme de fichier <code>.zip</code>.</p></div>
+      </details>
+      <details>
+        <summary>Fastmail peut-il exporter tous les dossiers d'un coup ?</summary>
+        <div class="faq-answer"><p>Non. Fastmail exporte un dossier à la fois, et il faut donc répéter l&#39;export pour chaque dossier. Un dossier qui ne contient que des sous-dossiers échoue, et ses sous-dossiers doivent être exportés un par un.</p></div>
+      </details>
+      <details>
+        <summary>Un export Fastmail a-t-il une taille maximale ?</summary>
+        <div class="faq-answer"><p>Oui. Fastmail limite un export à 4 Go à la fois. Choisissez une période plus courte quand un dossier est plus gros, ou passez par Thunderbird.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer peut-il ouvrir directement le zip de Fastmail ?</summary>
+        <div class="faq-answer"><p>Seulement si le zip contient des fichiers <code>.mbox</code>. Mbox Viewer ouvre un <code>.zip</code> qui contient des fichiers <code>.mbox</code> ou <code>.mbox.gz</code>. Pour tout autre contenu, décompressez le zip et ouvrez le dossier ou les fichiers qu&#39;il contient.</p></div>
+      </details>
+      <details>
+        <summary>Quel mot de passe Thunderbird demande-t-il pour Fastmail ?</summary>
+        <div class="faq-answer"><p>Il demande un mot de passe d&#39;application. Fastmail précise que les applications tierces ne peuvent pas utiliser votre mot de passe Fastmail habituel, et il faut donc en créer un dans les réglages de Fastmail.</p></div>
+      </details>
+      <details>
+        <summary>Quelle méthode est la plus rapide pour un gros compte ?</summary>
+        <div class="faq-answer"><p>Thunderbird est la plus rapide. Il télécharge tous les dossiers du compte d&#39;un coup, alors que l&#39;export de Fastmail avance dossier par dossier et s&#39;arrête à 4 Go par export.</p></div>
+      </details>
+      <details>
+        <summary>Mes dossiers Fastmail sont-ils conservés ?</summary>
+        <div class="faq-answer"><p>Oui. Chaque dossier exporté, ou chaque dossier de Thunderbird, devient une boîte mail dans la barre latérale de Mbox Viewer.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer se connecte-t-il à Fastmail ?</summary>
+        <div class="faq-answer"><p>Non. L&#39;application ne se connecte jamais à un serveur de messagerie. Fastmail ou Thunderbird fait le téléchargement, et Mbox Viewer lit les fichiers présents sur votre disque.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a><span>Un seul tableau indique, pour chaque client et service de messagerie, la méthode d'export à suivre, les fichiers obtenus et la façon dont Mbox Viewer les ouvre.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a><span>Copiez le fichier d'un dossier Thunderbird et ajoutez .mbox, exportez-le avec ImportExportTools NG, ou ouvrez un dossier maildir dans Mbox Viewer.</span></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a><span>Ouvrez un fichier .eml ou .emlx, tout un dossier ou un dossier Maildir. Mbox Viewer importe les messages dans une copie mbox et l'indexe.</span></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a><span>Ouvrez un fichier .mbox, .mbox.gz ou un zip Takeout dans Mbox Viewer, suivez l'indexation unique et découvrez ce que montre la barre latérale.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-03">3 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/getting-started/export-from-fastmail.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/getting-started/export-from-fastmail.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

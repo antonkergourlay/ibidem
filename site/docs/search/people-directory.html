@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People directory | Mbox Viewer</title>
+<meta name="description" content="The People view lists everyone you exchanged mail with, with how many messages, when and in how many threads. A click on a person runs the matching search.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/search/people-directory.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/people-directory.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/people-directory.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/people-directory.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="People directory">
+<meta property="og:description" content="The People view lists everyone you exchanged mail with, with how many messages, when and in how many threads. A click on a person runs the matching search.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/search/people-directory.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/people-directory.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="The People view of Mbox Viewer lists the correspondents of the All mail mailbox, with their message counts, the first and last months of exchange, the conversations and the attachments. Olivia Bennett is selected, and her card on the right shows her counts and four search buttons.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="People directory">
+<meta name="twitter:description" content="The People view lists everyone you exchanged mail with, with how many messages, when and in how many threads. A click on a person runs the matching search.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/people-directory.png">
+<meta name="twitter:image:alt" content="The People view of Mbox Viewer lists the correspondents of the All mail mailbox, with their message counts, the first and last months of exchange, the conversations and the attachments. Olivia Bennett is selected, and her card on the right shows her counts and four search buttons.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "People directory",
+  "description": "The People view lists everyone you exchanged mail with, with how many messages, when and in how many threads. A click on a person runs the matching search.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/search/people-directory.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/search/people-directory.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/people-directory.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "People directory",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/search/people-directory.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I open the people directory?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click People in the sidebar. It sits under the labels. The view lists the people of the mailbox that is open. Back to messages returns to the message list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who appears in the directory?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every address seen in the From, To or Cc field of a message of the mailbox, your own included. Each address is one person, with the name seen most often next to it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the From and To columns count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From counts the messages the person sent. To counts the messages the person received in To or Cc. Messages counts every message where the address appears, so it can be lower than From plus To when someone is both the sender and a recipient."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find one person quickly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type a few words in Filter people. The list keeps the people whose name, address or domain contains every word, with case and accents ignored. Escape clears the filter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I see all the messages of a person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Select the person, then click All messages in the card. The app runs the search, closes the directory and shows the results in the message list. From them, To them and With attachments run narrower searches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I copy the address of a person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hover the address in the card and click the copy icon that appears next to it. Every address of the app works this way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the directory take a moment to appear the first time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first time, the app reads every message of the mailbox to count the exchanges, and a line shows its progress. The result is kept, so the next openings are immediate. It is rebuilt after the mailbox is indexed again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the directory change my mailbox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It only reads the messages. It writes nothing to the .mbox file, the tags or the virtual folders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an AI agent or a script read the directory?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The MCP tool list_people and the --people command return the same list. They count, sort and filter the people in the same way as the view."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/search/people-directory.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/search/people-directory.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html" aria-current="page">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#search">Search</a></li><li aria-current="page">People directory</li></ol></nav>
+    <article class="doc-article">
+      <h1>People directory</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-open-the-directory">How do I open the directory?</a></li><li><a href="#what-do-the-columns-mean">What do the columns mean?</a></li><li><a href="#how-do-i-sort-and-filter-the-list">How do I sort and filter the list?</a></li><li><a href="#how-do-i-find-the-messages-of-a-person">How do I find the messages of a person?</a></li><li><a href="#can-an-ai-agent-or-a-script-read-the-directory">Can an AI agent or a script read the directory?</a></li><li><a href="#what-is-the-directory-good-for">What is the directory good for?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>The People view lists everyone you exchanged mail with in a mailbox. For each person, it shows how
+many messages you exchanged, how many they sent and received, the first and last months of
+exchange, the number of conversations and the number of attachments. A click on a person opens a
+card with the searches that find their messages. The directory needs Mbox Viewer 0.13.0 or later.</p>
+<h2 id="how-do-i-open-the-directory">How do I open the directory?</h2>
+<p>Click <strong>People</strong> in the sidebar. It sits under the labels. The number next to it is the number of people
+in the mailbox that is open. The view replaces the message list, and <strong>Back to messages</strong> returns to
+it.</p>
+<p>The first time, the app reads every message of the mailbox to count the exchanges. A line shows
+its progress, and the rest of the app stays usable meanwhile. The next openings are immediate, and
+the directory is rebuilt after the mailbox is indexed again. A mailbox that is still being indexed
+shows its people once indexing ends.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/people-directory.png" width="2560" height="1640" alt="The People view of Mbox Viewer lists the correspondents of the All mail mailbox, with their message counts, the first and last months of exchange, the conversations and the attachments. Olivia Bennett is selected, and her card on the right shows her counts and four search buttons." loading="lazy" decoding="async">
+  <figcaption>The directory of a mailbox, sorted by number of messages, with one person selected and the searches that her card offers.</figcaption>
+</figure>
+<h2 id="what-do-the-columns-mean">What do the columns mean?</h2>
+<p>Each person is one address, seen in the From, To or Cc field of at least one message. The name
+shown is the one seen most often with that address, and the card lists the other names under
+<strong>Also seen as</strong>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Column, What it counts">
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it counts</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Messages</strong></td>
+<td>The messages where the address appears in From, To or Cc</td>
+</tr>
+<tr>
+<td><strong>From</strong></td>
+<td>The messages the person sent</td>
+</tr>
+<tr>
+<td><strong>To</strong></td>
+<td>The messages the person received in To or Cc</td>
+</tr>
+<tr>
+<td><strong>First</strong> and <strong>Last</strong></td>
+<td>The months of the oldest and the most recent of these messages</td>
+</tr>
+<tr>
+<td><strong>Threads</strong></td>
+<td>The conversations these messages belong to</td>
+</tr>
+<tr>
+<td><strong>Attachments</strong></td>
+<td>The attachments of these messages</td>
+</tr>
+</tbody></table>
+</div>
+<p>A message someone sent to themselves counts once in <strong>From</strong>. Because a person can be both the
+sender and a recipient of other messages, <strong>Messages</strong> can be lower than <strong>From</strong> plus <strong>To</strong>.</p>
+<h2 id="how-do-i-sort-and-filter-the-list">How do I sort and filter the list?</h2>
+<p>Click a column header to sort by that column, and click it again to reverse the order. The list
+starts with the people you exchanged the most messages with. Counts put the largest first, dates
+put the most recent first, and names and addresses sort in alphabetical order.</p>
+<p>Type a few words in <strong>Filter people</strong> to keep the people whose name, address or domain contains
+every word. Case and accents are ignored, so <code>celine</code> finds Céline. The count at the top shows how
+many people match. Escape clears the filter, and a second Escape closes the directory.</p>
+<p>The Up and Down arrow keys move the selection in the list, and the card follows.</p>
+<h2 id="how-do-i-find-the-messages-of-a-person">How do I find the messages of a person?</h2>
+<p>Select a person to open their card on the right. The card repeats the counts with the exact dates
+of the first and last messages, and offers four searches:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Button, Query it runs">
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Query it runs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>All messages</strong></td>
+<td><code>{from:&quot;&lt;address&gt;&quot; to:&quot;&lt;address&gt;&quot; cc:&quot;&lt;address&gt;&quot;}</code></td>
+</tr>
+<tr>
+<td><strong>From them</strong></td>
+<td><code>from:&quot;&lt;address&gt;&quot;</code></td>
+</tr>
+<tr>
+<td><strong>To them</strong></td>
+<td><code>{to:&quot;&lt;address&gt;&quot; cc:&quot;&lt;address&gt;&quot;} -from:&quot;&lt;address&gt;&quot;</code></td>
+</tr>
+<tr>
+<td><strong>With attachments</strong></td>
+<td><code>{from:&quot;&lt;address&gt;&quot; to:&quot;&lt;address&gt;&quot; cc:&quot;&lt;address&gt;&quot;} has:attachment</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>The app runs the query in the search bar, adds it to the search history and returns to the message
+list with the results. You can then refine the query like any other search, as the
+<a href="../../docs/search/operators.html">operators reference</a> describes. A button is greyed out when it would find
+nothing, for example <strong>From them</strong> for someone who never wrote to you.</p>
+<p>To copy the address of a person, hover it in the card and click the copy icon that appears next
+to it.</p>
+<h2 id="can-an-ai-agent-or-a-script-read-the-directory">Can an AI agent or a script read the directory?</h2>
+<p>Yes. The MCP tool <code>list_people</code> returns the same list and the same counts as the view. Its
+<code>query</code> parameter filters the people like the <strong>Filter people</strong> field, and <code>sort</code> and <code>order</code> sort
+them like the column headers. The <code>--people</code> command prints the same list in a terminal:</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --people &quot;All mail&quot; --query brightline --sort last
+</code></pre>
+<p>The <a href="../../docs/mcp/tools.html">Tools reference</a> lists every parameter of <code>list_people</code>, and the
+<a href="../../docs/command-line/reference.html">command reference</a> describes <code>--people</code>.</p>
+<h2 id="what-is-the-directory-good-for">What is the directory good for?</h2>
+<ul>
+<li>Find the people you wrote to most over the years, and when the exchanges started and stopped.</li>
+<li>Gather every message of one person, in both directions, with a single click.</li>
+<li>Type a domain such as <code>brightline.example</code> in the filter to list everyone from one company.</li>
+<li>Find the correspondents who sent the most attachments before you
+<a href="../../docs/search/attachments-content.html">search inside them</a>.</li>
+</ul>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>How do I open the people directory?</summary>
+        <div class="faq-answer"><p>Click <strong>People</strong> in the sidebar. It sits under the labels. The view lists the people of the mailbox that is open. <strong>Back to messages</strong> returns to the message list.</p></div>
+      </details>
+      <details>
+        <summary>Who appears in the directory?</summary>
+        <div class="faq-answer"><p>Every address seen in the From, To or Cc field of a message of the mailbox, your own included. Each address is one person, with the name seen most often next to it.</p></div>
+      </details>
+      <details>
+        <summary>What do the From and To columns count?</summary>
+        <div class="faq-answer"><p>From counts the messages the person sent. To counts the messages the person received in To or Cc. Messages counts every message where the address appears, so it can be lower than From plus To when someone is both the sender and a recipient.</p></div>
+      </details>
+      <details>
+        <summary>How do I find one person quickly?</summary>
+        <div class="faq-answer"><p>Type a few words in <strong>Filter people</strong>. The list keeps the people whose name, address or domain contains every word, with case and accents ignored. Escape clears the filter.</p></div>
+      </details>
+      <details>
+        <summary>How do I see all the messages of a person?</summary>
+        <div class="faq-answer"><p>Select the person, then click <strong>All messages</strong> in the card. The app runs the search, closes the directory and shows the results in the message list. <strong>From them</strong>, <strong>To them</strong> and <strong>With attachments</strong> run narrower searches.</p></div>
+      </details>
+      <details>
+        <summary>How do I copy the address of a person?</summary>
+        <div class="faq-answer"><p>Hover the address in the card and click the copy icon that appears next to it. Every address of the app works this way.</p></div>
+      </details>
+      <details>
+        <summary>Why does the directory take a moment to appear the first time?</summary>
+        <div class="faq-answer"><p>The first time, the app reads every message of the mailbox to count the exchanges, and a line shows its progress. The result is kept, so the next openings are immediate. It is rebuilt after the mailbox is indexed again.</p></div>
+      </details>
+      <details>
+        <summary>Does the directory change my mailbox?</summary>
+        <div class="faq-answer"><p>No. It only reads the messages. It writes nothing to the <code>.mbox</code> file, the tags or the virtual folders.</p></div>
+      </details>
+      <details>
+        <summary>Can an AI agent or a script read the directory?</summary>
+        <div class="faq-answer"><p>Yes. The MCP tool <code>list_people</code> and the <code>--people</code> command return the same list. They count, sort and filter the people in the same way as the view.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a><span>The Filters panel counts the senders, months and labels of a search, and a click narrows it. AI agents get the same counts with get_statistics.</span></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a><span>This page lists every search operator of Mbox Viewer with an example and explains how OR, the minus sign and parentheses combine them.</span></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a><span>Copy an email address from a message or the list in Mbox Viewer, and learn which links open in your browser and which ones the app ignores.</span></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a><span>The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.</span></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a><span>This page lists every command of the Mbox Viewer command line with its arguments, options, class, JSON output and exit codes.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-09">9 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/search/people-directory.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/search/people-directory.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

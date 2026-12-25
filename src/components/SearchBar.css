@@ -1,0 +1,116 @@
+.searchbar {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+}
+
+.search-pill {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 0 6px 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--hover);
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+.search-pill:focus-within,
+.search-pill.is-raised {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-pop);
+}
+
+.search-go {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: var(--fs-l);
+}
+.search-input::placeholder {
+  color: var(--text-3);
+}
+.search-input:disabled {
+  cursor: not-allowed;
+}
+
+.search-suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 25;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-pop);
+}
+.search-suggest-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px 6px 44px;
+}
+.search-suggest-item[data-group]::before {
+  content: attr(data-group);
+  display: block;
+}
+.search-suggest-item[data-group] {
+  flex-wrap: wrap;
+}
+.search-suggest-item[data-group]::before {
+  flex-basis: 100%;
+  margin: 2px 0 4px -28px;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.search-suggest-item:hover,
+.search-suggest-item.is-active {
+  background: var(--hover);
+}
+.search-suggest-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-suggest-count {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-s);
+}
+
+.search-warnings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 12px;
+  list-style: none;
+  border-bottom: 1px solid var(--border);
+}
+.search-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: var(--fs-s);
+}

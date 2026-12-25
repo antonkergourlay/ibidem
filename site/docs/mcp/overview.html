@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the MCP server does | Mbox Viewer</title>
+<meta name="description" content="Mbox Viewer includes a local MCP server that lets Claude Desktop, Claude Code, Cursor or another AI agent search the mailboxes you choose.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/mcp/overview.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/mcp/overview.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/overview.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/mcp/overview.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="What the MCP server does">
+<meta property="og:description" content="Mbox Viewer includes a local MCP server that lets Claude Desktop, Claude Code, Cursor or another AI agent search the mailboxes you choose.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/mcp/overview.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/settings-mcp.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer Settings dialog showing the MCP server (AI agents) section with the server enabled and the All mail mailbox ticked">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What the MCP server does">
+<meta name="twitter:description" content="Mbox Viewer includes a local MCP server that lets Claude Desktop, Claude Code, Cursor or another AI agent search the mailboxes you choose.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/settings-mcp.png">
+<meta name="twitter:image:alt" content="Mbox Viewer Settings dialog showing the MCP server (AI agents) section with the server enabled and the All mail mailbox ticked">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "What the MCP server does",
+  "description": "Mbox Viewer includes a local MCP server that lets Claude Desktop, Claude Code, Cursor or another AI agent search the mailboxes you choose.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/mcp/overview.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/mcp/overview.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/settings-mcp.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What the MCP server does",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/mcp/overview.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the MCP server turned on by default?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The server is off until you tick Enable the MCP server in the MCP server (AI agents) section of Settings. Until then every tool call answers mcp_disabled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer have to be running for the agent to work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The client starts its own copy of the server, which reads the data of the app on disk. Each mailbox must have been opened and indexed in Mbox Viewer at least once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the agent read every mailbox I have opened?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The agent sees only the mailboxes you tick under Mailboxes the agent may see. Nothing is shared until you tick one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the MCP server open a network port?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The client talks to the server through the standard input and output of the process (stdio). No other computer can reach the server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the agent delete or change my emails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The server opens the .mbox files read-only and has no tool that deletes a message. With Allow changes to tags and folders on, it can change tags and virtual folders and nothing else."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which AI clients work with Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any MCP client that can start a local stdio server works. The Settings dialog gives ready-made setups for Claude Desktop, Claude Code and Cursor, and it gives a generic command for the others."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many tools does the server provide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The server provides 19 tools. Twelve of them read data and five change tags and folders. save_attachment and export_messages write a file into the export directory you chose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the agent say that a mailbox is not ready?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The server answers mailbox_not_ready while the mailbox is being indexed or after its file changed on disk. Open the mailbox in Mbox Viewer and let indexing finish, because the server never indexes a file itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see what the agent did?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every request is recorded in mcp-audit.jsonl in the logs folder of the app, and the log never contains message content. Click Show audit log in Settings to show the file in Finder or Explorer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I set up the MCP server from a terminal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Close the app, then run mbox-viewer --set-settings --mcp on and mbox-viewer --share \"All mail\". The command mbox-viewer --mcp-config prints the setup of each client with the token, so keep its output private."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/mcp/overview.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/mcp/overview.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html" aria-current="page">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#mcp">AI agents (MCP)</a></li><li aria-current="page">What the MCP server does</li></ol></nav>
+    <article class="doc-article">
+      <h1>What the MCP server does</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#what-is-mcp">What is MCP?</a></li><li><a href="#how-does-the-server-work">How does the server work?</a></li><li><a href="#what-can-an-agent-do-with-my-mail">What can an agent do with my mail?</a></li><li><a href="#how-do-i-turn-it-on">How do I turn it on?</a></li><li><a href="#does-my-mail-leave-my-computer">Does my mail leave my computer?</a></li><li><a href="#which-versions-of-mbox-viewer-support-it">Which versions of Mbox Viewer support it?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>The MCP server of Mbox Viewer lets an AI agent on your computer search and read the mailboxes you
+choose. The agent can be Claude Desktop, Claude Code, Cursor or any other client of the Model
+Context Protocol (MCP). The server ships with the app since version 0.4.0. It is off by default,
+and it answers only a client that presents your access token.</p>
+<h2 id="what-is-mcp">What is MCP?</h2>
+<p>The Model Context Protocol is an open standard that lets an AI application call tools provided by
+another program. Mbox Viewer provides 19 tools. An agent calls them to list your mailboxes, search
+one mailbox or all of them, and read a message, a whole thread or the text of an attachment. It can
+also count messages by sender or month and find similar messages. If you allow it, the agent can
+tag messages, file them in virtual folders and export them into a folder you choose.</p>
+<h2 id="how-does-the-server-work">How does the server work?</h2>
+<p>The client starts the server itself. It runs the Mbox Viewer executable with the <code>--mcp</code> argument
+as a child process and exchanges messages with it over standard input and output (stdio).</p>
+<ul>
+<li>The server shows no window and opens no network port. It sends nothing over the Internet.</li>
+<li>It reads the indexes, tags and virtual folders that the app has already built. It never indexes
+a file itself, so open each mailbox in Mbox Viewer before you share it.</li>
+<li>It works whether the app is open or closed.</li>
+<li>Each client starts its own server process, and all of them read the same settings.</li>
+<li>It opens your <code>.mbox</code> files read-only and never modifies them.</li>
+<li>It rereads the settings on every request, so a change you make in Settings applies to the next
+call of the agent.</li>
+</ul>
+<h2 id="what-can-an-agent-do-with-my-mail">What can an agent do with my mail?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Action, What it needs">
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Search a shared mailbox with the operators of the app</td>
+<td>A ticked mailbox</td>
+</tr>
+<tr>
+<td>Read a message or a whole thread as plain text</td>
+<td>A ticked mailbox</td>
+</tr>
+<tr>
+<td>List labels, tags, virtual folders and frequent senders</td>
+<td>A ticked mailbox</td>
+</tr>
+<tr>
+<td>Create tags and folders, tag messages, add messages to folders or remove them</td>
+<td><strong>Allow changes to tags and folders</strong></td>
+</tr>
+<tr>
+<td>Save an attachment to disk</td>
+<td>An <strong>Export directory for attachments</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p>The agent never deletes a message and never changes an <code>.mbox</code> file. It never receives HTML or the
+bytes of an attachment. The <a href="../../docs/mcp/tools.html">Tools reference</a> lists every tool with its
+parameters and limits.</p>
+<h2 id="how-do-i-turn-it-on">How do I turn it on?</h2>
+<ol>
+<li>Open <strong>Settings</strong> with the gear button in the top bar. You can also press <code>⌘,</code> on macOS or
+<code>Ctrl+,</code> on Windows.</li>
+<li>In the <strong>MCP server (AI agents)</strong> section, tick <strong>Enable the MCP server</strong>. The app creates a
+random access token of 64 hexadecimal characters.</li>
+<li>Under <strong>Mailboxes the agent may see</strong>, tick the mailboxes to share. Only mailboxes that you
+opened in the app appear in this list.</li>
+<li>Connect a client with the page that matches it in the table below.</li>
+</ol>
+<figure class="doc-figure">
+  <img src="../../docs/img/settings-mcp.png" width="2560" height="1640" alt="Mbox Viewer Settings dialog showing the MCP server (AI agents) section with the server enabled and the All mail mailbox ticked" loading="lazy" decoding="async">
+  <figcaption>The MCP server (AI agents) section of Settings controls what an agent may see and do.</figcaption>
+</figure>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Client, Method, Instructions">
+<table>
+<thead>
+<tr>
+<th>Client</th>
+<th>Method</th>
+<th>Instructions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claude Desktop</td>
+<td>Extension file (<code>.mcpb</code>) or JSON configuration</td>
+<td><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>The <code>claude mcp add</code> command</td>
+<td><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>JSON in <code>~/.cursor/mcp.json</code></td>
+<td><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></td>
+</tr>
+<tr>
+<td>Other stdio clients</td>
+<td>A command, one argument and one environment variable</td>
+<td><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="does-my-mail-leave-my-computer">Does my mail leave my computer?</h2>
+<p>The server itself sends nothing over the network. The agent sends what it reads to its model
+provider, as it does with any file you give it. Share only the mailboxes that you want the agent to
+read. Each safeguard is detailed in <a href="../../docs/mcp/permissions.html">Permissions and the security model</a>.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> An email can contain text written to steer an agent, which is called prompt injection.
+The server labels message content as untrusted data, but it cannot stop an agent that decides to
+follow such text. Keep <strong>Allow changes to tags and folders</strong> off and leave the export directory
+empty unless you need them.</p>
+</aside>
+<h2 id="which-versions-of-mbox-viewer-support-it">Which versions of Mbox Viewer support it?</h2>
+<p>Version 0.4.0 added the MCP server on macOS and Windows. Version 0.4.1 added the export of the
+Claude Desktop extension and the <strong>Copy token</strong> button. Use the same version of the app and of the
+extension, and export the extension again after each update.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Is the MCP server turned on by default?</summary>
+        <div class="faq-answer"><p>No. The server is off until you tick <strong>Enable the MCP server</strong> in the <strong>MCP server (AI agents)</strong> section of Settings. Until then every tool call answers <code>mcp_disabled</code>.</p></div>
+      </details>
+      <details>
+        <summary>Does Mbox Viewer have to be running for the agent to work?</summary>
+        <div class="faq-answer"><p>No. The client starts its own copy of the server, which reads the data of the app on disk. Each mailbox must have been opened and indexed in Mbox Viewer at least once.</p></div>
+      </details>
+      <details>
+        <summary>Can the agent read every mailbox I have opened?</summary>
+        <div class="faq-answer"><p>No. The agent sees only the mailboxes you tick under <strong>Mailboxes the agent may see</strong>. Nothing is shared until you tick one.</p></div>
+      </details>
+      <details>
+        <summary>Does the MCP server open a network port?</summary>
+        <div class="faq-answer"><p>No. The client talks to the server through the standard input and output of the process (stdio). No other computer can reach the server.</p></div>
+      </details>
+      <details>
+        <summary>Can the agent delete or change my emails?</summary>
+        <div class="faq-answer"><p>No. The server opens the <code>.mbox</code> files read-only and has no tool that deletes a message. With <strong>Allow changes to tags and folders</strong> on, it can change tags and virtual folders and nothing else.</p></div>
+      </details>
+      <details>
+        <summary>Which AI clients work with Mbox Viewer?</summary>
+        <div class="faq-answer"><p>Any MCP client that can start a local stdio server works. The Settings dialog gives ready-made setups for Claude Desktop, Claude Code and Cursor, and it gives a generic command for the others.</p></div>
+      </details>
+      <details>
+        <summary>How many tools does the server provide?</summary>
+        <div class="faq-answer"><p>The server provides 19 tools. Twelve of them read data and five change tags and folders. <code>save_attachment</code> and <code>export_messages</code> write a file into the export directory you chose.</p></div>
+      </details>
+      <details>
+        <summary>Why does the agent say that a mailbox is not ready?</summary>
+        <div class="faq-answer"><p>The server answers <code>mailbox_not_ready</code> while the mailbox is being indexed or after its file changed on disk. Open the mailbox in Mbox Viewer and let indexing finish, because the server never indexes a file itself.</p></div>
+      </details>
+      <details>
+        <summary>Can I see what the agent did?</summary>
+        <div class="faq-answer"><p>Yes. Every request is recorded in <code>mcp-audit.jsonl</code> in the logs folder of the app, and the log never contains message content. Click <strong>Show audit log</strong> in Settings to show the file in Finder or Explorer.</p></div>
+      </details>
+      <details>
+        <summary>Can I set up the MCP server from a terminal?</summary>
+        <div class="faq-answer"><p>Yes. Close the app, then run <code>mbox-viewer --set-settings --mcp on</code> and <code>mbox-viewer --share &quot;All mail&quot;</code>. The command <code>mbox-viewer --mcp-config</code> prints the setup of each client with the token, so keep its output private.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a><span>Connect Claude Desktop to Mbox Viewer in three steps. Export the .mcpb extension from Settings, install it with a double-click and paste the token.</span></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a><span>The MCP server shares only the mailboxes you tick, stays read-only unless you allow changes and writes files only into one folder you choose.</span></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a><span>The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.</span></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a><span>Read and change the settings of Mbox Viewer, share mailboxes with AI assistants, print the MCP configuration and install the AI search model from a terminal.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-06">6 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/mcp/overview.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/mcp/overview.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+From francois@example.fr Fri May 10 09:00:00 2024
+From: =?UTF-8?Q?Fran=C3=A7ois_P=C3=A9rez?= <Francois.Perez@Example.FR>
+To: =?ISO-8859-1?Q?Ren=E9e_Dub=F6is?= <renee@example.de>
+Subject: =?UTF-8?B?UsOpdW5pb24gZGUgbCfDqXF1aXBlIOKAlCDDqXTDqSAyMDI0?=
+Date: Fri, 10 May 2024 09:00:00 +0200
+Message-ID: <rfc2047-1@example.fr>
+
+Simple body.
+
+From renee@example.de Fri May 10 10:00:00 2024
+From: renee@example.de
+To: francois@example.fr
+Subject: =?ISO-8859-1?Q?Caf=E9_cr=E8me_=E0_la_terrasse?=
+Date: Fri, 10 May 2024 10:00:00 +0200
+Message-ID: <rfc2047-2@example.de>
+
+Simple body.
+
+From francois@example.fr Fri May 10 11:00:00 2024
+From: =?utf-8?b?w4lsb8Ovc2U=?= <eloise@example.fr>
+To: renee@example.de
+Subject: =?UTF-8?Q?Premi=C3=A8re_partie?= =?UTF-8?Q?_et_suite_=E2=9C=93?=
+Date: Fri, 10 May 2024 11:00:00 +0200
+Message-ID: <rfc2047-3@example.fr>
+
+Simple body.

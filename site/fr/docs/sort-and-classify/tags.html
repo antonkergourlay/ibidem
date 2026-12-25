@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classer les messages avec des tags | Mbox Viewer</title>
+<meta name="description" content="Classez vos messages dans Mbox Viewer avec des tags de 16 couleurs, puis retrouvez-les d'un clic ou avec l'opérateur tag. Le fichier mbox reste intact.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/tags.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/tags.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/tags.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/tags.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Classer les messages avec des tags">
+<meta property="og:description" content="Classez vos messages dans Mbox Viewer avec des tags de 16 couleurs, puis retrouvez-les d'un clic ou avec l'opérateur tag. Le fichier mbox reste intact.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/tags.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/tag-picker.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Le sélecteur de tags est ouvert sous un message sélectionné et affiche un champ de filtre ainsi que les tags Client Atlas et To review.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Classer les messages avec des tags">
+<meta name="twitter:description" content="Classez vos messages dans Mbox Viewer avec des tags de 16 couleurs, puis retrouvez-les d'un clic ou avec l'opérateur tag. Le fichier mbox reste intact.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/tag-picker.png">
+<meta name="twitter:image:alt" content="Le sélecteur de tags est ouvert sous un message sélectionné et affiche un champ de filtre ainsi que les tags Client Atlas et To review.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Classer les messages avec des tags",
+  "description": "Classez vos messages dans Mbox Viewer avec des tags de 16 couleurs, puis retrouvez-les d'un clic ou avec l'opérateur tag. Le fichier mbox reste intact.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/tags.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/tags.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/tag-picker.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Classer les messages avec des tags",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/tags.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qu'est-ce qu'un tag dans Mbox Viewer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un tag est un nom associé à une couleur, que vous posez sur des messages pour les classer. Un message peut porter plusieurs tags et chaque boîte mail possède sa propre liste. Le fichier mbox n'est jamais modifié."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de couleurs sont proposées pour un tag ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La palette propose 16 couleurs qui vont de Rouge à Rose vif. Vous pouvez changer la couleur d'un tag à tout moment avec Changer la couleur dans son menu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment afficher tous les messages qui portent un tag ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cliquez sur le tag dans la section Tags de la barre latérale. L'application lance la recherche tag:\"Nom\" et affiche les messages correspondants. Vous pouvez aussi taper cet opérateur et le combiner avec n'importe quel autre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment trouver les messages qui n'ont pas un tag donné ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Placez un signe moins devant l'opérateur. La recherche -tag:\"À revoir\" renvoie tous les messages qui ne portent pas ce tag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les tags sont-ils perdus quand je réindexe une boîte mail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Les tags sont enregistrés à part de l'index et rattachés à l'en-tête Message-ID de chaque message. Ils restent donc en place après une réindexation. Ils restent aussi en place quand le fichier change, par exemple quand de nouveaux messages arrivent avant les anciens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je partager les mêmes tags entre plusieurs boîtes mail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Chaque boîte mail a ses propres tags, et un tag créé dans l'une n'apparaît pas dans les autres. Rien ne vous empêche de créer un tag du même nom dans chaque boîte mail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quels caractères un nom de tag peut-il contenir ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un nom de tag peut contenir jusqu'à 60 caractères en comptant les espaces. Il ne peut contenir ni guillemets ni caractères de contrôle, et il doit être unique dans sa boîte mail sans tenir compte de la casse."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que deviennent les messages quand je supprime un tag ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les messages restent dans la boîte mail. Après votre confirmation, l'application retire le tag de tous les messages, et la fenêtre de confirmation indique combien de messages le portent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je exporter mes tags ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non, l'application ne propose pas d'export des tags, et un export de messages ne les contient pas. Ils sont enregistrés dans annotations/<identifiant de la boîte mail>.json, dans le dossier de données de l'application, et vous pouvez sauvegarder ce dossier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un agent IA peut-il ajouter des tags ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, si vous l'y autorisez. Dans les Paramètres, la section Serveur MCP (agents IA) contient l'option Autoriser les modifications des tags et des dossiers. L'agent ne peut étiqueter des messages que lorsque cette option est cochée."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je poser des tags depuis un script ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. La commande --create-tag crée un tag, et --add-tag le pose sur les messages qui correspondent à --query, sur une liste d'identifiants --ids ou sur les messages d'un dossier --folder. Lancez d'abord la commande avec --dry-run pour voir combien de messages correspondent. Ces commandes fonctionnent pendant que l'application est ouverte, qui affiche le changement à sa lecture suivante."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/sort-and-classify/tags.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/sort-and-classify/tags.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html" aria-current="page">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#sort-and-classify">Trier et classer</a></li><li aria-current="page">Classer les messages avec des tags</li></ol></nav>
+    <article class="doc-article">
+      <h1>Classer les messages avec des tags</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-creer-un-tag">Comment créer un tag ?</a></li><li><a href="#comment-etiqueter-des-messages">Comment étiqueter des messages ?</a></li><li><a href="#comment-retirer-un-tag-d-un-message">Comment retirer un tag d'un message ?</a></li><li><a href="#comment-retrouver-les-messages-etiquetes">Comment retrouver les messages étiquetés ?</a></li><li><a href="#comment-renommer-recolorer-ou-supprimer-un-tag">Comment renommer, recolorer ou supprimer un tag ?</a></li><li><a href="#ou-les-tags-sont-ils-enregistres">Où les tags sont-ils enregistrés ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Un tag est une étiquette de couleur que vous posez sur des messages pour les classer sans toucher
+au fichier mbox. Chaque tag a un nom et l&#39;une des 16 couleurs de la palette, et un message peut en
+porter plusieurs. Vous créez et appliquez les tags depuis la barre latérale, le menu contextuel
+d&#39;un message, le sélecteur de tags (touche <code>t</code>) ou le volet de lecture. Un clic sur un tag dans la
+barre latérale affiche tous les messages qui le portent.</p>
+<h2 id="comment-creer-un-tag">Comment créer un tag ?</h2>
+<p>Quatre endroits permettent de créer un tag, et le résultat est le même dans tous les cas.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Où, Ce que vous faites">
+<table>
+<thead>
+<tr>
+<th>Où</th>
+<th>Ce que vous faites</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Barre latérale</td>
+<td>Cliquez sur le bouton <strong>+</strong> de la section <strong>Tags</strong> (son info-bulle indique <strong>Nouveau tag</strong>). Tapez le nom, choisissez une couleur dans la grille et appuyez sur <code>Entrée</code>.</td>
+</tr>
+<tr>
+<td>Menu contextuel</td>
+<td>Faites un clic droit sur un message, ouvrez <strong>Tags</strong> et choisissez <strong>Nouveau tag…</strong>. La fenêtre <strong>Nouveau tag</strong> demande un nom et une couleur, puis applique le tag aux messages sélectionnés.</td>
+</tr>
+<tr>
+<td>Sélecteur de tags</td>
+<td>Sélectionnez des messages et appuyez sur <code>t</code>. Tapez un nom qui n&#39;existe pas encore et choisissez <strong>Créer le tag « Nom »</strong>.</td>
+</tr>
+<tr>
+<td>Volet de lecture</td>
+<td>Cliquez sur <strong>Ajouter un tag</strong> sous l&#39;objet, puis tapez le nouveau nom dans le sélecteur.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Le sélecteur donne à un nouveau tag la première couleur qu&#39;aucun autre tag n&#39;utilise. Vous pourrez
+la changer ensuite.</p>
+<p>Les noms obéissent à trois règles :</p>
+<ul>
+<li>Un nom compte au plus 60 caractères.</li>
+<li>Un nom est unique dans sa boîte mail et la casse ne compte pas. « Atlas » et « atlas » entrent
+donc en conflit.</li>
+<li>Un nom ne contient ni guillemets ni caractères de contrôle. Ainsi, <code>tag:&quot;Nom&quot;</code> reste toujours
+une recherche valide.</li>
+</ul>
+<p>Vous pouvez créer des tags pendant la toute première indexation d&#39;une boîte mail. Pour les
+appliquer, il faut attendre que la boîte mail soit prête.</p>
+<h2 id="comment-etiqueter-des-messages">Comment étiqueter des messages ?</h2>
+<ol>
+<li>Sélectionnez un message. Pour en sélectionner plusieurs, maintenez <code>⌘</code> ou <code>Ctrl</code> en cliquant,
+comme l&#39;explique la page <a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages</a>.</li>
+<li>Appuyez sur <code>t</code>, ou faites un clic droit sur la sélection et ouvrez <strong>Tags</strong>.</li>
+<li>Cochez chaque tag voulu. Le menu reste ouvert, ce qui permet d&#39;en cocher plusieurs à la suite.</li>
+</ol>
+<figure class="doc-figure">
+  <img src="../../../docs/img/tag-picker.png" width="2560" height="1640" alt="Le sélecteur de tags est ouvert sous un message sélectionné et affiche un champ de filtre ainsi que les tags Client Atlas et To review." loading="lazy" decoding="async">
+  <figcaption>La touche t ouvre le sélecteur de tags sur les messages sélectionnés.</figcaption>
+</figure>
+<p>Le sélecteur de tags contient un champ <strong>Rechercher ou créer un tag</strong>. Tapez quelques lettres pour
+filtrer la liste, déplacez-vous avec les flèches et appuyez sur <code>Entrée</code> pour cocher ou décocher le
+tag en surbrillance. <code>Échap</code> ferme le sélecteur.</p>
+<p>Quand une partie seulement des messages sélectionnés porte un tag, sa case affiche un tiret. Le
+choisir ajoute alors le tag à tous les messages sélectionnés.</p>
+<p>Vous pouvez aussi faire glisser des messages sur un tag de la barre latérale. L&#39;application
+applique le tag et affiche une confirmation avec le nom du tag et le nombre de messages.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/context-menu.png" width="2560" height="1640" alt="Le menu contextuel d'un message affiche le sous-menu Tags ouvert avec deux tags et l'élément New tag." loading="lazy" decoding="async">
+  <figcaption>Le sous-menu Tags du menu contextuel affiche une case à cocher par tag.</figcaption>
+</figure>
+<h2 id="comment-retirer-un-tag-d-un-message">Comment retirer un tag d&#39;un message ?</h2>
+<p>Décochez le tag dans le sous-menu <strong>Tags</strong> ou dans le sélecteur. Dans le volet de lecture, chaque
+tag apparaît sous l&#39;objet sous forme de pastille colorée. Cliquez sur la petite croix d&#39;une
+pastille pour retirer ce tag du message.</p>
+<h2 id="comment-retrouver-les-messages-etiquetes">Comment retrouver les messages étiquetés ?</h2>
+<p>Cliquez sur un tag dans la section <strong>Tags</strong> de la barre latérale. La barre de recherche contient
+alors <code>tag:&quot;Nom&quot;</code> et la liste n&#39;affiche que les messages qui portent ce tag. Un second clic sur le
+même tag réaffiche tous les messages.</p>
+<p>Pour combiner plusieurs éléments, maintenez <code>⌘</code> sur macOS, <code>Ctrl</code> sur Windows ou <code>Maj</code> pendant le
+clic. L&#39;application ajoute l&#39;élément à la recherche en cours, et un message doit alors satisfaire
+tous les critères. Vous pouvez aussi taper l&#39;opérateur vous-même :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Recherche, Résultat">
+<table>
+<thead>
+<tr>
+<th>Recherche</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tag:&quot;Client Atlas&quot;</code></td>
+<td>Messages qui portent le tag Client Atlas</td>
+</tr>
+<tr>
+<td><code>-tag:&quot;À revoir&quot;</code></td>
+<td>Messages qui ne portent pas le tag À revoir</td>
+</tr>
+<tr>
+<td><code>tag:&quot;Client Atlas&quot; has:attachment</code></td>
+<td>Messages étiquetés qui ont une pièce jointe</td>
+</tr>
+<tr>
+<td><code>tag:&quot;Client Atlas&quot; tag:&quot;À revoir&quot;</code></td>
+<td>Messages qui portent les deux tags</td>
+</tr>
+<tr>
+<td><code>tag:Factures OR tag:Reçus</code></td>
+<td>Messages qui portent l&#39;un ou l&#39;autre tag</td>
+</tr>
+</tbody></table>
+</div>
+<p>Un nom qui contient une espace doit être placé entre guillemets droits. Si aucun tag ne porte le
+nom tapé, l&#39;application affiche l&#39;avertissement « Tag inconnu » et la recherche ne renvoie aucun
+message.</p>
+<p>Dans la liste des messages, chaque ligne affiche jusqu&#39;à 3 points de couleur pour ses tags. Un
+« +n » suit ces points quand le message en porte davantage.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/sidebar.png" width="464" height="1528" alt="La barre latérale affiche les sections Mailboxes, Labels, Folders et Tags avec le nombre de messages à côté de chaque élément." loading="lazy" decoding="async">
+  <figcaption>La section Tags de la barre latérale montre chaque tag avec sa couleur et son nombre de messages.</figcaption>
+</figure>
+<h2 id="comment-renommer-recolorer-ou-supprimer-un-tag">Comment renommer, recolorer ou supprimer un tag ?</h2>
+<p>Faites un clic droit sur le tag dans la barre latérale, ou cliquez sur son bouton <strong>…</strong>, qui
+apparaît au survol de la ligne. Le menu propose trois éléments :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Effet">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Renommer</strong></td>
+<td>Le nom devient modifiable sur place. <code>Entrée</code> enregistre et <code>Échap</code> annule.</td>
+</tr>
+<tr>
+<td><strong>Changer la couleur</strong></td>
+<td>La grille des 16 couleurs s&#39;ouvre et la couleur actuelle y est cochée.</td>
+</tr>
+<tr>
+<td><strong>Supprimer…</strong></td>
+<td>L&#39;application demande une confirmation, puis retire le tag de tous les messages.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Renommer un tag met aussi à jour la recherche enregistrée de chaque dossier virtuel qui le
+mentionne. <strong>Relancer la recherche d&#39;origine</strong> continue donc de fonctionner. Supprimer un tag ne
+supprime aucun message.</p>
+<h2 id="ou-les-tags-sont-ils-enregistres">Où les tags sont-ils enregistrés ?</h2>
+<p>Les tags sont enregistrés hors du fichier mbox et hors de l&#39;index, dans un fichier JSON par boîte
+mail :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Système, Dossier">
+<table>
+<thead>
+<tr>
+<th>Système</th>
+<th>Dossier</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/com.mboxviewer.viewer/annotations/</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\annotations\</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>L&#39;application reconnaît un message à son en-tête Message-ID. Un message qui n&#39;en a pas reçoit à la
+place une empreinte calculée sur son contenu. Les tags restent donc attachés aux messages après une
+réindexation, un déplacement ou un changement de nom du fichier. Deux messages qui partagent le même Message-ID
+partagent aussi leurs tags.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> L&#39;index peut toujours être reconstruit, mais le dossier <code>annotations</code> ne le peut
+pas. Sauvegardez-le si vos tags comptent pour vous.</p>
+</aside>
+<p>Quand vous retirez une boîte mail de la barre latérale, l&#39;application met ses tags de côté dans
+<code>annotations/removed/</code>. Ils reviennent si vous rouvrez le même fichier.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Qu'est-ce qu'un tag dans Mbox Viewer ?</summary>
+        <div class="faq-answer"><p>Un tag est un nom associé à une couleur, que vous posez sur des messages pour les classer. Un message peut porter plusieurs tags et chaque boîte mail possède sa propre liste. Le fichier mbox n&#39;est jamais modifié.</p></div>
+      </details>
+      <details>
+        <summary>Combien de couleurs sont proposées pour un tag ?</summary>
+        <div class="faq-answer"><p>La palette propose 16 couleurs qui vont de Rouge à Rose vif. Vous pouvez changer la couleur d&#39;un tag à tout moment avec <strong>Changer la couleur</strong> dans son menu.</p></div>
+      </details>
+      <details>
+        <summary>Comment afficher tous les messages qui portent un tag ?</summary>
+        <div class="faq-answer"><p>Cliquez sur le tag dans la section <strong>Tags</strong> de la barre latérale. L&#39;application lance la recherche <code>tag:&quot;Nom&quot;</code> et affiche les messages correspondants. Vous pouvez aussi taper cet opérateur et le combiner avec n&#39;importe quel autre.</p></div>
+      </details>
+      <details>
+        <summary>Comment trouver les messages qui n'ont pas un tag donné ?</summary>
+        <div class="faq-answer"><p>Placez un signe moins devant l&#39;opérateur. La recherche <code>-tag:&quot;À revoir&quot;</code> renvoie tous les messages qui ne portent pas ce tag.</p></div>
+      </details>
+      <details>
+        <summary>Les tags sont-ils perdus quand je réindexe une boîte mail ?</summary>
+        <div class="faq-answer"><p>Non. Les tags sont enregistrés à part de l&#39;index et rattachés à l&#39;en-tête Message-ID de chaque message. Ils restent donc en place après une réindexation. Ils restent aussi en place quand le fichier change, par exemple quand de nouveaux messages arrivent avant les anciens.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je partager les mêmes tags entre plusieurs boîtes mail ?</summary>
+        <div class="faq-answer"><p>Non. Chaque boîte mail a ses propres tags, et un tag créé dans l&#39;une n&#39;apparaît pas dans les autres. Rien ne vous empêche de créer un tag du même nom dans chaque boîte mail.</p></div>
+      </details>
+      <details>
+        <summary>Quels caractères un nom de tag peut-il contenir ?</summary>
+        <div class="faq-answer"><p>Un nom de tag peut contenir jusqu&#39;à 60 caractères en comptant les espaces. Il ne peut contenir ni guillemets ni caractères de contrôle, et il doit être unique dans sa boîte mail sans tenir compte de la casse.</p></div>
+      </details>
+      <details>
+        <summary>Que deviennent les messages quand je supprime un tag ?</summary>
+        <div class="faq-answer"><p>Les messages restent dans la boîte mail. Après votre confirmation, l&#39;application retire le tag de tous les messages, et la fenêtre de confirmation indique combien de messages le portent.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je exporter mes tags ?</summary>
+        <div class="faq-answer"><p>Non, l&#39;application ne propose pas d&#39;export des tags, et un export de messages ne les contient pas. Ils sont enregistrés dans <code>annotations/&lt;identifiant de la boîte mail&gt;.json</code>, dans le dossier de données de l&#39;application, et vous pouvez sauvegarder ce dossier.</p></div>
+      </details>
+      <details>
+        <summary>Un agent IA peut-il ajouter des tags ?</summary>
+        <div class="faq-answer"><p>Oui, si vous l&#39;y autorisez. Dans les <strong>Paramètres</strong>, la section <strong>Serveur MCP (agents IA)</strong> contient l&#39;option <strong>Autoriser les modifications des tags et des dossiers</strong>. L&#39;agent ne peut étiqueter des messages que lorsque cette option est cochée.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je poser des tags depuis un script ?</summary>
+        <div class="faq-answer"><p>Oui. La commande <code>--create-tag</code> crée un tag, et <code>--add-tag</code> le pose sur les messages qui correspondent à <code>--query</code>, sur une liste d&#39;identifiants <code>--ids</code> ou sur les messages d&#39;un dossier <code>--folder</code>. Lancez d&#39;abord la commande avec <code>--dry-run</code> pour voir combien de messages correspondent. Ces commandes fonctionnent pendant que l&#39;application est ouverte, qui affiche le changement à sa lecture suivante.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a><span>Rangez les résultats d'une recherche dans un dossier virtuel de Mbox Viewer et ajoutez ou retirez des messages. Un dossier reçoit jusqu'à 500 000 résultats.</span></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a><span>Sélectionnez plusieurs messages dans Mbox Viewer avec Cmd ou Ctrl, Maj ou Cmd+A, puis étiquetez-les ou déposez-les sur un dossier ou un tag.</span></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a><span>Cette page présente les raccourcis clavier de Mbox Viewer sur macOS et Windows pour la recherche, la liste, la sélection, les tags, les menus et les fenêtres.</span></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a><span>Branchez Claude Desktop sur Mbox Viewer en trois étapes. Exportez l'extension .mcpb, installez-la d'un double-clic et collez le jeton d'accès.</span></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a><span>Créez des tags et des dossiers, classez des messages par requête ou par identifiant et actualisez les dossiers dynamiques, l'application restant ouverte.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-06">6 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/sort-and-classify/tags.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/sort-and-classify/tags.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

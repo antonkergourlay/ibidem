@@ -1,0 +1,17 @@
+From a@example.com Thu Sep 12 10:00:00 2024
+From: A <a@example.com>
+To: b@example.com
+Subject: First copy
+Date: Thu, 12 Sep 2024 10:00:00 +0000
+Message-ID: <same-id@example.com>
+
+One.
+
+From a@example.com Thu Sep 12 10:05:00 2024
+From: A <a@example.com>
+To: b@example.com
+Subject: Second copy
+Date: Thu, 12 Sep 2024 10:05:00 +0000
+Message-ID: <same-id@example.com>
+
+Two.

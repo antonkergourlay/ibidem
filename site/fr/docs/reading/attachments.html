@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pièces jointes | Mbox Viewer</title>
+<meta name="description" content="Ouvrez ou enregistrez les pièces jointes dans Mbox Viewer, retrouvez un fichier par son nom et voyez quels types l'application refuse d'ouvrir.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/reading/attachments.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/reading/attachments.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/reading/attachments.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/reading/attachments.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Pièces jointes">
+<meta property="og:description" content="Ouvrez ou enregistrez les pièces jointes dans Mbox Viewer, retrouvez un fichier par son nom et voyez quels types l'application refuse d'ouvrir.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/reading/attachments.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pièces jointes">
+<meta name="twitter:description" content="Ouvrez ou enregistrez les pièces jointes dans Mbox Viewer, retrouvez un fichier par son nom et voyez quels types l'application refuse d'ouvrir.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Pièces jointes",
+  "description": "Ouvrez ou enregistrez les pièces jointes dans Mbox Viewer, retrouvez un fichier par son nom et voyez quels types l'application refuse d'ouvrir.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/reading/attachments.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/reading/attachments.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Pièces jointes",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/reading/attachments.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment enregistrer une pièce jointe d'un fichier mbox ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ouvrez le message et cliquez sur Enregistrer… à côté du fichier dans la liste des pièces jointes. Une fenêtre d'enregistrement s'ouvre dans votre dossier Téléchargements avec le nom du fichier déjà rempli. Mbox Viewer confirme ensuite par une notification comme « facture.pdf enregistré »."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment retrouver tous les messages qui ont une pièce jointe ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Recherchez has:attachment. Vous pouvez le combiner avec d'autres opérateurs, par exemple has:attachment from:sophie, ou cocher Contenant une pièce jointe dans la recherche avancée."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment retrouver un PDF ou un fichier dont je connais le nom ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utilisez l'opérateur filename:. La requête filename:pdf trouve l'extension et filename:facture trouve un mot du nom. Les mots d'une recherche simple portent aussi sur les noms des pièces jointes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer cherche-t-il dans le contenu des pièces jointes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Depuis la version 0.6.0, Mbox Viewer indexe le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte, HTML et .eml, et attachment: cherche seulement dans ce texte. Les images et les pages scannées n'apportent aucun texte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi Mbox Viewer refuse-t-il d'ouvrir une pièce jointe ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer refuse d'ouvrir directement les exécutables, les scripts, les programmes d'installation et les images disque, car les ouvrir pourrait lancer du code. Cliquez sur Enregistrer… pour écrire le fichier sur le disque, puis décidez vous-même de la suite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi Mbox Viewer demande-t-il une confirmation avant d'ouvrir un fichier zip ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les archives, les documents Office avec macros et les fichiers HTML peuvent contenir du contenu actif. Mbox Viewer affiche donc d'abord la fenêtre « Ouvrir la pièce jointe ? », où vous choisissez Ouvrir ou Annuler."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où Mbox Viewer place-t-il les pièces jointes que j'ouvre ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer les écrit dans un dossier mbox-viewer-attachments du dossier temporaire du système. Sous Windows, ce dossier est %TEMP%\\mbox-viewer-attachments\\. Sous Linux, l'application utilise $XDG_RUNTIME_DIR/com.mboxviewer.viewer/attachments/, que seul votre compte peut lire. L'application vide ce dossier à son lancement suivant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi une image du message n'apparaît-elle pas dans la liste des pièces jointes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Une image que le corps HTML affiche par une référence cid: apparaît dans le corps et pas dans la liste. Toutes les autres parties restent dans la liste. Un PDF que l'expéditeur a marqué comme intégré (inline) y figure aussi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un agent IA peut-il enregistrer des pièces jointes par le serveur MCP ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, si vous l'y autorisez. L'outil save_attachment écrit dans le Dossier d'export des pièces jointes choisi dans les Paramètres, et nulle part ailleurs. Sans ce dossier, l'outil répond export_dir_not_set."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/reading/attachments.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/reading/attachments.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html" aria-current="page">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#reading">Lecture</a></li><li aria-current="page">Pièces jointes</li></ol></nav>
+    <article class="doc-article">
+      <h1>Pièces jointes</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#ou-se-trouvent-les-pieces-jointes-d-un-message">Où se trouvent les pièces jointes d'un message ?</a></li><li><a href="#comment-ouvrir-une-piece-jointe">Comment ouvrir une pièce jointe ?</a></li><li><a href="#quelles-pieces-jointes-mbox-viewer-refuse-t-il-d-ouvrir">Quelles pièces jointes Mbox Viewer refuse-t-il d'ouvrir ?</a></li><li><a href="#comment-enregistrer-une-piece-jointe">Comment enregistrer une pièce jointe ?</a></li><li><a href="#comment-retrouver-les-messages-qui-ont-des-pieces-jointes">Comment retrouver les messages qui ont des pièces jointes ?</a></li><li><a href="#et-les-tres-gros-messages">Et les très gros messages ?</a></li><li><a href="#un-agent-ia-peut-il-lire-ou-enregistrer-les-pieces-jointes">Un agent IA peut-il lire ou enregistrer les pièces jointes ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer affiche les pièces jointes d&#39;un message dans le volet de lecture, entre l&#39;en-tête et le
+corps. Chaque fichier a un bouton <strong>Ouvrir</strong> et un bouton <strong>Enregistrer…</strong>. Ouvrir écrit une copie
+temporaire et la confie à l&#39;application par défaut de votre système. Enregistrer écrit le fichier à
+l&#39;endroit que vous choisissez. Dans les deux cas, le fichier <code>.mbox</code> reste intact.</p>
+<h2 id="ou-se-trouvent-les-pieces-jointes-d-un-message">Où se trouvent les pièces jointes d&#39;un message ?</h2>
+<p>Dans la liste des messages, un trombone signale chaque message qui a au moins une pièce jointe.
+Survolez-le pour lire le nombre de pièces jointes.</p>
+<p>Dans le volet de lecture, la liste des pièces jointes se trouve sous les champs d&#39;en-tête. Le titre
+de la liste donne le nombre de fichiers. Avec deux fichiers, il indique « 2 pièces jointes ». Chaque ligne montre une icône (image ou autre fichier), le nom
+du fichier et sa taille. Un fichier sans nom s&#39;affiche sous la forme « Pièce jointe 1 »,
+« Pièce jointe 2 » et ainsi de suite.</p>
+<p>Une image que le corps HTML affiche par une référence <code>cid:</code> apparaît à sa place dans le corps et
+ne figure pas dans la liste. Toutes les autres parties restent dans la liste, pour que rien ne soit
+caché. C&#39;est le cas d&#39;un PDF qu&#39;Apple Mail a marqué comme intégré.</p>
+<h2 id="comment-ouvrir-une-piece-jointe">Comment ouvrir une pièce jointe ?</h2>
+<p>Cliquez sur le bouton <strong>Ouvrir</strong> (l&#39;icône en forme de flèche) à côté du fichier. Mbox Viewer
+procède alors en trois temps.</p>
+<ol>
+<li>Il décode la pièce jointe depuis le fichier mbox et en écrit une copie dans le dossier temporaire.</li>
+<li>Il marque la copie comme téléchargée depuis Internet, comme le fait un logiciel de messagerie.
+macOS reçoit l&#39;attribut de quarantaine et Windows reçoit la marque Mark-of-the-Web.</li>
+<li>Il ouvre la copie avec l&#39;application par défaut pour ce type de fichier.</li>
+</ol>
+<p>Si vous rouvrez la même pièce jointe, Mbox Viewer réutilise la copie qu&#39;il a déjà écrite.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Système, Dossier temporaire">
+<table>
+<thead>
+<tr>
+<th>Système</th>
+<th>Dossier temporaire</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td><code>mbox-viewer-attachments</code> dans le dossier temporaire du système</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%TEMP%\mbox-viewer-attachments\</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>$XDG_RUNTIME_DIR/com.mboxviewer.viewer/attachments/</code>, un dossier que seul votre compte peut lire</td>
+</tr>
+</tbody></table>
+</div>
+<p>Mbox Viewer vide ce dossier à chaque lancement. N&#39;y gardez donc aucun fichier et utilisez
+<strong>Enregistrer…</strong> pour un fichier que vous voulez conserver.</p>
+<h2 id="quelles-pieces-jointes-mbox-viewer-refuse-t-il-d-ouvrir">Quelles pièces jointes Mbox Viewer refuse-t-il d&#39;ouvrir ?</h2>
+<p>Avant d&#39;ouvrir un fichier, Mbox Viewer regarde sa dernière extension.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Risque, Exemples d'extensions, Ce qui se passe avec Ouvrir">
+<table>
+<thead>
+<tr>
+<th>Risque</th>
+<th>Exemples d&#39;extensions</th>
+<th>Ce qui se passe avec <strong>Ouvrir</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bloqué</td>
+<td><code>exe</code>, <code>msi</code>, <code>bat</code>, <code>cmd</code>, <code>ps1</code>, <code>vbs</code>, <code>js</code>, <code>jar</code>, <code>lnk</code>, <code>scr</code>, <code>sh</code>, <code>command</code>, <code>app</code>, <code>pkg</code>, <code>dmg</code>, <code>iso</code>, <code>py</code></td>
+<td>L&#39;application refuse et affiche un message en anglais, <code>For security reasons, &quot;…&quot; cannot be opened directly: save it first.</code></td>
+</tr>
+<tr>
+<td>Confirmation</td>
+<td><code>zip</code>, <code>7z</code>, <code>rar</code>, <code>cab</code>, <code>docm</code>, <code>xlsm</code>, <code>pptm</code>, <code>html</code>, <code>htm</code>, <code>svg</code>, <code>mht</code>, <code>cer</code>, <code>crt</code>, <code>one</code></td>
+<td>La fenêtre « Ouvrir la pièce jointe ? » prévient que le fichier peut contenir du contenu actif (macros, scripts, fichiers exécutables). Vous cliquez sur <strong>Ouvrir</strong> ou sur <strong>Annuler</strong>.</td>
+</tr>
+<tr>
+<td>Sans risque</td>
+<td>Toutes les autres extensions (<code>pdf</code>, <code>jpg</code>, <code>png</code>, <code>docx</code>, <code>xlsx</code>, <code>txt</code> et ainsi de suite)</td>
+<td>Le fichier s&#39;ouvre tout de suite.</td>
+</tr>
+</tbody></table>
+</div>
+<p>La liste des extensions bloquées en compte 118. Elle couvre les exécutables, les scripts, les
+raccourcis, les programmes d&#39;installation, les compléments Office et les images disque montables.
+Les images disque sont bloquées parce qu&#39;elles servent souvent à contourner la quarantaine. Les
+listes complètes figurent dans le fichier <code>src-tauri/src/state.rs</code> du code source.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> Une pièce jointe peut être malveillante même si son extension paraît anodine.
+N&#39;ouvrez que les fichiers d&#39;expéditeurs de confiance et laissez en place la protection de
+quarantaine ou Mark-of-the-Web.</p>
+</aside>
+<h2 id="comment-enregistrer-une-piece-jointe">Comment enregistrer une pièce jointe ?</h2>
+<ol>
+<li>Cliquez sur <strong>Enregistrer…</strong> (l&#39;icône de téléchargement) à côté du fichier.</li>
+<li>La fenêtre « Enregistrer la pièce jointe » s&#39;ouvre dans votre dossier Téléchargements, avec le
+nom du fichier déjà rempli.</li>
+<li>Choisissez un dossier et validez. Une notification affiche le nom du fichier enregistré.</li>
+</ol>
+<p>L&#39;enregistrement fonctionne pour tous les types de fichiers, y compris ceux que <strong>Ouvrir</strong> refuse.
+Le fichier enregistré est lui aussi marqué comme téléchargé. Mbox Viewer nettoie le nom proposé
+pour qu&#39;un e-mail ne puisse pas orienter la fenêtre d&#39;enregistrement.</p>
+<ul>
+<li>Les éléments de chemin comme <code>../</code> sont supprimés.</li>
+<li>Les caractères <code>&lt; &gt; : &quot; / \ | ? *</code> et les caractères de contrôle sont remplacés par <code>_</code>.</li>
+<li>Le nom est limité à 200 octets et garde son extension.</li>
+<li>Les noms réservés de Windows, comme <code>CON</code> ou <code>COM1</code>, reçoivent le préfixe <code>_</code>.</li>
+<li>Une partie sans nom reçoit un nom comme <code>attachment-1.pdf</code>, avec l&#39;extension qui correspond à son type.</li>
+</ul>
+<h2 id="comment-retrouver-les-messages-qui-ont-des-pieces-jointes">Comment retrouver les messages qui ont des pièces jointes ?</h2>
+<p>Le langage de recherche propose trois opérateurs pour les pièces jointes.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Requête, Ce qu'elle trouve">
+<table>
+<thead>
+<tr>
+<th>Requête</th>
+<th>Ce qu&#39;elle trouve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>has:attachment</code></td>
+<td>Tous les messages qui ont au moins une pièce jointe</td>
+</tr>
+<tr>
+<td><code>filename:pdf</code></td>
+<td>Les messages dont une pièce jointe a l&#39;extension <code>pdf</code> ou contient ce mot dans son nom</td>
+</tr>
+<tr>
+<td><code>filename:facture</code></td>
+<td>Les messages dont une pièce jointe contient le mot <code>facture</code> dans son nom</td>
+</tr>
+<tr>
+<td><code>attachment:&quot;bon de commande&quot;</code></td>
+<td>Les messages dont une pièce jointe contient cette expression dans son texte</td>
+</tr>
+<tr>
+<td><code>has:attachment larger:5M</code></td>
+<td>Les messages avec pièce jointe qui pèsent plus de 5 Mio au total (en-têtes, corps et pièces jointes encodées)</td>
+</tr>
+</tbody></table>
+</div>
+<p>Dans la recherche avancée, ouverte par le chevron de la barre de recherche, la case <strong>Contenant une
+pièce jointe</strong> ajoute <code>has:attachment</code> à votre place. Les mots d&#39;une recherche simple portent aussi
+sur les noms des pièces jointes et sur le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte
+et HTML. La page <a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a> liste les
+formats et les limites.</p>
+<h2 id="et-les-tres-gros-messages">Et les très gros messages ?</h2>
+<p>Mbox Viewer analyse les 64 premiers Mio d&#39;un message pour l&#39;afficher. Jusqu&#39;à 256 Mio, toutes les pièces
+jointes du message sont listées. Au-delà, seules celles des 64 premiers Mio le sont. Le volet de lecture affiche alors un bandeau qui prévient que le corps peut être
+incomplet.</p>
+<h2 id="un-agent-ia-peut-il-lire-ou-enregistrer-les-pieces-jointes">Un agent IA peut-il lire ou enregistrer les pièces jointes ?</h2>
+<p>Un agent connecté par le serveur MCP voit la liste des pièces jointes d&#39;un message, avec leur nom
+et leur taille. Il ne reçoit jamais leur contenu dans une réponse. L&#39;outil <code>save_attachment</code> peut
+écrire une pièce jointe dans le <strong>Dossier d&#39;export des pièces jointes</strong> que vous choisissez dans
+les <strong>Paramètres</strong>. Sans dossier choisi, l&#39;outil répond <code>export_dir_not_set</code>. Pour connecter un
+agent, consultez <a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Comment enregistrer une pièce jointe d'un fichier mbox ?</summary>
+        <div class="faq-answer"><p>Ouvrez le message et cliquez sur <strong>Enregistrer…</strong> à côté du fichier dans la liste des pièces jointes. Une fenêtre d&#39;enregistrement s&#39;ouvre dans votre dossier Téléchargements avec le nom du fichier déjà rempli. Mbox Viewer confirme ensuite par une notification comme « facture.pdf enregistré ».</p></div>
+      </details>
+      <details>
+        <summary>Comment retrouver tous les messages qui ont une pièce jointe ?</summary>
+        <div class="faq-answer"><p>Recherchez <code>has:attachment</code>. Vous pouvez le combiner avec d&#39;autres opérateurs, par exemple <code>has:attachment from:sophie</code>, ou cocher <strong>Contenant une pièce jointe</strong> dans la recherche avancée.</p></div>
+      </details>
+      <details>
+        <summary>Comment retrouver un PDF ou un fichier dont je connais le nom ?</summary>
+        <div class="faq-answer"><p>Utilisez l&#39;opérateur <code>filename:</code>. La requête <code>filename:pdf</code> trouve l&#39;extension et <code>filename:facture</code> trouve un mot du nom. Les mots d&#39;une recherche simple portent aussi sur les noms des pièces jointes.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer cherche-t-il dans le contenu des pièces jointes ?</summary>
+        <div class="faq-answer"><p>Oui. Depuis la version 0.6.0, Mbox Viewer indexe le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte, HTML et <code>.eml</code>, et <code>attachment:</code> cherche seulement dans ce texte. Les images et les pages scannées n&#39;apportent aucun texte.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi Mbox Viewer refuse-t-il d'ouvrir une pièce jointe ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer refuse d&#39;ouvrir directement les exécutables, les scripts, les programmes d&#39;installation et les images disque, car les ouvrir pourrait lancer du code. Cliquez sur <strong>Enregistrer…</strong> pour écrire le fichier sur le disque, puis décidez vous-même de la suite.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi Mbox Viewer demande-t-il une confirmation avant d'ouvrir un fichier zip ?</summary>
+        <div class="faq-answer"><p>Les archives, les documents Office avec macros et les fichiers HTML peuvent contenir du contenu actif. Mbox Viewer affiche donc d&#39;abord la fenêtre « Ouvrir la pièce jointe ? », où vous choisissez <strong>Ouvrir</strong> ou <strong>Annuler</strong>.</p></div>
+      </details>
+      <details>
+        <summary>Où Mbox Viewer place-t-il les pièces jointes que j'ouvre ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer les écrit dans un dossier <code>mbox-viewer-attachments</code> du dossier temporaire du système. Sous Windows, ce dossier est <code>%TEMP%\mbox-viewer-attachments\</code>. Sous Linux, l&#39;application utilise <code>$XDG_RUNTIME_DIR/com.mboxviewer.viewer/attachments/</code>, que seul votre compte peut lire. L&#39;application vide ce dossier à son lancement suivant.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi une image du message n'apparaît-elle pas dans la liste des pièces jointes ?</summary>
+        <div class="faq-answer"><p>Une image que le corps HTML affiche par une référence <code>cid:</code> apparaît dans le corps et pas dans la liste. Toutes les autres parties restent dans la liste. Un PDF que l&#39;expéditeur a marqué comme intégré (inline) y figure aussi.</p></div>
+      </details>
+      <details>
+        <summary>Un agent IA peut-il enregistrer des pièces jointes par le serveur MCP ?</summary>
+        <div class="faq-answer"><p>Oui, si vous l&#39;y autorisez. L&#39;outil <code>save_attachment</code> écrit dans le <strong>Dossier d&#39;export des pièces jointes</strong> choisi dans les <strong>Paramètres</strong>, et nulle part ailleurs. Sans ce dossier, l&#39;outil répond <code>export_dir_not_set</code>.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a><span>Le volet de lecture affiche le message choisi. Cette page explique comment le masquer, passer au suivant, bloquer les images distantes ou voir la source.</span></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a><span>Branchez Claude Desktop sur Mbox Viewer en trois étapes. Exportez l'extension .mcpb, installez-la d'un double-clic et collez le jeton d'accès.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-02">2 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/reading/attachments.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/reading/attachments.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

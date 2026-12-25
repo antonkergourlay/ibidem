@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche IA | Mbox Viewer</title>
+<meta name="description" content="La recherche IA retrouve les messages sur un sujet sans les mots exacts, en français et en anglais, avec un modèle local facultatif de 149 Mo.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/ai-search.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/ai-search.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/ai-search.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/ai-search.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Recherche IA">
+<meta property="og:description" content="La recherche IA retrouve les messages sur un sujet sans les mots exacts, en français et en anglais, avec un modèle local facultatif de 149 Mo.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/search/ai-search.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/ai-search-dialog.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="La fenêtre qui propose d'activer la recherche IA avec un modèle local (interface en anglais), au-dessus de la liste des messages, avec un dessin qui relie la requête March invoice à trois messages, trois exemples de requêtes, la taille du téléchargement de 149 Mo, une note sur le serveur MCP et les boutons Never, Not now et Install">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recherche IA">
+<meta name="twitter:description" content="La recherche IA retrouve les messages sur un sujet sans les mots exacts, en français et en anglais, avec un modèle local facultatif de 149 Mo.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/ai-search-dialog.png">
+<meta name="twitter:image:alt" content="La fenêtre qui propose d'activer la recherche IA avec un modèle local (interface en anglais), au-dessus de la liste des messages, avec un dessin qui relie la requête March invoice à trois messages, trois exemples de requêtes, la taille du téléchargement de 149 Mo, une note sur le serveur MCP et les boutons Never, Not now et Install">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Recherche IA",
+  "description": "La recherche IA retrouve les messages sur un sujet sans les mots exacts, en français et en anglais, avec un modèle local facultatif de 149 Mo.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/search/ai-search.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/search/ai-search.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/ai-search-dialog.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Recherche IA",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/search/ai-search.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Faut-il le modèle pour utiliser Mbox Viewer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Toutes les fonctions marchent sans lui, et la recherche par mots-clés reste identique. Le modèle ajoute seulement la recherche IA et de meilleurs messages similaires."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la taille du téléchargement ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le téléchargement fait 149 Mo et comprend deux fichiers. L'application stocke aussi environ 28 Mo de données préparées pour 100 000 messages, dans le dossier d'index de chaque boîte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La recherche IA envoie-t-elle mon courrier sur Internet ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le modèle tourne sur votre ordinateur, et vos messages n'en sortent jamais. Le téléchargement du modèle n'envoie rien sur votre courrier, et la page Confidentialité liste chaque connexion que l'application peut établir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "D'où vient le modèle ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il vient de Hugging Face. Le modèle est potion-multilingual-128M de The Minish Lab, publié sous licence MIT, et l'application en télécharge une copie int8 quatre fois plus petite. Elle vérifie chaque fichier avec une somme SHA-256 inscrite dans son code avant d'installer quoi que ce soit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je chercher en français et trouver des messages en anglais ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Le modèle rapproche les textes français et anglais qui parlent du même sujet, si bien qu'une requête dans une langue trouve des messages dans l'autre. Le modèle couvre une centaine de langues, et l'application est testée en français et en anglais."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi un résultat porte-t-il le badge Par le sens ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le badge signale un message qui ne contient pas vos mots au sens de la recherche par mots-clés. L'application l'a trouvé parce que son sujet est proche de votre requête."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les opérateurs comme from ou after marchent-ils encore avec la recherche IA activée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Les opérateurs, les exclusions et les mots placés sous un opérateur filtrent toujours les résultats. Seuls les mots libres de la requête sont comparés par le sens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment supprimer le modèle ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ouvrez les Paramètres, allez dans l'onglet Recherche IA et cliquez sur Supprimer le modèle…. L'application efface le modèle et les données préparées de chaque boîte, et le bouton Recherche IA propose de nouveau l'installation. La fenêtre du démarrage ne propose plus le modèle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi l'application ne trouve-t-elle pas un message que je sais présent ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le modèle compare des sujets et peut manquer une reformulation qui ne partage aucune notion avec votre requête. Désactivez Recherche IA et cherchez un mot que contient le message, ou ajoutez un synonyme."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment empêcher la fenêtre du démarrage de revenir ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cliquez sur Jamais dans la fenêtre, ou décochez Proposer l'installation au démarrage dans les Paramètres. Plus tard masque la fenêtre pendant 7 jours. Après la suppression du modèle, la fenêtre ne revient plus tant que vous ne recochez pas la case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un agent IA peut-il chercher par le sens ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, dès que le modèle est installé dans l'application. Les outils MCP search_messages et search_all_mailboxes acceptent mode, et le serveur ne télécharge jamais rien lui-même."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pouvez-vous donner un exemple ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Avec Recherche IA activé, la requête facture de mars trouve aussi un message intitulé « March invoice » et un autre intitulé « Votre règlement du 03/2026 », alors qu'aucun des deux ne contient les mots tapés. La section Exemples en donne quatre autres."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je installer le modèle depuis un terminal ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Fermez l'application, puis lancez mbox-viewer --install-model. L'option --allow-fallback accepte d'avance le téléchargement plus lourd depuis le serveur de secours, --model-status indique si le modèle est installé et --uninstall-model --yes le supprime. La page Gérer les réglages et le modèle IA depuis un terminal donne les détails."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/search/ai-search.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/search/ai-search.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html" aria-current="page">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#search">Recherche</a></li><li aria-current="page">Recherche IA</li></ol></nav>
+    <article class="doc-article">
+      <h1>Recherche IA</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#qu-apporte-la-recherche-ia">Qu'apporte la recherche IA ?</a></li><li><a href="#exemples">Exemples</a></li><li><a href="#ce-qu-elle-ne-fait-pas">Ce qu'elle ne fait pas</a></li><li><a href="#deux-facons-d-utiliser-l-ia">Deux façons d'utiliser l'IA</a></li><li><a href="#comment-installer-le-modele">Comment installer le modèle ?</a></li><li><a href="#que-telecharge-l-application-et-depuis-ou">Que télécharge l'application, et depuis où ?</a></li><li><a href="#ou-sont-stockes-le-modele-et-les-donnees-preparees">Où sont stockés le modèle et les données préparées ?</a></li><li><a href="#comment-l-application-prepare-t-elle-une-boite-mail">Comment l'application prépare-t-elle une boîte mail ?</a></li><li><a href="#comment-utiliser-la-recherche-ia">Comment utiliser la recherche IA ?</a></li><li><a href="#comment-la-recherche-ia-classe-t-elle-les-resultats">Comment la recherche IA classe-t-elle les résultats ?</a></li><li><a href="#qu-est-ce-qui-change-pour-les-messages-similaires">Qu'est-ce qui change pour les messages similaires ?</a></li><li><a href="#un-agent-ia-ou-la-ligne-de-commande-peuvent-ils-chercher-par-le-sens">Un agent IA ou la ligne de commande peuvent-ils chercher par le sens ?</a></li><li><a href="#comment-supprimer-ou-reinstaller-le-modele">Comment supprimer ou réinstaller le modèle ?</a></li><li><a href="#quelles-sont-les-autres-limites-de-la-recherche-ia">Quelles sont les autres limites de la recherche IA ?</a></li><li><a href="#que-signifient-les-avertissements-et-les-erreurs">Que signifient les avertissements et les erreurs ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>La recherche IA retrouve les messages qui parlent d&#39;un sujet, même quand ils ne contiennent pas
+les mots que vous tapez. Elle cherche par le sens et fonctionne en français comme en anglais. Une
+recherche sur <code>vol annulé</code> peut trouver « Votre voyage à Lisbonne n&#39;aura pas lieu », et une
+requête en français comme <code>facture impayée</code> peut trouver une relance en anglais au sujet d&#39;une
+facture non réglée. Elle demande un petit modèle de langue, téléchargé une seule fois à votre
+demande, qui tourne sur votre ordinateur. Dans Mbox Viewer 0.13.1, ce modèle est facultatif :
+l&#39;application fonctionne exactement comme avant tant que vous ne l&#39;installez pas.</p>
+<h2 id="qu-apporte-la-recherche-ia">Qu&#39;apporte la recherche IA ?</h2>
+<p>La recherche par mots-clés trouve les messages qui contiennent vos mots. La recherche IA
+transforme chaque message et chaque requête en une suite de nombres qui décrit son sujet, puis
+cherche les messages dont le sujet est le plus proche de la requête. Elle ajoute trois choses à
+l&#39;application.</p>
+<ul>
+<li>Le bouton <strong>Recherche IA</strong> de la barre de recherche trouve les messages qui traitent du même sujet que
+votre requête. La requête et les messages peuvent être en français comme en anglais.</li>
+<li>La section <strong>Messages similaires</strong> du volet de lecture trouve les messages qui traitent du même
+sujet que le message affiché, même s&#39;ils emploient d&#39;autres mots.</li>
+<li>Un agent IA et la ligne de commande peuvent demander le même type de recherche avec un réglage
+<code>mode</code>.</li>
+</ul>
+<p>Le modèle est potion-multilingual-128M de The Minish Lab. Il couvre une centaine de langues et est
+publié sous licence MIT. Son vocabulaire vient de BAAI/bge-m3, qui est lui aussi publié sous licence MIT.</p>
+<h2 id="exemples">Exemples</h2>
+<p>Chaque ligne ci-dessous montre une requête tapée avec <strong>Recherche IA</strong> activé, puis l&#39;objet de
+messages qu&#39;elle trouve aussi. Aucun de ces objets ne contient les mots de la requête, et certains
+sont dans l&#39;autre langue.</p>
+<ul>
+<li><code>facture de mars</code> trouve « March invoice », « Invoice for March services » et « Votre règlement
+du 03/2026 ».</li>
+<li><code>problème de connexion wifi</code> trouve « Can&#39;t connect to the network », « Le routeur ne répond
+plus » et « Box en panne depuis hier ».</li>
+<li><code>rendez-vous chez le dentiste</code> trouve « Dental appointment confirmation » et « Rappel :
+consultation du 12 mai ».</li>
+<li><code>réservation d&#39;hôtel à Lisbonne</code> trouve « Your booking confirmation, Lisbon » et « Confirmation
+de séjour ».</li>
+<li><code>remboursement en retard</code> trouve « Refund status » et « Votre avoir sera crédité sous 10 jours ».</li>
+</ul>
+<p>Les mots exacts restent en tête : un numéro de commande ou une adresse se retrouvent comme avant.
+La fenêtre du démarrage montre les trois premiers exemples sous le titre « Vous tapez / il trouve
+aussi ».</p>
+<h2 id="ce-qu-elle-ne-fait-pas">Ce qu&#39;elle ne fait pas</h2>
+<p>La recherche IA compare le sujet de votre requête avec le sujet de chaque message. Elle ne lit pas
+la requête comme le ferait une personne, si bien que certaines requêtes marchent mieux en
+mots-clés.</p>
+<ul>
+<li>Elle ne comprend pas la négation. Une requête comme <code>messages sans facture</code> trouve des messages
+qui parlent de factures, car le mot « sans » change à peine le sujet. Utilisez plutôt un
+opérateur précédé d&#39;un signe moins : <code>-facture</code> écarte les messages qui contiennent ce mot.</li>
+<li>Elle ne cherche pas les identifiants exacts. Un numéro de commande comme <code>A-48213</code> ou une adresse
+e-mail porte peu de sens, et la recherche par mots-clés est le bon outil pour les retrouver. Avec
+<strong>Recherche IA</strong> activé, le classement hybride garde les correspondances exactes en tête.</li>
+<li>Elle ignore l&#39;ordre des mots. « Olivia a payé Noah » et « Noah a payé Olivia » se ressemblent
+pour le modèle.</li>
+<li>Une requête courte faite d&#39;un seul mot courant, comme <code>réunion</code> ou <code>information</code>, lui donne peu
+de matière. Décrivez plutôt le sujet en quelques mots. Par exemple, tapez <code>réunion budget déplacée à vendredi</code>.</li>
+</ul>
+<h2 id="deux-facons-d-utiliser-l-ia">Deux façons d&#39;utiliser l&#39;IA</h2>
+<p>Mbox Viewer propose deux façons distinctes d&#39;utiliser l&#39;IA avec votre courrier. Elles diffèrent par
+l&#39;endroit où va votre courrier.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label=", Recherche IA, Serveur MCP">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Recherche IA</th>
+<th>Serveur MCP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ce qu&#39;elle fait</td>
+<td>Elle retrouve les messages sur un sujet quand vous cherchez dans l&#39;application.</td>
+<td>Il permet à un agent IA externe de rechercher et de lire les boîtes mail que vous choisissez.</td>
+</tr>
+<tr>
+<td>Où elle tourne</td>
+<td>Un modèle local tourne sur cet ordinateur et fonctionne hors connexion après son téléchargement.</td>
+<td>L&#39;agent tourne dans Claude Desktop, Claude Code ou un autre client MCP.</td>
+</tr>
+<tr>
+<td>Où va votre courrier</td>
+<td>Votre courrier reste sur cet ordinateur.</td>
+<td>Ce que l&#39;agent lit est transmis à son fournisseur de modèle (Anthropic pour Claude, ou un autre).</td>
+</tr>
+<tr>
+<td>Comment l&#39;activer</td>
+<td>Installez le modèle, puis cliquez sur <strong>Recherche IA</strong> dans la barre de recherche.</td>
+<td>Activez le serveur MCP dans les <strong>Paramètres</strong>.</td>
+</tr>
+</tbody></table>
+</div>
+<p>La fenêtre qui propose le modèle présente la seconde option en ces termes.</p>
+<blockquote>
+<p>Pour laisser un agent IA externe lire votre courrier (Claude Desktop, Claude Code ou un autre
+client MCP), activez le serveur MCP dans les Paramètres. Ce que cet agent lit est transmis à son
+fournisseur de modèle (Anthropic pour Claude, ou un autre), contrairement à la recherche IA, qui
+reste sur cet ordinateur.</p>
+</blockquote>
+<p>Dans la fenêtre, <strong>Paramètres</strong> est un bouton. Il ferme la fenêtre et ouvre les Paramètres sur la
+section du serveur MCP. La <a href="../../../fr/docs/mcp/overview.html">présentation du serveur MCP</a> explique comment
+connecter un agent et quelles boîtes mail il peut lire.</p>
+<h2 id="comment-installer-le-modele">Comment installer le modèle ?</h2>
+<p>Mbox Viewer propose le modèle dans une fenêtre une fois par démarrage, quand au moins une boîte
+mail est ouverte. Lors de votre première utilisation, la fenêtre apparaît dès que votre première
+boîte mail est prête. Voici son texte.</p>
+<blockquote>
+<p><strong>Activer la recherche IA avec un modèle local ?</strong></p>
+<p>Mbox Viewer pourra alors retrouver les messages qui parlent d&#39;un sujet même s&#39;ils ne contiennent
+pas les mots que vous tapez, en français comme en anglais, et proposer des messages similaires
+plus pertinents.</p>
+<p><strong>Vous tapez / il trouve aussi</strong></p>
+<ul>
+<li><code>facture de mars</code> trouve « March invoice », « Invoice for March services » et « Votre
+règlement du 03/2026 ».</li>
+<li><code>problème de connexion wifi</code> trouve « Can&#39;t connect to the network », « Le routeur ne répond
+plus » et « Box en panne depuis hier ».</li>
+<li><code>rendez-vous chez le dentiste</code> trouve « Dental appointment confirmation » et « Rappel :
+consultation du 12 mai ».</li>
+</ul>
+<p>Les mots exacts restent en tête : un numéro de commande ou une adresse se retrouvent comme avant.</p>
+<p>Il faut pour cela un téléchargement unique de 149 Mo. Le modèle est enregistré dans le dossier de
+données de l&#39;application sur cet ordinateur, et vous pouvez le supprimer à tout moment dans les
+Paramètres.</p>
+<p>Après ce téléchargement, le modèle fonctionne hors connexion, et la recherche IA n&#39;envoie rien
+sur Internet.</p>
+<p>Pour laisser un agent IA externe lire votre courrier (Claude Desktop, Claude Code ou un autre
+client MCP), activez le serveur MCP dans les Paramètres. Ce que cet agent lit est transmis à son
+fournisseur de modèle (Anthropic pour Claude, ou un autre), contrairement à la recherche IA, qui
+reste sur cet ordinateur.</p>
+</blockquote>
+<p>Au-dessus des exemples, un petit dessin relie la requête <code>facture de mars</code> aux trois messages
+qu&#39;elle trouve. Les exemples et le paragraphe sur le serveur MCP restent dans la fenêtre pendant le
+téléchargement.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/ai-search-dialog.png" width="2560" height="1640" alt="La fenêtre qui propose d'activer la recherche IA avec un modèle local (interface en anglais), au-dessus de la liste des messages, avec un dessin qui relie la requête March invoice à trois messages, trois exemples de requêtes, la taille du téléchargement de 149 Mo, une note sur le serveur MCP et les boutons Never, Not now et Install" loading="lazy" decoding="async">
+  <figcaption>La fenêtre propose le modèle dès que votre première boîte mail est prête. Elle montre des exemples de ce que trouve la recherche IA et la taille du téléchargement.</figcaption>
+</figure>
+<p>La fenêtre offre trois boutons.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Bouton, Effet">
+<table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Installer</strong></td>
+<td>Le téléchargement démarre, et la fenêtre affiche sa progression. Vous pouvez fermer la fenêtre, et le téléchargement continue en arrière-plan.</td>
+</tr>
+<tr>
+<td><strong>Plus tard</strong></td>
+<td>La fenêtre se ferme et revient dans 7 jours.</td>
+</tr>
+<tr>
+<td><strong>Jamais</strong></td>
+<td>La fenêtre ne revient plus. Vous pouvez toujours installer le modèle depuis les Paramètres.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Le bouton <strong>Recherche IA</strong> de la barre de recherche ouvre la même fenêtre à tout moment tant que le
+modèle n&#39;est pas installé. Sans le modèle, le bouton a un contour en pointillés, et son info-bulle
+indique « Recherche IA : installer le modèle local (149 Mo, une fois) ». Pendant le
+téléchargement, un trait fin sous son libellé montre la progression, et un clic ouvre la fenêtre
+avec la progression et <strong>Annuler</strong>.</p>
+<p>Vous pouvez aussi installer le modèle à tout moment depuis les Paramètres.</p>
+<ol>
+<li>Cliquez sur le bouton en forme d&#39;engrenage de la barre du haut pour ouvrir les <strong>Paramètres</strong>.</li>
+<li>Dans l&#39;onglet <strong>Recherche IA</strong>, cliquez sur <strong>Installer</strong>.</li>
+<li>Attendez que l&#39;état indique « Installé ». La section affiche la progression du
+téléchargement, et <strong>Annuler</strong> l&#39;arrête.</li>
+</ol>
+<p>Un téléchargement annulé ou interrompu reprend là où il s&#39;était arrêté au prochain clic sur
+<strong>Installer</strong>. Quand le modèle est installé, l&#39;application prépare vos boîtes mail en
+arrière-plan. Les sections suivantes décrivent cette étape.</p>
+<h2 id="que-telecharge-l-application-et-depuis-ou">Que télécharge l&#39;application, et depuis où ?</h2>
+<p>L&#39;application télécharge deux fichiers depuis Hugging Face en HTTPS. Leurs adresses désignent une
+révision fixe, et leurs tailles et leurs sommes SHA-256 sont inscrites dans le code de
+l&#39;application.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Fichier, Origine, Taille">
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Origine</th>
+<th>Taille</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>model.safetensors</code></td>
+<td><code>huggingface.co/soubruno/potion-multilingual-128M-int8</code>, une copie int8 du modèle officiel</td>
+<td>130 Mo</td>
+</tr>
+<tr>
+<td><code>tokenizer.json</code></td>
+<td><code>huggingface.co/minishlab/potion-multilingual-128M</code>, le dépôt officiel</td>
+<td>18,6 Mo</td>
+</tr>
+</tbody></table>
+</div>
+<p>L&#39;application ne suit une redirection que vers <code>huggingface.co</code> et vers les serveurs de
+téléchargement de Hugging Face, dont le nom se termine par <code>.hf.co</code>. Elle s&#39;arrête dès qu&#39;un
+fichier dépasse sa taille prévue. Un fichier dont la taille ou la somme de contrôle diffère de la
+valeur attendue est supprimé, et rien n&#39;est installé. Les fichiers ne contiennent que des données :
+l&#39;application n&#39;exécute jamais rien de ce qu&#39;elle télécharge.</p>
+<p>Si la copie int8 n&#39;est plus disponible, l&#39;application propose de télécharger le modèle d&#39;origine à
+la place. Ce téléchargement pèse 531 Mo. L&#39;application le convertit ensuite sur votre ordinateur en un modèle
+identique de 149 Mo. Elle ne lance ce téléchargement qu&#39;après votre accord sur la nouvelle taille.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Remarque :</strong> comme pour tout téléchargement, Hugging Face voit l&#39;adresse IP de votre ordinateur et
+le nom des deux fichiers. La requête ne porte ni cookie, ni compte, ni rien qui concerne votre
+courrier.</p>
+</aside>
+<h2 id="ou-sont-stockes-le-modele-et-les-donnees-preparees">Où sont stockés le modèle et les données préparées ?</h2>
+<p>Le modèle va dans le dossier de données de l&#39;application, où se trouvent aussi les index. Les
+données préparées d&#39;une boîte mail vont dans un fichier nommé <code>vectors.bin</code>, que l&#39;application
+range dans le dossier d&#39;index de cette boîte.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, macOS, Windows, Linux">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>macOS</th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Modèle (149 Mo)</td>
+<td><code>~/Library/Application Support/com.mboxviewer.viewer/models/</code></td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\models\</code></td>
+<td><code>~/.local/share/com.mboxviewer.viewer/models/</code></td>
+</tr>
+<tr>
+<td>Données préparées d&#39;une boîte</td>
+<td><code>indexes/&lt;id de la boîte&gt;/vectors.bin</code> dans le même dossier</td>
+<td><code>indexes\&lt;id de la boîte&gt;\vectors.bin</code> dans le même dossier</td>
+<td><code>indexes/&lt;id de la boîte&gt;/vectors.bin</code> dans le même dossier</td>
+</tr>
+</tbody></table>
+</div>
+<p>Les données préparées occupent environ 28 Mo pour 100 000 messages. Une boîte de 500 000 messages
+demande donc environ 140 Mo. Elles sont supprimées avec l&#39;index quand vous retirez la boîte de la
+liste. Le modèle occupe environ 200 Mo de mémoire pendant que l&#39;application s&#39;en sert, et
+l&#39;application le décharge après 5 minutes sans recherche IA ni préparation.</p>
+<p>La page <a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a> décrit les
+autres fichiers du dossier de données.</p>
+<h2 id="comment-l-application-prepare-t-elle-une-boite-mail">Comment l&#39;application prépare-t-elle une boîte mail ?</h2>
+<p>L&#39;application calcule un vecteur par message. Elle lit l&#39;objet et les 2 000 premiers caractères du
+corps. Elle laisse de côté les lignes citées et tout ce qui suit une ligne de signature. Le texte
+des pièces jointes n&#39;est pas utilisé.</p>
+<ul>
+<li>Une boîte ouverte après l&#39;installation est préparée juste après son indexation.</li>
+<li>Une boîte indexée avant l&#39;installation est préparée en arrière-plan. L&#39;application prépare une
+boîte à la fois, et une recherche IA fait passer sa boîte en tête de la file.</li>
+<li>Une préparation interrompue reprend au démarrage suivant.</li>
+<li>Après une réindexation, l&#39;application vérifie chaque message avec son vecteur et ne prépare que
+les messages qui ont changé. Tant que cette vérification n&#39;est pas terminée, la recherche IA
+affiche son avertissement de couverture et les résultats viennent des mots-clés.</li>
+</ul>
+<p>La préparation est rapide : dans les tests des développeurs, une boîte de 50 000 messages courts a
+pris environ une seconde sur un Apple M1 Pro. L&#39;onglet <strong>Recherche IA</strong> des Paramètres indique
+combien de boîtes sont prêtes et où en est la boîte en cours de préparation. Vous
+pouvez chercher pendant la préparation d&#39;une boîte. Un avertissement sous la barre de recherche
+indique alors combien de messages la recherche IA couvre déjà. Il peut par exemple afficher
+« La recherche IA couvre 12 000 messages sur 50 000 pour l&#39;instant ».</p>
+<h2 id="comment-utiliser-la-recherche-ia">Comment utiliser la recherche IA ?</h2>
+<ol>
+<li>Sélectionnez une boîte mail et tapez votre requête dans la barre <strong>Rechercher dans les
+messages</strong>.</li>
+<li>Cliquez sur le bouton <strong>Recherche IA</strong> à droite de la barre. Il reste activé jusqu&#39;au clic suivant.</li>
+<li>Parcourez les résultats. Les messages qui contiennent vos mots viennent d&#39;abord, et les messages
+trouvés uniquement par le sens portent le badge <strong>Par le sens</strong>.</li>
+</ol>
+<p>Sans le modèle, un clic sur <strong>Recherche IA</strong> ouvre la fenêtre qui installe le modèle. Une fois le
+modèle installé, le bouton active et désactive la recherche IA. Quand vous l&#39;activez, la liste passe
+au tri <strong>Pertinence</strong>, et vous pouvez toujours choisir <strong>Plus récents</strong> ou <strong>Plus anciens</strong>. Le
+bouton garde son état jusqu&#39;à la fermeture de l&#39;application.</p>
+<p>Décrivez le sujet en quelques mots, comme vous le feriez à quelqu&#39;un. La requête marche le mieux
+avec des noms et des verbes qui nomment le sujet, comme <code>renouvellement du contrat</code> ou
+<code>delivery delay</code>. Les opérateurs filtrent toujours les résultats : <code>from:olivia réunion budget</code>
+compare « réunion budget » par le sens et ne garde que les messages d&#39;Olivia.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Partie de la requête, Avec Recherche IA activé">
+<table>
+<thead>
+<tr>
+<th>Partie de la requête</th>
+<th>Avec <strong>Recherche IA</strong> activé</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mots libres et expressions entre guillemets</td>
+<td>Ils sont comparés par le sens et correspondent aussi comme mots-clés.</td>
+</tr>
+<tr>
+<td><code>from:</code>, <code>label:</code>, <code>after:</code>, <code>has:attachment</code>, <code>tag:</code> et les autres opérateurs</td>
+<td>Ils filtrent les résultats comme d&#39;habitude.</td>
+</tr>
+<tr>
+<td>Un mot précédé d&#39;un signe moins, comme <code>-newsletter</code></td>
+<td>Il exclut les messages qui le contiennent.</td>
+</tr>
+<tr>
+<td>Une requête faite seulement d&#39;opérateurs</td>
+<td>Elle est lancée comme une recherche par mots-clés, et un avertissement le signale.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="comment-la-recherche-ia-classe-t-elle-les-resultats">Comment la recherche IA classe-t-elle les résultats ?</h2>
+<p>Avec <strong>Recherche IA</strong> activé, l&#39;application lance deux recherches et fusionne leurs résultats.</p>
+<ol>
+<li>La recherche par mots-clés de la requête complète classe les messages qui contiennent vos mots.</li>
+<li>La recherche par le sens classe les messages qui passent les filtres de la requête selon la
+proximité de leur sujet avec les mots libres de la requête. Elle garde les 1 000 messages les
+plus proches et écarte ceux qui sont trop éloignés de la requête.</li>
+<li>L&#39;application fusionne les deux listes par fusion des rangs réciproques. Chaque message reçoit
+la somme de 1 / (60 + son rang) sur les listes qui le contiennent, et la somme la plus haute
+passe en tête. À égalité, le message le plus récent passe devant.</li>
+</ol>
+<p>Un message bien classé dans les deux listes arrive en tête. Les correspondances exactes par
+mots-clés restent donc en haut de la liste, et les messages trouvés uniquement par le sens les
+suivent. Le total affiché en tête de liste compte les messages des deux listes.</p>
+<p>La fusion utilise les 1 000 meilleures correspondances par mots-clés. Quand une requête en trouve
+davantage, les autres suivent la liste fusionnée par pertinence, et toutes les correspondances
+exactes restent donc dans les résultats. Un tri par date les range toutes par date.</p>
+<h2 id="qu-est-ce-qui-change-pour-les-messages-similaires">Qu&#39;est-ce qui change pour les messages similaires ?</h2>
+<p>Quand le modèle est installé et que le message affiché est préparé, la section <strong>Messages
+similaires</strong> fusionne deux listes de la même façon. Une liste réunit les messages qui partagent le
+plus de mots distinctifs avec le message affiché. L&#39;autre réunit les messages dont le sujet est le
+plus proche du sien. La section écarte toujours le message lui-même, sa conversation et ses copies
+qui portent le même Message-ID. Quand le modèle est absent, la section ne compare que des mots. La page
+<a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a> décrit cette méthode.</p>
+<h2 id="un-agent-ia-ou-la-ligne-de-commande-peuvent-ils-chercher-par-le-sens">Un agent IA ou la ligne de commande peuvent-ils chercher par le sens ?</h2>
+<p>Oui. Tous deux utilisent le modèle installé dans l&#39;application, et aucun des deux ne télécharge
+quoi que ce soit.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Outil, Réglage, Valeurs">
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Réglage</th>
+<th>Valeurs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Outils MCP <code>search_messages</code> et <code>search_all_mailboxes</code></td>
+<td><code>mode</code></td>
+<td><code>keyword</code> (par défaut), <code>semantic</code> ou <code>hybrid</code></td>
+</tr>
+<tr>
+<td>Ligne de commande <code>--search</code> et <code>--search-all</code></td>
+<td><code>--mode</code></td>
+<td><code>keyword</code> (par défaut), <code>semantic</code> ou <code>hybrid</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Le mode <code>hybrid</code> fonctionne comme le bouton <strong>Recherche IA</strong>. Le mode <code>semantic</code> ne renvoie que les
+messages trouvés par le sens, et il les classe par proximité ou par date. Sans le modèle, <code>semantic</code> et
+<code>hybrid</code> échouent avec le code <code>model_not_installed</code>. Les pages
+<a href="../../../fr/docs/mcp/tools.html">Référence des outils</a> et <a href="../../../fr/docs/about/command-line.html">Ligne de commande</a> donnent
+les détails.</p>
+<h2 id="comment-supprimer-ou-reinstaller-le-modele">Comment supprimer ou réinstaller le modèle ?</h2>
+<ol>
+<li>Ouvrez les <strong>Paramètres</strong> et allez dans l&#39;onglet <strong>Recherche IA</strong>.</li>
+<li>Cliquez sur <strong>Supprimer le modèle…</strong> et confirmez.</li>
+</ol>
+<p>L&#39;application arrête les préparations, supprime le dossier <code>models</code> et supprime le fichier
+<code>vectors.bin</code> de chaque boîte. Le bouton <strong>Recherche IA</strong> propose de nouveau l&#39;installation, et la
+recherche ne porte plus que sur
+les mots-clés. Vos boîtes mail, vos index, vos tags et vos dossiers restent tels quels.</p>
+<p><strong>Télécharger de nouveau</strong> remplace les fichiers du modèle par une copie neuve et garde les données
+préparées. Servez-vous-en quand l&#39;état indique que le modèle est illisible.</p>
+<h2 id="quelles-sont-les-autres-limites-de-la-recherche-ia">Quelles sont les autres limites de la recherche IA ?</h2>
+<p>Le modèle est petit et rapide, et il compare le sujet général de textes courts. Les limites
+suivantes découlent de ce choix, en plus des cas décrits dans
+<a href="#ce-qu-elle-ne-fait-pas">Ce qu&#39;elle ne fait pas</a>.</p>
+<ul>
+<li>Il peut manquer une reformulation qui ne partage aucune notion avec votre requête. Dans les
+tests des développeurs, il a classé le message attendu en tête pour 10 requêtes sur 12.</li>
+<li>Il lit l&#39;objet et les 2 000 premiers caractères du corps. Le texte des pièces jointes et la fin
+des longs messages ne sont pas comparés.</li>
+<li>Les noms propres rares portent peu de sens. Cherchez-les comme mots-clés.</li>
+</ul>
+<p>La recherche par mots-clés garde toutes les correspondances exactes dans les résultats, ce qui
+couvre la plupart de ces cas. Le badge <strong>Par le sens</strong> vous indique quels résultats viennent
+uniquement du modèle.</p>
+<h2 id="que-signifient-les-avertissements-et-les-erreurs">Que signifient les avertissements et les erreurs ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Message, Ce qui s'est passé, Que faire">
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Ce qui s&#39;est passé</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>La recherche IA couvre 12 000 messages sur 50 000 pour l&#39;instant</td>
+<td>La boîte est encore en préparation.</td>
+<td>Attendez la fin de la préparation. Les correspondances par mots-clés sont complètes.</td>
+</tr>
+<tr>
+<td>La recherche IA a besoin de mots à comparer</td>
+<td>La requête ne contient que des opérateurs.</td>
+<td>Ajoutez quelques mots qui décrivent le sujet.</td>
+</tr>
+<tr>
+<td>Le modèle de recherche IA n&#39;est pas installé</td>
+<td>Un agent ou la ligne de commande a demandé une recherche IA.</td>
+<td>Installez le modèle dans les Paramètres, ou cherchez par mots-clés.</td>
+</tr>
+<tr>
+<td>Le téléchargement du modèle de recherche IA a échoué</td>
+<td>Le réseau ou le serveur a interrompu le téléchargement.</td>
+<td>Vérifiez la connexion et cliquez de nouveau sur <strong>Installer</strong>. Le téléchargement reprend.</td>
+</tr>
+<tr>
+<td>Le fichier téléchargé … n&#39;est pas celui attendu, donc rien n&#39;a été installé</td>
+<td>Un fichier ne correspond pas à sa somme de contrôle.</td>
+<td>Cliquez de nouveau sur <strong>Installer</strong>. Si l&#39;erreur revient, signalez-la.</td>
+</tr>
+<tr>
+<td>Il n&#39;y a pas assez d&#39;espace disque pour installer le modèle de recherche IA</td>
+<td>Le disque du dossier de données a moins d&#39;espace libre que le téléchargement n&#39;en demande.</td>
+<td>Libérez de l&#39;espace et cliquez de nouveau sur <strong>Installer</strong>.</td>
+</tr>
+<tr>
+<td>Le modèle de recherche IA est illisible</td>
+<td>Un fichier du modèle manque ou est abîmé.</td>
+<td>Cliquez sur <strong>Télécharger de nouveau</strong> dans les Paramètres.</td>
+</tr>
+</tbody></table>
+</div>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Faut-il le modèle pour utiliser Mbox Viewer ?</summary>
+        <div class="faq-answer"><p>Non. Toutes les fonctions marchent sans lui, et la recherche par mots-clés reste identique. Le modèle ajoute seulement la recherche IA et de meilleurs messages similaires.</p></div>
+      </details>
+      <details>
+        <summary>Quelle est la taille du téléchargement ?</summary>
+        <div class="faq-answer"><p>Le téléchargement fait 149 Mo et comprend deux fichiers. L&#39;application stocke aussi environ 28 Mo de données préparées pour 100 000 messages, dans le dossier d&#39;index de chaque boîte.</p></div>
+      </details>
+      <details>
+        <summary>La recherche IA envoie-t-elle mon courrier sur Internet ?</summary>
+        <div class="faq-answer"><p>Non. Le modèle tourne sur votre ordinateur, et vos messages n&#39;en sortent jamais. Le téléchargement du modèle n&#39;envoie rien sur votre courrier, et la page <a href="../../../fr/docs/about/privacy.html">Confidentialité</a> liste chaque connexion que l&#39;application peut établir.</p></div>
+      </details>
+      <details>
+        <summary>D'où vient le modèle ?</summary>
+        <div class="faq-answer"><p>Il vient de Hugging Face. Le modèle est potion-multilingual-128M de The Minish Lab, publié sous licence MIT, et l&#39;application en télécharge une copie int8 quatre fois plus petite. Elle vérifie chaque fichier avec une somme SHA-256 inscrite dans son code avant d&#39;installer quoi que ce soit.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je chercher en français et trouver des messages en anglais ?</summary>
+        <div class="faq-answer"><p>Oui. Le modèle rapproche les textes français et anglais qui parlent du même sujet, si bien qu&#39;une requête dans une langue trouve des messages dans l&#39;autre. Le modèle couvre une centaine de langues, et l&#39;application est testée en français et en anglais.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi un résultat porte-t-il le badge Par le sens ?</summary>
+        <div class="faq-answer"><p>Le badge signale un message qui ne contient pas vos mots au sens de la recherche par mots-clés. L&#39;application l&#39;a trouvé parce que son sujet est proche de votre requête.</p></div>
+      </details>
+      <details>
+        <summary>Les opérateurs comme from ou after marchent-ils encore avec la recherche IA activée ?</summary>
+        <div class="faq-answer"><p>Oui. Les opérateurs, les exclusions et les mots placés sous un opérateur filtrent toujours les résultats. Seuls les mots libres de la requête sont comparés par le sens.</p></div>
+      </details>
+      <details>
+        <summary>Comment supprimer le modèle ?</summary>
+        <div class="faq-answer"><p>Ouvrez les <strong>Paramètres</strong>, allez dans l&#39;onglet <strong>Recherche IA</strong> et cliquez sur <strong>Supprimer le modèle…</strong>. L&#39;application efface le modèle et les données préparées de chaque boîte, et le bouton <strong>Recherche IA</strong> propose de nouveau l&#39;installation. La fenêtre du démarrage ne propose plus le modèle.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi l'application ne trouve-t-elle pas un message que je sais présent ?</summary>
+        <div class="faq-answer"><p>Le modèle compare des sujets et peut manquer une reformulation qui ne partage aucune notion avec votre requête. Désactivez <strong>Recherche IA</strong> et cherchez un mot que contient le message, ou ajoutez un synonyme.</p></div>
+      </details>
+      <details>
+        <summary>Comment empêcher la fenêtre du démarrage de revenir ?</summary>
+        <div class="faq-answer"><p>Cliquez sur <strong>Jamais</strong> dans la fenêtre, ou décochez <strong>Proposer l&#39;installation au démarrage</strong> dans les Paramètres. <strong>Plus tard</strong> masque la fenêtre pendant 7 jours. Après la suppression du modèle, la fenêtre ne revient plus tant que vous ne recochez pas la case.</p></div>
+      </details>
+      <details>
+        <summary>Un agent IA peut-il chercher par le sens ?</summary>
+        <div class="faq-answer"><p>Oui, dès que le modèle est installé dans l&#39;application. Les outils MCP <code>search_messages</code> et <code>search_all_mailboxes</code> acceptent <code>mode</code>, et le serveur ne télécharge jamais rien lui-même.</p></div>
+      </details>
+      <details>
+        <summary>Pouvez-vous donner un exemple ?</summary>
+        <div class="faq-answer"><p>Oui. Avec <strong>Recherche IA</strong> activé, la requête <code>facture de mars</code> trouve aussi un message intitulé « March invoice » et un autre intitulé « Votre règlement du 03/2026 », alors qu&#39;aucun des deux ne contient les mots tapés. La section <a href="#exemples">Exemples</a> en donne quatre autres.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je installer le modèle depuis un terminal ?</summary>
+        <div class="faq-answer"><p>Oui. Fermez l&#39;application, puis lancez <code>mbox-viewer --install-model</code>. L&#39;option <code>--allow-fallback</code> accepte d&#39;avance le téléchargement plus lourd depuis le serveur de secours, <code>--model-status</code> indique si le modèle est installé et <code>--uninstall-model --yes</code> le supprime. La page <a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a> donne les détails.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a><span>Tapez des mots dans la barre de recherche pour retrouver un message dans un fichier mbox. Chaque mot doit figurer, et les accents et majuscules sont ignorés.</span></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a><span>Le volet de lecture liste les messages proches de celui que vous lisez, d'après les mots de son objet, de son corps et de ses pièces jointes.</span></li>
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a><span>Mbox Viewer fonctionne hors ligne et garde votre courrier sur votre ordinateur. Voyez ce qu'il stocke, ce qu'il bloque et ce qu'un agent IA peut lire.</span></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a><span>Cette page liste toutes les options de la fenêtre Paramètres avec leur valeur par défaut, les champs de settings.json et leur emplacement.</span></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a><span>Le serveur MCP de Mbox Viewer propose 19 outils, 3 prompts et des ressources. Cette page donne leurs paramètres, leurs limites et leurs codes d'erreur.</span></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a><span>Mbox Viewer a une ligne de commande qui indexe, cherche, étiquette, exporte et extrait des messages. Cette page renvoie au guide de chaque tâche.</span></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a><span>Lisez et modifiez les réglages de Mbox Viewer, partagez des boîtes mail avec les agents IA, affichez la configuration MCP et installez le modèle IA.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-07">7 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/search/ai-search.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/search/ai-search.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

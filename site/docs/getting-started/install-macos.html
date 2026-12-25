@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Mbox Viewer on macOS | Mbox Viewer</title>
+<meta name="description" content="Install Mbox Viewer on macOS 10.15 or later from the .dmg, then clear the Gatekeeper warning on first launch with one Terminal command.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-macos.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-macos.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/install-macos.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-macos.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Install Mbox Viewer on macOS">
+<meta property="og:description" content="Install Mbox Viewer on macOS 10.15 or later from the .dmg, then clear the Gatekeeper warning on first launch with one Terminal command.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/getting-started/install-macos.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install Mbox Viewer on macOS">
+<meta name="twitter:description" content="Install Mbox Viewer on macOS 10.15 or later from the .dmg, then clear the Gatekeeper warning on first launch with one Terminal command.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Install Mbox Viewer on macOS",
+  "description": "Install Mbox Viewer on macOS 10.15 or later from the .dmg, then clear the Gatekeeper warning on first launch with one Terminal command.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/getting-started/install-macos.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/getting-started/install-macos.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Install Mbox Viewer on macOS",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/getting-started/install-macos.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which versions of macOS does Mbox Viewer support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer supports macOS 10.15 Catalina and every later version. The .dmg contains a universal binary, so the same app runs natively on Intel and Apple Silicon Macs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does macOS say that Mbox Viewer is damaged?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "macOS shows this message because the app is not signed with an Apple Developer ID and the download carries the quarantine flag. Run xattr -cr \"/Applications/Mbox Viewer.app\" in Terminal and open the app again. The app itself is intact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the xattr command safe to run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The command removes the extended attributes, including the quarantine flag, from the Mbox Viewer.app bundle and from the files inside it. It changes nothing else on your Mac."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer need an Internet connection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Mbox Viewer works offline and has no account and no telemetry. It connects to the network only when you click something or turn an option on, for example to download the optional AI search model. Privacy and offline use lists every connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I update Mbox Viewer on a Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download the new .dmg from the releases page and drag the app into Applications again to replace the old copy. If macOS blocks the new copy, run the xattr command once more. A new version may rebuild the search indexes on its first launch, and your tags and virtual folders are kept."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I uninstall Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Delete /Applications/Mbox Viewer.app. To remove its data as well, delete ~/Library/Application Support/com.mboxviewer.viewer/ and ~/Library/Logs/com.mboxviewer.viewer/. The first folder holds the indexes, the settings, the tags and the virtual folders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open an mbox file with a double-click?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The app registers itself for .mbox files, so a double-click on one opens it in Mbox Viewer. You can also drop a file onto the window or use the Open button."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check that the download is genuine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare the SHA-256 checksum of the .dmg with the SHA256SUMS.txt file attached to the release. Run shasum -a 256 on the file in Terminal and check that the result matches the line for that file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should the app run from the Applications folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI agents start Mbox Viewer from the path you give them when you connect a client. A copy opened from the disk image or from Downloads runs from a temporary path that changes, and the Settings dialog warns you about it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Mbox Viewer free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Mbox Viewer is free and open source under the MIT license. The source code and every release are on GitHub."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/getting-started/install-macos.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/getting-started/install-macos.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html" aria-current="page">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#getting-started">Getting started</a></li><li aria-current="page">Install Mbox Viewer on macOS</li></ol></nav>
+    <article class="doc-article">
+      <h1>Install Mbox Viewer on macOS</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#what-do-i-download">What do I download?</a></li><li><a href="#how-do-i-install-the-app">How do I install the app?</a></li><li><a href="#why-does-macos-block-the-first-launch">Why does macOS block the first launch?</a></li><li><a href="#how-do-i-check-the-download">How do I check the download?</a></li><li><a href="#how-do-i-update-or-uninstall-the-app">How do I update or uninstall the app?</a></li><li><a href="#what-do-i-do-next">What do I do next?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer runs on macOS 10.15 Catalina and later, on Intel and Apple Silicon Macs. You install
+it from a disk image. The first launch needs one extra step because the app is not signed with an
+Apple Developer ID.</p>
+<h2 id="what-do-i-download">What do I download?</h2>
+<p>Download <code>Mbox Viewer_&lt;version&gt;_universal.dmg</code> from the
+<a href="https://github.com/baptgb/mbox-viewer/releases/latest">latest release</a>. The same file works on
+Intel and Apple Silicon Macs because it contains a universal binary.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Item, Value">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS versions</td>
+<td>10.15 Catalina or later</td>
+</tr>
+<tr>
+<td>Processors</td>
+<td>Intel and Apple Silicon (universal binary)</td>
+</tr>
+<tr>
+<td>File</td>
+<td><code>Mbox Viewer_&lt;version&gt;_universal.dmg</code></td>
+</tr>
+<tr>
+<td>Checksums</td>
+<td><code>SHA256SUMS.txt</code>, attached to each release</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>Free (MIT license)</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="how-do-i-install-the-app">How do I install the app?</h2>
+<ol>
+<li>Open the <code>.dmg</code> file you downloaded.</li>
+<li>Drag <strong>Mbox Viewer</strong> onto the <strong>Applications</strong> folder.</li>
+<li>Eject the disk image, then open Mbox Viewer from Applications.</li>
+</ol>
+<p>Always start the app from Applications. A copy started from the disk image disappears when you
+eject it, and an AI agent configured from that copy stops working. The location also matters when
+you <a href="../../docs/mcp/claude-desktop.html">set up Claude Desktop</a>.</p>
+<h2 id="why-does-macos-block-the-first-launch">Why does macOS block the first launch?</h2>
+<p>The app is signed ad hoc only, so Gatekeeper refuses to open it the first time. macOS shows a
+warning, or it says that the app &quot;is damaged&quot;. The app is not damaged. Clear the block once with
+one of the three methods below, and later launches work normally.</p>
+<h3 id="method-1-terminal-recommended">Method 1: Terminal (recommended)</h3>
+<p>Open Terminal and run this command:</p>
+<pre tabindex="0"><code class="language-sh">xattr -cr &quot;/Applications/Mbox Viewer.app&quot;
+</code></pre>
+<p>The command removes the quarantine flag that macOS adds to downloaded files. It also fixes the
+&quot;is damaged&quot; message.</p>
+<h3 id="method-2-control-click-macos-14-and-earlier">Method 2: Control-click (macOS 14 and earlier)</h3>
+<p>Control-click the app in Applications and choose <strong>Open</strong>. Then click <strong>Open</strong> again in the
+dialog that appears.</p>
+<h3 id="method-3-privacy-security-macos-15-and-later">Method 3: Privacy &amp; Security (macOS 15 and later)</h3>
+<p>Try to open the app once and close the warning. Then open
+<strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> Mbox Viewer has no account and no telemetry. It connects to the network only when you click
+something or turn an option on, and
+<a href="../../docs/about/privacy.html#does-the-app-connect-to-the-internet">Privacy and offline use</a> lists every
+connection. Your mail stays on your Mac after the installation.</p>
+</aside>
+<h2 id="how-do-i-check-the-download">How do I check the download?</h2>
+<p>Each release includes a <code>SHA256SUMS.txt</code> file. Run <code>shasum -a 256</code> on the <code>.dmg</code> in Terminal
+and compare the result with the matching line of that file:</p>
+<pre tabindex="0"><code class="language-sh">shasum -a 256 ~/Downloads/Mbox\ Viewer_*_universal.dmg
+</code></pre>
+<h2 id="how-do-i-update-or-uninstall-the-app">How do I update or uninstall the app?</h2>
+<p>To update, download the new <code>.dmg</code> and drag Mbox Viewer into Applications again. Finder asks
+whether to replace the existing copy. Run the <code>xattr</code> command again if macOS blocks the new copy.
+A new version can rebuild the search indexes the first time you open each mailbox. Your tags and
+virtual folders are kept. If you use the Claude Desktop extension, export it again after the
+update.</p>
+<p>To uninstall, quit the app and delete <code>/Applications/Mbox Viewer.app</code>. The app leaves two folders
+behind, which you can delete as well:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="What, Location">
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Indexes, settings, tags and virtual folders</td>
+<td><code>~/Library/Application Support/com.mboxviewer.viewer/</code></td>
+</tr>
+<tr>
+<td>Logs and the MCP audit log</td>
+<td><code>~/Library/Logs/com.mboxviewer.viewer/</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>The app opens your <code>.mbox</code> files read-only and never modifies them. The indexes can always be
+rebuilt. Tags and virtual folders cannot, so back up the <code>annotations</code> folder if you care about
+them. <a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a> describes every file.</p>
+<h2 id="what-do-i-do-next">What do I do next?</h2>
+<p>Open an <code>.mbox</code> file with the <strong>Open</strong> button, with <code>⌘O</code>, or by dropping it onto the window.
+<a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a> walks through the first
+indexing. To let an AI agent search your archive, follow
+<a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Which versions of macOS does Mbox Viewer support?</summary>
+        <div class="faq-answer"><p>Mbox Viewer supports macOS 10.15 Catalina and every later version. The <code>.dmg</code> contains a universal binary, so the same app runs natively on Intel and Apple Silicon Macs.</p></div>
+      </details>
+      <details>
+        <summary>Why does macOS say that Mbox Viewer is damaged?</summary>
+        <div class="faq-answer"><p>macOS shows this message because the app is not signed with an Apple Developer ID and the download carries the quarantine flag. Run <code>xattr -cr &quot;/Applications/Mbox Viewer.app&quot;</code> in Terminal and open the app again. The app itself is intact.</p></div>
+      </details>
+      <details>
+        <summary>Is the xattr command safe to run?</summary>
+        <div class="faq-answer"><p>Yes. The command removes the extended attributes, including the quarantine flag, from the <code>Mbox Viewer.app</code> bundle and from the files inside it. It changes nothing else on your Mac.</p></div>
+      </details>
+      <details>
+        <summary>Does Mbox Viewer need an Internet connection?</summary>
+        <div class="faq-answer"><p>No. Mbox Viewer works offline and has no account and no telemetry. It connects to the network only when you click something or turn an option on, for example to download the optional AI search model. <a href="../../docs/about/privacy.html">Privacy and offline use</a> lists every connection.</p></div>
+      </details>
+      <details>
+        <summary>How do I update Mbox Viewer on a Mac?</summary>
+        <div class="faq-answer"><p>Download the new <code>.dmg</code> from the releases page and drag the app into Applications again to replace the old copy. If macOS blocks the new copy, run the <code>xattr</code> command once more. A new version may rebuild the search indexes on its first launch, and your tags and virtual folders are kept.</p></div>
+      </details>
+      <details>
+        <summary>How do I uninstall Mbox Viewer?</summary>
+        <div class="faq-answer"><p>Delete <code>/Applications/Mbox Viewer.app</code>. To remove its data as well, delete <code>~/Library/Application Support/com.mboxviewer.viewer/</code> and <code>~/Library/Logs/com.mboxviewer.viewer/</code>. The first folder holds the indexes, the settings, the tags and the virtual folders.</p></div>
+      </details>
+      <details>
+        <summary>Can I open an mbox file with a double-click?</summary>
+        <div class="faq-answer"><p>Yes. The app registers itself for <code>.mbox</code> files, so a double-click on one opens it in Mbox Viewer. You can also drop a file onto the window or use the Open button.</p></div>
+      </details>
+      <details>
+        <summary>How do I check that the download is genuine?</summary>
+        <div class="faq-answer"><p>Compare the SHA-256 checksum of the <code>.dmg</code> with the <code>SHA256SUMS.txt</code> file attached to the release. Run <code>shasum -a 256</code> on the file in Terminal and check that the result matches the line for that file.</p></div>
+      </details>
+      <details>
+        <summary>Why should the app run from the Applications folder?</summary>
+        <div class="faq-answer"><p>AI agents start Mbox Viewer from the path you give them when you connect a client. A copy opened from the disk image or from Downloads runs from a temporary path that changes, and the Settings dialog warns you about it.</p></div>
+      </details>
+      <details>
+        <summary>Is Mbox Viewer free?</summary>
+        <div class="faq-answer"><p>Yes. Mbox Viewer is free and open source under the MIT license. The source code and every release are on GitHub.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a><span>Open an .mbox, .mbox.gz or Takeout .zip file in Mbox Viewer, follow the one-time indexing and see what the sidebar shows once it is ready.</span></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a><span>Mbox Viewer writes its indexes, imports, tags and logs to two folders. This page gives their paths on macOS, Windows and Linux and says what to back up.</span></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a><span>Install Mbox Viewer on Windows 10 or 11 (x64) without administrator rights, and get past the SmartScreen warning that the unsigned installer triggers.</span></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a><span>Install Mbox Viewer on Linux (x86_64) from the AppImage or the .deb package, make the AppImage executable and find where the app keeps its data.</span></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a><span>Connect Claude Desktop to Mbox Viewer in three steps. Export the .mcpb extension from Settings, install it with a double-click and paste the token.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-07">7 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/getting-started/install-macos.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/getting-started/install-macos.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

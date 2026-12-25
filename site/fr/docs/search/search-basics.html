@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les bases de la recherche | Mbox Viewer</title>
+<meta name="description" content="Tapez des mots dans la barre de recherche pour retrouver un message dans un fichier mbox. Chaque mot doit figurer, et les accents et majuscules sont ignorés.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/search-basics.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/search-basics.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/search-basics.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/search-basics.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Les bases de la recherche">
+<meta property="og:description" content="Tapez des mots dans la barre de recherche pour retrouver un message dans un fichier mbox. Chaque mot doit figurer, et les accents et majuscules sont ignorés.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/search/search-basics.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/advanced-search.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Formulaire Advanced search de l'interface anglaise, avec From réglé sur olivia, Has the words sur mockups et la requête from:olivia mockups affichée en bas">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Les bases de la recherche">
+<meta name="twitter:description" content="Tapez des mots dans la barre de recherche pour retrouver un message dans un fichier mbox. Chaque mot doit figurer, et les accents et majuscules sont ignorés.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/advanced-search.png">
+<meta name="twitter:image:alt" content="Formulaire Advanced search de l'interface anglaise, avec From réglé sur olivia, Has the words sur mockups et la requête from:olivia mockups affichée en bas">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Les bases de la recherche",
+  "description": "Tapez des mots dans la barre de recherche pour retrouver un message dans un fichier mbox. Chaque mot doit figurer, et les accents et majuscules sont ignorés.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/search/search-basics.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/search/search-basics.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/advanced-search.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Les bases de la recherche",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/search/search-basics.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment chercher dans un fichier mbox avec Mbox Viewer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ouvrez le fichier, attendez la fin de l'indexation et tapez vos mots dans la barre Rechercher dans les messages. La liste se met à jour pendant la frappe, et Entrée lance la recherche tout de suite. La touche / place le curseur dans la barre depuis n'importe quel endroit de la fenêtre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La recherche tient-elle compte des majuscules ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. La recherche ignore les majuscules et les accents : resume trouve « Résumé » et REUNION trouve « réunion »."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi une recherche sur facture ne trouve-t-elle pas factures ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer cherche des mots entiers et ne ramène pas les mots à leur racine. Tapez factur* pour trouver tous les mots qui commencent par « factur », ou cherchez les deux formes avec facture OR factures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où cherche un mot tapé sans opérateur ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un mot sans opérateur est cherché dans l'objet, l'expéditeur, les destinataires À et Cc, le corps du message et les noms des pièces jointes. Pour limiter la recherche à un seul champ, utilisez un opérateur comme subject: ou from:."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on chercher pendant l'indexation du fichier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. La barre de recherche reste désactivée jusqu'à la fin de l'indexation. Un fichier n'est indexé qu'une fois, et les ouvertures suivantes sont instantanées."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer cherche-t-il aussi dans le spam et la corbeille ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Une recherche porte sur tous les messages de la boîte mail, et le spam et la corbeille en font partie. Ajoutez -in:spam -in:trash à la requête pour les écarter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment revoir tous les messages ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cliquez sur la croix de la barre de recherche pour effacer la recherche. Une requête vide affiche tous les messages de la boîte mail et place les plus récents en tête."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes recherches récentes sont-elles enregistrées ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. L'application garde vos 10 dernières recherches sur cet ordinateur et les affiche sous Recherches récentes quand vous cliquez dans la barre. Une recherche entre dans la liste quand vous appuyez sur Entrée ou choisissez une suggestion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on chercher dans plusieurs boîtes mail à la fois ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas dans la fenêtre. Une recherche porte sur la boîte mail sélectionnée dans la barre latérale : cliquez sur une autre boîte mail sous Boîtes mail pour y lancer la même requête. La commande --search-all et l'outil MCP search_all_mailboxes cherchent dans toutes les boîtes à la fois."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/search/search-basics.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/search/search-basics.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html" aria-current="page">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#search">Recherche</a></li><li aria-current="page">Les bases de la recherche</li></ol></nav>
+    <article class="doc-article">
+      <h1>Les bases de la recherche</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-lancer-une-recherche">Comment lancer une recherche ?</a></li><li><a href="#comment-se-combinent-plusieurs-mots">Comment se combinent plusieurs mots ?</a></li><li><a href="#ou-cherche-un-mot-tape-sans-operateur">Où cherche un mot tapé sans opérateur ?</a></li><li><a href="#comment-sont-traites-les-accents-et-les-majuscules">Comment sont traités les accents et les majuscules ?</a></li><li><a href="#comment-trier-les-resultats">Comment trier les résultats ?</a></li><li><a href="#comment-utiliser-le-formulaire-recherche-avancee">Comment utiliser le formulaire Recherche avancée ?</a></li><li><a href="#a-quoi-servent-les-suggestions-d-expediteurs-et-les-recherches-recentes">À quoi servent les suggestions d'expéditeurs et les recherches récentes ?</a></li><li><a href="#que-signifie-un-avertissement-de-recherche">Que signifie un avertissement de recherche ?</a></li><li><a href="#un-agent-ia-peut-il-utiliser-la-meme-recherche">Un agent IA peut-il utiliser la même recherche ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer cherche dans la boîte mail sélectionnée pendant que vous tapez dans la barre
+<strong>Rechercher dans les messages</strong> en haut de la fenêtre. Un message ne correspond que s&#39;il contient
+tous les mots tapés, et la recherche ignore les accents et les majuscules. L&#39;application crée un
+index plein texte du fichier à sa première ouverture. Une recherche lit donc cet index et ne relit
+jamais le fichier mbox.</p>
+<h2 id="comment-lancer-une-recherche">Comment lancer une recherche ?</h2>
+<ol>
+<li>Sélectionnez une boîte mail dans la barre latérale et attendez la fin de son indexation.</li>
+<li>Cliquez dans la barre <strong>Rechercher dans les messages</strong>, ou appuyez sur <code>/</code> n&#39;importe où dans
+la fenêtre.</li>
+<li>Tapez un ou plusieurs mots. La liste se rafraîchit 250 ms après votre dernière frappe.</li>
+<li>Appuyez sur <strong>Entrée</strong> pour lancer la recherche immédiatement et l&#39;ajouter aux
+<strong>Recherches récentes</strong>.</li>
+</ol>
+<p>En tête de liste, l&#39;application affiche le nombre de résultats et la durée de la recherche en
+millisecondes. La croix de la barre efface la recherche et affiche de nouveau tous les messages.</p>
+<h2 id="comment-se-combinent-plusieurs-mots">Comment se combinent plusieurs mots ?</h2>
+<p>Les mots séparés par des espaces doivent tous figurer dans le message. Ils n&#39;ont pas besoin de se
+suivre ni d&#39;être dans le même champ. <code>atlas budget</code> trouve un message dont l&#39;objet contient
+« Atlas » et dont le corps contient « budget ».</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Vous tapez, Mbox Viewer trouve">
+<table>
+<thead>
+<tr>
+<th>Vous tapez</th>
+<th>Mbox Viewer trouve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>facture électricité</code></td>
+<td>les messages qui contiennent les deux mots</td>
+</tr>
+<tr>
+<td><code>&quot;compte rendu&quot;</code></td>
+<td>l&#39;expression exacte, avec les mots dans cet ordre</td>
+</tr>
+<tr>
+<td><code>atlas OR budget</code></td>
+<td>les messages qui contiennent l&#39;un des deux mots</td>
+</tr>
+<tr>
+<td><code>atlas -budget</code></td>
+<td>les messages qui contiennent « atlas » mais pas « budget »</td>
+</tr>
+<tr>
+<td><code>factur*</code></td>
+<td>les mots qui commencent par « factur »</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>OR</code> s&#39;écrit en majuscules. La page <a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a> liste tous
+les opérateurs et les règles pour les regrouper.</p>
+<h2 id="ou-cherche-un-mot-tape-sans-operateur">Où cherche un mot tapé sans opérateur ?</h2>
+<p>Un mot sans opérateur est cherché à cinq endroits. Avec le tri <strong>Pertinence</strong>, une correspondance
+dans l&#39;objet pèse le plus lourd et une correspondance dans l&#39;expéditeur vient ensuite.</p>
+<ul>
+<li>L&#39;objet</li>
+<li>Le nom et l&#39;adresse de l&#39;expéditeur</li>
+<li>Les destinataires À et Cc</li>
+<li>Le corps du message</li>
+<li>Les noms des pièces jointes</li>
+</ul>
+<p>La recherche porte sur des mots entiers. Elle ne ramène pas les mots à leur racine, donc <code>facture</code>
+ne trouve pas « factures ». Ajoutez une <code>*</code> à la fin d&#39;un mot pour chercher tous les mots qui
+commencent ainsi.</p>
+<h2 id="comment-sont-traites-les-accents-et-les-majuscules">Comment sont traités les accents et les majuscules ?</h2>
+<p>L&#39;index range chaque mot en minuscules et sans accents. <code>resume</code> trouve « Résumé », <code>reunion</code>
+trouve « Réunion » et <code>ZURICH</code> trouve « Zürich ». La même règle vaut pour tous les opérateurs.
+<code>from:</code> et <code>subject:</code> la suivent aussi.</p>
+<h2 id="comment-trier-les-resultats">Comment trier les résultats ?</h2>
+<p>Le menu <strong>Trier par</strong>, au-dessus de la liste, propose trois ordres.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Option, Ordre">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Ordre</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Plus récents</strong></td>
+<td>le message le plus récent en premier (par défaut)</td>
+</tr>
+<tr>
+<td><strong>Plus anciens</strong></td>
+<td>le message le plus ancien en premier</td>
+</tr>
+<tr>
+<td><strong>Pertinence</strong></td>
+<td>la meilleure correspondance en premier, avec plus de poids pour l&#39;objet et l&#39;expéditeur</td>
+</tr>
+</tbody></table>
+</div>
+<p>La liste charge 50 messages à la fois et charge les 50 suivants quand vous la faites défiler. Les
+mots trouvés apparaissent en gras dans l&#39;expéditeur, l&#39;objet et l&#39;extrait affiché dessous.</p>
+<h2 id="comment-utiliser-le-formulaire-recherche-avancee">Comment utiliser le formulaire Recherche avancée ?</h2>
+<p>Cliquez sur le chevron à droite de la barre de recherche pour ouvrir <strong>Recherche avancée</strong>.
+Remplissez les champs utiles et cliquez sur <strong>Rechercher</strong>. Le formulaire écrit la requête dans la
+barre, ce qui permet d&#39;en apprendre la syntaxe.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/advanced-search.png" width="2560" height="1640" alt="Formulaire Advanced search de l'interface anglaise, avec From réglé sur olivia, Has the words sur mockups et la requête from:olivia mockups affichée en bas" loading="lazy" decoding="async">
+  <figcaption>Dans l'interface anglaise, le formulaire Advanced search écrit la requête et l'affiche avant que vous lanciez la recherche.</figcaption>
+</figure>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Champ, Requête écrite">
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Requête écrite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>De</strong></td>
+<td><code>from:olivia</code></td>
+</tr>
+<tr>
+<td><strong>À</strong></td>
+<td><code>to:jack</code></td>
+</tr>
+<tr>
+<td><strong>Objet</strong></td>
+<td><code>subject:&quot;rapport hebdo&quot;</code></td>
+</tr>
+<tr>
+<td><strong>Contient les mots</strong></td>
+<td>les mots tels que vous les avez tapés</td>
+</tr>
+<tr>
+<td><strong>Ne contient pas</strong></td>
+<td>chaque mot précédé d&#39;un <code>-</code>, par exemple <code>-newsletter</code></td>
+</tr>
+<tr>
+<td><strong>Taille</strong> avec <strong>supérieure à</strong> ou <strong>inférieure à</strong></td>
+<td><code>larger:2M</code> ou <code>smaller:500K</code></td>
+</tr>
+<tr>
+<td><strong>Après le</strong> et <strong>Avant le</strong></td>
+<td><code>after:2026/03/01 before:2026/04/01</code></td>
+</tr>
+<tr>
+<td><strong>Contenant une pièce jointe</strong></td>
+<td><code>has:attachment</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>Effacer les critères</strong> vide tous les champs. Le formulaire met entre guillemets une valeur qui
+contient un espace : <strong>Objet</strong> réglé sur « rapport hebdo » devient <code>subject:&quot;rapport hebdo&quot;</code>.</p>
+<h2 id="a-quoi-servent-les-suggestions-d-expediteurs-et-les-recherches-recentes">À quoi servent les suggestions d&#39;expéditeurs et les recherches récentes ?</h2>
+<p>Quand vous tapez <code>from:</code> suivi de quelques lettres, la barre propose jusqu&#39;à 10 expéditeurs sous
+<strong>Expéditeurs</strong>. Chaque suggestion indique le nombre de messages reçus de cet expéditeur.
+Choisissez-en une avec les flèches et <strong>Entrée</strong>, ou cliquez dessus.</p>
+<p>Quand vous cliquez dans la barre vide, <strong>Recherches récentes</strong> affiche vos 10 dernières
+recherches. Elles sont gardées sur cet ordinateur uniquement et toutes vos boîtes mail les
+partagent.</p>
+<h2 id="que-signifie-un-avertissement-de-recherche">Que signifie un avertissement de recherche ?</h2>
+<p>Mbox Viewer ne refuse jamais une requête. Quand une partie est inutilisable, l&#39;application exécute
+le reste et affiche un avertissement sous la barre de recherche. Voici quelques exemples.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Avertissement, Ce qui s'est passé">
+<table>
+<thead>
+<tr>
+<th>Avertissement</th>
+<th>Ce qui s&#39;est passé</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Opérateur inconnu « <code>foo:</code> » (recherché comme texte)</td>
+<td><code>foo:</code> n&#39;est pas un opérateur, l&#39;application a donc cherché le texte</td>
+</tr>
+<tr>
+<td>Guillemets non fermés (l&#39;expression court jusqu&#39;à la fin de la requête)</td>
+<td>un <code>&quot;</code> n&#39;a pas de guillemet fermant</td>
+</tr>
+<tr>
+<td>Date invalide pour after : « 2026/13/01 »</td>
+<td>la date n&#39;existe pas et l&#39;opérateur a été ignoré</td>
+</tr>
+<tr>
+<td>Tag inconnu : « Clients »</td>
+<td>aucun tag ne porte ce nom dans cette boîte mail</td>
+</tr>
+</tbody></table>
+</div>
+<p>Corrigez la partie citée dans l&#39;avertissement et relancez la recherche. La page
+<a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a> liste les autres avertissements.</p>
+<h2 id="un-agent-ia-peut-il-utiliser-la-meme-recherche">Un agent IA peut-il utiliser la même recherche ?</h2>
+<p>Oui. Le serveur MCP de Mbox Viewer accepte le même langage de requête dans son outil
+<code>search_messages</code>. Un agent comme Claude peut envoyer <code>from:olivia has:attachment</code> et obtenir les
+mêmes résultats que l&#39;application. La page
+<a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a> explique comment en
+brancher un.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Comment chercher dans un fichier mbox avec Mbox Viewer ?</summary>
+        <div class="faq-answer"><p>Ouvrez le fichier, attendez la fin de l&#39;indexation et tapez vos mots dans la barre <strong>Rechercher dans les messages</strong>. La liste se met à jour pendant la frappe, et <strong>Entrée</strong> lance la recherche tout de suite. La touche <code>/</code> place le curseur dans la barre depuis n&#39;importe quel endroit de la fenêtre.</p></div>
+      </details>
+      <details>
+        <summary>La recherche tient-elle compte des majuscules ?</summary>
+        <div class="faq-answer"><p>Non. La recherche ignore les majuscules et les accents : <code>resume</code> trouve « Résumé » et <code>REUNION</code> trouve « réunion ».</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi une recherche sur facture ne trouve-t-elle pas factures ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer cherche des mots entiers et ne ramène pas les mots à leur racine. Tapez <code>factur*</code> pour trouver tous les mots qui commencent par « factur », ou cherchez les deux formes avec <code>facture OR factures</code>.</p></div>
+      </details>
+      <details>
+        <summary>Où cherche un mot tapé sans opérateur ?</summary>
+        <div class="faq-answer"><p>Un mot sans opérateur est cherché dans l&#39;objet, l&#39;expéditeur, les destinataires À et Cc, le corps du message et les noms des pièces jointes. Pour limiter la recherche à un seul champ, utilisez un opérateur comme <code>subject:</code> ou <code>from:</code>.</p></div>
+      </details>
+      <details>
+        <summary>Peut-on chercher pendant l'indexation du fichier ?</summary>
+        <div class="faq-answer"><p>Non. La barre de recherche reste désactivée jusqu&#39;à la fin de l&#39;indexation. Un fichier n&#39;est indexé qu&#39;une fois, et les ouvertures suivantes sont instantanées.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer cherche-t-il aussi dans le spam et la corbeille ?</summary>
+        <div class="faq-answer"><p>Oui. Une recherche porte sur tous les messages de la boîte mail, et le spam et la corbeille en font partie. Ajoutez <code>-in:spam -in:trash</code> à la requête pour les écarter.</p></div>
+      </details>
+      <details>
+        <summary>Comment revoir tous les messages ?</summary>
+        <div class="faq-answer"><p>Cliquez sur la croix de la barre de recherche pour effacer la recherche. Une requête vide affiche tous les messages de la boîte mail et place les plus récents en tête.</p></div>
+      </details>
+      <details>
+        <summary>Mes recherches récentes sont-elles enregistrées ?</summary>
+        <div class="faq-answer"><p>Oui. L&#39;application garde vos 10 dernières recherches sur cet ordinateur et les affiche sous <strong>Recherches récentes</strong> quand vous cliquez dans la barre. Une recherche entre dans la liste quand vous appuyez sur <strong>Entrée</strong> ou choisissez une suggestion.</p></div>
+      </details>
+      <details>
+        <summary>Peut-on chercher dans plusieurs boîtes mail à la fois ?</summary>
+        <div class="faq-answer"><p>Pas dans la fenêtre. Une recherche porte sur la boîte mail sélectionnée dans la barre latérale : cliquez sur une autre boîte mail sous <strong>Boîtes mail</strong> pour y lancer la même requête. La commande <code>--search-all</code> et l&#39;outil MCP <code>search_all_mailboxes</code> cherchent dans toutes les boîtes à la fois.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a><span>Cette page liste chaque opérateur de recherche de Mbox Viewer avec un exemple et explique comment OR, le signe moins et les parenthèses les associent.</span></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a><span>Mbox Viewer filtre les messages par date, par âge, par taille et par pièce jointe. Cette page donne les formats et les unités que chaque opérateur accepte.</span></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a><span>Cherchez les libellés Gmail d'un export Google Takeout avec les opérateurs label, is et in, ou filtrez-les depuis la section Libellés de la barre latérale.</span></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a><span>Enregistrez les résultats d'une recherche dans un dossier virtuel. Une recherche ajoute jusqu'à 500 000 messages et le dossier garde sa requête.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-02">2 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/search/search-basics.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/search/search-basics.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

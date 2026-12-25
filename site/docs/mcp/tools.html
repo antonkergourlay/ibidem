@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools reference | Mbox Viewer</title>
+<meta name="description" content="The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/mcp/tools.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/mcp/tools.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/tools.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/mcp/tools.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Tools reference">
+<meta property="og:description" content="The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/mcp/tools.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tools reference">
+<meta name="twitter:description" content="The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Tools reference",
+  "description": "The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/mcp/tools.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/mcp/tools.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tools reference",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/mcp/tools.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which tool should an agent call first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The agent should call list_mailboxes first. Every other tool takes a mailbox id of 16 hexadecimal characters, and only this tool returns the ids of the shared mailboxes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which query syntax does search_messages accept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It accepts the same query language as the search bar of the app. Operators such as from:, subject:, has:attachment, label:, after:, newer_than:, larger:, tag: and folder: work, as do -term, OR and quoted phrases."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many results does one search return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One search returns 20 results by default and 50 at most. The agent reads the next page by passing next_offset as offset. The offset can go up to 10,000."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does get_message return the HTML of an email?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It converts HTML to plain text and returns at most 20,000 characters. It never returns HTML, raw headers, images or attachment bytes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which tools change something?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seven tools change something. create_tag, set_message_tags, create_folder, add_to_folder and remove_from_folder change tags and folders. save_attachment and export_messages write a file into the export directory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a write tool answer writes_not_allowed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Allow changes to tags and folders is off in Settings. Turn it on in the MCP server (AI agents) section, and the next call works without a client restart."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the agent delete a tag or a folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The server has no tool to rename or delete a tag or a folder, and no tool that deletes a message. You do these things in the app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the mbox:// resources?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each shared mailbox is a resource named mbox://<mailbox id>. Its tags and folders are at mbox://<mailbox id>/tags and mbox://<mailbox id>/folders, and each message can be read as plain text at mbox://<mailbox id>/messages/<id>. They apply the same permission checks as the tools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many calls can run at the same time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two calls run at the same time in one server process. Each client starts its own process."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the agent export a whole virtual folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. export_messages accepts a folder_id instead of ids or query, and writes every message of that folder. For a dynamic folder, it exports the messages of the last refresh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the agent tell a dynamic folder from a static one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each folder in the answer of list_tags_and_folders carries a kind, static or dynamic, and the query of a dynamic folder. The agent cannot create a dynamic folder or change its messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the agent search all my mailboxes in one call?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. search_all_mailboxes runs one query over every mailbox you share and merges the results. Each result carries the id of its mailbox, and mailboxes that are not shared are never searched."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the agent read the text of a PDF attachment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. get_attachment_text extracts the text of a PDF, Office, OpenDocument, RTF, text or HTML attachment when the agent calls it. It never returns the bytes of the file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the agent search by meaning instead of keywords?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when you installed the AI search model in the app. The agent passes mode set to hybrid or semantic to search_messages or search_all_mailboxes. Without the model, these modes answer model_not_installed, and the server never downloads the model itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which prompts does the server offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It offers summarize_thread, find_messages_about and who_writes_about. A client that supports MCP prompts lists them in its menu, and Claude Code offers them as slash commands."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/mcp/tools.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/mcp/tools.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html" aria-current="page">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#mcp">AI agents (MCP)</a></li><li aria-current="page">Tools reference</li></ol></nav>
+    <article class="doc-article">
+      <h1>Tools reference</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#which-tools-are-there">Which tools are there?</a></li><li><a href="#which-parameters-does-each-tool-take">Which parameters does each tool take?</a></li><li><a href="#what-does-each-tool-return">What does each tool return?</a></li><li><a href="#what-limits-apply-to-the-answers">What limits apply to the answers?</a></li><li><a href="#what-do-the-flags-mean">What do the flags mean?</a></li><li><a href="#what-do-the-error-codes-mean">What do the error codes mean?</a></li><li><a href="#how-do-the-tools-work-in-detail">How do the tools work in detail?</a></li><li><a href="#how-does-the-mode-parameter-work">How does the mode parameter work?</a></li><li><a href="#what-resources-does-the-server-expose">What resources does the server expose?</a></li><li><a href="#which-prompts-does-the-server-offer">Which prompts does the server offer?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>The Mbox Viewer MCP server provides 19 tools. Twelve of them read data from the shared mailboxes.
+Five change tags and virtual folders and need <strong>Allow changes to tags and folders</strong>. The last two,
+<code>save_attachment</code> and <code>export_messages</code>, write a file and need an export directory. Every tool
+except <code>list_mailboxes</code> and <code>search_all_mailboxes</code> takes a <code>mailbox</code> parameter, which is the id of
+16 hexadecimal characters that <code>list_mailboxes</code> returns. The server also offers 3 prompts and
+several resources, described at the end of this page.</p>
+<h2 id="which-tools-are-there">Which tools are there?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Tool, What it does, Access, Since">
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+<th>Access</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>list_mailboxes</code></td>
+<td>Lists the shared mailboxes with their id, name, path, status, message count, date range and labels.</td>
+<td>Read</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>search_messages</code></td>
+<td>Searches one mailbox with the query language of the app and returns one page of summaries.</td>
+<td>Read</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>get_message</code></td>
+<td>Gives the headers, the plain text and the list of attachments of one message.</td>
+<td>Read</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>get_thread</code></td>
+<td>Gives the messages of a conversation in date order and shortens their text.</td>
+<td>Read</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>list_labels</code></td>
+<td>Lists the Gmail labels of a mailbox with their message counts.</td>
+<td>Read</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>list_tags_and_folders</code></td>
+<td>Lists the tags and virtual folders of a mailbox with their counts. It also gives the kind and the query of each folder.</td>
+<td>Read</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>suggest_senders</code></td>
+<td>Suggests up to 10 sender addresses that start with a prefix and puts the most frequent first.</td>
+<td>Read</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>get_attachment_text</code></td>
+<td>Gives the text extracted from one attachment of a message.</td>
+<td>Read</td>
+<td>0.6.0</td>
+</tr>
+<tr>
+<td><code>get_statistics</code></td>
+<td>Counts the messages of a query by sender, domain, month, label or weekday.</td>
+<td>Read</td>
+<td>0.6.0</td>
+</tr>
+<tr>
+<td><code>list_people</code></td>
+<td>Lists the people of a mailbox with how many messages were exchanged with each, when, in how many conversations and with how many attachments.</td>
+<td>Read</td>
+<td>0.13.0</td>
+</tr>
+<tr>
+<td><code>search_similar</code></td>
+<td>Finds the messages closest to one message, from the words of its subject, body, attachment names and attachment text. With the AI search model installed, it also uses the topic of the message.</td>
+<td>Read</td>
+<td>0.6.0</td>
+</tr>
+<tr>
+<td><code>search_all_mailboxes</code></td>
+<td>Searches every shared mailbox with one query and merges the results.</td>
+<td>Read</td>
+<td>0.6.0</td>
+</tr>
+<tr>
+<td><code>create_tag</code></td>
+<td>Creates a tag, or returns the existing one with <code>created: false</code>.</td>
+<td>Write</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>set_message_tags</code></td>
+<td>Adds tags to messages or removes them.</td>
+<td>Write</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>create_folder</code></td>
+<td>Creates a static virtual folder, or returns the existing one with <code>created: false</code>.</td>
+<td>Write</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>add_to_folder</code></td>
+<td>Adds messages to a static virtual folder.</td>
+<td>Write</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>remove_from_folder</code></td>
+<td>Removes messages from a static virtual folder.</td>
+<td>Write</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>save_attachment</code></td>
+<td>Saves one attachment into the export directory and returns the path written.</td>
+<td>Export</td>
+<td>0.4.0</td>
+</tr>
+<tr>
+<td><code>export_messages</code></td>
+<td>Writes a set of messages into the export directory as one <code>.mbox</code> file or as a zip of <code>.eml</code> files.</td>
+<td>Export</td>
+<td>0.6.0</td>
+</tr>
+</tbody></table>
+</div>
+<p>Every tool declares the four MCP annotations with an explicit boolean value. A client can then
+warn you before a call that changes something.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Tools, readOnlyHint, destructiveHint, idempotentHint, openWorldHint">
+<table>
+<thead>
+<tr>
+<th>Tools</th>
+<th><code>readOnlyHint</code></th>
+<th><code>destructiveHint</code></th>
+<th><code>idempotentHint</code></th>
+<th><code>openWorldHint</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Read (12 tools)</td>
+<td><code>true</code></td>
+<td><code>false</code></td>
+<td><code>true</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>Write (5 tools)</td>
+<td><code>false</code></td>
+<td><code>false</code></td>
+<td><code>true</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>Export (<code>save_attachment</code> and <code>export_messages</code>)</td>
+<td><code>false</code></td>
+<td><code>true</code></td>
+<td><code>false</code></td>
+<td><code>false</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Repeating a write call changes nothing more. An export can replace a file when the agent passes
+<code>overwrite</code>. No tool reaches anything outside your shared mailboxes and the export directory.</p>
+<h2 id="which-parameters-does-each-tool-take">Which parameters does each tool take?</h2>
+<p>Integers also accept a string of digits such as <code>&quot;20&quot;</code>. A clamped value outside its range is
+brought back into it, and the answer reports the value used. Any other value out of range answers
+<code>invalid_argument</code>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Tool, Required, Optional">
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Required</th>
+<th>Optional</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>list_mailboxes</code></td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>search_messages</code></td>
+<td><code>mailbox</code></td>
+<td><code>query</code> (up to 2,000 characters, empty for all messages), <code>limit</code> (1 to 50, default 20, clamped), <code>offset</code> (0 to 10,000), <code>sort</code> (<code>date_desc</code> by default, <code>date_asc</code> or <code>relevance</code>), <code>mode</code> (<code>keyword</code> by default, <code>semantic</code> or <code>hybrid</code>)</td>
+</tr>
+<tr>
+<td><code>get_message</code></td>
+<td><code>mailbox</code>, <code>id</code></td>
+<td><code>max_chars</code> (1,000 to 20,000, default 20,000, clamped)</td>
+</tr>
+<tr>
+<td><code>get_thread</code></td>
+<td><code>mailbox</code>, <code>id</code></td>
+<td><code>limit</code> (1 to 50, default 10, clamped)</td>
+</tr>
+<tr>
+<td><code>list_labels</code></td>
+<td><code>mailbox</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>list_tags_and_folders</code></td>
+<td><code>mailbox</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>suggest_senders</code></td>
+<td><code>mailbox</code></td>
+<td><code>prefix</code> (up to 200 characters, empty for the most frequent senders)</td>
+</tr>
+<tr>
+<td><code>get_attachment_text</code></td>
+<td><code>mailbox</code>, <code>id</code>, <code>attachment_index</code> (from <code>get_message</code>)</td>
+<td><code>max_chars</code> (1,000 to 200,000, default 20,000, clamped)</td>
+</tr>
+<tr>
+<td><code>get_statistics</code></td>
+<td><code>mailbox</code>, <code>group_by</code> (<code>sender</code>, <code>domain</code>, <code>month</code>, <code>label</code> or <code>weekday</code>)</td>
+<td><code>query</code> (empty for all messages), <code>limit</code> (1 to 100, default 20, clamped)</td>
+</tr>
+<tr>
+<td><code>list_people</code></td>
+<td><code>mailbox</code></td>
+<td><code>query</code> (up to 200 characters, empty for everyone), <code>sort</code> (<code>messages</code> by default, <code>from</code>, <code>to</code>, <code>first</code>, <code>last</code>, <code>threads</code>, <code>attachments</code>, <code>name</code> or <code>address</code>), <code>order</code> (<code>asc</code> or <code>desc</code>), <code>offset</code> (0 to 100,000), <code>limit</code> (1 to 1,000, default 50, clamped)</td>
+</tr>
+<tr>
+<td><code>search_similar</code></td>
+<td><code>mailbox</code>, <code>id</code></td>
+<td><code>limit</code> (1 to 50, default 10, clamped)</td>
+</tr>
+<tr>
+<td><code>search_all_mailboxes</code></td>
+<td>None</td>
+<td><code>query</code> (up to 2,000 characters, empty for all messages), <code>limit</code> (1 to 50, default 20, clamped), <code>offset</code> (0 to 10,000), <code>sort</code> (<code>date_desc</code> by default, <code>date_asc</code> or <code>relevance</code>), <code>mode</code> (<code>keyword</code> by default, <code>semantic</code> or <code>hybrid</code>)</td>
+</tr>
+<tr>
+<td><code>create_tag</code></td>
+<td><code>mailbox</code>, <code>name</code> (up to 60 characters, no quotation marks)</td>
+<td><code>color</code> (0 to 15 or a color name, default 0)</td>
+</tr>
+<tr>
+<td><code>set_message_tags</code></td>
+<td><code>mailbox</code>, <code>ids</code> (1 to 200 message ids)</td>
+<td><code>add</code> and <code>remove</code> (up to 20 tag names or ids each, at least one of the two)</td>
+</tr>
+<tr>
+<td><code>create_folder</code></td>
+<td><code>mailbox</code>, <code>name</code> (up to 60 characters, no quotation marks)</td>
+<td><code>query</code> (the search the folder came from)</td>
+</tr>
+<tr>
+<td><code>add_to_folder</code></td>
+<td><code>mailbox</code>, <code>folder</code> (name or id), <code>ids</code> (1 to 200)</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>remove_from_folder</code></td>
+<td><code>mailbox</code>, <code>folder</code> (name or id), <code>ids</code> (1 to 200)</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>save_attachment</code></td>
+<td><code>mailbox</code>, <code>id</code>, <code>attachment_index</code> (from <code>get_message</code>)</td>
+<td><code>file_name</code> (a plain name, up to 255 characters), <code>overwrite</code> (default <code>false</code>)</td>
+</tr>
+<tr>
+<td><code>export_messages</code></td>
+<td><code>mailbox</code>, and exactly one of <code>ids</code> (up to 10,000), <code>query</code> or <code>folder_id</code> (the id or the name of a virtual folder, case ignored)</td>
+<td><code>format</code> (<code>mbox</code> by default, or <code>eml_zip</code>), <code>file_name</code> (a plain name, up to 255 characters, default <code>&lt;mailbox name&gt; export.mbox</code> or <code>.zip</code>), <code>overwrite</code> (default <code>false</code>)</td>
+</tr>
+</tbody></table>
+</div>
+<p>The 16 color names of <code>create_tag</code> are red, orange, amber, yellow, lime, green, emerald, teal, cyan,
+sky, blue, indigo, violet, purple, pink and rose, in palette order from 0 to 15.</p>
+<p>Tag and folder references match an exact id first. Otherwise they match a name, and case does
+not matter. An unknown tag or
+folder answers <code>not_found</code> and changes nothing. Create the tag with <code>create_tag</code> first.
+<code>add_to_folder</code> and <code>remove_from_folder</code> answer <code>invalid_argument</code> for a dynamic folder and change
+nothing, because the query of that folder decides its messages.</p>
+<h2 id="what-does-each-tool-return">What does each tool return?</h2>
+<p>Every answer is one block of compact JSON. Empty fields are left out. Addresses have the form
+<code>Name &lt;address&gt;</code>, and dates use RFC 3339 with the local time offset.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Tool, Main fields of the answer">
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Main fields of the answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>list_mailboxes</code></td>
+<td><code>mailboxes</code> with <code>id</code>, <code>name</code>, <code>path</code>, <code>status</code>, <code>message_count</code>, <code>date_min</code>, <code>date_max</code> and <code>labels</code>, plus a <code>hint</code> when no mailbox is shared</td>
+</tr>
+<tr>
+<td><code>search_messages</code></td>
+<td><code>total</code>, <code>offset</code>, <code>limit</code>, <code>next_offset</code> (null at the end) and <code>items</code> with <code>id</code>, <code>date</code>, <code>from</code>, <code>to</code>, <code>subject</code>, <code>snippet</code>, <code>has_attachment</code>, <code>labels</code>, <code>tags</code>, <code>folders</code> and <code>flags</code>, plus <code>attachment_match: true</code> when only the text of an attachment matched and <code>semantic_match: true</code> when only the meaning of the message matched</td>
+</tr>
+<tr>
+<td><code>get_message</code></td>
+<td>The headers, <code>message_id</code>, <code>attachments</code> (index, file name, type and size), <code>text</code>, <code>text_source</code> (<code>plain</code> or <code>html</code>), <code>truncated</code>, <code>max_chars</code> and <code>flags</code></td>
+</tr>
+<tr>
+<td><code>get_thread</code></td>
+<td><code>thread_id</code>, <code>total</code>, <code>limit</code>, <code>omitted</code> and <code>messages</code>, each with its summary and text</td>
+</tr>
+<tr>
+<td><code>list_labels</code></td>
+<td><code>labels</code> with <code>name</code> and <code>count</code></td>
+</tr>
+<tr>
+<td><code>list_tags_and_folders</code></td>
+<td>The answer holds <code>tags</code> with <code>id</code>, <code>name</code>, <code>color</code> and <code>count</code>, and <code>folders</code> with <code>id</code>, <code>name</code>, <code>kind</code> (<code>static</code> or <code>dynamic</code>), <code>count</code> and <code>query</code>. A dynamic folder also carries <code>refreshed_at</code>, <code>stale: true</code> when its content may be out of date and <code>refresh_error</code> (a code) after a failed refresh</td>
+</tr>
+<tr>
+<td><code>suggest_senders</code></td>
+<td><code>senders</code> with <code>address</code> and <code>count</code></td>
+</tr>
+<tr>
+<td><code>create_tag</code>, <code>create_folder</code></td>
+<td>The tag or folder, and <code>created</code></td>
+</tr>
+<tr>
+<td><code>set_message_tags</code>, <code>add_to_folder</code>, <code>remove_from_folder</code></td>
+<td><code>updated</code> (the number of messages found) and <code>unknown_ids</code></td>
+</tr>
+<tr>
+<td><code>save_attachment</code></td>
+<td><code>path</code>, <code>file_name</code> and <code>size</code></td>
+</tr>
+<tr>
+<td><code>get_attachment_text</code></td>
+<td><code>id</code>, <code>attachment_index</code>, <code>filename</code>, <code>mime</code>, <code>size</code>, <code>format</code>, <code>status</code> (<code>text</code>, <code>no_text</code> or <code>unsupported</code>), <code>text</code>, <code>truncated</code>, <code>max_chars</code>, a <code>hint</code> when there is no text, and <code>flags</code></td>
+</tr>
+<tr>
+<td><code>get_statistics</code></td>
+<td><code>group_by</code>, <code>total</code>, <code>limit</code>, <code>distinct</code> (the number of groups before the limit), <code>missing</code> (the messages without a value for the grouping) and <code>buckets</code>, each with <code>key</code> and <code>count</code></td>
+</tr>
+<tr>
+<td><code>list_people</code></td>
+<td><code>total</code> (the people that match <code>query</code>), <code>offset</code>, <code>limit</code> and <code>people</code>, each with <code>address</code>, <code>name</code>, <code>names</code> (up to 5 names seen with the address), <code>domain</code>, <code>messages</code>, <code>from</code>, <code>to</code>, <code>first_date</code>, <code>last_date</code>, <code>threads</code> and <code>attachments</code>, plus <code>next_offset</code> when more people remain. A long page can return fewer people than <code>limit</code>, with <code>truncated: true</code>, and <code>next_offset</code> then starts right after the last person returned</td>
+</tr>
+<tr>
+<td><code>search_similar</code></td>
+<td><code>id</code>, <code>limit</code> and <code>items</code>, with the same fields as the items of <code>search_messages</code></td>
+</tr>
+<tr>
+<td><code>search_all_mailboxes</code></td>
+<td>The same fields as <code>search_messages</code>, and each item also carries its <code>mailbox</code> id. <code>mailboxes</code> lists the mailboxes searched with <code>id</code> and <code>name</code>, and <code>skipped</code> lists the shared mailboxes that are not ready with <code>id</code>, <code>name</code> and <code>status</code></td>
+</tr>
+<tr>
+<td><code>export_messages</code></td>
+<td><code>path</code>, <code>file_name</code>, <code>format</code>, <code>messages</code> (the number written), <code>size</code>, and <code>unknown_ids</code> when some ids do not exist</td>
+</tr>
+</tbody></table>
+</div>
+<p>A mailbox has one of five statuses. The status <code>ready</code> means the tools can use it. <code>indexing</code> means
+the app is building its index. <code>stale</code> means the file changed since indexing, <code>missing</code> means the
+file is gone, and <code>error</code> covers the other cases.</p>
+<h2 id="what-limits-apply-to-the-answers">What limits apply to the answers?</h2>
+<p>The server bounds every answer to keep the context of the agent small.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Item, Limit">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Search results per page</td>
+<td>20 by default, 50 at most</td>
+</tr>
+<tr>
+<td>People per page</td>
+<td>50 by default, 1,000 at most</td>
+</tr>
+<tr>
+<td>Search snippet</td>
+<td>200 characters, without markup</td>
+</tr>
+<tr>
+<td>Text of one message</td>
+<td>20,000 characters, with <code>truncated: true</code> beyond</td>
+</tr>
+<tr>
+<td>Messages of one thread</td>
+<td>10 by default, 50 at most</td>
+</tr>
+<tr>
+<td>Text per thread message</td>
+<td>2,000 characters, and 40,000 for the whole thread</td>
+</tr>
+<tr>
+<td>Attachments listed per message</td>
+<td>100, inline images excluded</td>
+</tr>
+<tr>
+<td>Header field</td>
+<td>1,000 characters</td>
+</tr>
+<tr>
+<td>Addresses per list</td>
+<td>50, with a <code>from_more</code> or <code>to_more</code> count beyond</td>
+</tr>
+<tr>
+<td>Labels per message</td>
+<td>100, with a <code>labels_more</code> count beyond</td>
+</tr>
+<tr>
+<td>Messages per write call</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Text of one attachment</td>
+<td>20,000 characters by default and 200,000 at most, with <code>truncated: true</code> beyond</td>
+</tr>
+<tr>
+<td>Statistics buckets</td>
+<td>20 by default, 100 at most</td>
+</tr>
+<tr>
+<td>Similar messages</td>
+<td>10 by default, 50 at most</td>
+</tr>
+<tr>
+<td>Messages per export</td>
+<td>10,000, and 2 GiB of messages in total</td>
+</tr>
+<tr>
+<td>Files written by one session</td>
+<td>4 GiB in total for <code>save_attachment</code> and <code>export_messages</code>, and never more than half of the free space of the disk</td>
+</tr>
+<tr>
+<td>Whole answer</td>
+<td>120,000 characters, with <code>truncated: true</code> beyond, except <code>get_attachment_text</code>, which can return up to 200,000 characters of text</td>
+</tr>
+<tr>
+<td>Calls running at once</td>
+<td>2 per server process</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="what-do-the-flags-mean">What do the flags mean?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Flag, Meaning">
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>invisible_chars_removed</code></td>
+<td>The server removed invisible or bidirectional characters from the message.</td>
+</tr>
+<tr>
+<td><code>hidden_html_suspected</code></td>
+<td>The HTML hides some text, for example with <code>display:none</code>, a tiny font or text in the background color.</td>
+</tr>
+<tr>
+<td><code>hidden_text_suspected</code></td>
+<td>Returned by <code>get_attachment_text</code>: the document holds text that its reader does not see. Word text marked hidden and OpenDocument text with <code>display: none</code> are left out of <code>text</code>. White or tiny text, and PDF text drawn invisible, stay in <code>text</code>. A scanned PDF with a text layer from character recognition also sets this flag.</td>
+</tr>
+<tr>
+<td><code>alternative_mismatch</code></td>
+<td>The plain-text version differs from the HTML that you see in the app. The <code>text</code> then comes from the HTML, and <code>text_source</code> is <code>html</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="what-do-the-error-codes-mean">What do the error codes mean?</h2>
+<p>An error answer starts with a stable code, followed by one sentence and the next step.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Code, Cause, Fix">
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mcp_disabled</code></td>
+<td>The server is off in Settings.</td>
+<td>Tick <strong>Enable the MCP server</strong>. No client restart is needed.</td>
+</tr>
+<tr>
+<td><code>invalid_token</code></td>
+<td>The client holds an old or wrong token.</td>
+<td>Copy the token or the configuration again and restart the client.</td>
+</tr>
+<tr>
+<td><code>mailbox_not_allowed</code></td>
+<td>The mailbox is not ticked, or the id does not exist.</td>
+<td>Tick the mailbox under <strong>Mailboxes the agent may see</strong>.</td>
+</tr>
+<tr>
+<td><code>mailbox_not_ready</code></td>
+<td>The mailbox is being indexed, or its file changed or is missing.</td>
+<td>Open the mailbox in Mbox Viewer and let indexing finish.</td>
+</tr>
+<tr>
+<td><code>writes_not_allowed</code></td>
+<td>A write tool was called while changes are off.</td>
+<td>Tick <strong>Allow changes to tags and folders</strong>.</td>
+</tr>
+<tr>
+<td><code>export_dir_not_set</code></td>
+<td>No usable export directory is set.</td>
+<td>Choose an <strong>Export directory for attachments</strong>.</td>
+</tr>
+<tr>
+<td><code>not_found</code></td>
+<td>The message, attachment, tag or folder does not exist.</td>
+<td>Check the id or create the tag or folder first.</td>
+</tr>
+<tr>
+<td><code>invalid_argument</code></td>
+<td>A parameter is missing, has the wrong type or is out of range.</td>
+<td>The message names the parameter and the allowed range.</td>
+</tr>
+<tr>
+<td><code>model_not_installed</code></td>
+<td>A search asked for <code>mode</code> <code>semantic</code> or <code>hybrid</code>, and the AI search model is not installed.</td>
+<td>Install the model in <strong>Settings › AI search</strong>, or search with <code>mode</code> <code>keyword</code>.</td>
+</tr>
+<tr>
+<td><code>model_unreadable</code></td>
+<td>A search asked for <code>mode</code> <code>semantic</code> or <code>hybrid</code>, and the files of the installed model fail their checks.</td>
+<td>Click <strong>Download again</strong> in <strong>Settings › AI search</strong>, or search with <code>mode</code> <code>keyword</code>.</td>
+</tr>
+<tr>
+<td><code>internal</code></td>
+<td>The server could not complete the call.</td>
+<td>Retry once, then check the server log.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="how-do-the-tools-work-in-detail">How do the tools work in detail?</h2>
+<p>Every tool works on the same index as the app and needs no network connection. The tools below
+deserve more detail than the table gives.</p>
+<ul>
+<li><code>get_attachment_text</code> extracts the text of a PDF, Word, PowerPoint, Excel, OpenDocument, RTF,
+plain text, CSV, Markdown, HTML or <code>.eml</code> attachment when the agent calls it. It uses the same
+reader as indexing. Take the <code>attachment_index</code> from the <code>attachments</code> list of <code>get_message</code>.
+The <code>status</code> is <code>unsupported</code> for another format and for a PDF, Office or OpenDocument file
+larger than 20 MiB. A file that holds no text, such as a scanned page, gives <code>no_text</code>. The tool
+reads the first 20 MiB of a larger text file and sets <code>truncated: true</code>.
+<a href="../../docs/search/attachments-content.html">Search inside attachments</a> lists the formats.</li>
+<li><code>get_statistics</code> counts the messages that match <code>query</code> and groups them by <code>group_by</code>. The
+largest groups come first. Months instead come in calendar order and cover the most recent months
+with messages. Months are written <code>YYYY-MM</code>, weekdays go from <code>1</code> for Monday to <code>7</code> for Sunday,
+and both are counted in the time zone of the computer, like <code>after:</code> and <code>before:</code>. The domain is
+the part of the sender address after the @.
+<a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a> shows the same counts in the app.</li>
+<li><code>list_people</code> lists every address seen in From, To or Cc. <code>messages</code> counts the messages where
+the address appears, <code>from</code> the ones it sent, and <code>to</code> the ones it received in To or Cc. A
+message someone sent to themselves counts once in <code>from</code>. <code>threads</code> counts the conversations
+and <code>attachments</code> the attachments of those messages. <code>name</code> is the name seen most often with
+the address. The people with the most messages come first. By default, the largest counts and
+the most recent dates are first, and names and addresses are in alphabetical order.</li>
+<li><code>search_similar</code> picks the distinctive words of one message, from its subject, its body, the
+names of its attachments and their text, and returns the messages that share the most of them.
+When the AI search model is installed and the message is prepared, it merges these
+messages with the messages whose topic is closest. It leaves out the message itself, the other
+messages of its conversation and every copy with the same Message-ID.</li>
+<li><code>search_all_mailboxes</code> runs one query over every shared mailbox that is ready and merges the
+results by date (newest first by default) or by relevance. Each item carries the <code>mailbox</code> id to
+pass to <code>get_message</code>. Paging stops at 10,000 results, so <code>next_offset</code> is null beyond.</li>
+<li><code>export_messages</code> writes a set of messages into the export directory. Pass their <code>ids</code>, a
+<code>query</code> to export every message that matches it, or a <code>folder_id</code> to export every message of a
+virtual folder. Give exactly one of the three. A dynamic folder exports the messages of its last
+refresh in the app, because the server never runs the query of a folder. When that folder is
+stale or its last refresh failed, the answer carries a warning with the date of the refresh. An
+unknown or empty folder answers <code>not_found</code>. The <code>mbox</code> format writes one <code>.mbox</code> file with
+the original bytes of each message (mboxrd, with a <code>From </code> line before each message). The
+<code>eml_zip</code> format writes one zip file that holds one <code>.eml</code> file per message. Each name has the
+form <code>&lt;id&gt;-&lt;subject&gt;.eml</code>, where the subject is cleaned of unsafe characters, and each file
+carries the date of its message.
+One call exports 10,000 messages and 2 GiB at most. The file appears only once it is complete,
+and an existing file is replaced only with <code>overwrite: true</code>. The server never writes over the
+file of a mailbox that Mbox Viewer opened, shared or not, even with <code>overwrite: true</code>, and it
+refuses every export when the export directory lies inside a folder of messages that the app
+opened. <code>save_attachment</code> follows the same rule.</li>
+</ul>
+<h2 id="how-does-the-mode-parameter-work">How does the mode parameter work?</h2>
+<p><code>search_messages</code> and <code>search_all_mailboxes</code> accept <code>mode</code>, which chooses how the query is
+matched. The modes other than <code>keyword</code> need the <a href="../../docs/search/ai-search.html">AI search model</a>,
+which you install in the app.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Mode, What the tool returns">
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What the tool returns</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>keyword</code></td>
+<td>The tool returns the messages that contain the words of the query. This is the default, and it matches the search bar of the app.</td>
+</tr>
+<tr>
+<td><code>semantic</code></td>
+<td>The tool returns the messages whose topic is closest to the plain words of the query. <code>sort</code> <code>relevance</code> orders them by closeness, and the date sorts order them by date.</td>
+</tr>
+<tr>
+<td><code>hybrid</code></td>
+<td>The tool merges the keyword results and the semantic results by reciprocal rank fusion, like the <strong>AI search</strong> button of the app. Exact keyword matches stay near the top.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Operators such as <code>from:</code>, <code>label:</code> and <code>after:</code>, and words with a minus sign, filter the results
+in every mode. An item found only by meaning carries <code>semantic_match: true</code> and has no snippet.
+The answer carries the warning <code>semantic_index_incomplete</code> while a mailbox is still being
+prepared. It carries <code>semantic_query_empty</code> when the query holds only operators, and the tool then
+searches by keywords.</p>
+<p>The server never downloads the model and never prepares a mailbox. It loads the model that the app
+installed, computes the vector of the query only and reads the data that the app prepared. It
+unloads the model after 5 idle minutes. Without the model, a mode other than <code>keyword</code> answers
+<code>model_not_installed</code>, and the agent can retry with <code>keyword</code>. The audit log records the mode of
+each search.</p>
+<h2 id="what-resources-does-the-server-expose">What resources does the server expose?</h2>
+<p>Some clients read MCP resources in addition to the tools.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Resource, Content">
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mbox://&lt;mailbox id&gt;</code></td>
+<td>One shared mailbox, as JSON with the same fields as an item of <code>list_mailboxes</code></td>
+</tr>
+<tr>
+<td><code>mbox://&lt;mailbox id&gt;/tags</code></td>
+<td>The tags of the mailbox with their id, name, color and message count, as JSON</td>
+</tr>
+<tr>
+<td><code>mbox://&lt;mailbox id&gt;/folders</code></td>
+<td>The virtual folders of the mailbox with their id, name, kind, message count and query, as JSON</td>
+</tr>
+<tr>
+<td><code>mbox://&lt;mailbox id&gt;/messages/&lt;id&gt;</code></td>
+<td>One message as plain text, between untrusted-content markers</td>
+</tr>
+</tbody></table>
+</div>
+<p>Resources apply the same permission checks and the same cleaning as the tools, and the audit log
+records them. A mailbox you share later appears in the resource list only after a client restart,
+while the tools see it at once.</p>
+<h2 id="which-prompts-does-the-server-offer">Which prompts does the server offer?</h2>
+<p>A prompt is a ready-made request that the client fills in and sends to the model. The model then
+calls the tools above to answer it. Clients that support MCP prompts list them in a menu, and
+Claude Code offers them as slash commands such as <code>/mcp__mbox-viewer__summarize_thread</code>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Prompt, Arguments, What it asks the model">
+<table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Arguments</th>
+<th>What it asks the model</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>summarize_thread</code></td>
+<td><code>mailbox</code>, <code>id</code></td>
+<td>Read the conversation of that message with <code>get_thread</code> and summarize it.</td>
+</tr>
+<tr>
+<td><code>find_messages_about</code></td>
+<td><code>topic</code></td>
+<td>Search the shared mailboxes for the topic and list the messages that match.</td>
+</tr>
+<tr>
+<td><code>who_writes_about</code></td>
+<td><code>topic</code></td>
+<td>Find who writes about the topic, with <code>get_statistics</code> grouped by sender.</td>
+</tr>
+</tbody></table>
+</div>
+<p>A prompt only shapes the request. The tools it leads to apply the same permissions as any other
+call, and the audit log records each of them.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Which tool should an agent call first?</summary>
+        <div class="faq-answer"><p>The agent should call <code>list_mailboxes</code> first. Every other tool takes a mailbox id of 16 hexadecimal characters, and only this tool returns the ids of the shared mailboxes.</p></div>
+      </details>
+      <details>
+        <summary>Which query syntax does search_messages accept?</summary>
+        <div class="faq-answer"><p>It accepts the same query language as the search bar of the app. Operators such as <code>from:</code>, <code>subject:</code>, <code>has:attachment</code>, <code>label:</code>, <code>after:</code>, <code>newer_than:</code>, <code>larger:</code>, <code>tag:</code> and <code>folder:</code> work, as do <code>-term</code>, <code>OR</code> and quoted phrases.</p></div>
+      </details>
+      <details>
+        <summary>How many results does one search return?</summary>
+        <div class="faq-answer"><p>One search returns 20 results by default and 50 at most. The agent reads the next page by passing <code>next_offset</code> as <code>offset</code>. The offset can go up to 10,000.</p></div>
+      </details>
+      <details>
+        <summary>Does get_message return the HTML of an email?</summary>
+        <div class="faq-answer"><p>No. It converts HTML to plain text and returns at most 20,000 characters. It never returns HTML, raw headers, images or attachment bytes.</p></div>
+      </details>
+      <details>
+        <summary>Which tools change something?</summary>
+        <div class="faq-answer"><p>Seven tools change something. <code>create_tag</code>, <code>set_message_tags</code>, <code>create_folder</code>, <code>add_to_folder</code> and <code>remove_from_folder</code> change tags and folders. <code>save_attachment</code> and <code>export_messages</code> write a file into the export directory.</p></div>
+      </details>
+      <details>
+        <summary>Why does a write tool answer writes_not_allowed?</summary>
+        <div class="faq-answer"><p><strong>Allow changes to tags and folders</strong> is off in Settings. Turn it on in the <strong>MCP server (AI agents)</strong> section, and the next call works without a client restart.</p></div>
+      </details>
+      <details>
+        <summary>Can the agent delete a tag or a folder?</summary>
+        <div class="faq-answer"><p>No. The server has no tool to rename or delete a tag or a folder, and no tool that deletes a message. You do these things in the app.</p></div>
+      </details>
+      <details>
+        <summary>What are the mbox:// resources?</summary>
+        <div class="faq-answer"><p>Each shared mailbox is a resource named <code>mbox://&lt;mailbox id&gt;</code>. Its tags and folders are at <code>mbox://&lt;mailbox id&gt;/tags</code> and <code>mbox://&lt;mailbox id&gt;/folders</code>, and each message can be read as plain text at <code>mbox://&lt;mailbox id&gt;/messages/&lt;id&gt;</code>. They apply the same permission checks as the tools.</p></div>
+      </details>
+      <details>
+        <summary>How many calls can run at the same time?</summary>
+        <div class="faq-answer"><p>Two calls run at the same time in one server process. Each client starts its own process.</p></div>
+      </details>
+      <details>
+        <summary>Can the agent export a whole virtual folder?</summary>
+        <div class="faq-answer"><p>Yes. <code>export_messages</code> accepts a <code>folder_id</code> instead of <code>ids</code> or <code>query</code>, and writes every message of that folder. For a dynamic folder, it exports the messages of the last refresh.</p></div>
+      </details>
+      <details>
+        <summary>Can the agent tell a dynamic folder from a static one?</summary>
+        <div class="faq-answer"><p>Yes. Each folder in the answer of <code>list_tags_and_folders</code> carries a <code>kind</code>, <code>static</code> or <code>dynamic</code>, and the <code>query</code> of a dynamic folder. The agent cannot create a dynamic folder or change its messages.</p></div>
+      </details>
+      <details>
+        <summary>Can the agent search all my mailboxes in one call?</summary>
+        <div class="faq-answer"><p>Yes. <code>search_all_mailboxes</code> runs one query over every mailbox you share and merges the results. Each result carries the id of its mailbox, and mailboxes that are not shared are never searched.</p></div>
+      </details>
+      <details>
+        <summary>Can the agent read the text of a PDF attachment?</summary>
+        <div class="faq-answer"><p>Yes. <code>get_attachment_text</code> extracts the text of a PDF, Office, OpenDocument, RTF, text or HTML attachment when the agent calls it. It never returns the bytes of the file.</p></div>
+      </details>
+      <details>
+        <summary>Can the agent search by meaning instead of keywords?</summary>
+        <div class="faq-answer"><p>Yes, when you installed the AI search model in the app. The agent passes <code>mode</code> set to <code>hybrid</code> or <code>semantic</code> to <code>search_messages</code> or <code>search_all_mailboxes</code>. Without the model, these modes answer <code>model_not_installed</code>, and the server never downloads the model itself.</p></div>
+      </details>
+      <details>
+        <summary>Which prompts does the server offer?</summary>
+        <div class="faq-answer"><p>It offers <code>summarize_thread</code>, <code>find_messages_about</code> and <code>who_writes_about</code>. A client that supports MCP prompts lists them in its menu, and Claude Code offers them as slash commands.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a><span>Mbox Viewer includes a local MCP server that lets Claude Desktop, Claude Code, Cursor or another AI agent search the mailboxes you choose.</span></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a><span>The MCP server shares only the mailboxes you tick, stays read-only unless you allow changes and writes files only into one folder you choose.</span></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a><span>Mbox Viewer records every MCP request in mcp-audit.jsonl with the tool, mailbox, arguments and result. The log never holds message content.</span></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a><span>AI search uses an optional 149 MB local model to find messages about a topic without the exact words, in French and English. See examples and limits.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-09">9 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/mcp/tools.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/mcp/tools.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+.mbstate {
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  width: min(460px, calc(100% - 48px));
+  padding: 24px 0;
+}
+.mbstate h2 {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.mbstate p {
+  margin: 0;
+}
+.mbstate-phase {
+  color: var(--text-2);
+}
+.mbstate-bar {
+  width: 100%;
+  height: 6px;
+  margin: 6px 0 2px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+.mbstate-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 140ms linear;
+}
+.mbstate-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  font-size: var(--fs-s);
+}
+.mbstate-hint {
+  color: var(--text-3);
+  font-size: var(--fs-s);
+  margin-bottom: 8px !important;
+}
+.mbstate-icon {
+  color: var(--warn);
+}
+.mbstate-missing .mbstate-icon,
+.mbstate-error .mbstate-icon {
+  color: var(--danger);
+}
+.mbstate-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}

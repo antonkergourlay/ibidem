@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command line | Mbox Viewer</title>
+<meta name="description" content="Mbox Viewer has a command line that indexes, searches, tags, exports and extracts mail from scripts. This page links the guide for each task.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/about/command-line.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/about/command-line.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/about/command-line.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/about/command-line.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Command line">
+<meta property="og:description" content="Mbox Viewer has a command line that indexes, searches, tags, exports and extracts mail from scripts. This page links the guide for each task.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/about/command-line.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Command line">
+<meta name="twitter:description" content="Mbox Viewer has a command line that indexes, searches, tags, exports and extracts mail from scripts. This page links the guide for each task.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Command line",
+  "description": "Mbox Viewer has a command line that indexes, searches, tags, exports and extracts mail from scripts. This page links the guide for each task.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/about/command-line.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/about/command-line.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Command line",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/about/command-line.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the command line change my mailboxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the command. The reading commands, such as --search, --count and --export, change nothing in the data folder and leave your mail files untouched. The tag and folder commands change only the tags and folders of one mailbox, the same way the app does. The commands that change the mailbox list, the indexes, the settings or the AI search model, such as --index, --remove and --install-model, run only while the app is closed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run a command while the app is open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, most commands do. Reading, searching, exporting, extracting and every tag and folder command work while the app runs. The other commands exit with code 5 and change nothing, and --wait makes them start as soon as the app quits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the executable on my system?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On macOS it is /Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer. On Windows it is mbox-viewer.exe in the installation folder, and on Linux it is /usr/bin/mbox-viewer or the AppImage file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I index a mailbox without opening the app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. mbox-viewer --index ~/Mail/Archive.mbox adds the file to the library and indexes it. It accepts mbox files, folders, groups of .eml files and Google Takeout zip archives."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a few messages out of an archive without adding it to the library?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. --extract indexes a private copy of the archive, exports the messages that match a query and deletes the copy. It works while the app is open and leaves nothing in the library."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need the MCP token to use the command line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The command line runs under your own account and reads the data folder of the app directly. It needs no token, sees every mailbox and writes nothing to the MCP audit log."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use the results in a script?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add --json. The command prints one JSON document on standard output and its errors on standard error, and the exit code tells success from failure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I see the options of one command?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run mbox-viewer --help <command>. mbox-viewer --help extract is an example. It prints the usage, the options, the JSON shape and the exit codes of that command."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/about/command-line.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/about/command-line.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html" aria-current="page">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#about">About</a></li><li aria-current="page">Command line</li></ol></nav>
+    <article class="doc-article">
+      <h1>Command line</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#which-page-covers-my-task">Which page covers my task?</a></li><li><a href="#what-is-the-command-line-not-meant-for">What is the command line not meant for?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer has a command line that does almost everything the window does. It is the app
+executable started with a command flag, such as <code>mbox-viewer --search</code>, and it opens no window.
+Each command prints readable text, or one JSON document with <code>--json</code>, so it fits shell scripts,
+scheduled jobs and other programs. Version 0.5.1 or later can search and read. Version 0.10.0 or
+later also indexes mailboxes, extracts messages from archives, tags and files messages, changes the
+settings and installs the AI search model. A build without a window runs it on servers through
+the <a href="../../docs/command-line/docker.html">Docker image</a>, and <a href="../../docs/command-line/automation.html">scheduled jobs</a>
+run it every night.</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --index ~/Downloads/takeout-001.zip ~/Downloads/takeout-002.zip
+mbox-viewer --search &quot;All mail&quot; &#39;from:olivia has:attachment&#39; --limit 10
+mbox-viewer --add-tag &quot;All mail&quot; urgent --query &#39;from:boss has:attachment&#39;
+mbox-viewer --extract takeout-001.zip --query &#39;from:bank after:2024/01/01&#39; --out ~/Exports
+</code></pre>
+<h2 id="which-page-covers-my-task">Which page covers my task?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Page, What it covers">
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></td>
+<td>It shows where the executable is and how a command line is built. It also explains what works while the app is open, <code>--wait</code>, the exit codes, the progress output and the Windows forms.</td>
+</tr>
+<tr>
+<td><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></td>
+<td>It covers listing, searching, counting and reading messages, the original source, attachments and AI search.</td>
+</tr>
+<tr>
+<td><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></td>
+<td>It explains adding files and archives, keeping them up to date, removing them and scheduling a nightly update.</td>
+</tr>
+<tr>
+<td><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></td>
+<td>It covers <code>--extract</code> on an archive that stays out of the library, and <code>--export</code> from a mailbox of the library.</td>
+</tr>
+<tr>
+<td><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></td>
+<td>It explains tags, static folders, dynamic folders, the selection options and <code>--dry-run</code>.</td>
+</tr>
+<tr>
+<td><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></td>
+<td>It covers the settings, sharing with AI assistants, the MCP configuration and the AI search model.</td>
+</tr>
+<tr>
+<td><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></td>
+<td>It covers the official image, the <code>/state</code> volume, the mounts, the MCP server in a container and the backups.</td>
+</tr>
+<tr>
+<td><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></td>
+<td>It shows jobs for cron, systemd, launchd and GitHub Actions, GDPR extracts, retention counts and <code>jq</code> pipelines.</td>
+</tr>
+<tr>
+<td><a href="../../docs/command-line/reference.html">Command line reference</a></td>
+<td>It lists every command with its options, its JSON and its exit codes.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="what-is-the-command-line-not-meant-for">What is the command line not meant for?</h2>
+<p>The command line answers the person at the keyboard. It uses neither the MCP token nor the list of
+mailboxes shared with AI assistants, and it writes nothing to the MCP audit log. For an AI agent,
+use <a href="../../docs/mcp/overview.html">the MCP server</a>, which applies those permissions and logs every request.
+A few window features have no command, because they open a dialog or another application. Saving
+an attachment with <code>--save-attachment</code> and opening it with <code>open</code>, <code>xdg-open</code> or <code>start</code> replaces
+<strong>Open</strong> in the reading pane.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Does the command line change my mailboxes?</summary>
+        <div class="faq-answer"><p>It depends on the command. The reading commands, such as <code>--search</code>, <code>--count</code> and <code>--export</code>, change nothing in the data folder and leave your mail files untouched. The tag and folder commands change only the tags and folders of one mailbox, the same way the app does. The commands that change the mailbox list, the indexes, the settings or the AI search model, such as <code>--index</code>, <code>--remove</code> and <code>--install-model</code>, run only while the app is closed.</p></div>
+      </details>
+      <details>
+        <summary>Can I run a command while the app is open?</summary>
+        <div class="faq-answer"><p>Yes, most commands do. Reading, searching, exporting, extracting and every tag and folder command work while the app runs. The other commands exit with code 5 and change nothing, and <code>--wait</code> makes them start as soon as the app quits.</p></div>
+      </details>
+      <details>
+        <summary>Where is the executable on my system?</summary>
+        <div class="faq-answer"><p>On macOS it is <code>/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer</code>. On Windows it is <code>mbox-viewer.exe</code> in the installation folder, and on Linux it is <code>/usr/bin/mbox-viewer</code> or the AppImage file.</p></div>
+      </details>
+      <details>
+        <summary>Can I index a mailbox without opening the app?</summary>
+        <div class="faq-answer"><p>Yes. <code>mbox-viewer --index ~/Mail/Archive.mbox</code> adds the file to the library and indexes it. It accepts mbox files, folders, groups of <code>.eml</code> files and Google Takeout zip archives.</p></div>
+      </details>
+      <details>
+        <summary>Can I get a few messages out of an archive without adding it to the library?</summary>
+        <div class="faq-answer"><p>Yes. <code>--extract</code> indexes a private copy of the archive, exports the messages that match a query and deletes the copy. It works while the app is open and leaves nothing in the library.</p></div>
+      </details>
+      <details>
+        <summary>Do I need the MCP token to use the command line?</summary>
+        <div class="faq-answer"><p>No. The command line runs under your own account and reads the data folder of the app directly. It needs no token, sees every mailbox and writes nothing to the MCP audit log.</p></div>
+      </details>
+      <details>
+        <summary>How do I use the results in a script?</summary>
+        <div class="faq-answer"><p>Add <code>--json</code>. The command prints one JSON document on standard output and its errors on standard error, and the exit code tells success from failure.</p></div>
+      </details>
+      <details>
+        <summary>How do I see the options of one command?</summary>
+        <div class="faq-answer"><p>Run <code>mbox-viewer --help &lt;command&gt;</code>. <code>mbox-viewer --help extract</code> is an example. It prints the usage, the options, the JSON shape and the exit codes of that command.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a><span>Run Mbox Viewer from a terminal or a script. This page shows where the executable is, what works while the app is open and what each exit code means.</span></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a><span>List, search, count and read the messages of your mailboxes from a terminal. Save attachments and message sources, and print JSON for scripts.</span></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a><span>Add mail files, folders and Google Takeout archives to Mbox Viewer from a terminal, keep them up to date and schedule a nightly update.</span></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a><span>Export the messages that match a query straight from an mbox file or a Google Takeout archive, without adding it to the library and while the app stays open.</span></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a><span>Create tags and folders, tag and file messages by query or by id and refresh dynamic folders from a terminal, while the app stays open.</span></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a><span>Read and change the settings of Mbox Viewer, share mailboxes with AI assistants, print the MCP configuration and install the AI search model from a terminal.</span></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a><span>This page lists every command of the Mbox Viewer command line with its arguments, options, class, JSON output and exit codes.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-07">7 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/about/command-line.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/about/command-line.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

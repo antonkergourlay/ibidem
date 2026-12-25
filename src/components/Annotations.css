@@ -1,0 +1,294 @@
+/* Annotations layer: tags (Finder-style dots), folders, dialogs, picker, dragging. */
+
+/* Tag dots on a row: small overlapping discs. */
+.tag-dots {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.tag-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--surface-2);
+}
+.row.is-unread .tag-dot {
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+.row:hover .tag-dot {
+  box-shadow: 0 0 0 1.5px var(--hover);
+}
+.row.is-selected .tag-dot {
+  box-shadow: 0 0 0 1.5px var(--selected);
+}
+.tag-dot + .tag-dot {
+  margin-left: -3px;
+}
+.tag-more {
+  margin-left: 3px;
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+/* Grid of the 16 colors */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 20px);
+  gap: 6px;
+}
+.color-swatch {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+}
+.color-swatch[aria-checked="true"] {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text-2);
+}
+.color-swatch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* "Copy" button revealed when hovering an address */
+.copy-host {
+  position: relative;
+}
+.copy-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 18px;
+  /* no space reserved: the button overlays the following text when it appears */
+  margin: 0 -22px 0 2px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--text-3);
+  vertical-align: -3px;
+  opacity: 0;
+}
+.copy-host:hover > .copy-btn,
+.copy-btn:focus-visible {
+  opacity: 1;
+}
+.copy-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* Dialogs */
+.dlg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: start center;
+  padding-top: 14vh;
+  background: rgba(15, 20, 28, 0.32);
+}
+.dlg {
+  display: grid;
+  gap: 14px;
+  width: min(400px, calc(100vw - 32px));
+  padding: 18px 20px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-pop);
+}
+.dlg-title {
+  margin: 0;
+  font-size: var(--fs-l);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.dlg-form {
+  display: grid;
+  gap: 14px;
+}
+.dlg-field {
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-s);
+  color: var(--text-2);
+}
+.dlg-field input {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  font-size: var(--fs-m);
+  color: var(--text);
+}
+.dlg-field input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+.dlg-hint {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.dlg-error {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--danger);
+}
+/* Kind of a new folder (static or dynamic) and query of a dynamic folder. */
+.dlg-kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--fs-s);
+  color: var(--text-2);
+}
+.dlg-kind legend {
+  float: left;
+  margin-right: 4px;
+  padding: 0;
+}
+.dlg-kind-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+.dlg-query {
+  display: grid;
+  gap: 6px;
+}
+.dlg-query input {
+  font-family: var(--mono);
+}
+.dlg-warnings {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--fs-s);
+  color: var(--warn);
+}
+.dlg-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+  font-weight: 600;
+}
+@media (prefers-color-scheme: dark) {
+  .btn-danger {
+    color: #2a0f0e;
+  }
+}
+
+/* Tag picker */
+.picker {
+  position: fixed;
+  z-index: 65;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 248px;
+  max-height: min(360px, calc(100vh - 16px));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+.picker-input {
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  outline: none;
+}
+.picker-list {
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  overflow-y: auto;
+}
+.picker-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-s);
+}
+.picker-opt.is-active {
+  background: var(--hover);
+}
+.picker-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid;
+  border-radius: 4px;
+}
+.picker-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.picker-count {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.picker-create {
+  color: var(--accent);
+}
+.picker-empty {
+  padding: 8px;
+  color: var(--text-3);
+  font-size: var(--fs-s);
+}
+
+/* Drag and drop */
+body.is-dragging,
+body.is-dragging * {
+  cursor: grabbing !important;
+}
+.drag-ghost {
+  position: fixed;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--text);
+  color: var(--surface);
+  font-size: var(--fs-s);
+  font-weight: 600;
+  box-shadow: var(--shadow-pop);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.drag-ghost.is-over {
+  background: var(--accent);
+  color: var(--accent-text);
+}

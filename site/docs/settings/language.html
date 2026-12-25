@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language and preferences | Mbox Viewer</title>
+<meta name="description" content="Switch Mbox Viewer between English and French, show or hide the reading pane and decide whether remote images load in HTML emails.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/settings/language.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/settings/language.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/settings/language.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/settings/language.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Language and preferences">
+<meta property="og:description" content="Switch Mbox Viewer between English and French, show or hide the reading pane and decide whether remote images load in HTML emails.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/settings/language.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/settings-language.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer Settings dialog with the Language options System default, English and Français, and the Reading options below them">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Language and preferences">
+<meta name="twitter:description" content="Switch Mbox Viewer between English and French, show or hide the reading pane and decide whether remote images load in HTML emails.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/settings-language.png">
+<meta name="twitter:image:alt" content="Mbox Viewer Settings dialog with the Language options System default, English and Français, and the Reading options below them">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Language and preferences",
+  "description": "Switch Mbox Viewer between English and French, show or hide the reading pane and decide whether remote images load in HTML emails.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/settings/language.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/settings/language.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/settings-language.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Language and preferences",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/settings/language.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which languages does Mbox Viewer support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer is available in English and French. The Language section of Settings offers System default, English and Français."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does System default choose the language?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It picks French when the language of your operating system starts with fr, and English in every other case. A system set to German or Spanish therefore shows the app in English."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to restart the app after changing the language?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The new language applies as soon as you click the option. The interface, the native menus and the native dialogs all switch at once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the language setting translate my emails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The setting changes the interface of the app and the format of dates and numbers. The subject, body and attachments of each message stay as they were written."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the language choice saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The choice is saved in settings.json in the app data folder. On macOS that folder is ~/Library/Application Support/com.mboxviewer.viewer/, and on Windows it is %LOCALAPPDATA%\\com.mboxviewer.viewer\\."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do search operators change when the interface is in French?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Operators such as from:, subject: and has:attachment keep the same names in both languages. The system labels accept English and French names in any language, so in:sent also finds messages labelled Envoyés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are remote images not shown in my emails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer blocks images loaded from the Internet by default to protect your privacy. Click Show images above a message to load them for that message, or tick Always show remote images in Settings to stop blocking them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get the reading pane back after hiding it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tick Show the reading pane in the Reading section of Settings. The Show reading pane button in the top bar does the same thing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a dark mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Mbox Viewer follows the light or dark appearance of your operating system. The app has no separate theme setting, so you change the appearance in the system settings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the reading options stored in settings.json too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Show the reading pane and Always show remote images are stored in the local storage of the app window. Only the language and the MCP server options go into settings.json."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/settings/language.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/settings/language.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html" aria-current="page">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#settings">Settings</a></li><li aria-current="page">Language and preferences</li></ol></nav>
+    <article class="doc-article">
+      <h1>Language and preferences</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-open-settings">How do I open Settings?</a></li><li><a href="#how-do-i-change-the-language">How do I change the language?</a></li><li><a href="#what-does-the-language-setting-change">What does the language setting change?</a></li><li><a href="#how-does-system-default-pick-a-language">How does System default pick a language?</a></li><li><a href="#how-do-i-show-or-hide-the-reading-pane">How do I show or hide the reading pane?</a></li><li><a href="#should-i-allow-remote-images">Should I allow remote images?</a></li><li><a href="#where-are-these-preferences-stored">Where are these preferences stored?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer shows its interface in English or French. By default it follows the language of your
+operating system, and the <strong>Language</strong> section of <strong>Settings</strong> lets you force one of the two. The
+same dialog holds two reading preferences. One shows or hides the reading pane, and the other
+decides whether remote images load in HTML emails.</p>
+<h2 id="how-do-i-open-settings">How do I open Settings?</h2>
+<p>You can open the Settings dialog in three ways.</p>
+<ul>
+<li>Click the gear button at the right end of the top bar.</li>
+<li>On macOS, choose <strong>Mbox Viewer › Preferences…</strong> or press <code>⌘,</code>.</li>
+<li>On Windows, choose <strong>File › Settings…</strong> or press <code>Ctrl+,</code>.</li>
+</ul>
+<p>Press <code>Esc</code> or click the close button in the top right corner to close the dialog. Every option
+is saved as soon as you change it, so the dialog has no Save button.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/settings-language.png" width="2560" height="1640" alt="Mbox Viewer Settings dialog with the Language options System default, English and Français, and the Reading options below them" loading="lazy" decoding="async">
+  <figcaption>The Language and Reading sections sit at the top of the Settings dialog.</figcaption>
+</figure>
+<h2 id="how-do-i-change-the-language">How do I change the language?</h2>
+<ol>
+<li>Open <strong>Settings</strong>.</li>
+<li>In the <strong>Language</strong> section, click <strong>English</strong> or <strong>Français</strong>.</li>
+<li>The whole app switches at once. You do not need to restart it.</li>
+</ol>
+<p>To go back to automatic detection, click <strong>System default</strong>. The label shows in parentheses the
+language that the system currently resolves to. On an English system it reads <strong>System default
+(English)</strong>.</p>
+<p>The hint under the options reads &quot;Applies right away to the whole app, menus included.&quot; The
+choice is saved in <code>settings.json</code> and comes back the next time you open the app.</p>
+<h2 id="what-does-the-language-setting-change">What does the language setting change?</h2>
+<p>The setting changes every text that the app itself writes.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Part of the app, What changes">
+<table>
+<thead>
+<tr>
+<th>Part of the app</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Interface</td>
+<td>Buttons, menus inside the window, dialogs, the help dialog and error messages use the chosen language.</td>
+</tr>
+<tr>
+<td>Native menus</td>
+<td>The menu bar is rebuilt in the new language. On macOS <strong>Preferences…</strong> becomes <strong>Préférences…</strong>, and on Windows <strong>Settings…</strong> becomes <strong>Paramètres…</strong>.</td>
+</tr>
+<tr>
+<td>Native dialogs</td>
+<td>The file dialog that opens mbox files shows its title in the chosen language.</td>
+</tr>
+<tr>
+<td>Dates and numbers</td>
+<td>Dates, times and numbers follow the conventions of the chosen language.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Some things never depend on the interface language. The content of your messages stays as it was
+written. Gmail labels keep the names they had in the export. Search operators such as <code>from:</code> and
+<code>label:</code> have the same names in English and in French.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> <code>is:</code> and <code>in:</code> accept English and French label names in every interface language. The
+query <code>in:sent</code> finds messages labelled Sent, Envoyés or Messages envoyés, and <code>in:trash</code> finds
+Trash and Corbeille.</p>
+</aside>
+<h2 id="how-does-system-default-pick-a-language">How does System default pick a language?</h2>
+<p><strong>System default</strong> reads the preferred language of your operating system. When that language
+starts with <code>fr</code> (such as <code>fr-FR</code> or <code>fr-CA</code>), the app uses French. In every other case it uses
+English. The native menus follow the same rule as the window.</p>
+<p>If your system language is French but you want the app in English, choose <strong>English</strong> in
+Settings. The explicit choice always wins over the system language.</p>
+<h2 id="how-do-i-show-or-hide-the-reading-pane">How do I show or hide the reading pane?</h2>
+<p>The <strong>Reading</strong> section of Settings has a <strong>Show the reading pane</strong> checkbox, which is ticked by
+default.</p>
+<ul>
+<li>When it is ticked, the message list and the reading pane share the window. The message you
+select opens on the right.</li>
+<li>When it is unticked, the message list takes the full width. Opening a message replaces the list,
+and <code>Esc</code> brings the list back.</li>
+</ul>
+<p>The button next to <strong>Open</strong> in the top bar toggles the same preference. Its tooltip reads
+<strong>Hide reading pane</strong> or <strong>Show reading pane</strong>.
+Everything the pane shows is listed in <a href="../../docs/reading/reading-pane.html">The reading pane</a>.</p>
+<h2 id="should-i-allow-remote-images">Should I allow remote images?</h2>
+<p>Leave remote images blocked unless you need them. HTML emails often load images from the
+Internet, and a sender can use such an image to learn that you opened the message.</p>
+<p>By default the reading pane blocks these images and shows a notice with two buttons.</p>
+<ul>
+<li><strong>Show images</strong> loads the images of the current message only.</li>
+<li><strong>Always show images</strong> turns blocking off for every message. It ticks <strong>Always show remote
+images</strong> in Settings.</li>
+</ul>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> With <strong>Always show remote images</strong> ticked, opening an old newsletter or marketing email
+can still contact the tracking server of its sender. Untick the option in Settings to block
+remote images again.</p>
+</aside>
+<p>Images attached to the message itself are not remote. They always display, because they come from
+the mbox file and need no network connection.</p>
+<h2 id="where-are-these-preferences-stored">Where are these preferences stored?</h2>
+<p>The language is stored in <code>settings.json</code> in the app data folder, together with the options of the
+MCP server. The two reading preferences live in the local storage of the app window, so they never
+appear in <code>settings.json</code>. The <a href="../../docs/settings/reference.html#where-are-settings-stored">Settings reference</a>
+lists every location and every field.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Which languages does Mbox Viewer support?</summary>
+        <div class="faq-answer"><p>Mbox Viewer is available in English and French. The <strong>Language</strong> section of Settings offers <strong>System default</strong>, <strong>English</strong> and <strong>Français</strong>.</p></div>
+      </details>
+      <details>
+        <summary>How does System default choose the language?</summary>
+        <div class="faq-answer"><p>It picks French when the language of your operating system starts with <code>fr</code>, and English in every other case. A system set to German or Spanish therefore shows the app in English.</p></div>
+      </details>
+      <details>
+        <summary>Do I need to restart the app after changing the language?</summary>
+        <div class="faq-answer"><p>No. The new language applies as soon as you click the option. The interface, the native menus and the native dialogs all switch at once.</p></div>
+      </details>
+      <details>
+        <summary>Does the language setting translate my emails?</summary>
+        <div class="faq-answer"><p>No. The setting changes the interface of the app and the format of dates and numbers. The subject, body and attachments of each message stay as they were written.</p></div>
+      </details>
+      <details>
+        <summary>Where is the language choice saved?</summary>
+        <div class="faq-answer"><p>The choice is saved in <code>settings.json</code> in the app data folder. On macOS that folder is <code>~/Library/Application Support/com.mboxviewer.viewer/</code>, and on Windows it is <code>%LOCALAPPDATA%\com.mboxviewer.viewer\</code>.</p></div>
+      </details>
+      <details>
+        <summary>Do search operators change when the interface is in French?</summary>
+        <div class="faq-answer"><p>No. Operators such as <code>from:</code>, <code>subject:</code> and <code>has:attachment</code> keep the same names in both languages. The system labels accept English and French names in any language, so <code>in:sent</code> also finds messages labelled Envoyés.</p></div>
+      </details>
+      <details>
+        <summary>Why are remote images not shown in my emails?</summary>
+        <div class="faq-answer"><p>Mbox Viewer blocks images loaded from the Internet by default to protect your privacy. Click <strong>Show images</strong> above a message to load them for that message, or tick <strong>Always show remote images</strong> in Settings to stop blocking them.</p></div>
+      </details>
+      <details>
+        <summary>How do I get the reading pane back after hiding it?</summary>
+        <div class="faq-answer"><p>Tick <strong>Show the reading pane</strong> in the <strong>Reading</strong> section of Settings. The <strong>Show reading pane</strong> button in the top bar does the same thing.</p></div>
+      </details>
+      <details>
+        <summary>Is there a dark mode?</summary>
+        <div class="faq-answer"><p>Yes. Mbox Viewer follows the light or dark appearance of your operating system. The app has no separate theme setting, so you change the appearance in the system settings.</p></div>
+      </details>
+      <details>
+        <summary>Are the reading options stored in settings.json too?</summary>
+        <div class="faq-answer"><p>No. <strong>Show the reading pane</strong> and <strong>Always show remote images</strong> are stored in the local storage of the app window. Only the language and the MCP server options go into <code>settings.json</code>.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a><span>The Settings dialog has four tabs. This page gives the label and default value of each option, the fields of settings.json and where they are stored.</span></li>
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a><span>The reading pane shows the message you select. You can hide it, move between messages with j and k, block remote images and view the original source.</span></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a><span>Connect Claude Desktop to Mbox Viewer in three steps. Export the .mcpb extension from Settings, install it with a double-click and paste the token.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/settings/language.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/settings/language.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporter depuis Microsoft 365, Exchange ou Zimbra</title>
+<meta name="description" content="Sortez votre courrier professionnel de Microsoft 365, Exchange ou Zimbra en fichiers .eml ou mbox, avec Outlook, Thunderbird ou le client web Zimbra.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-exchange-or-zimbra.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-exchange-or-zimbra.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-exchange-or-zimbra.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-exchange-or-zimbra.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Exporter depuis Microsoft 365, Exchange ou Zimbra">
+<meta property="og:description" content="Sortez votre courrier professionnel de Microsoft 365, Exchange ou Zimbra en fichiers .eml ou mbox, avec Outlook, Thunderbird ou le client web Zimbra.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-exchange-or-zimbra.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exporter depuis Microsoft 365, Exchange ou Zimbra">
+<meta name="twitter:description" content="Sortez votre courrier professionnel de Microsoft 365, Exchange ou Zimbra en fichiers .eml ou mbox, avec Outlook, Thunderbird ou le client web Zimbra.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Exporter depuis Microsoft 365, Exchange ou Zimbra",
+  "description": "Sortez votre courrier professionnel de Microsoft 365, Exchange ou Zimbra en fichiers .eml ou mbox, avec Outlook, Thunderbird ou le client web Zimbra.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-exchange-or-zimbra.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-exchange-or-zimbra.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Exporter depuis Microsoft 365, Exchange ou Zimbra",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-exchange-or-zimbra.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Puis-je exporter ma boîte Microsoft 365 en mbox ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, avec Thunderbird, quand votre organisation autorise l'IMAP. Ajoutez le compte à Thunderbird, laissez-le télécharger les dossiers et exportez chacun d'eux en fichier mbox avec ImportExportTools NG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que faire si mon organisation bloque l'IMAP ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Téléchargez les messages utiles en fichiers .eml depuis Outlook sur le web. Pour une boîte entière, adressez-vous à votre administrateur, qui décide des accès autorisés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mon administrateur m'a donné un fichier .pst. Mbox Viewer peut-il l'ouvrir ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Mbox Viewer ne lit pas les fichiers .pst. Demandez les messages en fichiers .eml, ou ouvrez le fichier .pst dans Outlook classique et suivez les méthodes du guide Outlook."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que contient l'export de Zimbra ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est une archive .tgz dans laquelle chaque e-mail est un fichier .eml. Les contacts sont des fichiers .vcf et les agendas des fichiers .appt.meta, que Mbox Viewer ignore."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer peut-il ouvrir directement le fichier .tgz de Zimbra ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Mbox Viewer ouvre les archives .zip et les fichiers .gz qui contiennent un seul fichier mbox, pas une archive .tgz de nombreux fichiers. Décompressez d'abord l'archive, puis ouvrez le dossier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment décompresser un fichier .tgz ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sur macOS, double-cliquez dessus dans le Finder. Sous Windows 10 et 11, lancez tar -xzf suivi du nom du fichier dans l'invite de commandes, qui écrit les fichiers dans le dossier courant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les dossiers Zimbra sont-ils conservés ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas sous forme de libellés. Un dossier de fichiers .eml devient une seule boîte mail. Ouvrez séparément un sous-dossier de l'archive décompressée si vous voulez une boîte mail par dossier Zimbra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ai-je le droit d'exporter mon courrier professionnel ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vérifiez d'abord les règles de votre organisation. Le courrier professionnel relève souvent de politiques de conservation et de confidentialité, et un export le copie hors des systèmes que votre organisation contrôle."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/getting-started/export-from-exchange-or-zimbra.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/getting-started/export-from-exchange-or-zimbra.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html" aria-current="page">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#getting-started">Premiers pas</a></li><li aria-current="page">Exporter depuis Microsoft 365, Exchange ou Zimbra</li></ol></nav>
+    <article class="doc-article">
+      <h1>Exporter depuis Microsoft 365, Exchange ou Zimbra</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-exporter-depuis-microsoft-365-ou-exchange">Comment exporter depuis Microsoft 365 ou Exchange ?</a></li><li><a href="#comment-utiliser-thunderbird-avec-microsoft-365">Comment utiliser Thunderbird avec Microsoft 365 ?</a></li><li><a href="#comment-exporter-depuis-zimbra">Comment exporter depuis Zimbra ?</a></li><li><a href="#comment-ouvrir-l-archive-zimbra-dans-mbox-viewer">Comment ouvrir l'archive Zimbra dans Mbox Viewer ?</a></li><li><a href="#qu-est-ce-que-j-obtiens-dans-mbox-viewer">Qu'est-ce que j'obtiens dans Mbox Viewer ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Le courrier professionnel sur Microsoft 365, Exchange ou Zimbra reste sur le serveur de votre
+organisation, et Mbox Viewer en a besoin sous forme de fichiers. Sur Microsoft 365 et Exchange,
+téléchargez les messages en fichiers <code>.eml</code> depuis Outlook sur le web, ou exportez des dossiers
+entiers avec Thunderbird quand l&#39;IMAP est autorisé. Sur Zimbra, le client web exporte le compte dans
+une archive <code>.tgz</code> de fichiers <code>.eml</code>. Décompressez-la et ouvrez le dossier. Ce guide décrit Mbox
+Viewer 0.13.1.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> Le courrier professionnel relève souvent de politiques de conservation et de
+confidentialité. Vérifiez ce que votre organisation autorise avant de le copier sur votre
+ordinateur.</p>
+</aside>
+<h2 id="comment-exporter-depuis-microsoft-365-ou-exchange">Comment exporter depuis Microsoft 365 ou Exchange ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Méthode, Quand l'utiliser, Résultat">
+<table>
+<thead>
+<tr>
+<th>Méthode</th>
+<th>Quand l&#39;utiliser</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Autres actions › Télécharger</strong> dans Outlook sur le web</td>
+<td>Pour quelques messages</td>
+<td>Un fichier <code>.eml</code> par message</td>
+</tr>
+<tr>
+<td><strong>Autres actions › Enregistrer sous</strong> dans le nouvel Outlook pour Windows</td>
+<td>Pour quelques messages</td>
+<td>Un fichier par message : Microsoft ne nomme pas le format, vérifiez donc qu&#39;il se termine par <code>.eml</code></td>
+</tr>
+<tr>
+<td>Thunderbird en IMAP</td>
+<td>Pour des dossiers entiers, quand l&#39;IMAP est autorisé</td>
+<td>Un fichier mbox par dossier</td>
+</tr>
+</tbody></table>
+</div>
+<p>Microsoft donne les étapes d&#39;enregistrement pour chaque Outlook dans
+<a href="https://support.microsoft.com/fr-fr/office/enregistrer-un-message-en-tant-que-fichier-4821bcd4-7687-4d6d-a486-b89a291a56e2">Enregistrer un message en tant que fichier</a>.
+Choisissez EML quand Outlook propose un choix de format, car Mbox Viewer ne lit pas les fichiers
+<code>.msg</code>. Rangez les fichiers enregistrés dans un même dossier et déposez-le sur la fenêtre de Mbox
+Viewer. La page <a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a>
+détaille chaque version d&#39;Outlook.</p>
+<h2 id="comment-utiliser-thunderbird-avec-microsoft-365">Comment utiliser Thunderbird avec Microsoft 365 ?</h2>
+<ol>
+<li>Demandez à votre administrateur si l&#39;IMAP est autorisé pour votre boîte. Une organisation peut
+le désactiver.</li>
+<li>Ajoutez le compte à Thunderbird avec votre adresse professionnelle. Pour Microsoft 365,
+Thunderbird ouvre la fenêtre de connexion Microsoft de votre organisation. Pour un serveur
+Exchange interne, demandez le nom du serveur IMAP à l&#39;administrateur.</li>
+<li>Activez l&#39;option qui conserve les messages du compte sur cet ordinateur, dans les paramètres de
+synchronisation et d&#39;espace disque du compte. Attendez que les dossiers soient téléchargés.</li>
+<li>Installez le module <a href="https://github.com/thunderbird/import-export-tools-ng">ImportExportTools NG</a>.
+Faites un clic droit sur un dossier, ouvrez <strong>ImportExportTools NG</strong>, puis choisissez
+<strong>Exporter les dossiers (mbox)</strong> et <strong>Sous forme de fichier mbox</strong>.</li>
+<li>Ouvrez le fichier exporté dans Mbox Viewer. S&#39;il n&#39;a pas d&#39;extension, ajoutez d&#39;abord <code>.mbox</code> à
+son nom.</li>
+</ol>
+<p>Le <a href="https://support.mozilla.org/fr/products/thunderbird">site d&#39;assistance de Thunderbird</a> donne
+les étapes à jour pour ajouter un compte.</p>
+<h2 id="comment-exporter-depuis-zimbra">Comment exporter depuis Zimbra ?</h2>
+<p>Le guide de la communauté Zextras
+<a href="https://community.zextras.com/how-to-import-export-account-data-in-zimbra/">How to Import/Export Account Data in Zimbra</a>
+(en anglais) décrit l&#39;export du client web. Les intitulés ci-dessous sont ceux de l&#39;interface
+anglaise :</p>
+<ol>
+<li>Connectez-vous au client web Zimbra et ouvrez l&#39;onglet <strong>Preferences</strong>.</li>
+<li>Sélectionnez <strong>Import / Export</strong> dans le volet de gauche.</li>
+<li>Sous <strong>Export</strong>, réglez le type sur <strong>Account</strong>.</li>
+<li>Choisissez le dossier à exporter dans le champ <strong>Source</strong>.</li>
+<li>Si vous le souhaitez, ouvrez <strong>Advanced settings</strong> pour filtrer par type de données, par période
+ou par recherche.</li>
+<li>Cliquez sur <strong>Export</strong>.</li>
+</ol>
+<p>Le navigateur télécharge un fichier <code>.tgz</code>. Chaque e-mail y est un fichier <code>.eml</code>, chaque contact
+un fichier <code>.vcf</code> et chaque agenda un fichier <code>.appt.meta</code>. Les menus peuvent varier selon
+l&#39;édition de Zimbra qu&#39;utilise votre organisation, et ses pages d&#39;aide donnent les intitulés à
+jour.</p>
+<h2 id="comment-ouvrir-l-archive-zimbra-dans-mbox-viewer">Comment ouvrir l&#39;archive Zimbra dans Mbox Viewer ?</h2>
+<ol>
+<li>Décompressez le fichier <code>.tgz</code> dans un dossier vide. Sur macOS, double-cliquez dessus dans le
+Finder. Sous Windows 10 et 11, ouvrez l&#39;invite de commandes dans un dossier vide et lancez
+<code>tar -xzf</code> suivi du chemin du fichier.</li>
+<li>Déposez le dossier décompressé sur la fenêtre de Mbox Viewer, ou choisissez <strong>Fichier › Ouvrir
+un dossier…</strong>.</li>
+</ol>
+<p>Mbox Viewer importe chaque fichier <code>.eml</code> du dossier et de ses sous-dossiers dans une seule boîte
+mail qui porte le nom du dossier. Il ignore les contacts, les agendas et tout fichier d&#39;une autre
+extension. Pour obtenir une boîte mail par dossier Zimbra, ouvrez séparément chaque sous-dossier de
+l&#39;archive décompressée. Les règles de l&#39;import se trouvent dans
+<a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a>.</p>
+<h2 id="qu-est-ce-que-j-obtiens-dans-mbox-viewer">Qu&#39;est-ce que j&#39;obtiens dans Mbox Viewer ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Dans Mbox Viewer">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Dans Mbox Viewer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Messages et pièces jointes</td>
+<td>Chaque message exporté, avec ses pièces jointes</td>
+</tr>
+<tr>
+<td>Dossiers du serveur</td>
+<td>Une boîte mail par fichier mbox ou par dossier ouvert</td>
+</tr>
+<tr>
+<td>Catégories, indicateurs et tags Zimbra</td>
+<td>Non lus. Utilisez les <a href="../../../fr/docs/sort-and-classify/tags.html">tags</a> à la place</td>
+</tr>
+<tr>
+<td>Contacts et agendas</td>
+<td>Ignorés</td>
+</tr>
+</tbody></table>
+</div>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Puis-je exporter ma boîte Microsoft 365 en mbox ?</summary>
+        <div class="faq-answer"><p>Oui, avec Thunderbird, quand votre organisation autorise l&#39;IMAP. Ajoutez le compte à Thunderbird, laissez-le télécharger les dossiers et exportez chacun d&#39;eux en fichier mbox avec ImportExportTools NG.</p></div>
+      </details>
+      <details>
+        <summary>Que faire si mon organisation bloque l'IMAP ?</summary>
+        <div class="faq-answer"><p>Téléchargez les messages utiles en fichiers <code>.eml</code> depuis Outlook sur le web. Pour une boîte entière, adressez-vous à votre administrateur, qui décide des accès autorisés.</p></div>
+      </details>
+      <details>
+        <summary>Mon administrateur m'a donné un fichier .pst. Mbox Viewer peut-il l'ouvrir ?</summary>
+        <div class="faq-answer"><p>Non. Mbox Viewer ne lit pas les fichiers <code>.pst</code>. Demandez les messages en fichiers <code>.eml</code>, ou ouvrez le fichier <code>.pst</code> dans Outlook classique et suivez les méthodes du guide Outlook.</p></div>
+      </details>
+      <details>
+        <summary>Que contient l'export de Zimbra ?</summary>
+        <div class="faq-answer"><p>C&#39;est une archive <code>.tgz</code> dans laquelle chaque e-mail est un fichier <code>.eml</code>. Les contacts sont des fichiers <code>.vcf</code> et les agendas des fichiers <code>.appt.meta</code>, que Mbox Viewer ignore.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer peut-il ouvrir directement le fichier .tgz de Zimbra ?</summary>
+        <div class="faq-answer"><p>Non. Mbox Viewer ouvre les archives <code>.zip</code> et les fichiers <code>.gz</code> qui contiennent un seul fichier mbox, pas une archive <code>.tgz</code> de nombreux fichiers. Décompressez d&#39;abord l&#39;archive, puis ouvrez le dossier.</p></div>
+      </details>
+      <details>
+        <summary>Comment décompresser un fichier .tgz ?</summary>
+        <div class="faq-answer"><p>Sur macOS, double-cliquez dessus dans le Finder. Sous Windows 10 et 11, lancez <code>tar -xzf</code> suivi du nom du fichier dans l&#39;invite de commandes, qui écrit les fichiers dans le dossier courant.</p></div>
+      </details>
+      <details>
+        <summary>Les dossiers Zimbra sont-ils conservés ?</summary>
+        <div class="faq-answer"><p>Pas sous forme de libellés. Un dossier de fichiers <code>.eml</code> devient une seule boîte mail. Ouvrez séparément un sous-dossier de l&#39;archive décompressée si vous voulez une boîte mail par dossier Zimbra.</p></div>
+      </details>
+      <details>
+        <summary>Ai-je le droit d'exporter mon courrier professionnel ?</summary>
+        <div class="faq-answer"><p>Vérifiez d&#39;abord les règles de votre organisation. Le courrier professionnel relève souvent de politiques de conservation et de confidentialité, et un export le copie hors des systèmes que votre organisation contrôle.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a><span>Un seul tableau indique, pour chaque client et service de messagerie, la méthode d'export à suivre, les fichiers obtenus et la façon dont Mbox Viewer les ouvre.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a><span>Enregistrez vos messages Outlook en .eml depuis le nouvel Outlook ou Outlook sur le web, ou exportez un compte entier avec Thunderbird.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a><span>Exportez votre courrier Outlook.com ou Hotmail avec Thunderbird en IMAP, ou téléchargez des messages en .eml, puis ouvrez-les dans Mbox Viewer.</span></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a><span>Ouvrez un fichier .eml ou .emlx, tout un dossier ou un dossier Maildir. Mbox Viewer importe les messages dans une copie mbox et l'indexe.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a><span>Copiez le fichier d'un dossier Thunderbird et ajoutez .mbox, exportez-le avec ImportExportTools NG, ou ouvrez un dossier maildir dans Mbox Viewer.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-03">3 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/getting-started/export-from-exchange-or-zimbra.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/getting-started/export-from-exchange-or-zimbra.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

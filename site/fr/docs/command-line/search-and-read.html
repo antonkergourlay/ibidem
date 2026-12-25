@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chercher et lire vos messages en ligne de commande</title>
+<meta name="description" content="Listez, cherchez, comptez et lisez vos messages depuis un terminal. Enregistrez pièces jointes et sources, et obtenez du JSON pour vos scripts.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/search-and-read.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/command-line/search-and-read.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/search-and-read.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/command-line/search-and-read.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Chercher et lire vos messages en ligne de commande">
+<meta property="og:description" content="Listez, cherchez, comptez et lisez vos messages depuis un terminal. Enregistrez pièces jointes et sources, et obtenez du JSON pour vos scripts.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/search-and-read.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chercher et lire vos messages en ligne de commande">
+<meta name="twitter:description" content="Listez, cherchez, comptez et lisez vos messages depuis un terminal. Enregistrez pièces jointes et sources, et obtenez du JSON pour vos scripts.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Chercher et lire vos messages en ligne de commande",
+  "description": "Listez, cherchez, comptez et lisez vos messages depuis un terminal. Enregistrez pièces jointes et sources, et obtenez du JSON pour vos scripts.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/command-line/search-and-read.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/command-line/search-and-read.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Chercher et lire vos messages en ligne de commande",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/command-line/search-and-read.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Les commandes de lecture modifient-elles quelque chose ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Elles n'écrivent jamais dans le dossier de données de l'application et laissent vos fichiers de messagerie intacts. Seules --raw --out et --save-attachment écrivent un fichier, à l'endroit que vous indiquez."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on chercher pendant que l'application est ouverte ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Toutes les commandes de cette page fonctionnent que l'application soit ouverte ou fermée. Une boîte mail que l'application indexe à ce moment répond mailbox_not_ready jusqu'à la fin de l'indexation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi une commande dit-elle qu'une boîte mail n'est pas prête ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La boîte mail n'a pas encore été indexée, son fichier a changé depuis l'indexation ou elle est en cours d'indexation. Lancez mbox-viewer --update avec l'application fermée, ou ouvrez la boîte mail dans l'application, puis relancez la commande."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment obtenir seulement le nombre de messages trouvés ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utilisez --count. La commande écrit le nombre seul sur une ligne : ainsi, n=$(mbox-viewer --count \"All mail\" 'from:bank') le range dans une variable du shell."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle syntaxe de requête les commandes acceptent-elles ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elles acceptent le langage du champ de recherche de l'application. Les opérateurs comme from:, has:attachment, after:, label:, tag: et folder: fonctionnent, tout comme OR, le signe moins et les guillemets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment obtenir la source d'origine d'un message ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lancez --raw avec la boîte mail et l'identifiant du message. La commande écrit les octets du message tels que le fichier de messagerie les stocke, et --out les enregistre dans un fichier que tout logiciel de messagerie sait ouvrir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment enregistrer une pièce jointe ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lancez --save-attachment avec la boîte mail, l'identifiant du message et le numéro de pièce jointe qu'affiche --message, plus --out et un dossier. --out - écrit plutôt la pièce jointe sur la sortie standard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La ligne de commande sait-elle chercher par le sens ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, si le modèle de recherche IA est installé. Ajoutez --mode hybrid ou --mode semantic à --search ou à --search-all. Sans le modèle, la commande s'arrête avec model_not_installed et le code de sortie 1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment utiliser les résultats dans un script ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ajoutez --json. La commande écrit alors un seul document JSON sur la sortie standard, avec la même forme que l'outil MCP correspondant. Les erreurs vont sur la sortie d'erreur avec un code de sortie non nul."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/command-line/search-and-read.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/command-line/search-and-read.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html" aria-current="page">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#command-line">Ligne de commande</a></li><li aria-current="page">Chercher et lire vos messages en ligne de commande</li></ol></nav>
+    <article class="doc-article">
+      <h1>Chercher et lire vos messages en ligne de commande</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#quelles-sont-les-commandes-de-lecture">Quelles sont les commandes de lecture ?</a></li><li><a href="#comment-lister-mes-boites-mail">Comment lister mes boîtes mail ?</a></li><li><a href="#comment-chercher-dans-une-boite-mail">Comment chercher dans une boîte mail ?</a></li><li><a href="#comment-compter-les-messages-qui-correspondent-a-une-requete">Comment compter les messages qui correspondent à une requête ?</a></li><li><a href="#comment-lire-un-message-ou-une-conversation">Comment lire un message ou une conversation ?</a></li><li><a href="#comment-obtenir-la-source-d-origine-d-un-message">Comment obtenir la source d'origine d'un message ?</a></li><li><a href="#comment-lire-ou-enregistrer-une-piece-jointe">Comment lire ou enregistrer une pièce jointe ?</a></li><li><a href="#comment-trouver-des-expediteurs-par-prefixe">Comment trouver des expéditeurs par préfixe ?</a></li><li><a href="#comment-lister-les-libelles-les-tags-et-les-dossiers">Comment lister les libellés, les tags et les dossiers ?</a></li><li><a href="#comment-utiliser-la-recherche-ia-en-ligne-de-commande">Comment utiliser la recherche IA en ligne de commande ?</a></li><li><a href="#quelles-erreurs-une-commande-de-lecture-peut-elle-renvoyer">Quelles erreurs une commande de lecture peut-elle renvoyer ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Les commandes de lecture listent vos boîtes mail, les interrogent, comptent les résultats et
+affichent des messages, des conversations, des libellés et des pièces jointes. Elles fonctionnent
+pendant que l&#39;application est ouverte et ne modifient jamais ses données. Elles lisent les index
+construits par Mbox Viewer : indexez donc d&#39;abord chaque boîte mail, dans l&#39;application ou avec
+<a href="../../../fr/docs/command-line/index-mailboxes.html"><code>--index</code></a>. <a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un
+terminal</a> explique comment lancer l&#39;exécutable et comment désigner
+une boîte mail.</p>
+<h2 id="quelles-sont-les-commandes-de-lecture">Quelles sont les commandes de lecture ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Commande, Arguments, Ce qu'elle affiche">
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Arguments</th>
+<th>Ce qu&#39;elle affiche</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--list-mailboxes</code></td>
+<td>(aucun)</td>
+<td>Chaque boîte mail de l&#39;application avec son identifiant, son type, son statut, son nombre de messages, sa période et son chemin</td>
+</tr>
+<tr>
+<td><code>--search</code></td>
+<td><code>&lt;mailbox&gt;</code>, puis une requête facultative</td>
+<td>Une page de messages trouvés avec leurs identifiants</td>
+</tr>
+<tr>
+<td><code>--search-all</code></td>
+<td>Une requête facultative</td>
+<td>Une page de messages trouvés dans toutes les boîtes mail prêtes, avec la boîte mail de chacun</td>
+</tr>
+<tr>
+<td><code>--count</code></td>
+<td><code>&lt;mailbox&gt;</code>, puis une requête facultative</td>
+<td>Le nombre de messages trouvés</td>
+</tr>
+<tr>
+<td><code>--message</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt;</code></td>
+<td>Les en-têtes, la liste des pièces jointes et le texte d&#39;un message</td>
+</tr>
+<tr>
+<td><code>--thread</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt;</code></td>
+<td>Les messages de la conversation qui contient ce message</td>
+</tr>
+<tr>
+<td><code>--raw</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt;</code></td>
+<td>La source d&#39;origine du message, ou le fichier où elle a été enregistrée</td>
+</tr>
+<tr>
+<td><code>--attachment-text</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt; &lt;index&gt;</code></td>
+<td>Le texte extrait d&#39;une pièce jointe</td>
+</tr>
+<tr>
+<td><code>--save-attachment</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt; &lt;index&gt;</code></td>
+<td>Le chemin de la pièce jointe enregistrée, ou ses octets avec <code>--out -</code></td>
+</tr>
+<tr>
+<td><code>--similar</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt;</code></td>
+<td>Les messages les plus proches de ce message</td>
+</tr>
+<tr>
+<td><code>--stats</code></td>
+<td><code>&lt;mailbox&gt;</code>, puis une requête facultative</td>
+<td>Le nombre de messages regroupés selon le critère que nomme <code>--group-by</code></td>
+</tr>
+<tr>
+<td><code>--labels</code></td>
+<td><code>&lt;mailbox&gt;</code></td>
+<td>Les libellés Gmail de la boîte mail avec leur nombre de messages</td>
+</tr>
+<tr>
+<td><code>--suggest-senders</code></td>
+<td><code>&lt;mailbox&gt; &lt;prefix&gt;</code></td>
+<td>Les expéditeurs dont le nom ou l&#39;adresse commence par le préfixe</td>
+</tr>
+<tr>
+<td><code>--tags-and-folders</code></td>
+<td><code>&lt;mailbox&gt;</code></td>
+<td>Les tags et les dossiers de la boîte mail avec leur nombre de messages</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="comment-lister-mes-boites-mail">Comment lister mes boîtes mail ?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --list-mailboxes
+</code></pre>
+<pre tabindex="0"><code class="language-text">ID                NAME               KIND    STATUS  MESSAGES  FIRST       LAST        PATH
+3f9a1c0d5b7e2a64  All mail           mbox    ready     48,213  2009-04-02  2024-11-28  /home/alex/Mail/All mail.mbox
+a07c6e19d2f4b851  Thunderbird Inbox  mbox    stale      9,120                          /home/alex/Mail/Inbox.mbox
+5d2e8b3f0a9c6714  invoices           folder  ready        312  2021-01-04  2024-10-30  /home/alex/Mail/invoices
+</code></pre>
+<p>Le statut indique si une boîte mail peut être lue :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Statut, Signification">
+<table>
+<thead>
+<tr>
+<th>Statut</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ready</code></td>
+<td>L&#39;index correspond au fichier : toutes les commandes fonctionnent sur la boîte mail.</td>
+</tr>
+<tr>
+<td><code>indexing</code></td>
+<td>L&#39;application ou une commande indexe la boîte mail en ce moment.</td>
+</tr>
+<tr>
+<td><code>stale</code></td>
+<td>Le fichier a changé depuis l&#39;indexation, ou le format de l&#39;index est dépassé. Lancez <code>--update</code> ou <code>--reindex</code>.</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>Le fichier ou le dossier n&#39;est plus à son emplacement.</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>L&#39;index est illisible, ou la dernière indexation a échoué. Lancez <code>--reindex</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Avec <code>--json</code>, la commande écrit le résultat de l&#39;outil MCP <code>list_mailboxes</code>. Les champs vides sont
+omis : <code>date_min</code>, <code>date_max</code> et <code>labels</code> n&#39;apparaissent que si la boîte mail en a. Le même objet
+de boîte mail figure dans les résultats de <code>--index</code>, <code>--update</code> et <code>--extract</code>, si bien qu&#39;un seul
+filtre <code>jq</code> les lit tous.</p>
+<h2 id="comment-chercher-dans-une-boite-mail">Comment chercher dans une boîte mail ?</h2>
+<p>Donnez d&#39;abord la boîte mail, puis la requête :</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --search &quot;All mail&quot; &#39;from:olivia has:attachment after:2024/01/01&#39; --limit 3
+</code></pre>
+<pre tabindex="0"><code class="language-text">     ID  DATE              FROM                                SUBJECT
+1834217  2024-03-14 09:12  Olivia Martin &lt;olivia@example.com&gt;  Mockups for the Atlas launch
+1790544  2024-02-27 16:48  Olivia Martin &lt;olivia@example.com&gt;  Re: Brand guide, second draft
+1722091  2024-01-09 11:03  Olivia Martin &lt;olivia@example.com&gt;  Signed contract
+Messages 1 to 3 of 14. Use --offset 3 for the next page.
+</code></pre>
+<p>La colonne ID contient l&#39;identifiant de message qu&#39;acceptent les autres commandes. Plusieurs mots de
+requête sans guillemets sont joints par des espaces, et l&#39;absence de requête liste tous les
+messages. Une requête peut compter jusqu&#39;à 2000 caractères.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Option, Valeurs, Effet">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Valeurs</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--limit N</code></td>
+<td>1 à 1000</td>
+<td>Elle fixe le nombre de résultats de la page. La valeur par défaut est 50.</td>
+</tr>
+<tr>
+<td><code>--offset N</code></td>
+<td>0 à 10000</td>
+<td>Elle saute ce nombre de résultats pour afficher la page suivante. La valeur par défaut est 0.</td>
+</tr>
+<tr>
+<td><code>--sort ORDER</code></td>
+<td><code>date_desc</code>, <code>date_asc</code> ou <code>relevance</code></td>
+<td>Elle trie les résultats. La valeur par défaut est <code>date_desc</code>, qui met le message le plus récent en premier.</td>
+</tr>
+<tr>
+<td><code>--mode MODE</code></td>
+<td><code>keyword</code>, <code>semantic</code> ou <code>hybrid</code></td>
+<td>Elle choisit la façon de comparer la requête aux messages. La valeur par défaut est <code>keyword</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Avec <code>--json</code>, la commande écrit le résultat de l&#39;outil MCP <code>search_messages</code>. <code>next_offset</code> vaut
+<code>null</code> sur la dernière page. Quand la requête pose un problème que l&#39;application signalerait par
+un avertissement, comme un opérateur inconnu, l&#39;avertissement va sur la sortie d&#39;erreur sous la
+forme <code>mbox-viewer: warning: &lt;code&gt;: &lt;message&gt;</code>. Le document JSON porte alors les mêmes
+avertissements dans sa liste <code>warnings</code>.</p>
+<p><code>--search-all &#39;subject:&quot;annual report&quot;&#39;</code> lance la requête sur chaque boîte mail <code>ready</code>. La commande
+fusionne les résultats et place les plus récents en premier. Chaque ligne indique la boîte mail
+d&#39;où vient le message, et chaque élément JSON porte l&#39;identifiant <code>mailbox</code> de celle-ci.</p>
+<h2 id="comment-compter-les-messages-qui-correspondent-a-une-requete">Comment compter les messages qui correspondent à une requête ?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --count &quot;All mail&quot; &#39;from:bank after:2024/01/01&#39;
+</code></pre>
+<pre tabindex="0"><code class="language-text">482
+</code></pre>
+<p><code>--count</code> écrit le nombre seul : un script shell peut donc le ranger avec
+<code>n=$(mbox-viewer --count &quot;All mail&quot; &#39;from:bank&#39;)</code>. La commande accepte les mêmes requêtes que
+<code>--search</code>, y compris <code>tag:</code> et <code>folder:</code>. Avec <code>--json</code>, elle écrit <code>{ &quot;total&quot;: 482 }</code>, plus une
+liste <code>warnings</code> quand la requête pose un problème. Un avertissement va aussi sur la sortie
+d&#39;erreur.</p>
+<p><code>--stats</code> compte plutôt par groupe. La commande regroupe les messages trouvés par expéditeur,
+domaine, mois, libellé ou jour de la semaine, et <code>--group-by</code> est obligatoire :</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --stats &quot;All mail&quot; &#39;after:2024/01/01&#39; --group-by sender --limit 10
+</code></pre>
+<p>Les mois s&#39;écrivent <code>YYYY-MM</code>, et les jours de la semaine vont de <code>1</code> pour lundi à <code>7</code> pour
+dimanche. Les deux sont comptés dans le fuseau horaire de l&#39;ordinateur. <a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et
+filtres</a> explique ces comptes.</p>
+<h2 id="comment-lire-un-message-ou-une-conversation">Comment lire un message ou une conversation ?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --message &quot;All mail&quot; 1834217
+</code></pre>
+<pre tabindex="0"><code class="language-text">Id: 1834217
+Date: 2024-03-14T09:12:40+01:00
+From: Olivia Martin &lt;olivia@example.com&gt;
+To: Alex Moreau &lt;alex@example.com&gt;
+Subject: Mockups for the Atlas launch
+Message-ID: a1b2c3@example.com
+Labels: Projects/Atlas
+Tags: Client Atlas
+Attachments:
+  0. atlas-mockups.pdf (application/pdf, 2.4 MB)
+
+Here are the three mockups we discussed on Tuesday.
+</code></pre>
+<p>Le texte vient de la partie texte brut du message, ou de sa partie HTML convertie en texte.
+<code>--max-chars</code> coupe un long texte entre 1000 et 20000 caractères, et une ligne à la fin le
+signale. Les numéros de la liste des pièces jointes sont les index qu&#39;acceptent
+<code>--attachment-text</code> et <code>--save-attachment</code>.</p>
+<p><code>--thread &quot;All mail&quot; 1834217</code> affiche la conversation de ce message, un bloc par message dans
+l&#39;ordre des dates. La commande montre au plus 50 messages autour de celui que vous avez nommé, et
+chaque texte est coupé à 2000 caractères. Relancez <code>--thread</code> avec le premier ou le dernier
+identifiant affiché pour voir les messages plus anciens ou plus récents.</p>
+<h2 id="comment-obtenir-la-source-d-origine-d-un-message">Comment obtenir la source d&#39;origine d&#39;un message ?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --raw &quot;All mail&quot; 1834217 &gt; message.eml
+mbox-viewer --raw &quot;All mail&quot; 1834217 --out ~/Desktop/message.eml
+</code></pre>
+<p><code>--raw</code> écrit les octets du message exactement comme le fichier de messagerie les stocke, avec les
+en-têtes et les pièces jointes encodées. Avec <code>--out</code>, la commande les écrit dans ce fichier et
+affiche une ligne comme <code>Saved /Users/alex/Desktop/message.eml (479 B).</code></p>
+<ul>
+<li>Quand la sortie standard est un terminal, les caractères de contrôle autres que la tabulation et
+les sauts de ligne s&#39;affichent en <code>?</code>, pour qu&#39;un message piégé ne puisse pas prendre la main sur
+le terminal. La sortie d&#39;erreur indique combien ont été remplacés. Un tube ou une redirection
+reçoit les octets exacts.</li>
+<li><code>--out</code> refuse un fichier qui existe (code de sortie 4), sauf si <code>--overwrite</code> est donné.</li>
+<li><code>--out</code> refuse un fichier situé dans le dossier de données ou dans le dossier des journaux de
+l&#39;application, ainsi que le fichier de messagerie de toute boîte mail.</li>
+<li>Avec <code>--json</code>, la commande écrit <code>{ &quot;id&quot;, &quot;size&quot;, &quot;raw&quot; }</code>, où <code>raw</code> contient la source en texte
+avec les octets non valides remplacés. Avec <code>--out</code> et <code>--json</code>, elle écrit
+<code>{ &quot;id&quot;, &quot;size&quot;, &quot;path&quot; }</code>.</li>
+</ul>
+<h2 id="comment-lire-ou-enregistrer-une-piece-jointe">Comment lire ou enregistrer une pièce jointe ?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --attachment-text &quot;All mail&quot; 1834217 0
+mbox-viewer --save-attachment &quot;All mail&quot; 1834217 0 --out ~/Downloads
+mbox-viewer --save-attachment &quot;All mail&quot; 1834217 0 --out - &gt; mockups.pdf
+</code></pre>
+<p><code>--attachment-text</code> extrait le texte d&#39;une pièce jointe PDF, Office, OpenDocument ou texte avec le
+lecteur dont se sert l&#39;application pour l&#39;indexer. <code>--max-chars</code> accepte de 1000 à 200000
+caractères, et la valeur par défaut est 20000. <a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces
+jointes</a> liste les formats.</p>
+<p><code>--save-attachment</code> décode la pièce jointe et l&#39;écrit dans le dossier que nomme <code>--out</code>. Le fichier
+prend le nom de la pièce jointe, et <code>--file-name</code> en choisit un autre. La commande affiche
+<code>Saved &lt;path&gt; (&lt;size&gt;).</code>, ou <code>{ &quot;path&quot;, &quot;file_name&quot;, &quot;size&quot; }</code> avec <code>--json</code>. Sur macOS, le fichier
+est marqué comme téléchargé, comme un fichier enregistré depuis l&#39;application. Ces règles
+s&#39;appliquent :</p>
+<ul>
+<li><code>--out</code> doit être un dossier existant, hors du dossier de données et du dossier des journaux de
+l&#39;application.</li>
+<li>Un fichier existant arrête la commande avec le code de sortie 4, sauf si <code>--overwrite</code> est donné.</li>
+<li><code>--out -</code> écrit les octets sur la sortie standard. Cette forme refuse <code>--json</code>,
+<code>--file-name</code> et <code>--overwrite</code>.</li>
+<li>Un numéro de pièce jointe que le message n&#39;a pas arrête la commande avec le code de sortie 1.</li>
+</ul>
+<h2 id="comment-trouver-des-expediteurs-par-prefixe">Comment trouver des expéditeurs par préfixe ?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --suggest-senders &quot;All mail&quot; bo
+</code></pre>
+<pre tabindex="0"><code class="language-text">ADDRESS                 NAME        COUNT
+bob.dupont@example.com  Bob Dupont      2
+</code></pre>
+<p>La commande renvoie les expéditeurs dont le nom ou l&#39;adresse commence par le préfixe, comme les
+suggestions du champ de recherche de l&#39;application, avec le nombre de messages de chacun. Avec
+<code>--json</code>, elle écrit <code>{ &quot;suggestions&quot;: [ { &quot;value&quot;, &quot;count&quot; } ] }</code>, où <code>value</code> est l&#39;adresse à
+placer après <code>from:</code>.</p>
+<h2 id="comment-lister-les-libelles-les-tags-et-les-dossiers">Comment lister les libellés, les tags et les dossiers ?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --labels &quot;All mail&quot;
+mbox-viewer --tags-and-folders &quot;All mail&quot;
+</code></pre>
+<pre tabindex="0"><code class="language-text">KIND     NAME          COUNT  DETAIL
+tag      Client Atlas     12  color blue
+folder   Invoices         48  query subject:invoice
+dynamic  Unpaid            9  query folder:Invoices -tag:paid
+</code></pre>
+<p><code>--labels</code> affiche une ligne par libellé Gmail avec son nombre de messages. <code>--tags-and-folders</code>
+affiche les tags en premier et les dossiers ensuite. La colonne <code>KIND</code> indique <code>folder</code> pour un dossier
+statique et <code>dynamic</code> pour un dossier dynamique, et <code>DETAIL</code> donne la requête enregistrée. Le
+nombre d&#39;un dossier dynamique est celui de sa dernière actualisation, par l&#39;application ou par
+<code>--refresh-folders</code>. <a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par
+script</a> montre comment les modifier.</p>
+<h2 id="comment-utiliser-la-recherche-ia-en-ligne-de-commande">Comment utiliser la recherche IA en ligne de commande ?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --search &quot;All mail&quot; &#39;from:olivia contract renewal&#39; --mode hybrid
+mbox-viewer --search-all &#39;facture impayée&#39; --mode semantic --sort relevance
+mbox-viewer --similar &quot;All mail&quot; 1834217
+</code></pre>
+<p><code>--mode</code> fonctionne avec <code>--search</code> et <code>--search-all</code>, et il a besoin du <a href="../../../fr/docs/search/ai-search.html">modèle de recherche
+IA</a>. La recherche elle-même ne télécharge jamais le modèle. Installez-le
+avec <code>--install-model</code>, comme l&#39;explique <a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un
+terminal</a>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Mode, Ce qu'affiche la commande">
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Ce qu&#39;affiche la commande</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>keyword</code></td>
+<td>La commande affiche les messages qui contiennent les mots de la requête. C&#39;est la valeur par défaut.</td>
+</tr>
+<tr>
+<td><code>semantic</code></td>
+<td>La commande affiche les messages dont le sujet est le plus proche de la requête. Écrivez celle-ci en langage courant. <code>--sort relevance</code> trie les messages par proximité.</td>
+</tr>
+<tr>
+<td><code>hybrid</code></td>
+<td>La commande fusionne les résultats par mots-clés et les résultats par le sens, comme le bouton <strong>Recherche IA</strong> de l&#39;application.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Les opérateurs comme <code>from:</code> et <code>after:</code> filtrent les résultats dans tous les modes. Avec <code>--json</code>,
+un élément trouvé seulement par le sens porte <code>semantic_match: true</code>. Tant qu&#39;une boîte mail est
+encore en préparation, la commande écrit l&#39;avertissement <code>semantic_index_incomplete</code> sur la sortie
+d&#39;erreur.</p>
+<p><code>--similar</code> affiche les messages les plus proches d&#39;un message et place le plus proche en premier.
+La commande laisse de côté le message lui-même et les autres messages de sa conversation. Quand le
+modèle est installé et que la boîte mail est préparée, elle tient aussi compte des sujets. <a href="../../../fr/docs/reading/similar-messages.html">Messages
+similaires</a> explique comment l&#39;application compare les messages.</p>
+<h2 id="quelles-erreurs-une-commande-de-lecture-peut-elle-renvoyer">Quelles erreurs une commande de lecture peut-elle renvoyer ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Texte après mbox-viewer:, Code de sortie">
+<table>
+<thead>
+<tr>
+<th>Texte après <code>mbox-viewer:</code></th>
+<th>Code de sortie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mailbox not found: &lt;argument&gt;</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>mailbox_not_ready: mailbox &quot;&lt;name&gt;&quot; is not ready (&lt;status&gt;)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>message not found: &lt;id&gt;</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>model_not_installed: The AI search model is not installed: install it in Settings</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>the tags and folders of mailbox &quot;&lt;name&gt;&quot; cannot be read.</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>&quot;&lt;argument&gt;&quot; matches several mailboxes:</code> suivi des candidates</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>&lt;path&gt; already exists: pass --overwrite to replace it, or choose another name</code></td>
+<td>4</td>
+</tr>
+</tbody></table>
+</div>
+<p>Chaque erreur laisse la sortie standard vide : un script ne lit donc la sortie standard que si le
+code de sortie vaut 0. La <a href="../../../fr/docs/command-line/reference.html">référence</a> donne le JSON de chaque
+commande.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Les commandes de lecture modifient-elles quelque chose ?</summary>
+        <div class="faq-answer"><p>Non. Elles n&#39;écrivent jamais dans le dossier de données de l&#39;application et laissent vos fichiers de messagerie intacts. Seules <code>--raw --out</code> et <code>--save-attachment</code> écrivent un fichier, à l&#39;endroit que vous indiquez.</p></div>
+      </details>
+      <details>
+        <summary>Peut-on chercher pendant que l'application est ouverte ?</summary>
+        <div class="faq-answer"><p>Oui. Toutes les commandes de cette page fonctionnent que l&#39;application soit ouverte ou fermée. Une boîte mail que l&#39;application indexe à ce moment répond <code>mailbox_not_ready</code> jusqu&#39;à la fin de l&#39;indexation.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi une commande dit-elle qu'une boîte mail n'est pas prête ?</summary>
+        <div class="faq-answer"><p>La boîte mail n&#39;a pas encore été indexée, son fichier a changé depuis l&#39;indexation ou elle est en cours d&#39;indexation. Lancez <code>mbox-viewer --update</code> avec l&#39;application fermée, ou ouvrez la boîte mail dans l&#39;application, puis relancez la commande.</p></div>
+      </details>
+      <details>
+        <summary>Comment obtenir seulement le nombre de messages trouvés ?</summary>
+        <div class="faq-answer"><p>Utilisez <code>--count</code>. La commande écrit le nombre seul sur une ligne : ainsi, <code>n=$(mbox-viewer --count &quot;All mail&quot; &#39;from:bank&#39;)</code> le range dans une variable du shell.</p></div>
+      </details>
+      <details>
+        <summary>Quelle syntaxe de requête les commandes acceptent-elles ?</summary>
+        <div class="faq-answer"><p>Elles acceptent le langage du champ de recherche de l&#39;application. Les opérateurs comme <code>from:</code>, <code>has:attachment</code>, <code>after:</code>, <code>label:</code>, <code>tag:</code> et <code>folder:</code> fonctionnent, tout comme <code>OR</code>, le signe moins et les guillemets.</p></div>
+      </details>
+      <details>
+        <summary>Comment obtenir la source d'origine d'un message ?</summary>
+        <div class="faq-answer"><p>Lancez <code>--raw</code> avec la boîte mail et l&#39;identifiant du message. La commande écrit les octets du message tels que le fichier de messagerie les stocke, et <code>--out</code> les enregistre dans un fichier que tout logiciel de messagerie sait ouvrir.</p></div>
+      </details>
+      <details>
+        <summary>Comment enregistrer une pièce jointe ?</summary>
+        <div class="faq-answer"><p>Lancez <code>--save-attachment</code> avec la boîte mail, l&#39;identifiant du message et le numéro de pièce jointe qu&#39;affiche <code>--message</code>, plus <code>--out</code> et un dossier. <code>--out -</code> écrit plutôt la pièce jointe sur la sortie standard.</p></div>
+      </details>
+      <details>
+        <summary>La ligne de commande sait-elle chercher par le sens ?</summary>
+        <div class="faq-answer"><p>Oui, si le modèle de recherche IA est installé. Ajoutez <code>--mode hybrid</code> ou <code>--mode semantic</code> à <code>--search</code> ou à <code>--search-all</code>. Sans le modèle, la commande s&#39;arrête avec <code>model_not_installed</code> et le code de sortie 1.</p></div>
+      </details>
+      <details>
+        <summary>Comment utiliser les résultats dans un script ?</summary>
+        <div class="faq-answer"><p>Ajoutez <code>--json</code>. La commande écrit alors un seul document JSON sur la sortie standard, avec la même forme que l&#39;outil MCP correspondant. Les erreurs vont sur la sortie d&#39;erreur avec un code de sortie non nul.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a><span>Lancez Mbox Viewer depuis un terminal. Cette page indique où est l'exécutable, ce qui marche avec l'application ouverte et le sens des codes de sortie.</span></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a><span>Cette page liste chaque commande de la ligne de commande de Mbox Viewer avec ses arguments, ses options, sa classe, sa sortie JSON et ses codes de sortie.</span></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a><span>Exportez les résultats d'une requête depuis un fichier mbox ou une archive Takeout. L'archive n'entre pas dans l'application, qui peut rester ouverte.</span></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a><span>Cette page liste chaque opérateur de recherche de Mbox Viewer avec un exemple et explique comment OR, le signe moins et les parenthèses les associent.</span></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a><span>Le panneau Filtres compte les expéditeurs, les mois et les libellés d'une recherche. Les agents IA obtiennent les mêmes comptes avec get_statistics.</span></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a><span>La recherche IA retrouve les messages sur un sujet sans les mots exacts, en français et en anglais, avec un modèle local facultatif de 149 Mo.</span></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a><span>Le serveur MCP de Mbox Viewer propose 19 outils, 3 prompts et des ressources. Cette page donne leurs paramètres, leurs limites et leurs codes d'erreur.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-06">6 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/command-line/search-and-read.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/command-line/search-and-read.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

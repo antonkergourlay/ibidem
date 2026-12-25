@@ -1,0 +1,4 @@
+[
+  { "key": "libssl3@CVE-2024-13176", "reason": "No fixed package in the Debian base image yet", "until": "2027-03-01" },
+  { "key": "esbuild@GHSA-67mh-4wv8-2f99", "reason": "Development server only, not shipped", "until": "2026-12-01" }
+]

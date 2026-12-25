@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Claude Desktop | Mbox Viewer</title>
+<meta name="description" content="Connect Claude Desktop to Mbox Viewer in three steps. Export the .mcpb extension from Settings, install it with a double-click and paste the token.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/mcp/claude-desktop.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/mcp/claude-desktop.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/claude-desktop.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/mcp/claude-desktop.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Set up Claude Desktop">
+<meta property="og:description" content="Connect Claude Desktop to Mbox Viewer in three steps. Export the .mcpb extension from Settings, install it with a double-click and paste the token.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/mcp/claude-desktop.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/settings-mcp.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer Settings dialog with Enable the MCP server ticked, one mailbox shared and the Export the Claude Desktop extension button">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Set up Claude Desktop">
+<meta name="twitter:description" content="Connect Claude Desktop to Mbox Viewer in three steps. Export the .mcpb extension from Settings, install it with a double-click and paste the token.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/settings-mcp.png">
+<meta name="twitter:image:alt" content="Mbox Viewer Settings dialog with Enable the MCP server ticked, one mailbox shared and the Export the Claude Desktop extension button">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Set up Claude Desktop",
+  "description": "Connect Claude Desktop to Mbox Viewer in three steps. Export the .mcpb extension from Settings, install it with a double-click and paste the token.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/mcp/claude-desktop.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/mcp/claude-desktop.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/settings-mcp.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Set up Claude Desktop",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/mcp/claude-desktop.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer need to be open for Claude to use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Claude Desktop starts its own copy of the server, which reads the indexes, tags and folders of the app whether Mbox Viewer is open or not. Open each mailbox in Mbox Viewer at least once so that it is indexed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I find the access token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Copy token in the MCP server (AI agents) section of Settings. The section shows only the first 4 characters of the token, and the button copies the whole token to the clipboard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the Export the Claude Desktop extension button disabled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The button stays disabled while the server is off or while the app runs from a temporary location. Tick Enable the MCP server. On macOS, move Mbox Viewer to Applications and open it from there before you export."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to export the extension again after updating Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Export and install the extension again after each update so that Claude Desktop and the app run the same version. The token stays the same. An extension exported before version 0.7.0 cannot read the tags and folders of a mailbox that has a dynamic folder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Claude Desktop asks for the token again after an update. Is that normal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Installing a new version of the extension can ask for its settings again. Click Copy token in Mbox Viewer and paste it, because the token only changes when you click Regenerate token…."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The tools answer invalid_token. What happened?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The token was regenerated in Mbox Viewer, so the one stored in Claude Desktop no longer matches. Click Copy token and paste the new token into the extension settings in Claude Desktop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a mailbox I shared not appear in Claude?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tools see a newly shared mailbox at once, but the resource list of Claude Desktop updates only after a restart. Quit Claude completely and open it again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Claude delete or modify my emails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The server opens the .mbox files read-only and has no tool that deletes a message. With Allow changes to tags and folders on, Claude can create tags and folders, tag messages and add messages to virtual folders or remove them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are the Claude Desktop logs for the server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On macOS the logs are in ~/Library/Logs/Claude/, and on Windows they are in %APPDATA%\\Claude\\logs\\. The extension writes to a file whose name contains Mbox Viewer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Claude Desktop extension work on Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with a Claude Desktop build that runs on Linux. Export the extension from the app, or download Mbox Viewer_<version>_linux.mcpb, whose server needs the WebKitGTK 4.1 libraries on the computer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I stop Claude from reading my mail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Untick the mailboxes or turn off Enable the MCP server in Settings. The change applies on the next request of the agent. The token is kept, so turning the server on again needs no change in Claude Desktop."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/mcp/claude-desktop.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/mcp/claude-desktop.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html" aria-current="page">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#mcp">AI agents (MCP)</a></li><li aria-current="page">Set up Claude Desktop</li></ol></nav>
+    <article class="doc-article">
+      <h1>Set up Claude Desktop</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#what-do-i-need-before-i-start">What do I need before I start?</a></li><li><a href="#step-1-turn-on-the-mcp-server">Step 1: turn on the MCP server</a></li><li><a href="#step-2-export-and-install-the-extension">Step 2: export and install the extension</a></li><li><a href="#step-3-paste-the-access-token">Step 3: paste the access token</a></li><li><a href="#can-i-download-the-extension-instead-of-exporting-it">Can I download the extension instead of exporting it?</a></li><li><a href="#how-do-i-configure-claude-desktop-by-hand">How do I configure Claude Desktop by hand?</a></li><li><a href="#what-can-claude-do-with-my-mailboxes">What can Claude do with my mailboxes?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Claude Desktop connects to Mbox Viewer through an extension file that you export from the app.
+You install the file with a double-click and paste an access token. Claude can then search and
+read the mailboxes you shared, and no configuration file needs editing.</p>
+<h2 id="what-do-i-need-before-i-start">What do I need before I start?</h2>
+<ul>
+<li>You need Mbox Viewer 0.4.1 or later. Version 0.4.0 added the MCP server, and version 0.4.1
+added the extension export. On macOS the app must sit in the Applications folder
+(<a href="../../docs/getting-started/install-macos.html">Install on macOS</a> explains why).</li>
+<li>Claude Desktop must be installed on the same computer. On Linux, the extension works with a
+Claude Desktop build that runs on Linux, and <a href="../../docs/mcp/claude-code.html">Claude Code</a> is the other
+option there.</li>
+<li>At least one mailbox must be open in Mbox Viewer and fully indexed. The server never indexes a
+file itself.</li>
+</ul>
+<h2 id="step-1-turn-on-the-mcp-server">Step 1: turn on the MCP server</h2>
+<ol>
+<li>Open <strong>Settings</strong> with the gear button in the top bar. You can also press <code>⌘,</code> on macOS or
+<code>Ctrl+,</code> on Windows and Linux.</li>
+<li>In the <strong>MCP server (AI agents)</strong> section, tick <strong>Enable the MCP server</strong>. The app creates a
+random access token of 64 hexadecimal characters.</li>
+<li>Under <strong>Mailboxes the agent may see</strong>, tick each mailbox that Claude may search. Nothing is
+shared until you tick one.</li>
+<li>Leave <strong>Allow changes to tags and folders</strong> off unless you want Claude to tag and file
+messages.</li>
+</ol>
+<figure class="doc-figure">
+  <img src="../../docs/img/settings-mcp.png" width="2560" height="1640" alt="Mbox Viewer Settings dialog with Enable the MCP server ticked, one mailbox shared and the Export the Claude Desktop extension button" loading="lazy" decoding="async">
+  <figcaption>The MCP server (AI agents) section shows the server enabled and one mailbox shared with the agent.</figcaption>
+</figure>
+<h2 id="step-2-export-and-install-the-extension">Step 2: export and install the extension</h2>
+<ol>
+<li>Under <strong>Connect a client</strong>, click <strong>Export the Claude Desktop extension</strong> and save the file.
+Its default name is <code>Mbox Viewer.mcpb</code>, and it goes to your Downloads folder.</li>
+<li>Double-click the <code>.mcpb</code> file. Claude Desktop opens and shows its install dialog.</li>
+<li>Click <strong>Install</strong>.</li>
+</ol>
+<!-- Maintainer: a capture of the Claude Desktop install dialog can go here. --><p>The file holds a copy of the Mbox Viewer executable, a manifest and an icon. It never contains the
+token.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> On macOS the export is refused while the app runs from the disk image, from an external
+disk or from a quarantined download. Move Mbox Viewer to Applications, open it from there and
+export again.</p>
+</aside>
+<h2 id="step-3-paste-the-access-token">Step 3: paste the access token</h2>
+<p>Claude Desktop asks for the access token after the installation. Go back to Mbox Viewer and click
+<strong>Copy token</strong> in the same section. Paste the token into the Claude Desktop form, save it and
+check that the extension is enabled.</p>
+<p>Claude can now use the Mbox Viewer tools. Ask it to find the invoices you received in 2024, for
+instance, or to summarize a thread.</p>
+<h2 id="can-i-download-the-extension-instead-of-exporting-it">Can I download the extension instead of exporting it?</h2>
+<p>Yes. Each release on the <a href="https://github.com/baptgb/mbox-viewer/releases">releases page</a> has one
+bundle per platform:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="System, Bundle">
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Bundle</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td><code>Mbox Viewer_&lt;version&gt;_macos.mcpb</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>Mbox Viewer_&lt;version&gt;_windows.mcpb</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>Mbox Viewer_&lt;version&gt;_linux.mcpb</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Take the one that matches the version of your installed app, then follow steps 2 and 3. The Linux
+bundle holds the plain <code>mbox-viewer</code> executable, which needs the WebKitGTK 4.1 libraries on the
+computer (<code>libwebkit2gtk-4.1-0</code> on Debian and Ubuntu). The <code>.deb</code> package installs them. With the
+AppImage only, install them or export the extension from the app, which then copies the AppImage
+file into the bundle. That bundle weighs about as much as the AppImage, roughly 100 MB, and the
+server mounts it with FUSE 2 each time Claude Desktop starts it. Without FUSE 2 the server cannot
+start, so install the FUSE 2 library described in
+<a href="../../docs/getting-started/install-linux.html">Install on Linux</a> before you export it.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> A bundle downloaded on macOS carries the quarantine flag of the download, and macOS
+can refuse to run the server inside it. A bundle exported from the app has no such flag, so the
+export is the safer choice on a Mac.</p>
+</aside>
+<h2 id="how-do-i-configure-claude-desktop-by-hand">How do I configure Claude Desktop by hand?</h2>
+<p>The configuration file is the alternative to the extension. Use one method only, because Claude
+shows two servers when both are set up.</p>
+<ol>
+<li>In Claude Desktop, open
+<strong>Settings › Desktop App › Extensions › Manage › Local MCP Server › Edit Config</strong>. Claude
+Desktop creates <code>claude_desktop_config.json</code> if needed and shows it in Finder or Explorer.</li>
+<li>In Mbox Viewer, open <strong>Other ways to connect</strong> and click <strong>Copy for Claude Desktop</strong>.</li>
+<li>Add the <code>mcpServers</code> key at the top level of the file and keep the keys already there. If the
+file is empty, paste the copied text as it is.</li>
+<li>Save the file and quit Claude completely before you open it again. On macOS press <code>⌘Q</code>. On
+Windows and Linux use <strong>File › Exit</strong> or the tray icon, because closing the window is not
+enough.</li>
+</ol>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="System, Configuration file">
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Configuration file</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/Claude/claude_desktop_config.json</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%APPDATA%\Claude\claude_desktop_config.json</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.config/Claude/claude_desktop_config.json</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>A file that already holds preferences looks like this after the change:</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;preferences&quot;: {
+    &quot;menuBarEnabled&quot;: false
+  },
+  &quot;mcpServers&quot;: {
+    &quot;mbox-viewer&quot;: {
+      &quot;command&quot;: &quot;/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer&quot;,
+      &quot;args&quot;: [&quot;--mcp&quot;],
+      &quot;env&quot;: { &quot;MBOX_VIEWER_MCP_TOKEN&quot;: &quot;&lt;token&gt;&quot; }
+    }
+  }
+}
+</code></pre>
+<p>On Windows the copied text already doubles the backslashes of the path, as JSON requires.</p>
+<p>On Linux, <code>command</code> is <code>/usr/bin/mbox-viewer</code> for the <code>.deb</code> package. For the AppImage, it is the
+path of the <code>.AppImage</code> file, and <strong>Copy for Claude Desktop</strong> writes that path even though the app
+runs from a temporary mount point. Keep the AppImage at a fixed path, because moving or renaming it
+breaks the configuration. The AppImage needs FUSE 2 at each server start. Without FUSE 2, add
+<code>&quot;APPIMAGE_EXTRACT_AND_RUN&quot;: &quot;1&quot;</code> to the <code>env</code> block next to the token, so that the server unpacks
+itself into a temporary folder instead.</p>
+<h2 id="what-can-claude-do-with-my-mailboxes">What can Claude do with my mailboxes?</h2>
+<p>Claude searches the shared mailboxes with the same operators as the app, reads messages and
+threads, and lists labels, tags and folders. Changes to tags and virtual folders need
+<strong>Allow changes to tags and folders</strong> to be on. Attachments are saved only into the
+<strong>Export directory for attachments</strong> that you choose. The app records every request in
+<code>mcp-audit.jsonl</code> in its logs folder, and that log never contains message content. Every tool appears in the
+<a href="../../docs/mcp/tools.html">Tools reference</a>, and each setting has its reason in
+<a href="../../docs/mcp/permissions.html">Permissions and the security model</a>.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> What Claude reads goes to its model provider, as with any file you give it. An email
+can also contain instructions aimed at the agent (prompt injection), so leave changes and the
+export directory off unless you need them.</p>
+</aside>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Does Mbox Viewer need to be open for Claude to use it?</summary>
+        <div class="faq-answer"><p>No. Claude Desktop starts its own copy of the server, which reads the indexes, tags and folders of the app whether Mbox Viewer is open or not. Open each mailbox in Mbox Viewer at least once so that it is indexed.</p></div>
+      </details>
+      <details>
+        <summary>Where do I find the access token?</summary>
+        <div class="faq-answer"><p>Click <strong>Copy token</strong> in the <strong>MCP server (AI agents)</strong> section of Settings. The section shows only the first 4 characters of the token, and the button copies the whole token to the clipboard.</p></div>
+      </details>
+      <details>
+        <summary>Why is the Export the Claude Desktop extension button disabled?</summary>
+        <div class="faq-answer"><p>The button stays disabled while the server is off or while the app runs from a temporary location. Tick <strong>Enable the MCP server</strong>. On macOS, move Mbox Viewer to Applications and open it from there before you export.</p></div>
+      </details>
+      <details>
+        <summary>Do I need to export the extension again after updating Mbox Viewer?</summary>
+        <div class="faq-answer"><p>Yes. Export and install the extension again after each update so that Claude Desktop and the app run the same version. The token stays the same. An extension exported before version 0.7.0 cannot read the tags and folders of a mailbox that has a dynamic folder.</p></div>
+      </details>
+      <details>
+        <summary>Claude Desktop asks for the token again after an update. Is that normal?</summary>
+        <div class="faq-answer"><p>Yes. Installing a new version of the extension can ask for its settings again. Click <strong>Copy token</strong> in Mbox Viewer and paste it, because the token only changes when you click <strong>Regenerate token…</strong>.</p></div>
+      </details>
+      <details>
+        <summary>The tools answer invalid_token. What happened?</summary>
+        <div class="faq-answer"><p>The token was regenerated in Mbox Viewer, so the one stored in Claude Desktop no longer matches. Click <strong>Copy token</strong> and paste the new token into the extension settings in Claude Desktop.</p></div>
+      </details>
+      <details>
+        <summary>Why does a mailbox I shared not appear in Claude?</summary>
+        <div class="faq-answer"><p>The tools see a newly shared mailbox at once, but the resource list of Claude Desktop updates only after a restart. Quit Claude completely and open it again.</p></div>
+      </details>
+      <details>
+        <summary>Can Claude delete or modify my emails?</summary>
+        <div class="faq-answer"><p>No. The server opens the <code>.mbox</code> files read-only and has no tool that deletes a message. With <strong>Allow changes to tags and folders</strong> on, Claude can create tags and folders, tag messages and add messages to virtual folders or remove them.</p></div>
+      </details>
+      <details>
+        <summary>Where are the Claude Desktop logs for the server?</summary>
+        <div class="faq-answer"><p>On macOS the logs are in <code>~/Library/Logs/Claude/</code>, and on Windows they are in <code>%APPDATA%\Claude\logs\</code>. The extension writes to a file whose name contains Mbox Viewer.</p></div>
+      </details>
+      <details>
+        <summary>Does the Claude Desktop extension work on Linux?</summary>
+        <div class="faq-answer"><p>Yes, with a Claude Desktop build that runs on Linux. Export the extension from the app, or download <code>Mbox Viewer_&lt;version&gt;_linux.mcpb</code>, whose server needs the WebKitGTK 4.1 libraries on the computer.</p></div>
+      </details>
+      <details>
+        <summary>How do I stop Claude from reading my mail?</summary>
+        <div class="faq-answer"><p>Untick the mailboxes or turn off <strong>Enable the MCP server</strong> in Settings. The change applies on the next request of the agent. The token is kept, so turning the server on again needs no change in Claude Desktop.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a><span>Mbox Viewer includes a local MCP server that lets Claude Desktop, Claude Code, Cursor or another AI agent search the mailboxes you choose.</span></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a><span>The MCP server shares only the mailboxes you tick, stays read-only unless you allow changes and writes files only into one folder you choose.</span></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a><span>The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.</span></li>
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a><span>Install Mbox Viewer on macOS 10.15 or later from the .dmg, then clear the Gatekeeper warning on first launch with one Terminal command.</span></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a><span>Install Mbox Viewer on Linux (x86_64) from the AppImage or the .deb package, make the AppImage executable and find where the app keeps its data.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/mcp/claude-desktop.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/mcp/claude-desktop.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

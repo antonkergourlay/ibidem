@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export from Thunderbird | Mbox Viewer</title>
+<meta name="description" content="Copy a Thunderbird folder file and add .mbox, export it with ImportExportTools NG, or open a maildir folder directly in Mbox Viewer.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-thunderbird.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-thunderbird.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-thunderbird.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-thunderbird.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Export from Thunderbird">
+<meta property="og:description" content="Copy a Thunderbird folder file and add .mbox, export it with ImportExportTools NG, or open a maildir folder directly in Mbox Viewer.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-thunderbird.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Export from Thunderbird">
+<meta name="twitter:description" content="Copy a Thunderbird folder file and add .mbox, export it with ImportExportTools NG, or open a maildir folder directly in Mbox Viewer.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Export from Thunderbird",
+  "description": "Copy a Thunderbird folder file and add .mbox, export it with ImportExportTools NG, or open a maildir folder directly in Mbox Viewer.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-thunderbird.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-thunderbird.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Export from Thunderbird",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-thunderbird.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Thunderbird store mail in mbox format?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, unless you changed the storage format of the account. Each Thunderbird folder is one mbox file without an extension in your profile, such as Inbox or Sent. An account set to the \"File per message (maildir)\" storage has a directory per folder instead, which Mbox Viewer opens as a Maildir folder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I have to add the .mbox extension?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer opens only files whose name ends in .mbox or .mbx. Thunderbird names its files after the folder, without an extension, so the copy needs one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open the file directly in the Thunderbird profile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is better to open a copy. Thunderbird keeps writing to its files, and each change makes Mbox Viewer show File changed and ask for a reindex. A copy also needs the .mbox extension, which you should not add inside the profile."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the .msf file next to each folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The .msf file is the summary index that Thunderbird builds for its own use. Mbox Viewer does not need it, so leave it in the profile and copy only the file without an extension."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will messages I deleted in Thunderbird show up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Thunderbird keeps deleted messages in the file until the folder is compacted, and marks them in an X-Mozilla-Status header. Mbox Viewer reads that mark and skips them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are the subfolders of a Thunderbird folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are in a directory named after the parent folder with .sbd added. The subfolders of Inbox are in Inbox.sbd. Each subfolder inside it is again one mbox file without an extension."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does an IMAP folder contain every message?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only when Thunderbird keeps the messages on your computer. Turn on Keep messages for this account on this computer in the account's Synchronization & Storage settings and let Thunderbird download the folder before you copy it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I close Thunderbird before copying a folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Quit Thunderbird so that no write happens while the file is copied. A file copied in the middle of a write can end with a partial message."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open messages that Thunderbird saved as .eml files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Select the messages in Thunderbird, choose File › Save As › File and save them into an empty folder. Drop that folder onto Mbox Viewer, which imports every .eml file into one mailbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an add-on to export from Thunderbird?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Copying the folder file is enough. The ImportExportTools NG add-on exports a folder as an mbox file from the folder menu if you prefer a menu command."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Mbox Viewer open a Thunderbird account that uses maildir storage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each folder of such an account is a directory with cur and tmp subfolders. Copy the directory out of the profile and open it in Mbox Viewer, which reads it as a Maildir folder."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/getting-started/export-from-thunderbird.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/getting-started/export-from-thunderbird.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html" aria-current="page">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#getting-started">Getting started</a></li><li aria-current="page">Export from Thunderbird</li></ol></nav>
+    <article class="doc-article">
+      <h1>Export from Thunderbird</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#where-is-the-thunderbird-profile">Where is the Thunderbird profile?</a></li><li><a href="#which-file-holds-which-folder">Which file holds which folder?</a></li><li><a href="#how-do-i-copy-and-rename-the-file">How do I copy and rename the file?</a></li><li><a href="#what-does-mbox-viewer-do-with-thunderbird-files">What does Mbox Viewer do with Thunderbird files?</a></li><li><a href="#can-i-open-single-messages-saved-as-eml-files">Can I open single messages saved as .eml files?</a></li><li><a href="#how-do-i-export-a-folder-with-importexporttools-ng">How do I export a folder with ImportExportTools NG?</a></li><li><a href="#what-if-the-account-uses-maildir">What if the account uses maildir?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Thunderbird already stores each mail folder as an mbox file in your profile. Quit Thunderbird,
+find the folder file in the profile, copy it elsewhere, add <code>.mbox</code> to the name of the copy, and
+open the copy in Mbox Viewer. The <code>.msf</code> file next to it is not needed. A Thunderbird account that
+stores its folders as Maildir opens as a folder in Mbox Viewer 0.8.0 or later, and this guide
+describes version 0.13.1.</p>
+<h2 id="where-is-the-thunderbird-profile">Where is the Thunderbird profile?</h2>
+<p>In Thunderbird, open <strong>Help › Troubleshooting Information</strong>. In the table at the top, the
+<strong>Profile Folder</strong> row has a button that opens the folder in Finder or File Explorer.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="System, Usual profile location">
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Usual profile location</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td><code>~/Library/Thunderbird/Profiles/&lt;profile&gt;/</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%APPDATA%\Thunderbird\Profiles\&lt;profile&gt;\</code></td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="which-file-holds-which-folder">Which file holds which folder?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Account type, Folder inside the profile">
+<table>
+<thead>
+<tr>
+<th>Account type</th>
+<th>Folder inside the profile</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Local Folders</td>
+<td><code>Mail/Local Folders/</code></td>
+</tr>
+<tr>
+<td>POP account</td>
+<td><code>Mail/&lt;server name&gt;/</code></td>
+</tr>
+<tr>
+<td>IMAP account</td>
+<td><code>ImapMail/&lt;server name&gt;/</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Inside these folders, each mail folder is a file without an extension, such as <code>Inbox</code>, <code>Sent</code>,
+<code>Drafts</code>, <code>Trash</code> or <code>Archives</code>. Each one has an <code>.msf</code> file next to it, which you can ignore.
+Subfolders live in a directory named after the parent with <code>.sbd</code> added. The subfolders of <code>Inbox</code> are in <code>Inbox.sbd/</code>.</p>
+<h2 id="how-do-i-copy-and-rename-the-file">How do I copy and rename the file?</h2>
+<ol>
+<li>Quit Thunderbird.</li>
+<li>Copy the folder file, for example <code>Inbox</code>, to a folder outside the profile such as Documents.</li>
+<li>Rename the copy to add the extension. <code>Inbox</code> becomes <code>Inbox.mbox</code>. The name before the extension
+becomes the mailbox name in Mbox Viewer.</li>
+<li>Open the copy in Mbox Viewer, as described in
+<a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a>.</li>
+</ol>
+<p>On macOS, Finder asks whether you want to add the extension. Confirm it. You can also copy and
+rename in one Terminal command:</p>
+<pre tabindex="0"><code class="language-sh">cp ~/Library/Thunderbird/Profiles/&lt;profile&gt;/Mail/Local\ Folders/Inbox ~/Documents/Inbox.mbox
+</code></pre>
+<p>On Windows, File Explorer hides extensions by default. Turn on <strong>File name extensions</strong> in the
+<strong>View</strong> menu of File Explorer before you rename the copy, or Windows may keep the old name
+without an extension. In Command Prompt, this command copies and renames in one step:</p>
+<pre tabindex="0"><code class="language-bat">copy &quot;%APPDATA%\Thunderbird\Profiles\&lt;profile&gt;\Mail\Local Folders\Inbox&quot; &quot;%USERPROFILE%\Documents\Inbox.mbox&quot;
+</code></pre>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> Do not rename files inside the Thunderbird profile. Thunderbird would no longer find the
+folder. Always rename the copy.</p>
+</aside>
+<h2 id="what-does-mbox-viewer-do-with-thunderbird-files">What does Mbox Viewer do with Thunderbird files?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Thunderbird detail, What Mbox Viewer does">
+<table>
+<thead>
+<tr>
+<th>Thunderbird detail</th>
+<th>What Mbox Viewer does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Envelope lines such as <code>From - Mon Jan 01 00:00:00 2024</code></td>
+<td>Recognises them as message boundaries</td>
+</tr>
+<tr>
+<td>Messages deleted but not compacted</td>
+<td>Skips them, using the <code>X-Mozilla-Status</code> header</td>
+</tr>
+<tr>
+<td>Compacting the folder later</td>
+<td>Your tags and folders stay on the right messages after a reindex</td>
+</tr>
+<tr>
+<td><code>.msf</code> summary files</td>
+<td>Ignores them</td>
+</tr>
+</tbody></table>
+</div>
+<p>A Thunderbird file carries no Gmail labels, so <code>label:</code> finds nothing in it. Use tags and virtual
+folders to classify its messages instead.</p>
+<h2 id="can-i-open-single-messages-saved-as-eml-files">Can I open single messages saved as .eml files?</h2>
+<p>Yes. Thunderbird saves a message as an <code>.eml</code> file with <strong>File › Save As › File</strong>. When several
+messages are selected, it saves one <code>.eml</code> file per message into the folder you choose.</p>
+<ol>
+<li>Select the messages in Thunderbird.</li>
+<li>Choose <strong>File › Save As › File</strong> and pick an empty folder such as <code>Documents/Invoices</code>.</li>
+<li>Drop that folder onto the Mbox Viewer window.</li>
+</ol>
+<p>Mbox Viewer imports every <code>.eml</code> file of the folder into one mailbox named after the folder. The
+details of the import are in <a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a>.</p>
+<h2 id="how-do-i-export-a-folder-with-importexporttools-ng">How do I export a folder with ImportExportTools NG?</h2>
+<p>The <a href="https://github.com/thunderbird/import-export-tools-ng">ImportExportTools NG</a> add-on exports a
+folder without a trip through the profile. It also works for IMAP accounts once Thunderbird has
+downloaded the messages.</p>
+<ol>
+<li>Install the add-on from the Thunderbird add-ons manager.</li>
+<li>Right-click the folder in the folder pane and open <strong>ImportExportTools NG</strong>.</li>
+<li>Choose <strong>Folder Export (mbox)</strong> and <strong>As mbox File</strong>. <strong>Structured With Subfolders</strong> exports
+the subfolders too, and <strong>Single Zipped mbox File</strong> writes a zip.</li>
+<li>Pick a destination folder.</li>
+<li>Open the exported file in Mbox Viewer. If its name has no extension, add <code>.mbox</code> first. A zip
+written by the add-on opens directly when the mbox file inside it ends in <code>.mbox</code>.</li>
+</ol>
+<p>The same submenu offers <strong>Export All Messages In Folder</strong> and <strong>EML Message Format</strong>, which write
+one <code>.eml</code> file per message. Mbox Viewer opens the folder that holds them.</p>
+<h2 id="what-if-the-account-uses-maildir">What if the account uses maildir?</h2>
+<p>A Thunderbird account can store each message in its own file (&quot;File per message (maildir)&quot;). The
+choice is the <strong>Message Store Type</strong> of the account, described in Mozilla&#39;s
+<a href="https://support.mozilla.org/kb/configuration-options-accounts">Configuration Options for Accounts</a>.
+Such an account has a directory per folder
+instead of an mbox file. Each directory holds a <code>cur</code> subfolder with one file per message, and a
+<code>tmp</code> subfolder. Mbox Viewer opens these directories as Maildir folders:</p>
+<ol>
+<li>Quit Thunderbird.</li>
+<li>Copy the directory of the folder, such as <code>Inbox</code>, to a place outside the profile like Documents.</li>
+<li>Drop the copy onto the Mbox Viewer window, or choose <strong>File › Open Folder…</strong>.</li>
+</ol>
+<p>Mbox Viewer imports every file of <code>cur</code> and <code>new</code> into one mailbox named after the directory. The
+subfolders of a Thunderbird folder sit next to it in a <code>.sbd</code> directory, such as <code>Inbox.sbd</code>, so
+open each of them on its own. The rules of a Maildir import are in
+<a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a>.</p>
+<p>You can also export a maildir folder with ImportExportTools NG, which writes a regular mbox file as
+for any other folder.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Does Thunderbird store mail in mbox format?</summary>
+        <div class="faq-answer"><p>Yes, unless you changed the storage format of the account. Each Thunderbird folder is one mbox file without an extension in your profile, such as <code>Inbox</code> or <code>Sent</code>. An account set to the &quot;File per message (maildir)&quot; storage has a directory per folder instead, which Mbox Viewer opens as a Maildir folder.</p></div>
+      </details>
+      <details>
+        <summary>Why do I have to add the .mbox extension?</summary>
+        <div class="faq-answer"><p>Mbox Viewer opens only files whose name ends in <code>.mbox</code> or <code>.mbx</code>. Thunderbird names its files after the folder, without an extension, so the copy needs one.</p></div>
+      </details>
+      <details>
+        <summary>Can I open the file directly in the Thunderbird profile?</summary>
+        <div class="faq-answer"><p>It is better to open a copy. Thunderbird keeps writing to its files, and each change makes Mbox Viewer show <strong>File changed</strong> and ask for a reindex. A copy also needs the <code>.mbox</code> extension, which you should not add inside the profile.</p></div>
+      </details>
+      <details>
+        <summary>What is the .msf file next to each folder?</summary>
+        <div class="faq-answer"><p>The <code>.msf</code> file is the summary index that Thunderbird builds for its own use. Mbox Viewer does not need it, so leave it in the profile and copy only the file without an extension.</p></div>
+      </details>
+      <details>
+        <summary>Will messages I deleted in Thunderbird show up?</summary>
+        <div class="faq-answer"><p>No. Thunderbird keeps deleted messages in the file until the folder is compacted, and marks them in an <code>X-Mozilla-Status</code> header. Mbox Viewer reads that mark and skips them.</p></div>
+      </details>
+      <details>
+        <summary>Where are the subfolders of a Thunderbird folder?</summary>
+        <div class="faq-answer"><p>They are in a directory named after the parent folder with <code>.sbd</code> added. The subfolders of <code>Inbox</code> are in <code>Inbox.sbd</code>. Each subfolder inside it is again one mbox file without an extension.</p></div>
+      </details>
+      <details>
+        <summary>Does an IMAP folder contain every message?</summary>
+        <div class="faq-answer"><p>Only when Thunderbird keeps the messages on your computer. Turn on <strong>Keep messages for this account on this computer</strong> in the account&#39;s <strong>Synchronization &amp; Storage</strong> settings and let Thunderbird download the folder before you copy it.</p></div>
+      </details>
+      <details>
+        <summary>Should I close Thunderbird before copying a folder?</summary>
+        <div class="faq-answer"><p>Yes. Quit Thunderbird so that no write happens while the file is copied. A file copied in the middle of a write can end with a partial message.</p></div>
+      </details>
+      <details>
+        <summary>Can I open messages that Thunderbird saved as .eml files?</summary>
+        <div class="faq-answer"><p>Yes. Select the messages in Thunderbird, choose <strong>File › Save As › File</strong> and save them into an empty folder. Drop that folder onto Mbox Viewer, which imports every <code>.eml</code> file into one mailbox.</p></div>
+      </details>
+      <details>
+        <summary>Do I need an add-on to export from Thunderbird?</summary>
+        <div class="faq-answer"><p>No. Copying the folder file is enough. The ImportExportTools NG add-on exports a folder as an mbox file from the folder menu if you prefer a menu command.</p></div>
+      </details>
+      <details>
+        <summary>Can Mbox Viewer open a Thunderbird account that uses maildir storage?</summary>
+        <div class="faq-answer"><p>Yes. Each folder of such an account is a directory with <code>cur</code> and <code>tmp</code> subfolders. Copy the directory out of the profile and open it in Mbox Viewer, which reads it as a Maildir folder.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a><span>One table lists, for each mail client and service, the export route to take, the files you get and how Mbox Viewer opens them.</span></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a><span>Open an .mbox, .mbox.gz or Takeout .zip file in Mbox Viewer, follow the one-time indexing and see what the sidebar shows once it is ready.</span></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a><span>Open a single .eml or .emlx file, a folder of them or a Maildir folder. Mbox Viewer imports the messages into an mbox copy and indexes it.</span></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a><span>Export a mailbox from Apple Mail and open its mbox file in Mbox Viewer, or open the .emlx files that Mail keeps for each message directly.</span></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a><span>Mbox Viewer writes its indexes, imports, tags and logs to two folders. This page gives their paths on macOS, Windows and Linux and says what to back up.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/getting-started/export-from-thunderbird.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/getting-started/export-from-thunderbird.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

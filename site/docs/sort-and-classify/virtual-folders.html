@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual folders | Mbox Viewer</title>
+<meta name="description" content="Save search results to a virtual folder in Mbox Viewer, add or remove messages by hand and find them with folder:&quot;Name&quot;. Folders hold up to 500,000 results.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/virtual-folders.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/virtual-folders.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/virtual-folders.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/virtual-folders.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Virtual folders">
+<meta property="og:description" content="Save search results to a virtual folder in Mbox Viewer, add or remove messages by hand and find them with folder:&quot;Name&quot;. Folders hold up to 500,000 results.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/virtual-folders.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/save-to-folder.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="The Save to folder menu is open after a search for from:olivia and offers the folder Trips and the New folder item.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Virtual folders">
+<meta name="twitter:description" content="Save search results to a virtual folder in Mbox Viewer, add or remove messages by hand and find them with folder:&quot;Name&quot;. Folders hold up to 500,000 results.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/save-to-folder.png">
+<meta name="twitter:image:alt" content="The Save to folder menu is open after a search for from:olivia and offers the folder Trips and the New folder item.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Virtual folders",
+  "description": "Save search results to a virtual folder in Mbox Viewer, add or remove messages by hand and find them with folder:\"Name\". Folders hold up to 500,000 results.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/virtual-folders.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/virtual-folders.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/save-to-folder.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Virtual folders",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/virtual-folders.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a virtual folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A virtual folder is a named set of messages from one mailbox. The messages stay where they are in the mbox file, and a message can belong to several folders at once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a folder update itself when new messages match its search?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A static folder does not. It keeps the messages it received, so run the search again and save it to the same folder to add the new matches. A dynamic folder follows its query and refreshes after a reindex or a change of tags or folders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many messages can I save from one search?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Save to folder accepts up to 500,000 results. Above that limit the app shows \"Too many results\" and adds nothing, so you need to narrow the search first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Save to folder add only the messages I can see?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It adds every result of the search, including the ones the list has not loaded yet. When you choose New folder…, the dialog shows how many results it will add."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I take a message out of a folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the folder, right-click the message and choose Remove from “Name”. The message leaves the folder and stays in the mailbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does deleting a folder delete its messages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Deleting a folder removes only the folder. Every message stays in the mailbox, and the confirmation dialog says how many messages the folder contains."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a message be in several folders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A message can belong to any number of folders. The reading pane lists the folders of the open message under its subject."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a folder and a tag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A tag has a color and shows as a dot on each row of the list. A folder has no color, and it can remember the search that filled it. Both are stored outside the mbox file, and both work in searches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export the messages of a folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Right-click the folder and choose Export as .mbox… or Export as a zip of .eml…. One export holds up to 10,000 messages, and the mailbox itself is not changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do folders survive a reindex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Folders are tied to the Message-ID header of each message and stored apart from the index. A reindex, a moved file or a renamed file keeps them."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/sort-and-classify/virtual-folders.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/sort-and-classify/virtual-folders.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html" aria-current="page">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#sort-and-classify">Sort and classify</a></li><li aria-current="page">Virtual folders</li></ol></nav>
+    <article class="doc-article">
+      <h1>Virtual folders</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-save-a-search-to-a-folder">How do I save a search to a folder?</a></li><li><a href="#how-do-i-create-an-empty-folder">How do I create an empty folder?</a></li><li><a href="#how-do-i-add-messages-by-hand">How do I add messages by hand?</a></li><li><a href="#how-do-i-remove-messages-from-a-folder">How do I remove messages from a folder?</a></li><li><a href="#how-do-i-open-a-folder">How do I open a folder?</a></li><li><a href="#how-do-i-refresh-a-folder-with-new-matches">How do I refresh a folder with new matches?</a></li><li><a href="#how-do-i-rename-export-or-delete-a-folder">How do I rename, export or delete a folder?</a></li><li><a href="#where-are-folders-stored">Where are folders stored?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>A virtual folder is a named set of messages from one mailbox. The messages are not moved or copied.
+You usually fill a folder from a search with <strong>Save to folder</strong>, which adds every result at once.
+You can then add or remove messages by hand. A message can sit in several folders. The folder
+keeps the messages it received, and it remembers the search that created it.</p>
+<p>This page describes static folders, the kind you fill yourself. A
+<a href="../../docs/sort-and-classify/dynamic-folders.html">dynamic folder</a> is the other kind. It takes its messages
+from a saved query, and the app refreshes it when the results may have changed.</p>
+<h2 id="how-do-i-save-a-search-to-a-folder">How do I save a search to a folder?</h2>
+<ol>
+<li>Run a search, for example <code>from:olivia</code> or <code>label:Invoices after:2026</code>.</li>
+<li>In the header of the message list, click <strong>Save to folder</strong> (the folder icon with a small
+arrow).</li>
+<li>Choose an existing folder, or choose <strong>New folder…</strong> to create one.</li>
+</ol>
+<figure class="doc-figure">
+  <img src="../../docs/img/save-to-folder.png" width="2560" height="1640" alt="The Save to folder menu is open after a search for from:olivia and offers the folder Trips and the New folder item." loading="lazy" decoding="async">
+  <figcaption>After a search, the Save to folder menu adds every result to a folder.</figcaption>
+</figure>
+<p>With <strong>New folder…</strong>, the dialog suggests a name. For a search made of a single <code>label:</code>, <code>tag:</code>
+or <code>folder:</code> term, the suggestion is that name. For any other search it is the search text. The
+dialog shows how many results it will add. When the folder is filled, the app shows a
+confirmation with the folder name.</p>
+<p>The button adds every result of the search, up to 500,000 messages, even those you have not
+scrolled to. A search with more results is refused and nothing is added. The button appears only
+when a search is active and has at least one result.</p>
+<h2 id="how-do-i-create-an-empty-folder">How do I create an empty folder?</h2>
+<p>Click the <strong>+</strong> button of the <strong>Folders</strong> section in the sidebar (its tooltip reads <strong>New
+folder</strong>). The <strong>New folder</strong> dialog opens with the <strong>Static</strong> kind selected. Type the name and
+click <strong>Create</strong>, or press <code>Esc</code> to cancel. A folder created this way has no stored search. In the
+same dialog, the <strong>Dynamic</strong> kind creates a <a href="../../docs/sort-and-classify/dynamic-folders.html">dynamic folder</a>
+from a query instead.</p>
+<p>Folder names follow the same rules as tag names:</p>
+<ul>
+<li>A name holds at most 60 characters.</li>
+<li>A name is unique in its mailbox, and case does not count.</li>
+<li>A name cannot contain quotation marks or control characters.</li>
+<li>A name cannot look like the id of a tag or folder. For example, the app refuses <code>f_3a9c01</code>.</li>
+</ul>
+<h2 id="how-do-i-add-messages-by-hand">How do I add messages by hand?</h2>
+<p>Select the messages first (see
+<a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages</a>). Then use one of these
+methods:</p>
+<ul>
+<li>Right-click the selection, open <strong>Add to folder</strong> and choose a folder. <strong>New folder…</strong> at the
+bottom of that submenu creates a folder that contains the selection. Dynamic folders appear
+greyed out in that submenu, because their query decides their messages.</li>
+<li>Drag the selection onto a folder in the sidebar.</li>
+</ul>
+<p>The app confirms with the folder name and the number of messages. Adding a message that is
+already in the folder changes nothing.</p>
+<h2 id="how-do-i-remove-messages-from-a-folder">How do I remove messages from a folder?</h2>
+<ol>
+<li>Click the folder in the sidebar, so that the search holds <code>folder:&quot;Name&quot;</code>.</li>
+<li>Select the messages to take out.</li>
+<li>Right-click them and choose <strong>Remove from “Name”</strong>.</li>
+</ol>
+<p>This item appears only while the current search contains that folder, and never for a dynamic
+folder. The messages stay in the mailbox and in their other folders.</p>
+<h2 id="how-do-i-open-a-folder">How do I open a folder?</h2>
+<p>Click the folder in the <strong>Folders</strong> section of the sidebar. The search bar then holds
+<code>folder:&quot;Name&quot;</code>. A second click on the same folder shows every message again. The folder chips
+under the subject in the reading pane open the folder as well.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/sidebar.png" width="464" height="1528" alt="The sidebar shows the Mailboxes, Labels, Folders and Tags sections with a message count next to each item." loading="lazy" decoding="async">
+  <figcaption>The Folders section of the sidebar lists each folder with its message count.</figcaption>
+</figure>
+<p>The <code>folder:</code> operator combines with every other operator:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Search, Finds">
+<table>
+<thead>
+<tr>
+<th>Search</th>
+<th>Finds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>folder:Trips</code></td>
+<td>Messages in the folder Trips</td>
+</tr>
+<tr>
+<td><code>folder:&quot;Invoices 2026&quot; -tag:paid</code></td>
+<td>Messages of the folder that lack the tag paid</td>
+</tr>
+<tr>
+<td><code>-folder:Trips from:olivia</code></td>
+<td>Messages from Olivia that are not in the folder</td>
+</tr>
+<tr>
+<td><code>folder:Trips has:attachment</code></td>
+<td>Messages of the folder that have an attachment</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="how-do-i-refresh-a-folder-with-new-matches">How do I refresh a folder with new matches?</h2>
+<p>A folder created from a search remembers that search. Right-click the folder and choose <strong>Run the
+original search again</strong>. The list then shows the current results of the search, and the folder
+itself does not change. To add the new matches, click <strong>Save to folder</strong> and choose the same
+folder. Messages already in it stay there once.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> A static folder is never updated on its own. It is a fixed set of messages, which keeps
+your classification stable when the archive changes. Choose a
+<a href="../../docs/sort-and-classify/dynamic-folders.html">dynamic folder</a> when you want the folder to follow
+its query.</p>
+</aside>
+<h2 id="how-do-i-rename-export-or-delete-a-folder">How do I rename, export or delete a folder?</h2>
+<p>Right-click the folder in the sidebar, or click its <strong>…</strong> button, which appears when the pointer is
+over the row.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Item, Effect">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Rename</strong></td>
+<td>Edits the name in place. <code>Enter</code> saves and <code>Esc</code> cancels.</td>
+</tr>
+<tr>
+<td><strong>Run the original search again</strong></td>
+<td>Runs the stored search. It appears only for a static folder created from a search.</td>
+</tr>
+<tr>
+<td><strong>Export as .mbox…</strong></td>
+<td>Writes the messages of the folder into one <code>.mbox</code> file that you name in the save dialog.</td>
+</tr>
+<tr>
+<td><strong>Export as a zip of .eml…</strong></td>
+<td>Writes one <code>.eml</code> file per message into a zip file that you name in the save dialog.</td>
+</tr>
+<tr>
+<td><strong>Delete…</strong></td>
+<td>Asks for confirmation, then deletes the folder. The messages stay in the mailbox.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Renaming a folder also rewrites the stored searches of the other folders that mention it.
+<a href="../../docs/sort-and-classify/export-messages.html">Export messages</a> describes the two export formats and
+their limits.</p>
+<h2 id="where-are-folders-stored">Where are folders stored?</h2>
+<p>Folders are stored in the same file as the tags. That file is <code>annotations/&lt;mailbox id&gt;.json</code> in
+the app data folder. On
+macOS that is <code>~/Library/Application Support/com.mboxviewer.viewer/annotations/</code>. On Windows it is
+<code>%LOCALAPPDATA%\com.mboxviewer.viewer\annotations\</code>. Folders are tied to each message the same way
+as <a href="../../docs/sort-and-classify/tags.html">tags</a>.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> Back up the <code>annotations</code> folder if your folders matter to you. The app can rebuild an
+index, but it cannot rebuild your folders.</p>
+</aside>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>What is a virtual folder?</summary>
+        <div class="faq-answer"><p>A virtual folder is a named set of messages from one mailbox. The messages stay where they are in the mbox file, and a message can belong to several folders at once.</p></div>
+      </details>
+      <details>
+        <summary>Does a folder update itself when new messages match its search?</summary>
+        <div class="faq-answer"><p>A static folder does not. It keeps the messages it received, so run the search again and save it to the same folder to add the new matches. A dynamic folder follows its query and refreshes after a reindex or a change of tags or folders.</p></div>
+      </details>
+      <details>
+        <summary>How many messages can I save from one search?</summary>
+        <div class="faq-answer"><p><strong>Save to folder</strong> accepts up to 500,000 results. Above that limit the app shows &quot;Too many results&quot; and adds nothing, so you need to narrow the search first.</p></div>
+      </details>
+      <details>
+        <summary>Does Save to folder add only the messages I can see?</summary>
+        <div class="faq-answer"><p>No. It adds every result of the search, including the ones the list has not loaded yet. When you choose <strong>New folder…</strong>, the dialog shows how many results it will add.</p></div>
+      </details>
+      <details>
+        <summary>How do I take a message out of a folder?</summary>
+        <div class="faq-answer"><p>Open the folder, right-click the message and choose <strong>Remove from “Name”</strong>. The message leaves the folder and stays in the mailbox.</p></div>
+      </details>
+      <details>
+        <summary>Does deleting a folder delete its messages?</summary>
+        <div class="faq-answer"><p>No. Deleting a folder removes only the folder. Every message stays in the mailbox, and the confirmation dialog says how many messages the folder contains.</p></div>
+      </details>
+      <details>
+        <summary>Can a message be in several folders?</summary>
+        <div class="faq-answer"><p>Yes. A message can belong to any number of folders. The reading pane lists the folders of the open message under its subject.</p></div>
+      </details>
+      <details>
+        <summary>What is the difference between a folder and a tag?</summary>
+        <div class="faq-answer"><p>A tag has a color and shows as a dot on each row of the list. A folder has no color, and it can remember the search that filled it. Both are stored outside the mbox file, and both work in searches.</p></div>
+      </details>
+      <details>
+        <summary>Can I export the messages of a folder?</summary>
+        <div class="faq-answer"><p>Yes. Right-click the folder and choose <strong>Export as .mbox…</strong> or <strong>Export as a zip of .eml…</strong>. One export holds up to 10,000 messages, and the mailbox itself is not changed.</p></div>
+      </details>
+      <details>
+        <summary>Do folders survive a reindex?</summary>
+        <div class="faq-answer"><p>Yes. Folders are tied to the Message-ID header of each message and stored apart from the index. A reindex, a moved file or a renamed file keeps them.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a><span>A dynamic folder in Mbox Viewer is a saved search. Its messages follow the query, and the app refreshes it after a reindex or a change of the tags it names.</span></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a><span>Export a folder or selected messages from Mbox Viewer as one .mbox file or as a zip of .eml files. One export holds 10,000 messages and 2 GiB.</span></li>
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a><span>Tag messages in Mbox Viewer with a name and one of 16 colors, then find them with tag:&quot;Name&quot;. The mbox file is never modified.</span></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a><span>Select several messages in Mbox Viewer with Cmd or Ctrl click, Shift click or Cmd+A, then tag them or drag them onto a folder or a tag in the sidebar.</span></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a><span>This page lists every keyboard shortcut of Mbox Viewer on macOS and Windows for search, the list, selection, tags, menus and dialogs.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/sort-and-classify/virtual-folders.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/sort-and-classify/virtual-folders.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

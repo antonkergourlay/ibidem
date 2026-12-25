@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy addresses and open links | Mbox Viewer</title>
+<meta name="description" content="Copy an email address from a message or the list in Mbox Viewer, and learn which links open in your browser and which ones the app ignores.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/reading/addresses-and-links.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/reading/addresses-and-links.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/reading/addresses-and-links.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/reading/addresses-and-links.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Copy addresses and open links">
+<meta property="og:description" content="Copy an email address from a message or the list in Mbox Viewer, and learn which links open in your browser and which ones the app ignores.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/reading/addresses-and-links.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/context-menu.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Context menu of a message in the Mbox Viewer list, with the Tags submenu open, the Add to folder submenu and the Copy sender address item">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Copy addresses and open links">
+<meta name="twitter:description" content="Copy an email address from a message or the list in Mbox Viewer, and learn which links open in your browser and which ones the app ignores.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/context-menu.png">
+<meta name="twitter:image:alt" content="Context menu of a message in the Mbox Viewer list, with the Tags submenu open, the Add to folder submenu and the Copy sender address item">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Copy addresses and open links",
+  "description": "Copy an email address from a message or the list in Mbox Viewer, and learn which links open in your browser and which ones the app ignores.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/reading/addresses-and-links.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/reading/addresses-and-links.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/context-menu.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Copy addresses and open links",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/reading/addresses-and-links.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I copy an email address in Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hover over the address in the From, To, Cc, Bcc or Reply to field and click the Copy button that appears next to it. A notification titled \"Address copied\" confirms the copy and shows the address."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I copy the sender of a message without opening it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Right-click the message in the list and choose Copy sender address. You can also select it and press Shift+F10 or the Menu key to open the same menu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I click a mailto link?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer copies the address to the clipboard instead of opening a mail client. The app does not send mail, so copying lets you paste the address wherever you write your reply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do web links open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Links that start with http:// or https:// open in your default browser, and only when you click them. The reading pane itself never navigates to a web page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a link do nothing when I click it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer opens only web links and copies only mailto addresses. A link to an anchor inside the email or a relative link is ignored. A link with any other scheme, such as tel: or file:, is refused, and in most cases a notice says \"This kind of link can't be opened from the app.\""
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are links in plain-text emails clickable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Mbox Viewer detects addresses that start with http://, https:// or www. and email addresses in plain-text bodies, and turns them into links. A www. address opens over https://."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does clicking a link tell the sender that I read the email?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can. The browser contacts the site of the link, and many newsletters add a tracking identifier to their links. Mbox Viewer opens nothing until you click, so reading the message alone sends no request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a copied address look different from the link text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer cleans every address before it copies it. It drops the parameters of a mailto link, such as ?subject=, and removes control and invisible characters. An address longer than 2,048 bytes is not copied."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/reading/addresses-and-links.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/reading/addresses-and-links.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html" aria-current="page">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#reading">Reading</a></li><li aria-current="page">Copy addresses and open links</li></ol></nav>
+    <article class="doc-article">
+      <h1>Copy addresses and open links</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-copy-an-address-from-the-reading-pane">How do I copy an address from the reading pane?</a></li><li><a href="#how-do-i-copy-the-sender-from-the-message-list">How do I copy the sender from the message list?</a></li><li><a href="#what-happens-when-i-click-a-link">What happens when I click a link?</a></li><li><a href="#which-links-does-mbox-viewer-detect-in-plain-text-emails">Which links does Mbox Viewer detect in plain-text emails?</a></li><li><a href="#what-exactly-is-copied">What exactly is copied?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer lets you copy any email address that a message shows. A <strong>Copy</strong> button appears next
+to each address in the reading pane, and the context menu of the list has <strong>Copy sender address</strong>.
+Web links open in your default browser when you click them. A <code>mailto:</code> link copies its address
+instead of opening a mail client, because Mbox Viewer does not send mail.</p>
+<h2 id="how-do-i-copy-an-address-from-the-reading-pane">How do I copy an address from the reading pane?</h2>
+<ol>
+<li>Open the message.</li>
+<li>Hover over an address in the <strong>From</strong>, <strong>To</strong>, <strong>Cc</strong>, <strong>Bcc</strong> or <strong>Reply to</strong> field.</li>
+<li>Click the <strong>Copy</strong> button that appears to the right of the address.</li>
+</ol>
+<p>A notification titled &quot;Address copied&quot; shows the copied address. The button copies the bare address,
+such as <code>jack.turner@gmail.com</code>, and leaves out the display name. You can also reach the button with
+the <code>Tab</code> key, since it becomes visible when it has the keyboard focus.</p>
+<p>The same <strong>Copy</strong> button appears in two other places:</p>
+<ul>
+<li>next to each sender in the <strong>Conversation</strong> section at the bottom of the reading pane;</li>
+<li>next to each email address that Mbox Viewer detects in a plain-text body.</li>
+</ul>
+<h2 id="how-do-i-copy-the-sender-from-the-message-list">How do I copy the sender from the message list?</h2>
+<p>Right-click a message in the list and choose <strong>Copy sender address</strong>. It is the last item of the
+menu. The menu also opens with <code>Shift+F10</code> or the Menu key on the selected message. The item copies the
+first address of the <strong>From</strong> field. It is greyed out when the message has no sender address.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/context-menu.png" width="2560" height="1640" alt="Context menu of a message in the Mbox Viewer list, with the Tags submenu open, the Add to folder submenu and the Copy sender address item" loading="lazy" decoding="async">
+  <figcaption>A right-click on a message opens its context menu, which ends with Copy sender address.</figcaption>
+</figure>
+<h2 id="what-happens-when-i-click-a-link">What happens when I click a link?</h2>
+<p>Mbox Viewer handles each link by its scheme. The reading pane never follows a link by itself.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Link, What happens on a click">
+<table>
+<thead>
+<tr>
+<th>Link</th>
+<th>What happens on a click</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>http://…</code> or <code>https://…</code></td>
+<td>The page opens in your default browser.</td>
+</tr>
+<tr>
+<td><code>mailto:…</code></td>
+<td>The address is copied to the clipboard, and the tooltip &quot;Click to copy the address&quot; says so.</td>
+</tr>
+<tr>
+<td>Anchor (<code>#…</code>) or relative link</td>
+<td>Nothing happens.</td>
+</tr>
+<tr>
+<td>Any other scheme (<code>tel:</code>, <code>file:</code>, <code>javascript:</code> and others)</td>
+<td>The link is refused. In most cases a notice says &quot;This kind of link can&#39;t be opened from the app.&quot;</td>
+</tr>
+</tbody></table>
+</div>
+<p>The same rules apply when you press <code>Enter</code> on a link that has the keyboard focus. In an HTML
+email, Mbox Viewer opens the address that the link really points to and ignores the text it shows.
+A link that reads &quot;mybank.com&quot; but points elsewhere opens the real target, so check the address in
+your browser before you type anything.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> A link in an archived email can lead to a phishing page or carry a tracking identifier.
+Mbox Viewer contacts no site until you click, but your browser does once you click.</p>
+</aside>
+<h2 id="which-links-does-mbox-viewer-detect-in-plain-text-emails">Which links does Mbox Viewer detect in plain-text emails?</h2>
+<p>A plain-text body has no real links, so Mbox Viewer looks for patterns and turns them into links.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Pattern, Example, Link created">
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Example</th>
+<th>Link created</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Web address with a scheme</td>
+<td><code>https://example.com/report</code></td>
+<td>Opens as written</td>
+</tr>
+<tr>
+<td>Web address that starts with <code>www.</code></td>
+<td><code>www.example.com</code></td>
+<td>Opens as <code>https://www.example.com</code></td>
+</tr>
+<tr>
+<td>Email address</td>
+<td><code>olivia@example.com</code></td>
+<td>A click copies the address, and a <strong>Copy</strong> button sits next to it</td>
+</tr>
+</tbody></table>
+</div>
+<p>Mbox Viewer trims the punctuation that often follows a link in a sentence. A final period, a comma
+or a closing quotation mark stays out of the link. Mbox Viewer keeps a closing parenthesis when the
+link contains the matching opening one. Wikipedia addresses often end this way.</p>
+<h2 id="what-exactly-is-copied">What exactly is copied?</h2>
+<p>Mbox Viewer cleans every address before it puts it on the clipboard. The rules below apply to
+all the places where you can copy one.</p>
+<ul>
+<li>The parameters of a <code>mailto:</code> link, such as <code>?subject=</code> or <code>?cc=</code>, are dropped.</li>
+<li>Percent-encoded characters in a <code>mailto:</code> link are decoded.</li>
+<li>Line breaks, control characters and invisible formatting characters are removed.</li>
+<li>Spaces at both ends are trimmed.</li>
+<li>An address longer than 2,048 bytes is not copied at all.</li>
+</ul>
+<p>These rules stop a crafted email from slipping hidden characters or extra lines into what you paste.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>How do I copy an email address in Mbox Viewer?</summary>
+        <div class="faq-answer"><p>Hover over the address in the <strong>From</strong>, <strong>To</strong>, <strong>Cc</strong>, <strong>Bcc</strong> or <strong>Reply to</strong> field and click the <strong>Copy</strong> button that appears next to it. A notification titled &quot;Address copied&quot; confirms the copy and shows the address.</p></div>
+      </details>
+      <details>
+        <summary>How do I copy the sender of a message without opening it?</summary>
+        <div class="faq-answer"><p>Right-click the message in the list and choose <strong>Copy sender address</strong>. You can also select it and press <code>Shift+F10</code> or the Menu key to open the same menu.</p></div>
+      </details>
+      <details>
+        <summary>What happens when I click a mailto link?</summary>
+        <div class="faq-answer"><p>Mbox Viewer copies the address to the clipboard instead of opening a mail client. The app does not send mail, so copying lets you paste the address wherever you write your reply.</p></div>
+      </details>
+      <details>
+        <summary>Where do web links open?</summary>
+        <div class="faq-answer"><p>Links that start with <code>http://</code> or <code>https://</code> open in your default browser, and only when you click them. The reading pane itself never navigates to a web page.</p></div>
+      </details>
+      <details>
+        <summary>Why does a link do nothing when I click it?</summary>
+        <div class="faq-answer"><p>Mbox Viewer opens only web links and copies only mailto addresses. A link to an anchor inside the email or a relative link is ignored. A link with any other scheme, such as <code>tel:</code> or <code>file:</code>, is refused, and in most cases a notice says &quot;This kind of link can&#39;t be opened from the app.&quot;</p></div>
+      </details>
+      <details>
+        <summary>Are links in plain-text emails clickable?</summary>
+        <div class="faq-answer"><p>Yes. Mbox Viewer detects addresses that start with <code>http://</code>, <code>https://</code> or <code>www.</code> and email addresses in plain-text bodies, and turns them into links. A <code>www.</code> address opens over <code>https://</code>.</p></div>
+      </details>
+      <details>
+        <summary>Does clicking a link tell the sender that I read the email?</summary>
+        <div class="faq-answer"><p>It can. The browser contacts the site of the link, and many newsletters add a tracking identifier to their links. Mbox Viewer opens nothing until you click, so reading the message alone sends no request.</p></div>
+      </details>
+      <details>
+        <summary>Why does a copied address look different from the link text?</summary>
+        <div class="faq-answer"><p>Mbox Viewer cleans every address before it copies it. It drops the parameters of a mailto link, such as <code>?subject=</code>, and removes control and invisible characters. An address longer than 2,048 bytes is not copied.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a><span>The reading pane shows the message you select. You can hide it, move between messages with j and k, block remote images and view the original source.</span></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a><span>Mbox Viewer groups messages into conversations from their headers and lists them under the body. The thread: operator finds every message of one thread.</span></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a><span>Open or save the attachments of a message in Mbox Viewer, find messages by file name, and learn which file types the app refuses to open.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/reading/addresses-and-links.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/reading/addresses-and-links.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

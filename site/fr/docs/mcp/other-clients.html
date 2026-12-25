@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurer Cursor et les autres clients | Mbox Viewer</title>
+<meta name="description" content="Branchez Cursor ou tout client MCP stdio sur Mbox Viewer avec le chemin de l'exécutable, l'argument --mcp et la variable MBOX_VIEWER_MCP_TOKEN.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/other-clients.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/mcp/other-clients.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/other-clients.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/mcp/other-clients.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Configurer Cursor et les autres clients">
+<meta property="og:description" content="Branchez Cursor ou tout client MCP stdio sur Mbox Viewer avec le chemin de l'exécutable, l'argument --mcp et la variable MBOX_VIEWER_MCP_TOKEN.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/other-clients.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Configurer Cursor et les autres clients">
+<meta name="twitter:description" content="Branchez Cursor ou tout client MCP stdio sur Mbox Viewer avec le chemin de l'exécutable, l'argument --mcp et la variable MBOX_VIEWER_MCP_TOKEN.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Configurer Cursor et les autres clients",
+  "description": "Branchez Cursor ou tout client MCP stdio sur Mbox Viewer avec le chemin de l'exécutable, l'argument --mcp et la variable MBOX_VIEWER_MCP_TOKEN.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/mcp/other-clients.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/mcp/other-clients.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Configurer Cursor et les autres clients",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/mcp/other-clients.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quel fichier Cursor lit-il pour les serveurs MCP ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cursor lit ~/.cursor/mcp.json pour les serveurs disponibles dans tous les projets. Collez-y le JSON que donne Copier pour Claude Desktop, car Cursor utilise le même format mcpServers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "N'importe quel client MCP peut-il utiliser Mbox Viewer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, à condition que le client sache lancer un serveur local en stdio et lui passer une variable d'environnement. Mbox Viewer ne propose pas de transport HTTP. Un client qui ne se connecte qu'à des serveurs distants ne peut donc pas l'utiliser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelles sont les trois valeurs dont un client a besoin ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le client a besoin du chemin de l'exécutable de Mbox Viewer comme commande, de --mcp comme seul argument et du jeton dans la variable d'environnement MBOX_VIEWER_MCP_TOKEN. Le bouton Copier pour les autres clients réunit les trois dans une seule ligne de commande."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mon client ne sait pas définir de variable d'environnement. Que faire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Passez le jeton en argument avec --mcp --token <token>. Préférez la variable quand c'est possible, car les autres comptes de l'ordinateur peuvent lire les arguments de la ligne de commande dans la liste des processus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que se passe-t-il si je définis la variable et --token en même temps ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le serveur accepte le jeton si les deux valeurs sont identiques. Si elles diffèrent, il s'arrête aussitôt avec une erreur sur sa sortie d'erreur et le code de sortie 2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que fait le serveur quand le jeton manque ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il s'arrête avant la poignée de main MCP avec le code de sortie 2. Il écrit missing token: set MBOX_VIEWER_MCP_TOKEN as copied from Mbox Viewer > Settings > MCP server sur sa sortie d'erreur, que la plupart des clients affichent dans leurs journaux."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi la commande copiée ne marche-t-elle pas dans PowerShell ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sous Windows, la commande que copie Copier pour les autres clients est écrite pour cmd.exe. PowerShell demande plutôt la forme $env:MBOX_VIEWER_MCP_TOKEN = \"<token>\"; & \"<path>\" --mcp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il redémarrer Cursor après avoir modifié mcp.json ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. La première installation et un changement de jeton demandent de redémarrer le client. Les autres changements faits dans Mbox Viewer, comme cocher une boîte mail, atteignent les outils dès la requête suivante."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel chemin d'exécutable faut-il donner sous Linux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Donnez /usr/bin/mbox-viewer pour le paquet .deb. Pour l'AppImage, donnez le chemin du fichier .AppImage lui-même, que Copier pour les autres clients écrit déjà pour vous."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je lancer le serveur à la main pour le tester ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Exécutez dans un terminal la commande que donne Copier pour les autres clients. Le serveur attend alors des messages MCP sur son entrée standard et s'arrête quand cette entrée se ferme."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/mcp/other-clients.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/mcp/other-clients.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html" aria-current="page">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#mcp">Agents IA (MCP)</a></li><li aria-current="page">Configurer Cursor et les autres clients</li></ol></nav>
+    <article class="doc-article">
+      <h1>Configurer Cursor et les autres clients</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#ou-copier-la-configuration">Où copier la configuration ?</a></li><li><a href="#comment-configurer-cursor">Comment configurer Cursor ?</a></li><li><a href="#comment-configurer-un-autre-client-stdio">Comment configurer un autre client stdio ?</a></li><li><a href="#et-si-le-client-ne-sait-pas-definir-de-variable-d-environnement">Et si le client ne sait pas définir de variable d'environnement ?</a></li><li><a href="#quelles-erreurs-peuvent-arreter-le-serveur-au-demarrage">Quelles erreurs peuvent arrêter le serveur au démarrage ?</a></li><li><a href="#quels-chemins-peuvent-casser-une-configuration-copiee">Quels chemins peuvent casser une configuration copiée ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Tout client MCP qui lance des serveurs locaux en stdio peut utiliser Mbox Viewer, et Cursor en
+fait partie. Le client a besoin de trois valeurs. La commande est le chemin de l&#39;exécutable de
+Mbox Viewer, l&#39;argument est <code>--mcp</code> et la variable d&#39;environnement <code>MBOX_VIEWER_MCP_TOKEN</code> porte
+votre jeton d&#39;accès. La fenêtre Paramètres copie ces valeurs pour vous : vous ne tapez jamais le
+chemin ni le jeton.</p>
+<h2 id="ou-copier-la-configuration">Où copier la configuration ?</h2>
+<ol>
+<li>Ouvrez les <strong>Paramètres</strong> et allez dans la section <strong>Serveur MCP (agents IA)</strong>. La case
+<strong>Activer le serveur MCP</strong> doit être cochée.</li>
+<li>Ouvrez <strong>Autres façons de se connecter</strong>.</li>
+<li>Cliquez sur le bouton qui correspond à votre client.</li>
+</ol>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Bouton, Ce qu'il copie, Pour quel client">
+<table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Ce qu&#39;il copie</th>
+<th>Pour quel client</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Copier pour Claude Desktop</strong></td>
+<td>Un document JSON complet avec la clé <code>mcpServers</code></td>
+<td>Cursor et tout client qui lit le même format JSON</td>
+</tr>
+<tr>
+<td><strong>Copier pour Claude Code</strong></td>
+<td>Une commande <code>claude mcp add</code></td>
+<td><a href="../../../fr/docs/mcp/claude-code.html">Claude Code</a></td>
+</tr>
+<tr>
+<td><strong>Copier pour les autres clients</strong></td>
+<td>Une ligne de commande qui définit le jeton et démarre le serveur</td>
+<td>Tout autre client stdio, ou un test à la main</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="comment-configurer-cursor">Comment configurer Cursor ?</h2>
+<p>Cursor lit le même format JSON que Claude Desktop.</p>
+<ol>
+<li>Cliquez sur <strong>Copier pour Claude Desktop</strong>.</li>
+<li>Ouvrez <code>~/.cursor/mcp.json</code> dans un éditeur de texte. Créez le fichier s&#39;il n&#39;existe pas.</li>
+<li>Si le fichier est vide, collez le texte copié tel quel. S&#39;il contient déjà une clé
+<code>mcpServers</code>, ajoutez l&#39;entrée <code>mbox-viewer</code> à l&#39;intérieur et gardez les serveurs déjà
+présents.</li>
+<li>Enregistrez le fichier et redémarrez Cursor.</li>
+</ol>
+<p>Sur macOS, le résultat ressemble à ceci :</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;mbox-viewer&quot;: {
+      &quot;command&quot;: &quot;/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer&quot;,
+      &quot;args&quot;: [&quot;--mcp&quot;],
+      &quot;env&quot;: { &quot;MBOX_VIEWER_MCP_TOKEN&quot;: &quot;&lt;token&gt;&quot; }
+    }
+  }
+}
+</code></pre>
+<p>Sous Windows, le JSON copié double déjà les barres obliques inverses du chemin, comme l&#39;exige le
+format JSON. Sous Linux, le chemin est <code>/usr/bin/mbox-viewer</code> pour le paquet <code>.deb</code>, ou celui du
+fichier AppImage.</p>
+<h2 id="comment-configurer-un-autre-client-stdio">Comment configurer un autre client stdio ?</h2>
+<p>Donnez les trois valeurs au client dans son propre format de configuration.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Champ, Valeur">
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Commande</td>
+<td>Le chemin de l&#39;exécutable. Sur macOS, c&#39;est en général <code>/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer</code>. Sous Linux, c&#39;est <code>/usr/bin/mbox-viewer</code> pour le paquet <code>.deb</code>, ou le fichier <code>.AppImage</code>.</td>
+</tr>
+<tr>
+<td>Arguments</td>
+<td><code>--mcp</code></td>
+</tr>
+<tr>
+<td>Variable d&#39;environnement</td>
+<td><code>MBOX_VIEWER_MCP_TOKEN</code>, qui contient le jeton</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>stdio</td>
+</tr>
+</tbody></table>
+</div>
+<p>Le bouton <strong>Copier pour les autres clients</strong> donne une ligne de commande qui contient les trois
+valeurs. Sur macOS, elle a cette forme :</p>
+<pre tabindex="0"><code class="language-sh">MBOX_VIEWER_MCP_TOKEN=&lt;token&gt; &#39;/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer&#39; --mcp
+</code></pre>
+<p>Sous Linux, la commande a la même forme, avec le chemin de votre installation :</p>
+<pre tabindex="0"><code class="language-sh">MBOX_VIEWER_MCP_TOKEN=&lt;token&gt; &#39;/usr/bin/mbox-viewer&#39; --mcp
+MBOX_VIEWER_MCP_TOKEN=&lt;token&gt; &#39;/home/alex/Applications/mbox-viewer.AppImage&#39; --mcp
+</code></pre>
+<p>Sous Windows, la commande copiée est écrite pour <code>cmd.exe</code> :</p>
+<pre tabindex="0"><code class="language-bat">set &quot;MBOX_VIEWER_MCP_TOKEN=&lt;token&gt;&quot; &amp;&amp; &quot;&lt;path to mbox-viewer.exe&gt;&quot; --mcp
+</code></pre>
+<p>Dans PowerShell, utilisez plutôt cette forme :</p>
+<pre tabindex="0"><code class="language-powershell">$env:MBOX_VIEWER_MCP_TOKEN = &quot;&lt;token&gt;&quot;; &amp; &quot;&lt;path to mbox-viewer.exe&gt;&quot; --mcp
+</code></pre>
+<p>Dans la configuration d&#39;un client, saisissez la commande, l&#39;argument et la variable dans des champs
+séparés, comme le fait le JSON ci-dessus. Le client lance la commande sans passer par un shell, et
+le chemin n&#39;a donc pas besoin de guillemets à cet endroit.</p>
+<h2 id="et-si-le-client-ne-sait-pas-definir-de-variable-d-environnement">Et si le client ne sait pas définir de variable d&#39;environnement ?</h2>
+<p>Le serveur accepte aussi le jeton en argument après <code>--mcp</code> :</p>
+<pre tabindex="0"><code class="language-sh">&#39;/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer&#39; --mcp --token &lt;token&gt;
+</code></pre>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> les autres comptes de l&#39;ordinateur peuvent lire les arguments de la ligne de
+commande dans la liste des processus. N&#39;utilisez <code>--token</code> que si le client ne propose aucune
+variable d&#39;environnement. Si la variable et <code>--token</code> sont définies toutes les deux avec des
+valeurs différentes, le serveur s&#39;arrête sur une erreur.</p>
+</aside>
+<h2 id="quelles-erreurs-peuvent-arreter-le-serveur-au-demarrage">Quelles erreurs peuvent arrêter le serveur au démarrage ?</h2>
+<p>Le serveur vérifie ses arguments avant la poignée de main MCP. En cas de problème, il écrit une
+ligne sur sa sortie d&#39;erreur et se termine avec le code 2. Le client affiche alors le serveur en
+échec.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Cause, Message après mbox-viewer --mcp:">
+<table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Message après <code>mbox-viewer --mcp:</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aucun jeton dans la variable ni dans <code>--token</code></td>
+<td><code>missing token: set MBOX_VIEWER_MCP_TOKEN as copied from Mbox Viewer &gt; Settings &gt; MCP server</code></td>
+</tr>
+<tr>
+<td>Un argument inconnu après <code>--mcp</code></td>
+<td><code>unknown argument after --mcp (accepted: --token &lt;token&gt;)</code></td>
+</tr>
+<tr>
+<td><code>--token</code> sans valeur</td>
+<td><code>--token needs a value</code></td>
+</tr>
+<tr>
+<td>La variable et <code>--token</code> diffèrent</td>
+<td><code>MBOX_VIEWER_MCP_TOKEN and --token are both set and differ: keep only MBOX_VIEWER_MCP_TOKEN</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Un jeton erroné n&#39;arrête pas le serveur. La poignée de main réussit, puis chaque appel d&#39;outil
+répond <code>invalid_token</code> jusqu&#39;à ce que vous colliez le jeton actuel.</p>
+<h2 id="quels-chemins-peuvent-casser-une-configuration-copiee">Quels chemins peuvent casser une configuration copiée ?</h2>
+<p>La configuration lance l&#39;exemplaire de l&#39;application que vous utilisiez au moment de la copie. La
+fenêtre Paramètres affiche son chemin et vous prévient dans les cas suivants.</p>
+<ul>
+<li>Sur macOS, un exemplaire ouvert depuis l&#39;image disque ou depuis un téléchargement en
+quarantaine tourne depuis un chemin temporaire. Déplacez Mbox Viewer dans Applications,
+ouvrez-le depuis ce dossier et copiez de nouveau la configuration.</li>
+<li>Sous Windows, un chemin qui contient <code>&quot;</code>, <code>%</code>, <code>$</code> ou un accent grave ne peut pas être écrit sans
+risque dans une ligne de commande. Seul <strong>Copier pour Claude Desktop</strong> reste disponible, et son
+JSON fonctionne dans Cursor comme dans la plupart des clients.</li>
+<li>Sous Linux, une AppImage tourne depuis un point de montage temporaire qui change à chaque
+lancement. La configuration copiée désigne donc le fichier <code>.AppImage</code> : gardez ce fichier à un
+emplacement fixe. Une AppImage dont le nom contient la version casse la configuration quand une
+mise à jour la remplace, sauf si vous lui donnez un nom fixe comme <code>mbox-viewer.AppImage</code>.</li>
+<li>Si vous déplacez ou réinstallez l&#39;application ailleurs, copiez de nouveau la configuration.</li>
+</ul>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Quel fichier Cursor lit-il pour les serveurs MCP ?</summary>
+        <div class="faq-answer"><p>Cursor lit <code>~/.cursor/mcp.json</code> pour les serveurs disponibles dans tous les projets. Collez-y le JSON que donne <strong>Copier pour Claude Desktop</strong>, car Cursor utilise le même format <code>mcpServers</code>.</p></div>
+      </details>
+      <details>
+        <summary>N'importe quel client MCP peut-il utiliser Mbox Viewer ?</summary>
+        <div class="faq-answer"><p>Oui, à condition que le client sache lancer un serveur local en stdio et lui passer une variable d&#39;environnement. Mbox Viewer ne propose pas de transport HTTP. Un client qui ne se connecte qu&#39;à des serveurs distants ne peut donc pas l&#39;utiliser.</p></div>
+      </details>
+      <details>
+        <summary>Quelles sont les trois valeurs dont un client a besoin ?</summary>
+        <div class="faq-answer"><p>Le client a besoin du chemin de l&#39;exécutable de Mbox Viewer comme commande, de <code>--mcp</code> comme seul argument et du jeton dans la variable d&#39;environnement <code>MBOX_VIEWER_MCP_TOKEN</code>. Le bouton <strong>Copier pour les autres clients</strong> réunit les trois dans une seule ligne de commande.</p></div>
+      </details>
+      <details>
+        <summary>Mon client ne sait pas définir de variable d'environnement. Que faire ?</summary>
+        <div class="faq-answer"><p>Passez le jeton en argument avec <code>--mcp --token &lt;token&gt;</code>. Préférez la variable quand c&#39;est possible, car les autres comptes de l&#39;ordinateur peuvent lire les arguments de la ligne de commande dans la liste des processus.</p></div>
+      </details>
+      <details>
+        <summary>Que se passe-t-il si je définis la variable et --token en même temps ?</summary>
+        <div class="faq-answer"><p>Le serveur accepte le jeton si les deux valeurs sont identiques. Si elles diffèrent, il s&#39;arrête aussitôt avec une erreur sur sa sortie d&#39;erreur et le code de sortie 2.</p></div>
+      </details>
+      <details>
+        <summary>Que fait le serveur quand le jeton manque ?</summary>
+        <div class="faq-answer"><p>Il s&#39;arrête avant la poignée de main MCP avec le code de sortie 2. Il écrit <code>missing token: set MBOX_VIEWER_MCP_TOKEN as copied from Mbox Viewer &gt; Settings &gt; MCP server</code> sur sa sortie d&#39;erreur, que la plupart des clients affichent dans leurs journaux.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi la commande copiée ne marche-t-elle pas dans PowerShell ?</summary>
+        <div class="faq-answer"><p>Sous Windows, la commande que copie <strong>Copier pour les autres clients</strong> est écrite pour <code>cmd.exe</code>. PowerShell demande plutôt la forme <code>$env:MBOX_VIEWER_MCP_TOKEN = &quot;&lt;token&gt;&quot;; &amp; &quot;&lt;path&gt;&quot; --mcp</code>.</p></div>
+      </details>
+      <details>
+        <summary>Faut-il redémarrer Cursor après avoir modifié mcp.json ?</summary>
+        <div class="faq-answer"><p>Oui. La première installation et un changement de jeton demandent de redémarrer le client. Les autres changements faits dans Mbox Viewer, comme cocher une boîte mail, atteignent les outils dès la requête suivante.</p></div>
+      </details>
+      <details>
+        <summary>Quel chemin d'exécutable faut-il donner sous Linux ?</summary>
+        <div class="faq-answer"><p>Donnez <code>/usr/bin/mbox-viewer</code> pour le paquet <code>.deb</code>. Pour l&#39;AppImage, donnez le chemin du fichier <code>.AppImage</code> lui-même, que <strong>Copier pour les autres clients</strong> écrit déjà pour vous.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je lancer le serveur à la main pour le tester ?</summary>
+        <div class="faq-answer"><p>Oui. Exécutez dans un terminal la commande que donne <strong>Copier pour les autres clients</strong>. Le serveur attend alors des messages MCP sur son entrée standard et s&#39;arrête quand cette entrée se ferme.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a><span>Le serveur MCP local de Mbox Viewer permet à Claude Desktop, Claude Code, Cursor ou un autre agent IA de chercher dans les boîtes mail que vous choisissez.</span></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a><span>Branchez Claude Desktop sur Mbox Viewer en trois étapes. Exportez l'extension .mcpb, installez-la d'un double-clic et collez le jeton d'accès.</span></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a><span>Le serveur MCP ne partage que les boîtes mail cochées, reste en lecture seule sauf autorisation et n'écrit de fichiers que dans un dossier choisi.</span></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a><span>Installez Mbox Viewer sur Linux (x86_64) avec l'AppImage ou le paquet .deb, rendez l'AppImage exécutable et trouvez où l'application range ses données.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-02">2 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/mcp/other-clients.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/mcp/other-clients.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

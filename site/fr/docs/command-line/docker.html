@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utiliser Mbox Viewer dans Docker | Mbox Viewer</title>
+<meta name="description" content="Mbox Viewer dans Docker : ligne de commande et serveur MCP. La page couvre tags, volume /state, indexation, recherche, modèle IA et sauvegardes.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/docker.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/command-line/docker.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/docker.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/command-line/docker.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Utiliser Mbox Viewer dans Docker">
+<meta property="og:description" content="Mbox Viewer dans Docker : ligne de commande et serveur MCP. La page couvre tags, volume /state, indexation, recherche, modèle IA et sauvegardes.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/docker.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Utiliser Mbox Viewer dans Docker">
+<meta name="twitter:description" content="Mbox Viewer dans Docker : ligne de commande et serveur MCP. La page couvre tags, volume /state, indexation, recherche, modèle IA et sauvegardes.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Utiliser Mbox Viewer dans Docker",
+  "description": "Mbox Viewer dans Docker : ligne de commande et serveur MCP. La page couvre tags, volume /state, indexation, recherche, modèle IA et sauvegardes.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-08",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/command-line/docker.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/command-line/docker.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Utiliser Mbox Viewer dans Docker",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/command-line/docker.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "L'image contient-elle le même programme que l'application de bureau ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, mais il n'a pas de fenêtre. L'image contient le même exécutable mbox-viewer, mais il est compilé sans l'application de bureau. Les 49 commandes, le serveur MCP et --export-mcpb y fonctionnent comme sur votre ordinateur. --version ajoute (headless) au numéro de version."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelles architectures sont disponibles ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L'image existe pour linux/amd64 et linux/arm64. Docker télécharge celle qui correspond à la machine : le même tag fonctionne donc sur un serveur x86, sur un Raspberry Pi 4 ou 5 doté d'un système 64 bits et sur un Mac Apple Silicon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi docker run sans commande affiche-t-il l'aide ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La commande par défaut de l'image est --help. Un conteneur n'a pas de fenêtre à ouvrir, l'image affiche donc l'usage. Quand vous lancez l'exécutable lui-même sans aucun argument, il s'arrête avec le code 2 et renvoie vers --help."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le conteneur et l'application de bureau peuvent-ils partager une bibliothèque ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Gardez le dossier de données de l'application hors du conteneur. L'application enregistre des chemins de l'hôte que le conteneur ne sait pas lire, le conteneur enregistre des chemins /data que l'application ne sait pas lire, et le verrou qui les sépare ne traverse pas de façon fiable la machine virtuelle de Docker Desktop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où se trouve le jeton MCP ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il se trouve dans le fichier settings.json du volume /state. --mcp-config --json l'affiche, et la commande jq de cette page l'extrait. --regenerate-mcp-token --yes le remplace."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi ajouter --init ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cette option fait réagir la commande tout de suite à Ctrl-C et à docker stop. Sans elle, la commande tourne comme processus 1 du conteneur : une commande de lecture ou le serveur MCP ignore alors ces signaux jusqu'à ce que Docker l'arrête de force au bout de 10 secondes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment passer à une nouvelle version ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Téléchargez le nouveau tag et utilisez-le dans vos commandes. Le volume /state reste tel quel. Quand une nouvelle version change le format de l'index, --list-mailboxes affiche la boîte mail comme stale, et --reindex reconstruit son index, comme le fait l'application à l'ouverture. L'image de la dernière version est rafraîchie chaque semaine avec les paquets système du moment : relancez docker pull pour les obtenir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je construire l'image moi-même ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Clonez le dépôt et lancez docker build -t mbox-viewer . depuis sa racine. La compilation se fait dans Docker : votre ordinateur n'a besoin ni de Rust ni de Node."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le conteneur a-t-il besoin du réseau ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seuls --install-model et --reinstall-model utilisent le réseau, pour télécharger une fois le modèle de recherche IA. Les autres commandes lisent le courrier monté et le volume : --network none leur convient."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/command-line/docker.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/command-line/docker.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html" aria-current="page">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#command-line">Ligne de commande</a></li><li aria-current="page">Utiliser Mbox Viewer dans Docker</li></ol></nav>
+    <article class="doc-article">
+      <h1>Utiliser Mbox Viewer dans Docker</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#quelle-image-telecharger">Quelle image télécharger ?</a></li><li><a href="#ou-le-conteneur-garde-t-il-ses-donnees">Où le conteneur garde-t-il ses données ?</a></li><li><a href="#comment-indexer-ma-premiere-boite-mail">Comment indexer ma première boîte mail ?</a></li><li><a href="#comment-chercher-lire-et-exporter">Comment chercher, lire et exporter ?</a></li><li><a href="#comment-extraire-les-messages-d-une-archive">Comment extraire les messages d'une archive ?</a></li><li><a href="#comment-connecter-un-assistant-ia-au-conteneur">Comment connecter un assistant IA au conteneur ?</a></li><li><a href="#comment-installer-le-modele-de-recherche-ia">Comment installer le modèle de recherche IA ?</a></li><li><a href="#comment-sauvegarder-et-restaurer-les-donnees">Comment sauvegarder et restaurer les données ?</a></li><li><a href="#sous-quel-utilisateur-tourne-le-conteneur">Sous quel utilisateur tourne le conteneur ?</a></li><li><a href="#quelles-sont-les-limites">Quelles sont les limites ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>L&#39;image officielle <code>ghcr.io/baptgb/mbox-viewer</code> fait tourner la version de Mbox Viewer 0.13.1
+qui n&#39;a pas de fenêtre. Elle contient les mêmes commandes et le même serveur MCP que l&#39;application
+de bureau, pour <code>linux/amd64</code> et <code>linux/arm64</code>. Elle convient aux serveurs, aux NAS et aux tâches
+planifiées, là où aucun bureau n&#39;est disponible. Cette page montre comment garder les données dans
+un volume, indexer et chercher votre courrier, connecter un assistant IA et sauvegarder la
+bibliothèque. La <a href="../../../fr/docs/command-line/overview.html">vue d&#39;ensemble</a> explique la ligne de commande
+elle-même.</p>
+<h2 id="quelle-image-telecharger">Quelle image télécharger ?</h2>
+<p>L&#39;image est publiée sur le GitHub Container Registry avec trois sortes de tags :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Tag, Ce qu'il désigne">
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Ce qu&#39;il désigne</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0.13.1</code></td>
+<td>Cette version. L&#39;exécutable ne change jamais ; tant qu&#39;elle est la dernière version publiée, les paquets système de l&#39;image sont rafraîchis chaque semaine. Utilisez ce tag dans les scripts et les configurations MCP.</td>
+</tr>
+<tr>
+<td><code>X.Y</code>, la version mineure</td>
+<td>La dernière version corrective de cette version mineure.</td>
+</tr>
+<tr>
+<td><code>latest</code></td>
+<td>La dernière version publiée.</td>
+</tr>
+</tbody></table>
+</div>
+<pre tabindex="0"><code class="language-sh">docker pull ghcr.io/baptgb/mbox-viewer:0.13.1
+docker run --rm ghcr.io/baptgb/mbox-viewer:0.13.1 --version
+</code></pre>
+<p>La seconde commande affiche <code>mbox-viewer 0.13.1 (headless)</code>. Le suffixe <code>(headless)</code> indique à
+un script qu&#39;il utilise la version sans fenêtre.</p>
+<h2 id="ou-le-conteneur-garde-t-il-ses-donnees">Où le conteneur garde-t-il ses données ?</h2>
+<p>Tout ce que le conteneur conserve se trouve sous <code>/state</code>. Montez-y un volume nommé, créé une fois
+pour toutes :</p>
+<pre tabindex="0"><code class="language-sh">docker volume create mbox-viewer-state
+</code></pre>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Contenu, Chemin dans le conteneur">
+<table>
+<thead>
+<tr>
+<th>Contenu</th>
+<th>Chemin dans le conteneur</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dossier de données (liste des boîtes mail, index, imports, tags et dossiers)</td>
+<td><code>/state/com.mboxviewer.viewer/</code></td>
+</tr>
+<tr>
+<td>Réglages et jeton MCP</td>
+<td><code>/state/com.mboxviewer.viewer/settings.json</code></td>
+</tr>
+<tr>
+<td>Journaux, journal du serveur MCP et journal d&#39;audit</td>
+<td><code>/state/com.mboxviewer.viewer/logs/</code> (<code>mcp-server.log</code>, <code>mcp-audit.jsonl</code>)</td>
+</tr>
+<tr>
+<td>Modèle de recherche IA</td>
+<td><code>/state/com.mboxviewer.viewer/models/</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><code>docker run --rm -v mbox-viewer-state:/state ghcr.io/baptgb/mbox-viewer:0.13.1 --paths</code>
+affiche ces dossiers. Deux choses ne restent pas dans le volume :</p>
+<ul>
+<li><code>--extract</code> travaille dans un dossier temporaire sous <code>/tmp</code> dans le conteneur et le supprime à
+la fin.</li>
+<li>Les fichiers écrits par <code>--out</code> vont là où vous les envoyez. Sans dossier monté, <code>--rm</code> les
+supprime avec le conteneur.</li>
+</ul>
+<h2 id="comment-indexer-ma-premiere-boite-mail">Comment indexer ma première boîte mail ?</h2>
+<p>Montez le dossier qui contient votre courrier sur <code>/data</code>, en lecture seule, et donnez le chemin
+vu depuis le conteneur :</p>
+<pre tabindex="0"><code class="language-sh">docker run --rm -v mbox-viewer-state:/state -v &quot;$HOME/Mail:/data:ro&quot; \
+  ghcr.io/baptgb/mbox-viewer:0.13.1 --index /data/Takeout/takeout-001.zip
+</code></pre>
+<p>La bibliothèque enregistre le chemin que voit le conteneur. Ici, c&#39;est
+<code>/data/Takeout/takeout-001.zip</code>. La lecture d&#39;un message relit ce fichier plus tard : montez donc
+toujours le courrier au même chemin, pour chaque commande suivante et pour le serveur MCP. Un zip
+Google Takeout ou un fichier <code>.gz</code> est extrait dans le volume avant d&#39;être indexé. <code>/state</code> doit
+donc avoir la place du courrier décompressé et de son index.</p>
+<p>Une boîte mail indexée depuis une archive zip prend le nom de son entrée, et non celui de
+l&#39;archive. Un zip Takeout qui contient une seule boîte mail donne <code>All mail Including Spam and Trash</code>. Il ne donne jamais <code>Takeout</code>. Le JSON de <code>--index --json</code> donne ce nom dans
+<code>mailbox.name</code>, et <code>--list-mailboxes</code> liste toutes les boîtes mail. Le chemin de la source désigne
+aussi sa boîte mail, tant que le même montage <code>/data</code> est présent. Les exemples de cette page
+l&#39;utilisent.</p>
+<p><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a>
+décrit chaque type de source et le résultat de <code>--index</code>.</p>
+<h2 id="comment-chercher-lire-et-exporter">Comment chercher, lire et exporter ?</h2>
+<p>Désignez la boîte mail par le chemin de sa source ou par son nom :</p>
+<pre tabindex="0"><code class="language-sh">docker run --rm -v mbox-viewer-state:/state -v &quot;$HOME/Mail:/data:ro&quot; \
+  ghcr.io/baptgb/mbox-viewer:0.13.1 \
+  --search /data/Takeout/takeout-001.zip &#39;from:alice has:attachment&#39; --json
+
+docker run --rm -v mbox-viewer-state:/state -v &quot;$HOME/Mail:/data:ro&quot; \
+  ghcr.io/baptgb/mbox-viewer:0.13.1 \
+  --message &quot;All mail Including Spam and Trash&quot; 1834217
+</code></pre>
+<p>Un export écrit un fichier : il lui faut un dossier monté dans le conteneur, où il a le droit
+d&#39;écrire. Créez ce dossier d&#39;abord. Un dossier que Docker crée pour un montage appartient à root,
+et le conteneur ne peut pas y écrire :</p>
+<pre tabindex="0"><code class="language-sh">mkdir -p out
+docker run --rm -v mbox-viewer-state:/state -v &quot;$HOME/Mail:/data:ro&quot; -v &quot;$PWD/out:/out&quot; \
+  ghcr.io/baptgb/mbox-viewer:0.13.1 \
+  --export /data/Takeout/takeout-001.zip --query &#39;label:Invoices&#39; --out /out
+</code></pre>
+<p>Le conteneur écrit sous l&#39;identifiant d&#39;utilisateur 1000 : ce dossier doit donc être accessible
+en écriture à cet utilisateur. La section sur les utilisateurs, plus bas, donne les autres
+solutions. Avec <code>-t</code>, <code>docker run</code> affiche la ligne de progression d&#39;une commande longue mise à
+jour sur place, comme le fait un terminal.</p>
+<h2 id="comment-extraire-les-messages-d-une-archive">Comment extraire les messages d&#39;une archive ?</h2>
+<p><code>--extract</code> exporte les résultats d&#39;une requête directement depuis une archive, sans l&#39;ajouter à
+la bibliothèque :</p>
+<pre tabindex="0"><code class="language-sh">mkdir -p out
+docker run --rm --init -v mbox-viewer-state:/state -v &quot;$HOME/Mail:/data:ro&quot; -v &quot;$PWD/out:/out&quot; \
+  ghcr.io/baptgb/mbox-viewer:0.13.1 --extract /data/Takeout/takeout-001.zip \
+  --query &#39;from:alice@example.com OR to:alice@example.com&#39; --out /out
+</code></pre>
+<p>La copie privée de l&#39;archive et son index vont dans le dossier <code>/tmp</code> du conteneur. Pour une
+grosse archive, montez un dossier qui a assez de place et passez-le à <code>--work-dir</code>. Ajoutez par
+exemple <code>-v /srv/scratch:/work</code> et <code>--work-dir /work</code>. <code>--tmpfs /tmp</code> garde plutôt la copie en
+mémoire. <a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a>
+explique les options et les limites.</p>
+<h2 id="comment-connecter-un-assistant-ia-au-conteneur">Comment connecter un assistant IA au conteneur ?</h2>
+<p>Le serveur MCP tourne dans le conteneur et échange avec l&#39;assistant par l&#39;entrée et la sortie
+standard. Activez-le d&#39;abord, partagez une boîte mail et lisez le jeton :</p>
+<pre tabindex="0"><code class="language-sh">docker run --rm -v mbox-viewer-state:/state ghcr.io/baptgb/mbox-viewer:0.13.1 --set-settings --mcp on
+docker run --rm -v mbox-viewer-state:/state -v &quot;$HOME/Mail:/data:ro&quot; \
+  ghcr.io/baptgb/mbox-viewer:0.13.1 --share /data/Takeout/takeout-001.zip
+docker run --rm -v mbox-viewer-state:/state ghcr.io/baptgb/mbox-viewer:0.13.1 --mcp-config --json \
+  | jq -r &#39;.claude_desktop_json | fromjson | .mcpServers[&quot;mbox-viewer&quot;].env.MBOX_VIEWER_MCP_TOKEN&#39;
+</code></pre>
+<p><code>--share</code> monte aussi <code>/data</code>, car le chemin doit exister dans le conteneur pour désigner la boîte
+mail. <code>--mcp-config</code> affiche des extraits qui commencent par <code>/usr/local/bin/mbox-viewer</code>, et votre
+assistant ne peut pas lancer ce chemin sur l&#39;hôte. Écrivez plutôt la forme <code>docker run</code>. Pour
+Claude Desktop, la configuration devient :</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;mbox-viewer&quot;: {
+      &quot;command&quot;: &quot;docker&quot;,
+      &quot;args&quot;: [&quot;run&quot;, &quot;-i&quot;, &quot;--rm&quot;, &quot;--init&quot;,
+               &quot;-v&quot;, &quot;mbox-viewer-state:/state&quot;,
+               &quot;-v&quot;, &quot;/home/alex/Mail:/data:ro&quot;,
+               &quot;-e&quot;, &quot;MBOX_VIEWER_MCP_TOKEN&quot;,
+               &quot;ghcr.io/baptgb/mbox-viewer:0.13.1&quot;, &quot;--mcp&quot;],
+      &quot;env&quot;: { &quot;MBOX_VIEWER_MCP_TOKEN&quot;: &quot;&lt;token&gt;&quot; }
+    }
+  }
+}
+</code></pre>
+<p>Pour Claude Code, une seule commande ajoute le même serveur :</p>
+<pre tabindex="0"><code class="language-sh">claude mcp add --scope user mbox-viewer -e MBOX_VIEWER_MCP_TOKEN=&lt;token&gt; -- \
+  docker run -i --rm --init -v mbox-viewer-state:/state -v /home/alex/Mail:/data:ro \
+  -e MBOX_VIEWER_MCP_TOKEN ghcr.io/baptgb/mbox-viewer:0.13.1 --mcp
+</code></pre>
+<ul>
+<li><code>-i</code> garde l&#39;entrée standard ouverte pour les messages de l&#39;assistant. N&#39;ajoutez pas <code>-t</code> : un
+terminal altérerait le protocole.</li>
+<li><code>-e MBOX_VIEWER_MCP_TOKEN</code> sans valeur transmet le jeton depuis l&#39;environnement de l&#39;assistant.
+Le jeton n&#39;apparaît ainsi jamais dans les arguments.</li>
+<li><code>--init</code> permet à l&#39;assistant d&#39;arrêter le serveur quand il se ferme.</li>
+<li>Le montage du courrier doit être le même que celui de <code>--index</code>.</li>
+</ul>
+<p>Si vous laissez l&#39;assistant exporter des messages, choisissez un dossier monté comme dossier
+d&#39;export. Lancez <code>--set-settings --mcp-export-dir /exports</code> avec <code>-v &quot;$HOME/Exports:/exports&quot;</code>,
+car le dossier doit exister dans le conteneur. Ajoutez ensuite le même montage dans les <code>args</code> de
+la configuration.
+<a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a> indique où chaque client garde
+sa configuration.</p>
+<h2 id="comment-installer-le-modele-de-recherche-ia">Comment installer le modèle de recherche IA ?</h2>
+<p>Lancez <code>--install-model</code> une fois. Le modèle va dans le volume, et chaque conteneur suivant l&#39;y
+trouve :</p>
+<pre tabindex="0"><code class="language-sh">docker run --rm --init -v mbox-viewer-state:/state ghcr.io/baptgb/mbox-viewer:0.13.1 --install-model
+</code></pre>
+<p>Le téléchargement pèse 149 Mo. Derrière un proxy, passez <code>-e HTTPS_PROXY=http://proxy.example.com:3128</code>,
+et <code>-e NO_PROXY</code> pour les hôtes à joindre directement. Quand le modèle est installé, <code>--index</code>
+prépare chaque nouvelle boîte mail pour la recherche IA.
+<a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a>
+décrit les commandes du modèle.</p>
+<h2 id="comment-sauvegarder-et-restaurer-les-donnees">Comment sauvegarder et restaurer les données ?</h2>
+<p>Copiez tout le volume dans une archive, à un moment où aucune indexation ni aucune autre commande
+qui réserve la bibliothèque ne tourne :</p>
+<pre tabindex="0"><code class="language-sh">docker run --rm -v mbox-viewer-state:/state:ro -v &quot;$PWD:/backup&quot; debian:bookworm-slim \
+  tar -C /state -czf /backup/mbox-viewer-state.tgz .
+</code></pre>
+<p>Pour la restaurer dans un volume vide, lancez :</p>
+<pre tabindex="0"><code class="language-sh">docker run --rm -v mbox-viewer-state:/state -v &quot;$PWD:/backup:ro&quot; debian:bookworm-slim \
+  tar -C /state -xzf /backup/mbox-viewer-state.tgz
+</code></pre>
+<p>L&#39;archive contient les index, les tags et les dossiers, les réglages et le jeton. Gardez-la aussi
+privée que le courrier lui-même. Les tags et les dossiers sont la seule partie qui ne se
+reconstruit pas à partir du courrier.</p>
+<h2 id="sous-quel-utilisateur-tourne-le-conteneur">Sous quel utilisateur tourne le conteneur ?</h2>
+<p>Le conteneur tourne sous l&#39;identifiant d&#39;utilisateur 1000 et l&#39;identifiant de groupe 1000. Un
+volume nommé fonctionne tel quel, car Docker lui donne le propriétaire du dossier <code>/state</code> de
+l&#39;image.</p>
+<ul>
+<li>Un montage de dossier pour <code>/state</code> doit appartenir à l&#39;identifiant 1000. Lancez d&#39;abord
+<code>sudo chown 1000:1000</code> sur le dossier.</li>
+<li>Les montages de courrier doivent seulement être lisibles.</li>
+<li>Chaque dossier où le conteneur écrit doit exister avant le lancement et être accessible en
+écriture à l&#39;identifiant 1000. C&#39;est le cas de <code>--out</code>, de <code>--work-dir</code> et du dossier d&#39;export
+du serveur MCP.</li>
+</ul>
+<p>Sur une machine où votre utilisateur a un autre identifiant, comme un runner GitHub, lancez plutôt
+le conteneur sous votre propre identifiant :</p>
+<pre tabindex="0"><code class="language-sh">mkdir -p state out
+docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/state:/state&quot; -v &quot;$PWD/out:/out&quot; \
+  ghcr.io/baptgb/mbox-viewer:0.13.1 --paths
+</code></pre>
+<p>Avec <code>--user</code>, montez <code>/state</code> depuis un dossier qui appartient à cet utilisateur. Un volume nommé
+appartient à l&#39;identifiant 1000, et seul cet utilisateur peut l&#39;ouvrir.</p>
+<h2 id="quelles-sont-les-limites">Quelles sont les limites ?</h2>
+<ul>
+<li>L&#39;image n&#39;a pas de fenêtre. <code>mbox-viewer</code> lancé sans commande s&#39;arrête avec le code 2.</li>
+<li>Un volume contient une bibliothèque. Le dossier de données est toujours
+<code>/state/com.mboxviewer.viewer</code> : deux bibliothèques demandent donc deux volumes, que vous montez
+tour à tour.</li>
+<li>Ne montez jamais le dossier de données de l&#39;application de bureau dans le conteneur. La FAQ
+ci-dessous explique pourquoi.</li>
+<li>Le courrier doit rester monté au chemin qu&#39;il avait lors de l&#39;indexation.</li>
+<li><code>--mcp-config</code> affiche des chemins du conteneur. Écrivez la forme <code>docker run</code> de cette page dans
+la configuration de l&#39;assistant.</li>
+<li>Le conteneur tourne en UTC. Passez <code>-e TZ=Europe/Paris</code> pour afficher les heures locales dans la
+sortie texte et compter les mois de <code>--stats</code> dans votre fuseau horaire.</li>
+<li>Sans <code>--init</code>, Ctrl-C et <code>docker stop</code> attendent 10 secondes avant que Docker arrête de force une
+commande de lecture ou le serveur MCP. Les commandes qui réservent la bibliothèque traitent le
+signal et annulent proprement leurs tâches.</li>
+<li>Deux conteneurs qui partagent un volume sur une même machine attendent leur tour, comme le font
+deux commandes sur un ordinateur. Sur un système de fichiers réseau, le verrou n&#39;est pas garanti :
+gardez <code>/state</code> sur un volume local.</li>
+</ul>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>L'image contient-elle le même programme que l'application de bureau ?</summary>
+        <div class="faq-answer"><p>Oui, mais il n&#39;a pas de fenêtre. L&#39;image contient le même exécutable <code>mbox-viewer</code>, mais il est compilé sans l&#39;application de bureau. Les 49 commandes, le serveur MCP et <code>--export-mcpb</code> y fonctionnent comme sur votre ordinateur. <code>--version</code> ajoute <code>(headless)</code> au numéro de version.</p></div>
+      </details>
+      <details>
+        <summary>Quelles architectures sont disponibles ?</summary>
+        <div class="faq-answer"><p>L&#39;image existe pour <code>linux/amd64</code> et <code>linux/arm64</code>. Docker télécharge celle qui correspond à la machine : le même tag fonctionne donc sur un serveur x86, sur un Raspberry Pi 4 ou 5 doté d&#39;un système 64 bits et sur un Mac Apple Silicon.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi docker run sans commande affiche-t-il l'aide ?</summary>
+        <div class="faq-answer"><p>La commande par défaut de l&#39;image est <code>--help</code>. Un conteneur n&#39;a pas de fenêtre à ouvrir, l&#39;image affiche donc l&#39;usage. Quand vous lancez l&#39;exécutable lui-même sans aucun argument, il s&#39;arrête avec le code 2 et renvoie vers <code>--help</code>.</p></div>
+      </details>
+      <details>
+        <summary>Le conteneur et l'application de bureau peuvent-ils partager une bibliothèque ?</summary>
+        <div class="faq-answer"><p>Non. Gardez le dossier de données de l&#39;application hors du conteneur. L&#39;application enregistre des chemins de l&#39;hôte que le conteneur ne sait pas lire, le conteneur enregistre des chemins <code>/data</code> que l&#39;application ne sait pas lire, et le verrou qui les sépare ne traverse pas de façon fiable la machine virtuelle de Docker Desktop.</p></div>
+      </details>
+      <details>
+        <summary>Où se trouve le jeton MCP ?</summary>
+        <div class="faq-answer"><p>Il se trouve dans le fichier <code>settings.json</code> du volume <code>/state</code>. <code>--mcp-config --json</code> l&#39;affiche, et la commande <code>jq</code> de cette page l&#39;extrait. <code>--regenerate-mcp-token --yes</code> le remplace.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi ajouter --init ?</summary>
+        <div class="faq-answer"><p>Cette option fait réagir la commande tout de suite à Ctrl-C et à <code>docker stop</code>. Sans elle, la commande tourne comme processus 1 du conteneur : une commande de lecture ou le serveur MCP ignore alors ces signaux jusqu&#39;à ce que Docker l&#39;arrête de force au bout de 10 secondes.</p></div>
+      </details>
+      <details>
+        <summary>Comment passer à une nouvelle version ?</summary>
+        <div class="faq-answer"><p>Téléchargez le nouveau tag et utilisez-le dans vos commandes. Le volume <code>/state</code> reste tel quel. Quand une nouvelle version change le format de l&#39;index, <code>--list-mailboxes</code> affiche la boîte mail comme <code>stale</code>, et <code>--reindex</code> reconstruit son index, comme le fait l&#39;application à l&#39;ouverture. L&#39;image de la dernière version est rafraîchie chaque semaine avec les paquets système du moment : relancez <code>docker pull</code> pour les obtenir.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je construire l'image moi-même ?</summary>
+        <div class="faq-answer"><p>Oui. Clonez le dépôt et lancez <code>docker build -t mbox-viewer .</code> depuis sa racine. La compilation se fait dans Docker : votre ordinateur n&#39;a besoin ni de Rust ni de Node.</p></div>
+      </details>
+      <details>
+        <summary>Le conteneur a-t-il besoin du réseau ?</summary>
+        <div class="faq-answer"><p>Seuls <code>--install-model</code> et <code>--reinstall-model</code> utilisent le réseau, pour télécharger une fois le modèle de recherche IA. Les autres commandes lisent le courrier monté et le volume : <code>--network none</code> leur convient.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a><span>Lancez Mbox Viewer depuis un terminal. Cette page indique où est l'exécutable, ce qui marche avec l'application ouverte et le sens des codes de sortie.</span></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a><span>Lancez Mbox Viewer à heure fixe avec cron, systemd, launchd ou GitHub Actions. Les exemples vérifient une archive, traitent une demande RGPD et utilisent jq.</span></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a><span>Ajoutez des fichiers mail, des dossiers et des archives Google Takeout à Mbox Viewer depuis un terminal, tenez-les à jour et planifiez une mise à jour nocturne.</span></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a><span>Exportez les résultats d'une requête depuis un fichier mbox ou une archive Takeout. L'archive n'entre pas dans l'application, qui peut rester ouverte.</span></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a><span>Branchez Cursor ou tout client MCP stdio sur Mbox Viewer avec le chemin de l'exécutable, l'argument --mcp et la variable MBOX_VIEWER_MCP_TOKEN.</span></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a><span>Mbox Viewer range ses index, ses imports et ses tags dans un dossier et ses journaux dans un autre. Cette page dit où ils sont sur macOS, Windows et Linux.</span></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a><span>Cette page liste chaque commande de la ligne de commande de Mbox Viewer avec ses arguments, ses options, sa classe, sa sortie JSON et ses codes de sortie.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-08">8 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/command-line/docker.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/command-line/docker.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

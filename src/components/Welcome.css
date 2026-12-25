@@ -1,0 +1,137 @@
+.welcome {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 32px;
+  background: var(--surface);
+}
+
+.welcome-drop {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(560px, 100%);
+  padding: 36px 40px 30px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 14px;
+  text-align: center;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.welcome-drop.is-dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.welcome-drop h1 {
+  margin: 6px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.welcome-body {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.welcome-btn {
+  height: 34px;
+  padding: 0 16px;
+}
+.welcome-drop-hint {
+  margin: 0;
+  color: var(--text-3);
+  font-size: var(--fs-s);
+}
+
+/* Stack of envelopes: the only illustration in the app. */
+.welcome-art {
+  position: relative;
+  width: 92px;
+  height: 64px;
+}
+.welcome-env {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+.welcome-env-1 {
+  transform: rotate(-9deg) translate(-8px, 4px);
+  background: var(--surface-2);
+}
+.welcome-env-2 {
+  transform: rotate(6deg) translate(8px, 2px);
+  background: var(--surface-2);
+}
+.welcome-env-3 {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  box-shadow: 0 6px 18px rgba(20, 28, 40, 0.1);
+}
+
+.welcome-recent {
+  width: min(560px, 100%);
+}
+.welcome-recent h2 {
+  margin: 0 0 6px;
+  font-size: var(--fs-s);
+  font-weight: 600;
+  color: var(--text-2);
+}
+.welcome-recent ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+.welcome-recent li + li {
+  border-top: 1px solid var(--border);
+}
+.welcome-recent button {
+  display: grid;
+  grid-template-columns: 16px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--text-2);
+}
+.welcome-recent button:hover {
+  background: var(--hover);
+}
+.welcome-recent-name {
+  color: var(--text);
+  font-weight: 600;
+}
+.welcome-recent-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+  font-size: var(--fs-s);
+  color: var(--text-3);
+}
+
+.welcome-privacy {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--text-3);
+}

@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouvrir votre premier fichier mbox | Mbox Viewer</title>
+<meta name="description" content="Ouvrez un fichier .mbox, .mbox.gz ou un zip Takeout dans Mbox Viewer, suivez l'indexation unique et découvrez ce que montre la barre latérale.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/open-your-first-mbox.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/open-your-first-mbox.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/open-your-first-mbox.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/open-your-first-mbox.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Ouvrir votre premier fichier mbox">
+<meta property="og:description" content="Ouvrez un fichier .mbox, .mbox.gz ou un zip Takeout dans Mbox Viewer, suivez l'indexation unique et découvrez ce que montre la barre latérale.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/open-your-first-mbox.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/sidebar.png">
+<meta property="og:image:width" content="464">
+<meta property="og:image:height" content="1528">
+<meta property="og:image:alt" content="Barre latérale de Mbox Viewer, en anglais, avec la section des boîtes mail qui affiche All mail avec 45 messages et 20 Mo, puis les sections des libellés, des dossiers et des tags avec leurs nombres de messages">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ouvrir votre premier fichier mbox">
+<meta name="twitter:description" content="Ouvrez un fichier .mbox, .mbox.gz ou un zip Takeout dans Mbox Viewer, suivez l'indexation unique et découvrez ce que montre la barre latérale.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/sidebar.png">
+<meta name="twitter:image:alt" content="Barre latérale de Mbox Viewer, en anglais, avec la section des boîtes mail qui affiche All mail avec 45 messages et 20 Mo, puis les sections des libellés, des dossiers et des tags avec leurs nombres de messages">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Ouvrir votre premier fichier mbox",
+  "description": "Ouvrez un fichier .mbox, .mbox.gz ou un zip Takeout dans Mbox Viewer, suivez l'indexation unique et découvrez ce que montre la barre latérale.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/open-your-first-mbox.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/open-your-first-mbox.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/sidebar.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Ouvrir votre premier fichier mbox",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/open-your-first-mbox.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quels types de fichiers Mbox Viewer ouvre-t-il ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer ouvre directement les fichiers .mbox et .mbx. Il copie aussi dans un fichier mbox qui lui appartient les fichiers .mbox.gz et .mbx.gz, les archives .zip qui contiennent des fichiers .mbox, les fichiers .eml et .emlx isolés, les dossiers qui en contiennent et les dossiers Maildir. Un fichier avec une autre extension, ou sans extension, est refusé. Renommez donc un fichier mbox sans extension avant de l'ouvrir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je ouvrir un fichier mbox compressé ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Un fichier .mbox.gz ou .mbx.gz s'ouvre directement, tout comme une archive .zip qui contient des fichiers .mbox. Mbox Viewer vérifie l'espace disque libre, puis décompresse le courrier dans son dossier de données."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de temps dure l'indexation ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L'indexation lit tout le fichier une fois, et sa durée augmente donc avec la taille de l'archive. L'objectif de conception est d'au moins 50 Mo par seconde sur un Mac Apple Silicon, soit environ 30 secondes pour 1 Go. La barre de progression affiche le nombre de messages lus et un pourcentage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il attendre l'indexation à chaque ouverture du fichier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Mbox Viewer garde l'index sur le disque. Quand le fichier a la même taille et la même date de modification que la fois précédente, la boîte mail s'ouvre aussitôt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer modifie-t-il mon fichier mbox ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. L'application ouvre le fichier en lecture seule. L'index, les tags et les dossiers virtuels sont enregistrés dans le dossier de données de l'application. Rien n'est écrit dans le fichier mbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je ouvrir plusieurs boîtes mail en même temps ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Chaque fichier ouvert apparaît dans la section Boîtes mail de la barre latérale. Si vous ouvrez plusieurs fichiers d'un coup, ils sont indexés deux par deux, dans l'ordre d'ouverture, et les suivants affichent En attente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que se passe-t-il si je déplace ou renomme le fichier mbox ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La barre latérale affiche Fichier introuvable pour l'ancien emplacement. Ouvrez le fichier à son nouvel emplacement et Mbox Viewer récupère ses tags et ses dossiers virtuels, car il retrouve la même taille et la même date de modification. Retirez ensuite l'ancienne entrée avec Retirer de la liste."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que signifie Fichier modifié dans la barre latérale ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un autre programme, Thunderbird par exemple, a modifié le fichier après son indexation. Choisissez Réindexer dans le menu de la boîte mail pour chercher dans la version actuelle. Les tags et les dossiers suivent leurs messages, car ils sont rattachés au Message-ID."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je arrêter l'indexation ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Cliquez sur Annuler sous la barre de progression, ou choisissez Annuler l'indexation dans le menu de la boîte mail. L'index partiel est supprimé, et la boîte mail reste dans la liste jusqu'à ce que vous la réindexiez ou la retiriez."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Retirer de la liste supprime-t-il mon fichier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Retirer de la liste supprime l'index de cette boîte mail et ne touche pas au fichier mbox. Ses tags et ses dossiers sont mis de côté et reviennent si vous rouvrez le même fichier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi un très gros message est-il incomplet ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer analyse les 64 premiers Mio de chaque message. Au-delà, un avertissement s'affiche et le corps peut être tronqué. Jusqu'à 256 Mio, toutes les pièces jointes du message sont listées. Au-delà, seules celles des 64 premiers Mio le sont."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/getting-started/open-your-first-mbox.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/getting-started/open-your-first-mbox.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html" aria-current="page">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#getting-started">Premiers pas</a></li><li aria-current="page">Ouvrir votre premier fichier mbox</li></ol></nav>
+    <article class="doc-article">
+      <h1>Ouvrir votre premier fichier mbox</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#ou-trouver-un-fichier-mbox">Où trouver un fichier mbox ?</a></li><li><a href="#comment-ouvrir-le-fichier">Comment ouvrir le fichier ?</a></li><li><a href="#comment-ouvrir-un-fichier-gz-ou-une-archive-zip">Comment ouvrir un fichier .gz ou une archive zip ?</a></li><li><a href="#que-se-passe-t-il-pendant-l-indexation">Que se passe-t-il pendant l'indexation ?</a></li><li><a href="#que-montre-la-fenetre-quand-la-boite-mail-est-prete">Que montre la fenêtre quand la boîte mail est prête ?</a></li><li><a href="#comment-gerer-une-boite-mail-ouverte">Comment gérer une boîte mail ouverte ?</a></li><li><a href="#quelles-sont-les-limites">Quelles sont les limites ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Pour ouvrir un fichier mbox, cliquez sur <strong>Ouvrir</strong> dans la barre du haut, appuyez sur <code>⌘O</code> sur
+macOS ou <code>Ctrl+O</code> sur Windows, ou déposez le fichier sur la fenêtre. Mbox Viewer lit et indexe le
+fichier une seule fois. À la fin de l&#39;indexation, tous les messages sont listés et consultables, et
+les ouvertures suivantes du même fichier sont instantanées.</p>
+<h2 id="ou-trouver-un-fichier-mbox">Où trouver un fichier mbox ?</h2>
+<p>Un fichier mbox contient de nombreux messages placés les uns à la suite des autres. La plupart des
+services et des logiciels de messagerie savent en produire un :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Source, Comment obtenir le fichier">
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Comment obtenir le fichier</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gmail</td>
+<td>Export avec Google Takeout (<a href="../../../fr/docs/getting-started/export-from-gmail.html">guide</a>)</td>
+</tr>
+<tr>
+<td>Thunderbird</td>
+<td>Copie d&#39;un fichier de dossier du profil (<a href="../../../fr/docs/getting-started/export-from-thunderbird.html">guide</a>)</td>
+</tr>
+<tr>
+<td>Apple Mail</td>
+<td>Commande <strong>Boîte aux lettres › Exporter la boîte aux lettres…</strong> (<a href="../../../fr/docs/getting-started/export-from-apple-mail.html">guide</a>)</td>
+</tr>
+<tr>
+<td>Outlook, Outlook.com, iCloud, Proton Mail, Fastmail, Yahoo, Exchange, Zimbra</td>
+<td>Voir <a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d&#39;export</a></td>
+</tr>
+</tbody></table>
+</div>
+<p>L&#39;application ouvre les fichiers dont le nom se termine par <code>.mbox</code> ou <code>.mbx</code>, les mêmes noms
+suivis de <code>.gz</code> et les archives <code>.zip</code>. Thunderbird produit des fichiers sans extension. Renommez
+donc la copie avant de l&#39;ouvrir.</p>
+<p>Les messages enregistrés en fichiers <code>.eml</code>, les fichiers <code>.emlx</code> d&#39;Apple Mail, les dossiers qui en
+contiennent et les dossiers Maildir s&#39;ouvrent aussi. Mbox Viewer les importe d&#39;abord dans une copie
+mbox, comme l&#39;explique la page
+<a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a>.</p>
+<h2 id="comment-ouvrir-le-fichier">Comment ouvrir le fichier ?</h2>
+<p>Chacune de ces méthodes fonctionne, et la fenêtre d&#39;ouverture accepte plusieurs fichiers à la fois :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Méthode, Action">
+<table>
+<thead>
+<tr>
+<th>Méthode</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Écran d&#39;accueil</td>
+<td>Cliquez sur <strong>Ouvrir des fichiers mbox, eml, zip ou gz</strong> ou déposez le fichier sur la fenêtre</td>
+</tr>
+<tr>
+<td>Barre du haut</td>
+<td>Cliquez sur <strong>Ouvrir</strong></td>
+</tr>
+<tr>
+<td>Barre latérale</td>
+<td>Cliquez sur <strong>+</strong> à côté de <strong>Boîtes mail</strong></td>
+</tr>
+<tr>
+<td>Menu</td>
+<td>Choisissez <strong>Fichier › Ouvrir…</strong> (<code>⌘O</code> sur macOS, <code>Ctrl+O</code> sur Windows)</td>
+</tr>
+<tr>
+<td>Finder ou Explorateur de fichiers</td>
+<td>Double-cliquez sur un fichier <code>.mbox</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Pour ouvrir un dossier de fichiers <code>.eml</code> ou <code>.emlx</code>, cliquez sur <strong>Ouvrir un dossier de fichiers
+.eml</strong> sur l&#39;écran d&#39;accueil ou dans le menu de la flèche à côté de <strong>Ouvrir</strong>. Vous pouvez aussi
+choisir <strong>Fichier › Ouvrir un dossier…</strong> (<code>⌘⇧O</code> sur macOS, <code>Ctrl+Maj+O</code> sur Windows) ou déposer le
+dossier sur la fenêtre. Plusieurs fichiers <code>.eml</code> sélectionnés ou déposés ensemble donnent une seule
+boîte mail.</p>
+<p>L&#39;écran d&#39;accueil liste aussi jusqu&#39;à 8 fichiers sous <strong>Ouverts récemment</strong>. Un clic sur l&#39;un
+d&#39;eux le rouvre.</p>
+<h2 id="comment-ouvrir-un-fichier-gz-ou-une-archive-zip">Comment ouvrir un fichier .gz ou une archive zip ?</h2>
+<p>Ouvrez-le comme un fichier mbox, avec <strong>Ouvrir</strong>, le menu ou un dépôt sur la fenêtre. La fenêtre
+d&#39;ouverture liste les fichiers <code>.gz</code> et <code>.zip</code> à côté des fichiers mbox.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Ce que vous ouvrez, Ce que fait Mbox Viewer">
+<table>
+<thead>
+<tr>
+<th>Ce que vous ouvrez</th>
+<th>Ce que fait Mbox Viewer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fichier <code>.mbox.gz</code> ou <code>.mbx.gz</code>, ou fichier <code>.gz</code> sans autre extension</td>
+<td>Il décompresse le fichier dans une copie mbox de son dossier <code>imports</code>, puis indexe la copie</td>
+</tr>
+<tr>
+<td>Archive <code>.zip</code> avec un seul fichier <code>.mbox</code>, <code>.mbx</code>, <code>.mbox.gz</code> ou <code>.mbx.gz</code></td>
+<td>Il extrait ce fichier dans une copie mbox, puis l&#39;indexe</td>
+</tr>
+<tr>
+<td>Archive <code>.zip</code> qui en contient plusieurs</td>
+<td>Il ouvre chacun d&#39;eux dans sa propre boîte mail, l&#39;un après l&#39;autre</td>
+</tr>
+<tr>
+<td>Plusieurs fichiers zip Takeout sélectionnés ensemble</td>
+<td>Il réunit les parties numérotées d&#39;un export scindé en une seule boîte mail, comme l&#39;explique <a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter depuis Gmail</a></td>
+</tr>
+</tbody></table>
+</div>
+<p>Avant d&#39;écrire la copie, Mbox Viewer compare la taille décompressée à l&#39;espace libre du disque qui
+contient son dossier de données. Il refuse de commencer quand la copie et une marge de 5 % ne
+tiennent pas, et le message indique l&#39;espace nécessaire et l&#39;espace disponible. Un fichier gzip
+n&#39;enregistre sa taille décompressée de façon exacte que jusqu&#39;à 4 Gio. L&#39;application vérifie donc
+aussi l&#39;espace libre pendant l&#39;écriture. Si le disque se remplit, l&#39;application s&#39;arrête,
+supprime la copie partielle et affiche une erreur. Des données abîmées au milieu d&#39;une entrée
+comptent pour une erreur dans la boîte mail, et les messages lus avant restent consultables. La
+même vérification a lieu avant un <strong>Réindexer</strong>.</p>
+<p>Le fichier <code>.gz</code> ou <code>.zip</code> d&#39;origine est seulement lu. La boîte mail affiche <strong>Fichier modifié</strong>
+quand sa taille ou sa date de modification change, et <strong>Réindexer</strong> l&#39;extrait alors de nouveau.</p>
+<h2 id="que-se-passe-t-il-pendant-l-indexation">Que se passe-t-il pendant l&#39;indexation ?</h2>
+<p>La zone principale affiche <strong>Indexation de « nom »</strong> avec une barre de progression, le nombre de
+messages lus et un pourcentage. L&#39;indexation passe par trois phases :</p>
+<ol>
+<li><strong>Lecture du fichier</strong></li>
+<li><strong>Indexation des messages</strong></li>
+<li><strong>Finalisation de l&#39;index</strong></li>
+</ol>
+<p>La barre latérale affiche <strong>Indexation… N %</strong> à côté de la boîte mail. À la fin, une notification
+annonce <strong>« nom » est prêt : N messages</strong>. La recherche devient disponible à ce moment-là.</p>
+<p>Le nom de la boîte mail reprend le nom du fichier sans son extension. Un export Gmail nommé
+<code>All mail Including Spam and Trash.mbox</code> apparaît donc sous le nom « All mail Including Spam and
+Trash ». Renommez le fichier avant de l&#39;ouvrir si vous préférez un nom plus court.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Remarque :</strong> Mbox Viewer n&#39;écrit jamais dans le fichier mbox. Un message qu&#39;il ne parvient pas à
+décoder entièrement est quand même indexé avec ce qui a pu être lu, et <strong>Afficher la source</strong>
+dans le volet de lecture montre son texte brut.</p>
+</aside>
+<h2 id="que-montre-la-fenetre-quand-la-boite-mail-est-prete">Que montre la fenêtre quand la boîte mail est prête ?</h2>
+<figure class="doc-figure">
+  <img src="../../../docs/img/sidebar.png" width="464" height="1528" alt="Barre latérale de Mbox Viewer, en anglais, avec la section des boîtes mail qui affiche All mail avec 45 messages et 20 Mo, puis les sections des libellés, des dossiers et des tags avec leurs nombres de messages" loading="lazy" decoding="async">
+  <figcaption>La barre latérale affiche chaque boîte mail ouverte avec son nombre de messages et sa taille. Les libellés, les dossiers et les tags de la boîte sélectionnée apparaissent en dessous.</figcaption>
+</figure>
+<p>La barre latérale liste les boîtes mail ouvertes avec leur nombre de messages et leur taille. Sous
+la boîte sélectionnée, elle affiche ses <strong>Libellés</strong> (pour les exports Gmail), ses <strong>Dossiers</strong>
+virtuels et ses <strong>Tags</strong>. Chaque entrée indique son nombre de messages. Le bouton <strong>Aide sur la
+recherche</strong>, en bas, ouvre la liste des opérateurs de recherche.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/reading-pane.png" width="2560" height="1640" alt="Fenêtre principale de Mbox Viewer, en anglais, avec la barre latérale à gauche, la liste de 45 messages au centre et un message ouvert dans le volet de lecture à droite" loading="lazy" decoding="async">
+  <figcaption>À la fin de l'indexation, la liste affiche tous les messages du plus récent au plus ancien. Un clic ouvre un message dans le volet de lecture.</figcaption>
+</figure>
+<p>La liste affiche tous les messages du plus récent au plus ancien. Un clic ouvre le message dans le
+volet de lecture. La barre de recherche, en haut, accepte des mots et des opérateurs comme <code>from:</code>
+ou <code>has:attachment</code>. La page <a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a> décrit l&#39;affichage
+des messages.</p>
+<h2 id="comment-gerer-une-boite-mail-ouverte">Comment gérer une boîte mail ouverte ?</h2>
+<p>Cliquez sur le bouton <strong>…</strong> d&#39;une boîte mail dans la barre latérale pour ouvrir son menu :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Commande, Effet">
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Réindexer</strong></td>
+<td>Relit le fichier et reconstruit son index</td>
+</tr>
+<tr>
+<td><strong>Annuler l&#39;indexation</strong></td>
+<td>Arrête une indexation en cours et supprime l&#39;index partiel</td>
+</tr>
+<tr>
+<td><strong>Retirer de la liste</strong></td>
+<td>Supprime l&#39;index et retire la boîte mail de la barre latérale. Le fichier reste sur le disque.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Une boîte mail peut afficher l&#39;un de ces états dans la barre latérale :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="État, Signification et solution">
+<table>
+<thead>
+<tr>
+<th>État</th>
+<th>Signification et solution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>En attente</strong></td>
+<td>Deux autres boîtes mail sont en cours d&#39;indexation. Elle démarre dès que l&#39;une d&#39;elles se termine.</td>
+</tr>
+<tr>
+<td><strong>Fichier modifié</strong></td>
+<td>Le fichier a changé après l&#39;indexation. Choisissez <strong>Réindexer</strong>.</td>
+</tr>
+<tr>
+<td><strong>Index à reconstruire</strong></td>
+<td>L&#39;index vient d&#39;une version précédente ou d&#39;une indexation interrompue. La reconstruction démarre à l&#39;ouverture de la boîte mail.</td>
+</tr>
+<tr>
+<td><strong>Fichier introuvable</strong></td>
+<td>Le fichier a été déplacé, renommé ou supprimé. Remettez-le en place, ou ouvrez-le à son nouvel emplacement et retirez l&#39;ancienne entrée.</td>
+</tr>
+<tr>
+<td><strong>Erreur</strong></td>
+<td>L&#39;indexation a échoué. Essayez <strong>Réindexer</strong>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="quelles-sont-les-limites">Quelles sont les limites ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Limite">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Extensions ouvertes directement</td>
+<td><code>.mbox</code> et <code>.mbx</code></td>
+</tr>
+<tr>
+<td>Fichiers compressés décompressés dans une copie mbox</td>
+<td><code>.mbox.gz</code>, <code>.mbx.gz</code> et les archives <code>.zip</code> qui contiennent des fichiers <code>.mbox</code> ou <code>.mbox.gz</code></td>
+</tr>
+<tr>
+<td>Extensions importées dans une copie mbox</td>
+<td><code>.eml</code> et <code>.emlx</code>, seuls ou dans un dossier</td>
+</tr>
+<tr>
+<td>Dossiers importés dans une copie mbox</td>
+<td>Les dossiers de fichiers <code>.eml</code> et <code>.emlx</code>, et les dossiers Maildir</td>
+</tr>
+<tr>
+<td>Espace disque libre pour une copie décompressée</td>
+<td>La taille décompressée plus 5 %</td>
+</tr>
+<tr>
+<td>Fichiers de messages dans un dossier importé</td>
+<td>500 000</td>
+</tr>
+<tr>
+<td>Fichiers associés à l&#39;application</td>
+<td><code>.mbox</code></td>
+</tr>
+<tr>
+<td>Partie analysée de chaque message</td>
+<td>Les 64 premiers Mio</td>
+</tr>
+<tr>
+<td>Pièces jointes listées dans un très gros message</td>
+<td>Toutes jusqu&#39;à 256 Mio, puis celles des 64 premiers Mio</td>
+</tr>
+<tr>
+<td>Fichiers sous <strong>Ouverts récemment</strong></td>
+<td>8</td>
+</tr>
+</tbody></table>
+</div>
+<p>Les exports Google Takeout de plusieurs gigaoctets font partie des usages prévus. Le fichier est lu
+en flux continu : sa taille n&#39;est donc limitée que par l&#39;espace disque et ne dépend
+pas de la mémoire.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Quels types de fichiers Mbox Viewer ouvre-t-il ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer ouvre directement les fichiers <code>.mbox</code> et <code>.mbx</code>. Il copie aussi dans un fichier mbox qui lui appartient les fichiers <code>.mbox.gz</code> et <code>.mbx.gz</code>, les archives <code>.zip</code> qui contiennent des fichiers <code>.mbox</code>, les fichiers <code>.eml</code> et <code>.emlx</code> isolés, les dossiers qui en contiennent et les dossiers Maildir. Un fichier avec une autre extension, ou sans extension, est refusé. Renommez donc un fichier mbox sans extension avant de l&#39;ouvrir.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je ouvrir un fichier mbox compressé ?</summary>
+        <div class="faq-answer"><p>Oui. Un fichier <code>.mbox.gz</code> ou <code>.mbx.gz</code> s&#39;ouvre directement, tout comme une archive <code>.zip</code> qui contient des fichiers <code>.mbox</code>. Mbox Viewer vérifie l&#39;espace disque libre, puis décompresse le courrier dans son dossier de données.</p></div>
+      </details>
+      <details>
+        <summary>Combien de temps dure l'indexation ?</summary>
+        <div class="faq-answer"><p>L&#39;indexation lit tout le fichier une fois, et sa durée augmente donc avec la taille de l&#39;archive. L&#39;objectif de conception est d&#39;au moins 50 Mo par seconde sur un Mac Apple Silicon, soit environ 30 secondes pour 1 Go. La barre de progression affiche le nombre de messages lus et un pourcentage.</p></div>
+      </details>
+      <details>
+        <summary>Faut-il attendre l'indexation à chaque ouverture du fichier ?</summary>
+        <div class="faq-answer"><p>Non. Mbox Viewer garde l&#39;index sur le disque. Quand le fichier a la même taille et la même date de modification que la fois précédente, la boîte mail s&#39;ouvre aussitôt.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer modifie-t-il mon fichier mbox ?</summary>
+        <div class="faq-answer"><p>Non. L&#39;application ouvre le fichier en lecture seule. L&#39;index, les tags et les dossiers virtuels sont enregistrés dans le dossier de données de l&#39;application. Rien n&#39;est écrit dans le fichier mbox.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je ouvrir plusieurs boîtes mail en même temps ?</summary>
+        <div class="faq-answer"><p>Oui. Chaque fichier ouvert apparaît dans la section <strong>Boîtes mail</strong> de la barre latérale. Si vous ouvrez plusieurs fichiers d&#39;un coup, ils sont indexés deux par deux, dans l&#39;ordre d&#39;ouverture, et les suivants affichent <strong>En attente</strong>.</p></div>
+      </details>
+      <details>
+        <summary>Que se passe-t-il si je déplace ou renomme le fichier mbox ?</summary>
+        <div class="faq-answer"><p>La barre latérale affiche <strong>Fichier introuvable</strong> pour l&#39;ancien emplacement. Ouvrez le fichier à son nouvel emplacement et Mbox Viewer récupère ses tags et ses dossiers virtuels, car il retrouve la même taille et la même date de modification. Retirez ensuite l&#39;ancienne entrée avec <strong>Retirer de la liste</strong>.</p></div>
+      </details>
+      <details>
+        <summary>Que signifie Fichier modifié dans la barre latérale ?</summary>
+        <div class="faq-answer"><p>Un autre programme, Thunderbird par exemple, a modifié le fichier après son indexation. Choisissez <strong>Réindexer</strong> dans le menu de la boîte mail pour chercher dans la version actuelle. Les tags et les dossiers suivent leurs messages, car ils sont rattachés au Message-ID.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je arrêter l'indexation ?</summary>
+        <div class="faq-answer"><p>Oui. Cliquez sur <strong>Annuler</strong> sous la barre de progression, ou choisissez <strong>Annuler l&#39;indexation</strong> dans le menu de la boîte mail. L&#39;index partiel est supprimé, et la boîte mail reste dans la liste jusqu&#39;à ce que vous la réindexiez ou la retiriez.</p></div>
+      </details>
+      <details>
+        <summary>Retirer de la liste supprime-t-il mon fichier ?</summary>
+        <div class="faq-answer"><p>Non. <strong>Retirer de la liste</strong> supprime l&#39;index de cette boîte mail et ne touche pas au fichier mbox. Ses tags et ses dossiers sont mis de côté et reviennent si vous rouvrez le même fichier.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi un très gros message est-il incomplet ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer analyse les 64 premiers Mio de chaque message. Au-delà, un avertissement s&#39;affiche et le corps peut être tronqué. Jusqu&#39;à 256 Mio, toutes les pièces jointes du message sont listées. Au-delà, seules celles des 64 premiers Mio le sont.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a><span>Un seul tableau indique, pour chaque client et service de messagerie, la méthode d'export à suivre, les fichiers obtenus et la façon dont Mbox Viewer les ouvre.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a><span>Exportez Gmail avec Google Takeout et ouvrez le .zip tel quel dans Mbox Viewer, parties d'un export scindé comprises, avec libellés, état lu et fils.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a><span>Copiez le fichier d'un dossier Thunderbird et ajoutez .mbox, exportez-le avec ImportExportTools NG, ou ouvrez un dossier maildir dans Mbox Viewer.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a><span>Exportez une boîte aux lettres d'Apple Mail et ouvrez son fichier mbox, ou ouvrez directement les fichiers .emlx que Mail garde pour chaque message.</span></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a><span>Ouvrez un fichier .eml ou .emlx, tout un dossier ou un dossier Maildir. Mbox Viewer importe les messages dans une copie mbox et l'indexe.</span></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a><span>Mbox Viewer range ses index, ses imports et ses tags dans un dossier et ses journaux dans un autre. Cette page dit où ils sont sur macOS, Windows et Linux.</span></li>
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a><span>Le volet de lecture affiche le message choisi. Cette page explique comment le masquer, passer au suivant, bloquer les images distantes ou voir la source.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-03">3 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/getting-started/open-your-first-mbox.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/getting-started/open-your-first-mbox.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

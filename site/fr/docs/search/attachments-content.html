@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chercher dans les pièces jointes | Mbox Viewer</title>
+<meta name="description" content="Mbox Viewer 0.13.1 indexe le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte et HTML, et l'opérateur attachment cherche dans ce texte.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/attachments-content.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/attachments-content.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/attachments-content.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/attachments-content.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Chercher dans les pièces jointes">
+<meta property="og:description" content="Mbox Viewer 0.13.1 indexe le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte et HTML, et l'opérateur attachment cherche dans ce texte.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/search/attachments-content.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/attachment-match.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="La recherche attachment:percentile trouve un message, dont la ligne porte le badge In attachment (interface en anglais). Le volet de lecture indique que la recherche correspond au texte d'une pièce jointe et liste le fichier Q3_report_draft.pdf.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chercher dans les pièces jointes">
+<meta name="twitter:description" content="Mbox Viewer 0.13.1 indexe le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte et HTML, et l'opérateur attachment cherche dans ce texte.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/attachment-match.png">
+<meta name="twitter:image:alt" content="La recherche attachment:percentile trouve un message, dont la ligne porte le badge In attachment (interface en anglais). Le volet de lecture indique que la recherche correspond au texte d'une pièce jointe et liste le fichier Q3_report_draft.pdf.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Chercher dans les pièces jointes",
+  "description": "Mbox Viewer 0.13.1 indexe le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte et HTML, et l'opérateur attachment cherche dans ce texte.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/search/attachments-content.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/search/attachments-content.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/attachment-match.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Chercher dans les pièces jointes",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/search/attachments-content.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer cherche-t-il dans le contenu des pièces jointes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Depuis la version 0.6.0, l'application extrait le texte des pièces jointes PDF, Word, PowerPoint, Excel, OpenDocument, RTF, texte brut, CSV, Markdown, HTML et .eml pendant l'indexation, et un mot de recherche ordinaire trouve aussi ce texte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment chercher seulement dans les pièces jointes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utilisez l'opérateur attachment:. attachment:facture trouve le mot dans le texte d'une pièce jointe, et attachment:\"bon de commande\" trouve l'expression exacte. L'objet et le corps du message sont alors laissés de côté."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi mes boîtes mail ont-elles été réindexées après la mise à jour 0.6.0 ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La version 0.6.0 a changé le format de l'index pour y ranger le texte des pièces jointes. Chaque boîte mail affiche une fois Index à reconstruire et se réindexe à partir de son fichier la première fois que vous l'ouvrez. Vos tags et vos dossiers virtuels restent en place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer lit-il les PDF scannés ou les images ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. L'application lit la couche de texte d'un fichier et ne fait aucune reconnaissance de caractères. Un PDF scanné sans couche de texte, une photo ou une capture d'écran n'ajoute aucun texte cherchable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que signifie le badge « Dans une pièce jointe » de la liste des messages ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il signale un message qui correspond à votre recherche seulement par le texte d'une de ses pièces jointes. L'objet, les adresses et le corps de ce message ne contiennent pas les mots tapés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Y a-t-il une limite de taille pour les pièces jointes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. L'application lit une pièce jointe de 20 Mio au plus et indexe les 2 premiers Mio du texte extrait. Un fichier PDF, Office ou OpenDocument plus grand reste trouvable par son nom avec filename:, mais son contenu n'est pas indexé. Un fichier texte, CSV, Markdown, HTML ou RTF plus grand est lu sur ses 20 premiers Mio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L'extraction du texte envoie-t-elle mes fichiers quelque part ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. L'application fait l'extraction elle-même sur votre ordinateur. Elle n'utilise ni modèle, ni programme externe, ni connexion réseau. Le texte rejoint l'index local à côté des autres champs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Une pièce jointe abîmée peut-elle faire planter l'application ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Quand un fichier est corrompu, chiffré ou dans un format inconnu, l'application ignore son contenu et passe à la pièce jointe suivante. Le message reste cherchable par ses autres champs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un agent IA peut-il lire le texte d'une pièce jointe ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. L'outil MCP get_attachment_text renvoie le texte extrait d'une pièce jointe. Il en renvoie 200 000 caractères au plus. Il fonctionne sur les boîtes mail partagées et ne demande aucune autorisation supplémentaire."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/search/attachments-content.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/search/attachments-content.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html" aria-current="page">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#search">Recherche</a></li><li aria-current="page">Chercher dans les pièces jointes</li></ol></nav>
+    <article class="doc-article">
+      <h1>Chercher dans les pièces jointes</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#quels-formats-de-pieces-jointes-sont-lus">Quels formats de pièces jointes sont lus ?</a></li><li><a href="#comment-chercher-dans-les-pieces-jointes">Comment chercher dans les pièces jointes ?</a></li><li><a href="#comment-voir-ou-une-piece-jointe-correspond">Comment voir où une pièce jointe correspond ?</a></li><li><a href="#pourquoi-ma-boite-mail-se-reindexe-t-elle-apres-la-mise-a-jour">Pourquoi ma boîte mail se réindexe-t-elle après la mise à jour ?</a></li><li><a href="#quelles-limites-s-appliquent">Quelles limites s'appliquent ?</a></li><li><a href="#un-agent-ia-ou-un-script-peut-il-lire-ce-texte">Un agent IA ou un script peut-il lire ce texte ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Depuis la version 0.6.0, Mbox Viewer cherche aussi dans le texte des pièces jointes. Pendant
+l&#39;indexation d&#39;une boîte mail, l&#39;application ouvre chaque pièce jointe PDF, Office, OpenDocument,
+RTF, texte ou HTML, en extrait le texte et le range dans l&#39;index. Un mot ordinaire retrouve alors un
+contrat cité seulement dans un PDF, et l&#39;opérateur <code>attachment:</code> limite la recherche à ce texte.
+Tout se passe sur votre ordinateur.</p>
+<h2 id="quels-formats-de-pieces-jointes-sont-lus">Quels formats de pièces jointes sont lus ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Format, Extensions, Ce qui est indexé">
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Extensions</th>
+<th>Ce qui est indexé</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PDF</td>
+<td><code>.pdf</code></td>
+<td>La couche de texte de chaque page</td>
+</tr>
+<tr>
+<td>Word</td>
+<td><code>.docx</code></td>
+<td>Le texte du document, tableaux compris</td>
+</tr>
+<tr>
+<td>PowerPoint</td>
+<td><code>.pptx</code></td>
+<td>Le texte des diapositives</td>
+</tr>
+<tr>
+<td>Excel</td>
+<td><code>.xlsx</code></td>
+<td>Le texte et les nombres des cellules</td>
+</tr>
+<tr>
+<td>OpenDocument</td>
+<td><code>.odt</code>, <code>.ods</code>, <code>.odp</code></td>
+<td>Le texte du document, du tableur ou de la présentation</td>
+</tr>
+<tr>
+<td>Texte enrichi</td>
+<td><code>.rtf</code></td>
+<td>Le texte du document, sans sa mise en forme</td>
+</tr>
+<tr>
+<td>Texte brut</td>
+<td><code>.txt</code>, <code>.csv</code>, <code>.md</code></td>
+<td>Le texte lui-même</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td><code>.html</code>, <code>.htm</code></td>
+<td>Le texte visible, converti comme un corps HTML</td>
+</tr>
+<tr>
+<td>E-mail</td>
+<td><code>.eml</code></td>
+<td>Le texte du message joint</td>
+</tr>
+</tbody></table>
+</div>
+<p>L&#39;application reconnaît un format à partir du type de contenu de la pièce jointe et de son
+extension. Les autres fichiers (images, sons, vidéos, archives et anciens formats <code>.doc</code>, <code>.xls</code>
+et <code>.ppt</code>) restent trouvables par leur nom avec <code>filename:</code>. Leur contenu n&#39;est pas indexé.</p>
+<h2 id="comment-chercher-dans-les-pieces-jointes">Comment chercher dans les pièces jointes ?</h2>
+<p>Un mot ordinaire cherche dans tous les champs, y compris dans le texte des pièces jointes. Quand
+vous triez par pertinence, chaque message qui correspond par son objet, ses adresses ou son corps
+passe avant les messages trouvés seulement par le texte d&#39;une pièce jointe. Une longue lettre
+d&#39;information qui cite votre mot une fois reste donc au-dessus d&#39;un PDF qui le répète.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Requête, Trouve">
+<table>
+<thead>
+<tr>
+<th>Requête</th>
+<th>Trouve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>budget</code></td>
+<td>« budget » dans l&#39;objet, les adresses, le corps, les noms ou le texte des pièces jointes</td>
+</tr>
+<tr>
+<td><code>attachment:budget</code></td>
+<td>« budget » dans le texte d&#39;une pièce jointe seulement</td>
+</tr>
+<tr>
+<td><code>attachment:&quot;bon de commande&quot;</code></td>
+<td>l&#39;expression exacte dans le texte d&#39;une pièce jointe</td>
+</tr>
+<tr>
+<td><code>-attachment:brouillon</code></td>
+<td>les messages dont les pièces jointes ne contiennent pas « brouillon »</td>
+</tr>
+<tr>
+<td><code>from:olivia attachment:contrat</code></td>
+<td>les messages d&#39;Olivia avec « contrat » dans une pièce jointe</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>attachment:</code> cherche dans le contenu d&#39;un fichier, alors que <code>filename:</code> cherche dans son nom.
+Combinez-les pour viser un type de fichier. La requête <code>filename:pdf attachment:signature</code>
+trouve « signature » dans les fichiers PDF.</p>
+<h2 id="comment-voir-ou-une-piece-jointe-correspond">Comment voir où une pièce jointe correspond ?</h2>
+<p>Quand un message correspond seulement par une pièce jointe, sa ligne dans la liste des messages
+porte le badge <strong>Dans une pièce jointe</strong>. L&#39;extrait sous l&#39;objet vient alors du texte de la pièce
+jointe et non du corps. Les mots trouvés y sont surlignés. Quand le corps correspond aussi,
+l&#39;extrait vient du corps et la ligne ne porte pas de badge.</p>
+<p>Ouvrez le message pour voir la pièce jointe dans le volet de lecture. Une ligne au-dessus des
+pièces jointes indique « Votre recherche correspond au texte d&#39;une pièce jointe de ce message. »
+Les boutons <strong>Ouvrir</strong> et <strong>Enregistrer…</strong> donnent accès au fichier lui-même, comme l&#39;explique
+la page <a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a>.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/attachment-match.png" width="2560" height="1640" alt="La recherche attachment:percentile trouve un message, dont la ligne porte le badge In attachment (interface en anglais). Le volet de lecture indique que la recherche correspond au texte d'une pièce jointe et liste le fichier Q3_report_draft.pdf." loading="lazy" decoding="async">
+  <figcaption>Le badge et la ligne au-dessus des pièces jointes montrent que le mot percentile ne figure que dans le PDF.</figcaption>
+</figure>
+<h2 id="pourquoi-ma-boite-mail-se-reindexe-t-elle-apres-la-mise-a-jour">Pourquoi ma boîte mail se réindexe-t-elle après la mise à jour ?</h2>
+<p>Le texte des pièces jointes occupe un nouveau champ de l&#39;index, et la version 0.6.0 utilise donc
+un nouveau format d&#39;index. La première fois que vous ouvrez une boîte mail après la mise à jour,
+l&#39;application affiche <strong>Index à reconstruire</strong> et indexe de nouveau le fichier. Une boîte de
+quelques gigaoctets prend à peu près le temps de sa première indexation. Les pièces jointes PDF
+et Office ajoutent un peu de temps, car l&#39;application les lit une à une.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Remarque :</strong> La reconstruction lit votre fichier <code>.mbox</code> et ne le modifie jamais. Les tags et les
+dossiers virtuels sont liés au Message-ID de chaque message et restent en place.</p>
+</aside>
+<h2 id="quelles-limites-s-appliquent">Quelles limites s&#39;appliquent ?</h2>
+<p>L&#39;application borne le travail sur chaque pièce jointe pour garder une indexation rapide et un
+index léger.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Limite, Au-delà">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Limite</th>
+<th>Au-delà</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Taille d&#39;une pièce jointe lue</td>
+<td>20 Mio</td>
+<td>Un fichier PDF, Office ou OpenDocument est ignoré et son nom reste cherchable. Un fichier texte, CSV, Markdown, HTML ou RTF est lu sur ses 20 premiers Mio.</td>
+</tr>
+<tr>
+<td>Texte indexé par pièce jointe</td>
+<td>2 Mio</td>
+<td>La suite du texte est ignorée.</td>
+</tr>
+<tr>
+<td>Pièces jointes lues par message</td>
+<td>64</td>
+<td>Les pièces jointes suivantes gardent un nom cherchable.</td>
+</tr>
+<tr>
+<td>Texte de pièces jointes indexé par message</td>
+<td>8 Mio</td>
+<td>Le texte des pièces jointes suivantes est ignoré.</td>
+</tr>
+<tr>
+<td>Texte de pièces jointes gardé pour les extraits, par message</td>
+<td>64 Kio pour toutes les pièces jointes ensemble</td>
+<td>Une correspondance plus loin trouve le message, et la ligne montre le début du corps au lieu d&#39;un extrait.</td>
+</tr>
+<tr>
+<td>Travail sur un PDF</td>
+<td>64 Mio de contenu décompressé et 10 secondes</td>
+<td>Le texte lu jusque-là est indexé.</td>
+</tr>
+<tr>
+<td>Pages scannées et images</td>
+<td>Aucun texte</td>
+<td>L&#39;application ne fait pas de reconnaissance de caractères.</td>
+</tr>
+<tr>
+<td>Fichiers chiffrés ou protégés par mot de passe</td>
+<td>Aucun texte</td>
+<td>Le contenu est ignoré.</td>
+</tr>
+<tr>
+<td>Texte masqué</td>
+<td>Exclu</td>
+<td>Le texte Word marqué masqué et le texte OpenDocument en <code>display: none</code> ne sont pas indexés.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Un fichier corrompu ou inhabituel n&#39;arrête jamais l&#39;indexation. L&#39;application abandonne cette
+pièce jointe, garde le reste du message et continue.</p>
+<h2 id="un-agent-ia-ou-un-script-peut-il-lire-ce-texte">Un agent IA ou un script peut-il lire ce texte ?</h2>
+<p>Oui. L&#39;outil MCP <code>get_attachment_text</code> renvoie le texte extrait d&#39;une pièce jointe à partir de
+l&#39;identifiant du message et de l&#39;<code>attachment_index</code> que liste <code>get_message</code>. Il renvoie 20 000
+caractères par défaut et 200 000 au plus. La ligne de commande donne le même texte avec
+<code>mbox-viewer --attachment-text &lt;mailbox&gt; &lt;id&gt; &lt;index&gt;</code>. La
+<a href="../../../fr/docs/mcp/tools.html">Référence des outils</a> et la page <a href="../../../fr/docs/about/command-line.html">Ligne de commande</a>
+donnent les détails.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Mbox Viewer cherche-t-il dans le contenu des pièces jointes ?</summary>
+        <div class="faq-answer"><p>Oui. Depuis la version 0.6.0, l&#39;application extrait le texte des pièces jointes PDF, Word, PowerPoint, Excel, OpenDocument, RTF, texte brut, CSV, Markdown, HTML et <code>.eml</code> pendant l&#39;indexation, et un mot de recherche ordinaire trouve aussi ce texte.</p></div>
+      </details>
+      <details>
+        <summary>Comment chercher seulement dans les pièces jointes ?</summary>
+        <div class="faq-answer"><p>Utilisez l&#39;opérateur <code>attachment:</code>. <code>attachment:facture</code> trouve le mot dans le texte d&#39;une pièce jointe, et <code>attachment:&quot;bon de commande&quot;</code> trouve l&#39;expression exacte. L&#39;objet et le corps du message sont alors laissés de côté.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi mes boîtes mail ont-elles été réindexées après la mise à jour 0.6.0 ?</summary>
+        <div class="faq-answer"><p>La version 0.6.0 a changé le format de l&#39;index pour y ranger le texte des pièces jointes. Chaque boîte mail affiche une fois <strong>Index à reconstruire</strong> et se réindexe à partir de son fichier la première fois que vous l&#39;ouvrez. Vos tags et vos dossiers virtuels restent en place.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer lit-il les PDF scannés ou les images ?</summary>
+        <div class="faq-answer"><p>Non. L&#39;application lit la couche de texte d&#39;un fichier et ne fait aucune reconnaissance de caractères. Un PDF scanné sans couche de texte, une photo ou une capture d&#39;écran n&#39;ajoute aucun texte cherchable.</p></div>
+      </details>
+      <details>
+        <summary>Que signifie le badge « Dans une pièce jointe » de la liste des messages ?</summary>
+        <div class="faq-answer"><p>Il signale un message qui correspond à votre recherche seulement par le texte d&#39;une de ses pièces jointes. L&#39;objet, les adresses et le corps de ce message ne contiennent pas les mots tapés.</p></div>
+      </details>
+      <details>
+        <summary>Y a-t-il une limite de taille pour les pièces jointes ?</summary>
+        <div class="faq-answer"><p>Oui. L&#39;application lit une pièce jointe de 20 Mio au plus et indexe les 2 premiers Mio du texte extrait. Un fichier PDF, Office ou OpenDocument plus grand reste trouvable par son nom avec <code>filename:</code>, mais son contenu n&#39;est pas indexé. Un fichier texte, CSV, Markdown, HTML ou RTF plus grand est lu sur ses 20 premiers Mio.</p></div>
+      </details>
+      <details>
+        <summary>L'extraction du texte envoie-t-elle mes fichiers quelque part ?</summary>
+        <div class="faq-answer"><p>Non. L&#39;application fait l&#39;extraction elle-même sur votre ordinateur. Elle n&#39;utilise ni modèle, ni programme externe, ni connexion réseau. Le texte rejoint l&#39;index local à côté des autres champs.</p></div>
+      </details>
+      <details>
+        <summary>Une pièce jointe abîmée peut-elle faire planter l'application ?</summary>
+        <div class="faq-answer"><p>Non. Quand un fichier est corrompu, chiffré ou dans un format inconnu, l&#39;application ignore son contenu et passe à la pièce jointe suivante. Le message reste cherchable par ses autres champs.</p></div>
+      </details>
+      <details>
+        <summary>Un agent IA peut-il lire le texte d'une pièce jointe ?</summary>
+        <div class="faq-answer"><p>Oui. L&#39;outil MCP <code>get_attachment_text</code> renvoie le texte extrait d&#39;une pièce jointe. Il en renvoie 200 000 caractères au plus. Il fonctionne sur les boîtes mail partagées et ne demande aucune autorisation supplémentaire.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a><span>Cette page liste chaque opérateur de recherche de Mbox Viewer avec un exemple et explique comment OR, le signe moins et les parenthèses les associent.</span></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a><span>Mbox Viewer filtre les messages par date, par âge, par taille et par pièce jointe. Cette page donne les formats et les unités que chaque opérateur accepte.</span></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a><span>Ouvrez ou enregistrez les pièces jointes dans Mbox Viewer, retrouvez un fichier par son nom et voyez quels types l'application refuse d'ouvrir.</span></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a><span>Cette page réunit les limites de taille de Mbox Viewer 0.13.1 et les problèmes connus sur macOS, sur Windows et avec les agents IA.</span></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a><span>Le serveur MCP de Mbox Viewer propose 19 outils, 3 prompts et des ressources. Cette page donne leurs paramètres, leurs limites et leurs codes d'erreur.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-02">2 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/search/attachments-content.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/search/attachments-content.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

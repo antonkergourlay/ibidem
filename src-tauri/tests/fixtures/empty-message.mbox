@@ -1,0 +1,12 @@
+From nobody@example.com Mon Nov  4 10:00:00 2024
+
+From headers-only@example.com Mon Nov  4 11:00:00 2024
+From: Headers Only <headers-only@example.com>
+Subject: No body
+
+From normal@example.com Mon Nov  4 12:00:00 2024
+From: Normal <normal@example.com>
+Subject: Normal
+Date: Mon, 04 Nov 2024 12:00:00 +0000
+
+Normal body.

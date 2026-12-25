@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporter depuis Mail iCloud | Mbox Viewer</title>
+<meta name="description" content="Exportez votre courrier iCloud avec Apple Mail sur un Mac ou avec Thunderbird en IMAP, puis ouvrez les fichiers mbox dans Mbox Viewer.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-icloud-mail.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-icloud-mail.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-icloud-mail.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-icloud-mail.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Exporter depuis Mail iCloud">
+<meta property="og:description" content="Exportez votre courrier iCloud avec Apple Mail sur un Mac ou avec Thunderbird en IMAP, puis ouvrez les fichiers mbox dans Mbox Viewer.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-icloud-mail.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exporter depuis Mail iCloud">
+<meta name="twitter:description" content="Exportez votre courrier iCloud avec Apple Mail sur un Mac ou avec Thunderbird en IMAP, puis ouvrez les fichiers mbox dans Mbox Viewer.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Exporter depuis Mail iCloud",
+  "description": "Exportez votre courrier iCloud avec Apple Mail sur un Mac ou avec Thunderbird en IMAP, puis ouvrez les fichiers mbox dans Mbox Viewer.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-icloud-mail.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-icloud-mail.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Exporter depuis Mail iCloud",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-icloud-mail.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Puis-je exporter Mail iCloud depuis iCloud.com ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Les pages d'aide d'Apple ne décrivent aucun export d'une boîte entière depuis iCloud.com. Utilisez Apple Mail sur un Mac, ou Thunderbird sur macOS, Windows ou Linux."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la méthode la plus simple sur un Mac ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Apple Mail est la plus simple. Sélectionnez la boîte iCloud dans la barre latérale de Mail, choisissez Boîte aux lettres › Exporter la boîte aux lettres et déposez le paquet Nom.mbox exporté sur la fenêtre de Mbox Viewer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment exporter Mail iCloud sous Windows ou Linux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ajoutez le compte iCloud à Thunderbird en IMAP avec un mot de passe pour app, laissez-le télécharger les dossiers et exportez-les en fichiers mbox avec le module ImportExportTools NG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi Thunderbird refuse-t-il le mot de passe de mon compte Apple ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mail iCloud exige un mot de passe pour app dans les autres applications de messagerie. Apple explique comment le créer, et Thunderbird l'accepte à la place de votre mot de passe habituel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La copie des données d'Apple contient-elle mon courrier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. La page d'Apple sur la copie de vos données cite les e-mails parmi les données iCloud et indique que le courrier est fourni dans des formats tels que .eml. Mbox Viewer ouvre un dossier de fichiers .eml, et cette copie convient donc aussi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je exporter plusieurs boîtes iCloud à la fois depuis Apple Mail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Apple Mail exporte chaque boîte sélectionnée dans son propre paquet .mbox. Ouvrez chaque paquet dans Mbox Viewer, et chacun devient une boîte mail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes dossiers iCloud sont-ils conservés ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Chaque boîte exportée ou chaque dossier de Thunderbird devient une boîte mail dans la barre latérale de Mbox Viewer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L'export supprime-t-il quelque chose dans iCloud ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Apple Mail et Thunderbird écrivent une copie et laissent le courrier sur le serveur. Mbox Viewer lit cette copie et ne se connecte jamais à iCloud."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je compresser le fichier exporté pour gagner de la place ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Une copie du fichier mbox compressée avec gzip et nommée Nom.mbox.gz s'ouvre directement. Mbox Viewer la décompresse dans son propre dossier de données avant de l'indexer."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/getting-started/export-from-icloud-mail.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/getting-started/export-from-icloud-mail.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html" aria-current="page">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#getting-started">Premiers pas</a></li><li aria-current="page">Exporter depuis Mail iCloud</li></ol></nav>
+    <article class="doc-article">
+      <h1>Exporter depuis Mail iCloud</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-exporter-avec-apple-mail-sur-un-mac">Comment exporter avec Apple Mail sur un Mac ?</a></li><li><a href="#comment-exporter-avec-thunderbird-sous-windows-ou-linux">Comment exporter avec Thunderbird sous Windows ou Linux ?</a></li><li><a href="#puis-je-utiliser-la-copie-de-mes-donnees-fournie-par-apple">Puis-je utiliser la copie de mes données fournie par Apple ?</a></li><li><a href="#qu-est-ce-que-j-obtiens-dans-mbox-viewer">Qu'est-ce que j'obtiens dans Mbox Viewer ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Les pages d&#39;aide d&#39;Apple ne décrivent aucun export d&#39;une boîte entière depuis iCloud.com. Sur un
+Mac, Apple Mail exporte une boîte iCloud avec <strong>Boîte aux lettres › Exporter la boîte aux
+lettres</strong>, et Mbox Viewer ouvre directement le paquet exporté. Sous Windows ou Linux, ajoutez le
+compte iCloud à Thunderbird en IMAP avec un mot de passe pour app, puis exportez ses dossiers en
+fichiers mbox. Les deux méthodes conservent chaque message et ses pièces jointes. Ce guide décrit Mbox Viewer 0.13.1.</p>
+<h2 id="comment-exporter-avec-apple-mail-sur-un-mac">Comment exporter avec Apple Mail sur un Mac ?</h2>
+<p>Le compte iCloud doit d&#39;abord être configuré dans Mail. Le
+<a href="https://support.apple.com/fr-fr/guide/icloud/mmdd8d1d47">guide d&#39;utilisation d&#39;iCloud</a> d&#39;Apple
+donne les étapes à jour. Suivez ensuite les étapes qu&#39;Apple donne dans
+<a href="https://support.apple.com/fr-fr/guide/mail/mlhlp1030/mac">Importer ou exporter des boîtes aux lettres dans Mail sur Mac</a> :</p>
+<ol>
+<li>Dans Mail, sélectionnez une ou plusieurs boîtes iCloud dans la barre latérale.</li>
+<li>Choisissez <strong>Boîte aux lettres › Exporter la boîte aux lettres</strong>.</li>
+<li>Choisissez un dossier ou créez-en un nouveau, puis cliquez sur <strong>Choisir</strong>.</li>
+</ol>
+<p>Mail écrit un paquet <code>.mbox</code> par boîte. Une boîte nommée Travail donne un paquet nommé
+<code>Travail.mbox</code>. Déposez le paquet sur la fenêtre de Mbox Viewer. L&#39;application ouvre le fichier
+<code>mbox</code> qu&#39;il contient et donne à la boîte mail le nom du paquet. La page
+<a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a> détaille ce paquet.</p>
+<h2 id="comment-exporter-avec-thunderbird-sous-windows-ou-linux">Comment exporter avec Thunderbird sous Windows ou Linux ?</h2>
+<ol>
+<li>Créez un mot de passe pour app pour votre compte Apple, comme l&#39;explique Apple dans
+<a href="https://support.apple.com/fr-fr/102525">Réglages du serveur Mail iCloud pour les autres applications client de messagerie</a>.</li>
+<li>Ajoutez le compte iCloud à Thunderbird avec votre adresse iCloud et ce mot de passe. Si
+Thunderbird ne trouve pas les réglages, saisissez les valeurs du tableau ci-dessous.</li>
+<li>Activez l&#39;option qui conserve les messages du compte sur cet ordinateur, dans les paramètres de
+synchronisation et d&#39;espace disque du compte. Attendez que les dossiers soient téléchargés.</li>
+<li>Installez le module <a href="https://github.com/thunderbird/import-export-tools-ng">ImportExportTools NG</a>.
+Faites un clic droit sur un dossier, ouvrez <strong>ImportExportTools NG</strong>, puis choisissez
+<strong>Exporter les dossiers (mbox)</strong> et <strong>Sous forme de fichier mbox</strong>.</li>
+<li>Ouvrez le fichier exporté dans Mbox Viewer. S&#39;il n&#39;a pas d&#39;extension, ajoutez d&#39;abord <code>.mbox</code> à
+son nom.</li>
+</ol>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Réglage du serveur, Valeur donnée par Apple">
+<table>
+<thead>
+<tr>
+<th>Réglage du serveur</th>
+<th>Valeur donnée par Apple</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Serveur IMAP</td>
+<td><code>imap.mail.me.com</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td>993</td>
+</tr>
+<tr>
+<td>Protocole SSL</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>Nom d&#39;utilisateur</td>
+<td>En général la partie de votre adresse placée avant le @</td>
+</tr>
+<tr>
+<td>Mot de passe</td>
+<td>Un mot de passe pour app</td>
+</tr>
+</tbody></table>
+</div>
+<p>La même méthode fonctionne sur un Mac si vous préférez Thunderbird à Apple Mail.</p>
+<h2 id="puis-je-utiliser-la-copie-de-mes-donnees-fournie-par-apple">Puis-je utiliser la copie de mes données fournie par Apple ?</h2>
+<p>Apple vous permet de demander une copie des données associées à votre compte Apple depuis sa page
+Données et confidentialité. La page d&#39;Apple
+<a href="https://support.apple.com/fr-fr/102208">Obtenir une copie des données associées à votre compte Apple</a>
+cite les e-mails parmi les données iCloud. Elle indique aussi que le courrier est fourni dans des
+formats tels que <code>.eml</code>. Une fois le téléchargement décompressé, ouvrez dans Mbox Viewer le dossier
+qui contient les fichiers <code>.eml</code>. L&#39;application importe chaque fichier <code>.eml</code> du dossier et de ses
+sous-dossiers. Apple prépare la copie après avoir vérifié votre identité, et le téléchargement
+reste disponible 14 jours.</p>
+<h2 id="qu-est-ce-que-j-obtiens-dans-mbox-viewer">Qu&#39;est-ce que j&#39;obtiens dans Mbox Viewer ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Dans Mbox Viewer">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Dans Mbox Viewer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Messages et pièces jointes</td>
+<td>Chaque message de la boîte exportée, avec ses pièces jointes</td>
+</tr>
+<tr>
+<td>Boîtes</td>
+<td>Une boîte mail par paquet exporté ou par dossier de Thunderbird</td>
+</tr>
+<tr>
+<td>Drapeaux et couleurs posés dans Mail</td>
+<td>Non lus. Utilisez les <a href="../../../fr/docs/sort-and-classify/tags.html">tags</a> à la place</td>
+</tr>
+<tr>
+<td>Libellés</td>
+<td>Aucun, car iCloud utilise des dossiers et non des libellés</td>
+</tr>
+</tbody></table>
+</div>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Puis-je exporter Mail iCloud depuis iCloud.com ?</summary>
+        <div class="faq-answer"><p>Non. Les pages d&#39;aide d&#39;Apple ne décrivent aucun export d&#39;une boîte entière depuis iCloud.com. Utilisez Apple Mail sur un Mac, ou Thunderbird sur macOS, Windows ou Linux.</p></div>
+      </details>
+      <details>
+        <summary>Quelle est la méthode la plus simple sur un Mac ?</summary>
+        <div class="faq-answer"><p>Apple Mail est la plus simple. Sélectionnez la boîte iCloud dans la barre latérale de Mail, choisissez <strong>Boîte aux lettres › Exporter la boîte aux lettres</strong> et déposez le paquet <code>Nom.mbox</code> exporté sur la fenêtre de Mbox Viewer.</p></div>
+      </details>
+      <details>
+        <summary>Comment exporter Mail iCloud sous Windows ou Linux ?</summary>
+        <div class="faq-answer"><p>Ajoutez le compte iCloud à Thunderbird en IMAP avec un mot de passe pour app, laissez-le télécharger les dossiers et exportez-les en fichiers mbox avec le module ImportExportTools NG.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi Thunderbird refuse-t-il le mot de passe de mon compte Apple ?</summary>
+        <div class="faq-answer"><p>Mail iCloud exige un mot de passe pour app dans les autres applications de messagerie. Apple explique comment le créer, et Thunderbird l&#39;accepte à la place de votre mot de passe habituel.</p></div>
+      </details>
+      <details>
+        <summary>La copie des données d'Apple contient-elle mon courrier ?</summary>
+        <div class="faq-answer"><p>Oui. La page d&#39;Apple sur la copie de vos données cite les e-mails parmi les données iCloud et indique que le courrier est fourni dans des formats tels que <code>.eml</code>. Mbox Viewer ouvre un dossier de fichiers <code>.eml</code>, et cette copie convient donc aussi.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je exporter plusieurs boîtes iCloud à la fois depuis Apple Mail ?</summary>
+        <div class="faq-answer"><p>Oui. Apple Mail exporte chaque boîte sélectionnée dans son propre paquet <code>.mbox</code>. Ouvrez chaque paquet dans Mbox Viewer, et chacun devient une boîte mail.</p></div>
+      </details>
+      <details>
+        <summary>Mes dossiers iCloud sont-ils conservés ?</summary>
+        <div class="faq-answer"><p>Oui. Chaque boîte exportée ou chaque dossier de Thunderbird devient une boîte mail dans la barre latérale de Mbox Viewer.</p></div>
+      </details>
+      <details>
+        <summary>L'export supprime-t-il quelque chose dans iCloud ?</summary>
+        <div class="faq-answer"><p>Non. Apple Mail et Thunderbird écrivent une copie et laissent le courrier sur le serveur. Mbox Viewer lit cette copie et ne se connecte jamais à iCloud.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je compresser le fichier exporté pour gagner de la place ?</summary>
+        <div class="faq-answer"><p>Oui. Une copie du fichier <code>mbox</code> compressée avec gzip et nommée <code>Nom.mbox.gz</code> s&#39;ouvre directement. Mbox Viewer la décompresse dans son propre dossier de données avant de l&#39;indexer.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a><span>Un seul tableau indique, pour chaque client et service de messagerie, la méthode d'export à suivre, les fichiers obtenus et la façon dont Mbox Viewer les ouvre.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a><span>Exportez une boîte aux lettres d'Apple Mail et ouvrez son fichier mbox, ou ouvrez directement les fichiers .emlx que Mail garde pour chaque message.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a><span>Copiez le fichier d'un dossier Thunderbird et ajoutez .mbox, exportez-le avec ImportExportTools NG, ou ouvrez un dossier maildir dans Mbox Viewer.</span></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a><span>Ouvrez un fichier .eml ou .emlx, tout un dossier ou un dossier Maildir. Mbox Viewer importe les messages dans une copie mbox et l'indexe.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-03">3 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/getting-started/export-from-icloud-mail.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/getting-started/export-from-icloud-mail.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

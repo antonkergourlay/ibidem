@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indexing problems | Mbox Viewer</title>
+<meta name="description" content="Fix a mailbox stuck in Queued, marked File changed, File not found or Index needs rebuilding, or indexed with fewer messages than expected.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/indexing.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/indexing.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/troubleshooting/indexing.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/indexing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Indexing problems">
+<meta property="og:description" content="Fix a mailbox stuck in Queued, marked File changed, File not found or Index needs rebuilding, or indexed with fewer messages than expected.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/troubleshooting/indexing.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/sidebar.png">
+<meta property="og:image:width" content="464">
+<meta property="og:image:height" content="1528">
+<meta property="og:image:alt" content="The sidebar of Mbox Viewer lists the mailboxes, the labels, the tags and the virtual folders.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Indexing problems">
+<meta name="twitter:description" content="Fix a mailbox stuck in Queued, marked File changed, File not found or Index needs rebuilding, or indexed with fewer messages than expected.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/sidebar.png">
+<meta name="twitter:image:alt" content="The sidebar of Mbox Viewer lists the mailboxes, the labels, the tags and the virtual folders.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Indexing problems",
+  "description": "Fix a mailbox stuck in Queued, marked File changed, File not found or Index needs rebuilding, or indexed with fewer messages than expected.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/troubleshooting/indexing.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/troubleshooting/indexing.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/sidebar.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Indexing problems",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/troubleshooting/indexing.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long does indexing take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Indexing reads the whole file once, so the time grows with the size of the file. The sidebar shows the percentage, and the main pane shows the number of messages read. Reopening a mailbox that is already indexed takes no time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a mailbox say Queued?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer indexes at most 2 mailboxes at the same time. The next ones wait with the status Queued and start in the order you opened them. You can cancel a queued mailbox from its menu in the sidebar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the sidebar say File changed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The .mbox file no longer has the size or the modification date recorded at indexing time. Click Reindex to index the current version. Your tags and virtual folders survive the reindexing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the sidebar say Index needs rebuilding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The index was built by an earlier version of the app, or an indexing run did not finish, or the index files cannot be read. The file itself has not changed. The app rebuilds the first two cases on its own when you open the mailbox, and Reindex handles the third one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I do when the sidebar says File not found?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Move the file back to the path shown in the main pane, or choose Remove from list and open the file at its new location. Tags and virtual folders come back when you reopen the same file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does reindexing delete my tags and virtual folders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Tags and virtual folders live in a separate file tied to the Message-ID of each message. They survive reindexing, even when messages were added to the file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I search while a mailbox is being indexed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No for a first indexing, because search starts once indexing finishes. When you reindex a file that has not changed, the old index stays searchable until the new one replaces it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the message count differ from my mail client?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer counts every message it finds in the file. It skips the messages that Thunderbird marked as deleted and did not compact yet. Text before the first message separator is ignored as well."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does indexing modify my mbox file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Mbox Viewer opens the file read-only and never writes to it. The index lives in the data folder of the app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does an imported folder say File changed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The folder no longer has the same number of .eml and .emlx files, the same total size or the same newest modification date. Click Reindex to import the folder again and rebuild its index."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a folder refused when I drop it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The folder holds no .eml or .emlx file, or it holds more than 500,000 of them. Mbox Viewer reads only these two extensions inside a folder, and it skips hidden files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does mbox-viewer --index exit with code 5 or 6?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Code 5 means that the app or another command was using the data folder, so the command changed nothing. Quit the app and run the command again, or add --wait 6h to wait for it. Code 6 means that indexing, or the AI search preparation that follows it, failed for at least one mailbox, and the result and the error lines name it. After you fix the cause, mbox-viewer --update indexes again only the mailboxes whose source changed or whose last indexing failed."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/troubleshooting/indexing.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/troubleshooting/indexing.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html" aria-current="page">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#troubleshooting">Troubleshooting</a></li><li aria-current="page">Indexing problems</li></ol></nav>
+    <article class="doc-article">
+      <h1>Indexing problems</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#what-does-each-status-mean">What does each status mean?</a></li><li><a href="#why-does-the-app-reindex-a-file-i-did-not-touch">Why does the app reindex a file I did not touch?</a></li><li><a href="#what-about-imported-eml-files-and-folders">What about imported .eml files and folders?</a></li><li><a href="#what-happens-to-my-tags-when-i-reindex">What happens to my tags when I reindex?</a></li><li><a href="#how-do-i-fix-file-not-found">How do I fix File not found?</a></li><li><a href="#why-does-the-mailbox-have-fewer-messages-than-expected">Why does the mailbox have fewer messages than expected?</a></li><li><a href="#what-about-very-large-messages-and-files">What about very large messages and files?</a></li><li><a href="#where-are-the-indexes-stored">Where are the indexes stored?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer reads an <code>.mbox</code> file once and builds a search index in its data folder. While it
+works, the sidebar shows <strong>Indexing… 42%</strong> under the mailbox, and the main pane shows the number of
+messages read. When the index is ready, a notification says that the mailbox is ready with its
+message count. Most indexing problems appear as a status in the sidebar, and each status comes with
+a fix in the mailbox menu. The file itself is never modified.</p>
+<h2 id="what-does-each-status-mean">What does each status mean?</h2>
+<figure class="doc-figure">
+  <img src="../../docs/img/sidebar.png" width="464" height="1528" alt="The sidebar of Mbox Viewer lists the mailboxes, the labels, the tags and the virtual folders." loading="lazy" decoding="async">
+  <figcaption>The sidebar shows each mailbox with its message count. A mailbox that is not ready shows its status instead.</figcaption>
+</figure>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Status in the sidebar, What happened, What to do">
+<table>
+<thead>
+<tr>
+<th>Status in the sidebar</th>
+<th>What happened</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Indexing… 42%</strong></td>
+<td>The app reads the file and builds the index.</td>
+<td>Wait, or choose <strong>Cancel indexing</strong>.</td>
+</tr>
+<tr>
+<td><strong>Reindexing… 42%</strong></td>
+<td>The app rebuilds the index of a file that has not changed.</td>
+<td>Keep searching, because the old index stays usable.</td>
+</tr>
+<tr>
+<td><strong>Queued</strong></td>
+<td>2 other mailboxes are being indexed.</td>
+<td>Wait for one of them to finish.</td>
+</tr>
+<tr>
+<td><strong>File changed</strong></td>
+<td>The file changed since it was indexed.</td>
+<td>Click <strong>Reindex</strong>.</td>
+</tr>
+<tr>
+<td><strong>Index needs rebuilding</strong></td>
+<td>The index is outdated, incomplete or unreadable.</td>
+<td>Open the mailbox, then click <strong>Reindex</strong> if it does not restart.</td>
+</tr>
+<tr>
+<td><strong>File not found</strong></td>
+<td>The file is no longer at the recorded path.</td>
+<td>Move it back, or remove the mailbox and open the file again.</td>
+</tr>
+<tr>
+<td><strong>Error</strong></td>
+<td>Indexing was cancelled, or it stopped because of an error. The main pane gives the reason.</td>
+<td>Click <strong>Reindex</strong>, then report the problem if it fails again.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Select the mailbox to read the full explanation in the main pane. The pane also shows the
+<strong>Reindex</strong> and <strong>Remove from list</strong> buttons. The same actions are in the menu of the mailbox,
+which opens with a right-click on its name in the sidebar.</p>
+<h2 id="why-does-the-app-reindex-a-file-i-did-not-touch">Why does the app reindex a file I did not touch?</h2>
+<p>The app compares the size and the modification date of the file with the values it recorded. Any
+difference marks the mailbox <strong>File changed</strong>. These events change those values:</p>
+<ul>
+<li>Thunderbird compacts a folder or receives new mail into it.</li>
+<li>A sync service such as iCloud Drive, Dropbox or OneDrive replaces the file with a new copy.</li>
+<li>You copy the file again over the old copy.</li>
+</ul>
+<p>Work on a copy of the file that no other program touches. For Thunderbird, copy the folder file
+out of the profile as shown in <a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a>.</p>
+<p>A new version of Mbox Viewer can also change the index format. In that case the mailbox shows
+<strong>Index needs rebuilding</strong> and the rebuild starts as soon as you open it. Indexing that stopped
+because you quit the app restarts the same way. After <strong>Cancel indexing</strong>, click <strong>Reindex</strong> when you
+want to index the file.</p>
+<h2 id="what-about-imported-eml-files-and-folders">What about imported .eml files and folders?</h2>
+<p>An <code>.eml</code> file, an <code>.emlx</code> file or a folder of them is first imported into
+<code>imports/&lt;mailbox id&gt;.mbox</code> in the data folder, and that copy is then indexed. The import follows
+the rules of <a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Symptom, Cause, What to do">
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A single <code>.eml</code> or <code>.emlx</code> file shows <strong>File changed</strong></td>
+<td>Its size or modification date changed.</td>
+<td>Click <strong>Reindex</strong> to import it again.</td>
+</tr>
+<tr>
+<td>A folder shows <strong>File changed</strong></td>
+<td>Its number of <code>.eml</code> and <code>.emlx</code> files, their total size or the newest modification date changed.</td>
+<td>Click <strong>Reindex</strong> to import the folder again.</td>
+</tr>
+<tr>
+<td>A dropped folder is refused</td>
+<td>It holds no <code>.eml</code> or <code>.emlx</code> file.</td>
+<td>Check the extensions of the message files, or drop the folder that contains them.</td>
+</tr>
+<tr>
+<td>A dropped folder is refused</td>
+<td>It holds more than 500,000 mail files.</td>
+<td>Split it into several folders and open each one.</td>
+</tr>
+<tr>
+<td>Some messages are missing</td>
+<td>Their files are hidden, have another extension, or sit behind a symbolic link that leads out of the folder.</td>
+<td>Copy the files into the folder under a name that ends in <code>.eml</code>.</td>
+</tr>
+<tr>
+<td>The data folder grows after an import</td>
+<td>The imported copy takes about the size of the mail files.</td>
+<td><strong>Remove from list</strong> deletes the copy with the index.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Reindexing an imported source rereads the source and writes a new copy. Your tags and virtual
+folders stay on their messages, because they are tied to the Message-ID.</p>
+<h2 id="what-happens-to-my-tags-when-i-reindex">What happens to my tags when I reindex?</h2>
+<p>Your tags and virtual folders survive. They are stored in <code>annotations/&lt;mailbox id&gt;.json</code>, apart
+from the index, and each one is tied to the <strong>Message-ID</strong> header of its message. A message
+without a Message-ID is identified by a fingerprint of its content. Reindexing, adding messages to
+the file and moving the file all keep the annotations.</p>
+<p>Removing a mailbox with <strong>Remove from list</strong> deletes its index. Its annotations move to
+<code>annotations/removed/</code> and come back when you open the same file again.</p>
+<h2 id="how-do-i-fix-file-not-found">How do I fix File not found?</h2>
+<p>The app remembers the full path of each file. When the file is moved, renamed or on a disk that is
+not connected, the mailbox shows <strong>File not found</strong> and the main pane gives the path it expects.</p>
+<ol>
+<li>If the file is on an external disk, connect the disk, then quit and reopen Mbox Viewer. The app
+checks every file when it starts.</li>
+<li>If you moved or renamed the file on purpose, open it at its new place with <strong>Open</strong> or <code>⌘O</code>
+(<code>Ctrl+O</code> on Windows).</li>
+<li>Choose <strong>Remove from list</strong> on the old entry that still shows <strong>File not found</strong>.</li>
+</ol>
+<p>The app indexes the file at its new place and restores its tags and virtual folders. It recognises
+the file by its size and modification date, which a move keeps.</p>
+<h2 id="why-does-the-mailbox-have-fewer-messages-than-expected">Why does the mailbox have fewer messages than expected?</h2>
+<p>Mbox Viewer splits the file on the <code>From </code> lines that start each message. Some messages do not
+appear in the count for these reasons:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Case, Behaviour">
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Thunderbird marked a message as deleted but did not compact the folder.</td>
+<td>The message is skipped.</td>
+</tr>
+<tr>
+<td>The file starts with text before the first <code>From </code> line.</td>
+<td>That text is ignored.</td>
+</tr>
+<tr>
+<td>A body line starts with &quot;From here on&quot; or similar text.</td>
+<td>It does not split the message, because it lacks a sender and a date.</td>
+</tr>
+<tr>
+<td>A message cannot be parsed.</td>
+<td>It is indexed with what could be read, and its subject can be &quot;(unreadable message)&quot;.</td>
+</tr>
+<tr>
+<td>The file has no valid <code>From </code> line at all.</td>
+<td>The mailbox is empty and shows &quot;This mailbox has no messages.&quot;</td>
+</tr>
+</tbody></table>
+</div>
+<p>A file that is not an mbox file, such as a <code>.pst</code> file, gives an empty mailbox. A Maildir folder
+opens only when its message files end in <code>.eml</code>. Otherwise export the mail to mbox first. Gmail users can follow
+<a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail</a>.</p>
+<h2 id="what-about-very-large-messages-and-files">What about very large messages and files?</h2>
+<p>Files of several gigabytes, such as a Gmail Takeout export, index normally. The app reads the file as
+a stream and does not load it into memory. Single messages larger than 64 MiB are indexed from their
+first 64 MiB only, and their body is cut at 8 MiB with the marker <code>[… content truncated …]</code>. Their
+attachments are all listed when the message is 256 MiB or smaller. Every other bound appears in
+<a href="../../docs/about/limits.html">Limits and known issues</a>.</p>
+<p>If the file shrinks or disappears while the app reads it, for example when a sync service replaces
+it or a disk is unplugged, indexing stops with an error. Click <strong>Reindex</strong> once the file is stable.</p>
+<h2 id="where-are-the-indexes-stored">Where are the indexes stored?</h2>
+<p>Each mailbox has its own index folder under <code>indexes/</code> in the data folder. You can delete an index
+safely, because the app can always rebuild it from the <code>.mbox</code> file. Back up the <code>annotations</code>
+folder instead, since tags and virtual folders cannot be rebuilt.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="What, macOS, Windows">
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Indexes</td>
+<td><code>~/Library/Application Support/com.mboxviewer.viewer/indexes/</code></td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\indexes\</code></td>
+</tr>
+<tr>
+<td>Tags and virtual folders</td>
+<td><code>~/Library/Application Support/com.mboxviewer.viewer/annotations/</code></td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\annotations\</code></td>
+</tr>
+<tr>
+<td>Logs</td>
+<td><code>~/Library/Logs/com.mboxviewer.viewer/</code></td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\logs\</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>If indexing fails again after <strong>Reindex</strong>, open an issue with the last lines of <code>Mbox Viewer.log</code>.
+The other details to include are listed in <a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>How long does indexing take?</summary>
+        <div class="faq-answer"><p>Indexing reads the whole file once, so the time grows with the size of the file. The sidebar shows the percentage, and the main pane shows the number of messages read. Reopening a mailbox that is already indexed takes no time.</p></div>
+      </details>
+      <details>
+        <summary>Why does a mailbox say Queued?</summary>
+        <div class="faq-answer"><p>Mbox Viewer indexes at most 2 mailboxes at the same time. The next ones wait with the status <strong>Queued</strong> and start in the order you opened them. You can cancel a queued mailbox from its menu in the sidebar.</p></div>
+      </details>
+      <details>
+        <summary>Why does the sidebar say File changed?</summary>
+        <div class="faq-answer"><p>The <code>.mbox</code> file no longer has the size or the modification date recorded at indexing time. Click <strong>Reindex</strong> to index the current version. Your tags and virtual folders survive the reindexing.</p></div>
+      </details>
+      <details>
+        <summary>Why does the sidebar say Index needs rebuilding?</summary>
+        <div class="faq-answer"><p>The index was built by an earlier version of the app, or an indexing run did not finish, or the index files cannot be read. The file itself has not changed. The app rebuilds the first two cases on its own when you open the mailbox, and <strong>Reindex</strong> handles the third one.</p></div>
+      </details>
+      <details>
+        <summary>What do I do when the sidebar says File not found?</summary>
+        <div class="faq-answer"><p>Move the file back to the path shown in the main pane, or choose <strong>Remove from list</strong> and open the file at its new location. Tags and virtual folders come back when you reopen the same file.</p></div>
+      </details>
+      <details>
+        <summary>Does reindexing delete my tags and virtual folders?</summary>
+        <div class="faq-answer"><p>No. Tags and virtual folders live in a separate file tied to the Message-ID of each message. They survive reindexing, even when messages were added to the file.</p></div>
+      </details>
+      <details>
+        <summary>Can I search while a mailbox is being indexed?</summary>
+        <div class="faq-answer"><p>No for a first indexing, because search starts once indexing finishes. When you reindex a file that has not changed, the old index stays searchable until the new one replaces it.</p></div>
+      </details>
+      <details>
+        <summary>Why does the message count differ from my mail client?</summary>
+        <div class="faq-answer"><p>Mbox Viewer counts every message it finds in the file. It skips the messages that Thunderbird marked as deleted and did not compact yet. Text before the first message separator is ignored as well.</p></div>
+      </details>
+      <details>
+        <summary>Does indexing modify my mbox file?</summary>
+        <div class="faq-answer"><p>No. Mbox Viewer opens the file read-only and never writes to it. The index lives in the data folder of the app.</p></div>
+      </details>
+      <details>
+        <summary>Why does an imported folder say File changed?</summary>
+        <div class="faq-answer"><p>The folder no longer has the same number of <code>.eml</code> and <code>.emlx</code> files, the same total size or the same newest modification date. Click <strong>Reindex</strong> to import the folder again and rebuild its index.</p></div>
+      </details>
+      <details>
+        <summary>Why is a folder refused when I drop it?</summary>
+        <div class="faq-answer"><p>The folder holds no <code>.eml</code> or <code>.emlx</code> file, or it holds more than 500,000 of them. Mbox Viewer reads only these two extensions inside a folder, and it skips hidden files.</p></div>
+      </details>
+      <details>
+        <summary>Why does mbox-viewer --index exit with code 5 or 6?</summary>
+        <div class="faq-answer"><p>Code 5 means that the app or another command was using the data folder, so the command changed nothing. Quit the app and run the command again, or add <code>--wait 6h</code> to wait for it. Code 6 means that indexing, or the AI search preparation that follows it, failed for at least one mailbox, and the result and the error lines name it. After you fix the cause, <code>mbox-viewer --update</code> indexes again only the mailboxes whose source changed or whose last indexing failed.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a><span>Open an .mbox, .mbox.gz or Takeout .zip file in Mbox Viewer, follow the one-time indexing and see what the sidebar shows once it is ready.</span></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a><span>Open a single .eml or .emlx file, a folder of them or a Maildir folder. Mbox Viewer imports the messages into an mbox copy and indexes it.</span></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a><span>Find out why a search in Mbox Viewer returns no result or too few, and how to fix the query, the dates, the word forms or the selected mailbox.</span></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a><span>Mbox Viewer 0.13.1 parses the first 64 MiB of a message and reads attachments up to 20 MiB. This page lists every limit and the known issues.</span></li>
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a><span>Tag messages in Mbox Viewer with a name and one of 16 colors, then find them with tag:&quot;Name&quot;. The mbox file is never modified.</span></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a><span>Add mail files, folders and Google Takeout archives to Mbox Viewer from a terminal, keep them up to date and schedule a nightly update.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-06">6 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/troubleshooting/indexing.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/troubleshooting/indexing.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

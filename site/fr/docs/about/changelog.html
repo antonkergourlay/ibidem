@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal des modifications et versions | Mbox Viewer</title>
+<meta name="description" content="Trouvez le journal des modifications et les installateurs de Mbox Viewer, puis mettez l'application à jour sans perdre vos tags.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/about/changelog.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/about/changelog.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/about/changelog.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/about/changelog.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Journal des modifications et versions">
+<meta property="og:description" content="Trouvez le journal des modifications et les installateurs de Mbox Viewer, puis mettez l'application à jour sans perdre vos tags.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/about/changelog.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Journal des modifications et versions">
+<meta name="twitter:description" content="Trouvez le journal des modifications et les installateurs de Mbox Viewer, puis mettez l'application à jour sans perdre vos tags.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Journal des modifications et versions",
+  "description": "Trouvez le journal des modifications et les installateurs de Mbox Viewer, puis mettez l'application à jour sans perdre vos tags.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/about/changelog.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/about/changelog.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Journal des modifications et versions",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/about/changelog.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Où se trouve le journal des modifications de Mbox Viewer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il se trouve dans le fichier CHANGELOG.md à la racine du dépôt GitHub. Chaque version depuis la 0.2.0 y figure avec sa date, et ses changements sont rangés sous les titres New, Changes, Fixes et Good to know. Le fichier est rédigé en anglais."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la dernière version de Mbox Viewer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La dernière version est la 0.13.1. Cette documentation la décrit, et le tableau de cette page donne la date et les principaux changements de chaque version."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle version a ajouté l'annuaire des personnes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La version 0.13.0 l'a ajouté. L'entrée Personnes de la barre latérale liste tous vos correspondants, et une fiche par personne recherche ses messages en un clic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle version a ajouté la recherche IA ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La version 0.9.0 l'a ajoutée. La recherche IA retrouve les messages sur un sujet même sans les mots exacts, en français et en anglais, avec un modèle facultatif de 149 Mo qui fonctionne hors connexion une fois téléchargé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle version a ajouté les Maildir, les zip Takeout et les fichiers .mbox.gz ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La version 0.8.0 a ajouté les trois. Un dossier Maildir s'ouvre avec ses sous-dossiers en libellés, un .zip Takeout s'ouvre sans décompression, parties d'un export scindé comprises, et un fichier .mbox.gz s'ouvre directement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle version a ajouté les dossiers dynamiques et l'export depuis l'application ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La version 0.7.0 a ajouté les deux. Un dossier dynamique tire ses messages d'une requête enregistrée, et un clic droit sur un dossier ou une sélection exporte ses messages en un fichier .mbox ou en un zip de fichiers .eml."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer me prévient-il quand une mise à jour sort ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, si vous l'activez. Cochez Me prévenir quand une nouvelle version sort dans l'onglet Mises à jour des Paramètres. L'application interroge alors GitHub à son démarrage, et elle le fait au plus une fois par jour. Elle affiche une fenêtre une seule fois par nouvelle version, et Vérifier maintenant dans le même onglet vérifie à tout moment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment mettre Mbox Viewer à jour ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Téléchargez l'installateur de la nouvelle version sur la page des versions et installez-le par-dessus l'ancienne. Vos boîtes mail, vos tags, vos dossiers virtuels et vos réglages restent en place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes tags et mes dossiers virtuels survivent-ils à une mise à jour ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Ils sont rangés dans le dossier annotations, à part de l'index, et chacun est rattaché au Message-ID du message. Une mise à jour ou une reconstruction de l'index ne les touche pas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi une boîte mail se réindexe-t-elle après une mise à jour ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La nouvelle version a changé le format de l'index. La barre latérale affiche alors Index à reconstruire, et l'application reconstruit l'index à partir du fichier .mbox à la première ouverture de la boîte mail. Le fichier lui-même ne change pas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il réexporter l'extension Claude Desktop après une mise à jour ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Le paquet .mcpb contient une copie de l'exécutable de l'application. Exportez-le de nouveau depuis Paramètres › Serveur MCP (agents IA), puis ouvrez le nouveau fichier. Si Claude Desktop redemande le jeton, cliquez sur Copier le jeton dans Mbox Viewer et collez-le."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle version a ajouté la recherche dans les pièces jointes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est la version 0.6.0. L'application indexe le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte, HTML et .eml, et chaque boîte mail est donc réindexée une fois après la mise à jour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle version a ajouté Linux et la ligne de commande ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est la version 0.5.1. Chaque version publiée propose désormais une AppImage et un paquet .deb pour Linux x86_64, et l'exécutable liste les boîtes mail indexées et y cherche depuis un terminal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle version a ajouté la prise en charge des fichiers .eml et des dossiers ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est la version 0.5.0. Depuis cette version, Mbox Viewer importe un fichier .eml ou .emlx isolé, ou un dossier qui en contient, dans une copie mbox qu'il indexe comme n'importe quel fichier mbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle version a ajouté le serveur MCP pour les agents IA ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est la version 0.4.0. Depuis, Claude Desktop, Claude Code, Cursor et les autres clients MCP peuvent chercher dans les boîtes mail que vous partagez. Le serveur comptait alors 13 outils, et il en compte 18 depuis la version 0.6.0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle version a ajouté l'interface en français ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est la version 0.3.0, qui a introduit le choix de la langue entre l'anglais et le français. Par défaut, l'application suit la langue du système."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/about/changelog.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/about/changelog.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html" aria-current="page">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#about">À propos</a></li><li aria-current="page">Journal des modifications et versions</li></ol></nav>
+    <article class="doc-article">
+      <h1>Journal des modifications et versions</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#ou-trouver-le-journal-des-modifications-et-les-telechargements">Où trouver le journal des modifications et les téléchargements ?</a></li><li><a href="#qu-est-ce-qui-a-change-dans-chaque-version">Qu'est-ce qui a changé dans chaque version ?</a></li><li><a href="#comment-savoir-qu-une-nouvelle-version-est-sortie">Comment savoir qu'une nouvelle version est sortie ?</a></li><li><a href="#comment-installer-une-nouvelle-version">Comment installer une nouvelle version ?</a></li><li><a href="#que-conserve-une-mise-a-jour">Que conserve une mise à jour ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Le journal des modifications de Mbox Viewer est le fichier
+<a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">CHANGELOG.md</a> du dépôt GitHub. Il
+est rédigé en anglais. La <a href="https://github.com/baptgb/mbox-viewer/releases">page des versions</a> propose
+les installateurs de chaque version. Cette page résume les versions publiées et explique comment
+suivre et installer les suivantes. La documentation décrit la version 0.13.1.</p>
+<h2 id="ou-trouver-le-journal-des-modifications-et-les-telechargements">Où trouver le journal des modifications et les téléchargements ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Ressource, Adresse, Contenu">
+<table>
+<thead>
+<tr>
+<th>Ressource</th>
+<th>Adresse</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Journal des modifications</td>
+<td><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">CHANGELOG.md</a></td>
+<td>Il décrit chaque changement depuis la 0.2.0 sous les titres New, Changes, Fixes et Good to know.</td>
+</tr>
+<tr>
+<td>Versions</td>
+<td><a href="https://github.com/baptgb/mbox-viewer/releases">github.com/baptgb/mbox-viewer/releases</a></td>
+<td>Chaque version propose le <code>.dmg</code> pour macOS et le <code>-setup.exe</code> pour Windows. Depuis la 0.4.1, elle propose aussi un paquet <code>.mcpb</code> pour macOS et un autre pour Windows. Depuis la 0.5.1, elle ajoute l&#39;<code>.AppImage</code> et le paquet <code>.deb</code> pour Linux, ainsi qu&#39;un paquet <code>.mcpb</code> pour Linux. Depuis la 0.11.0, l&#39;<a href="../../../fr/docs/command-line/docker.html">image Docker</a> est publiée sur le GitHub Container Registry à chaque version.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="qu-est-ce-qui-a-change-dans-chaque-version">Qu&#39;est-ce qui a changé dans chaque version ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Version, Date, Principaux changements">
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Principaux changements</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.13.1</td>
+<td>14 décembre 2026</td>
+<td>Les bibliothèques qui lisent les messages, le texte des pièces jointes PDF et le HTML des messages passent à des versions plus récentes. Rien ne change dans l&#39;utilisation de l&#39;application.</td>
+</tr>
+<tr>
+<td>0.13.0</td>
+<td>9 décembre 2026</td>
+<td>L&#39;<a href="../../../fr/docs/search/people-directory.html">annuaire des personnes</a> liste tous vos correspondants, avec leur nombre de messages et les dates de leur premier et de leur dernier message. Une fiche par personne recherche ses messages en un clic. Le serveur MCP ajoute l&#39;outil <code>list_people</code>, et la ligne de commande ajoute <code>--people</code>.</td>
+</tr>
+<tr>
+<td>0.12.1</td>
+<td>9 décembre 2026</td>
+<td>L&#39;application est construite avec des versions plus récentes de ses bibliothèques. Rien ne change dans l&#39;utilisation de l&#39;application.</td>
+</tr>
+<tr>
+<td>0.12.0</td>
+<td>7 décembre 2026</td>
+<td>Une <a href="../../../fr/docs/settings/reference.html">vérification des mises à jour</a> facultative vous prévient quand une nouvelle version sort : désactivée par défaut, un petit fichier lu sur GitHub au démarrage, au plus une fois par jour, et un bouton <strong>Vérifier maintenant</strong>. La fenêtre des paramètres est plus large et compte quatre onglets. La <a href="../../../fr/docs/about/privacy.html">page Confidentialité</a> liste chaque connexion que l&#39;application peut ouvrir.</td>
+</tr>
+<tr>
+<td>0.11.2</td>
+<td>7 décembre 2026</td>
+<td>La barre d&#39;outils de l&#39;application affiche l&#39;icône de l&#39;application à côté de son nom.</td>
+</tr>
+<tr>
+<td>0.11.1</td>
+<td>7 décembre 2026</td>
+<td>L&#39;application a une nouvelle icône, et le site a un nouveau design avec un bouton de thème clair et sombre. Rouvrir un dossier ou une boîte Maildir juste après une recherche l&#39;importe désormais toujours de nouveau.</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>7 décembre 2026</td>
+<td>Une version sans fenêtre fait tourner la ligne de commande et le serveur MCP sur les serveurs qui n&#39;ont pas de bureau. L&#39;image Docker officielle <code>ghcr.io/baptgb/mbox-viewer</code> la contient pour amd64 et arm64 et garde ses données dans un volume <code>/state</code>. Deux nouvelles pages expliquent <a href="../../../fr/docs/command-line/docker.html">l&#39;image Docker</a> et <a href="../../../fr/docs/command-line/automation.html">les tâches planifiées</a>.</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>6 décembre 2026</td>
+<td>La <a href="../../../fr/docs/about/command-line.html">ligne de commande</a> a 48 commandes et fait presque tout ce que fait la fenêtre. Elle indexe des fichiers et des archives, extrait d&#39;une archive les messages qui correspondent à une recherche, étiquette et classe des messages, modifie les réglages et installe le modèle de recherche IA. Les commandes qui modifient la bibliothèque attendent la fermeture de l&#39;application, ou s&#39;arrêtent avec le code 5 tant qu&#39;elle tourne.</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td>3 décembre 2026</td>
+<td>La <a href="../../../fr/docs/search/ai-search.html">recherche IA</a> retrouve les messages sur un sujet même quand ils ne contiennent pas les mots tapés, en français et en anglais. Elle utilise un modèle local facultatif de 149 Mo, que l&#39;application propose dès que la première boîte mail est prête, télécharge une fois et fait tourner hors connexion. Le bouton <strong>Recherche IA</strong> de la barre de recherche fusionne les résultats par mots-clés et les messages trouvés par le sens, en gardant les correspondances exactes en tête. Les messages similaires, les outils MCP et la ligne de commande peuvent aussi utiliser le modèle.</td>
+</tr>
+<tr>
+<td>0.8.0</td>
+<td>3 décembre 2026</td>
+<td>L&#39;application ouvre les <a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">dossiers Maildir</a> et transforme chaque sous-dossier en libellé. Elle ouvre directement les archives <code>.zip</code> de Google Takeout et réunit les parties d&#39;un export scindé ouvertes ensemble. Elle ouvre aussi les fichiers <code>.mbox.gz</code> et <code>.mbx.gz</code>. Elle vérifie l&#39;espace disque libre avant d&#39;extraire une archive. De nouveaux guides expliquent <a href="../../../fr/docs/getting-started/choose-your-export-path.html">comment exporter depuis chaque client de messagerie</a>.</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>3 décembre 2026</td>
+<td>Les <a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">dossiers dynamiques</a> suivent une recherche enregistrée et s&#39;actualisent après une réindexation ou une modification des tags ou des dossiers que nomme leur requête. Ils ne s&#39;actualisent jamais à intervalles réguliers. Un clic droit sur un dossier ou une sélection <a href="../../../fr/docs/sort-and-classify/export-messages.html">exporte les messages</a> en un fichier <code>.mbox</code> ou en un zip de fichiers <code>.eml</code>. <code>export_messages</code> et <code>--export</code> acceptent un dossier, et les listes de dossiers du serveur MCP et de la ligne de commande donnent le type de chaque dossier.</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2 décembre 2026</td>
+<td>La recherche lit le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte et HTML, et le nouvel opérateur <code>attachment:</code> cherche seulement dans ce texte. Un panneau Filtres compte les expéditeurs, les mois et les libellés, et le volet de lecture liste les messages similaires. Le serveur MCP gagne cinq outils, trois prompts et deux ressources, et la ligne de commande sait compter, comparer et exporter des messages. Les index existants sont reconstruits une fois.</td>
+</tr>
+<tr>
+<td>0.5.1</td>
+<td>2 décembre 2026</td>
+<td>Linux rejoint macOS et Windows avec une AppImage et un paquet <code>.deb</code>. Une <a href="../../../fr/docs/about/command-line.html">ligne de commande</a> en lecture seule liste les boîtes mail indexées, y cherche et affiche messages, fils, libellés, tags et dossiers, en texte ou en JSON.</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2 décembre 2026</td>
+<td>L&#39;application ouvre les fichiers <code>.eml</code>, les fichiers <code>.emlx</code> d&#39;Apple Mail et les dossiers qui en contiennent. Elle les importe dans une copie mbox rangée dans son dossier de données, puis indexe cette copie.</td>
+</tr>
+<tr>
+<td>0.4.1</td>
+<td>2 décembre 2026</td>
+<td>Les Paramètres exportent une extension Claude Desktop sous forme de paquet <code>.mcpb</code>. Chaque version publiée joint un paquet pour macOS et un pour Windows.</td>
+</tr>
+<tr>
+<td>0.4.0</td>
+<td>2 décembre 2026</td>
+<td>Un serveur MCP local permet aux agents IA de chercher dans les boîtes mail que vous partagez. Il est désactivé par défaut et consigne chaque appel dans un journal d&#39;audit.</td>
+</tr>
+<tr>
+<td>0.3.1</td>
+<td>2 décembre 2026</td>
+<td>Un simple clic sur un libellé, un tag ou un dossier de la barre latérale n&#39;affiche plus que cet élément. <code>⌘</code>+clic, <code>Ctrl</code>+clic et <code>Maj</code>+clic permettent d&#39;en combiner plusieurs.</td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>2 décembre 2026</td>
+<td>L&#39;interface existe en anglais et en français. Une fenêtre de paramètres regroupe la langue, le volet de lecture et les images distantes.</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>1er décembre 2026</td>
+<td>Cette version ajoute les tags en 16 couleurs, les dossiers virtuels, les opérateurs <code>tag:</code> et <code>folder:</code> et la sélection multiple. L&#39;index passe au format 4.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Le journal des modifications détaille chaque ligne et liste aussi les corrections que ce tableau omet.</p>
+<h2 id="comment-savoir-qu-une-nouvelle-version-est-sortie">Comment savoir qu&#39;une nouvelle version est sortie ?</h2>
+<p>Mbox Viewer vous prévient si vous activez l&#39;option. Ouvrez les <strong>Paramètres</strong>, choisissez l&#39;onglet
+<strong>Mises à jour</strong> et cochez <strong>Me prévenir quand une nouvelle version sort</strong>. L&#39;option est désactivée
+sur une nouvelle installation.</p>
+<p>Une fois l&#39;option activée, l&#39;application vérifie environ 5 secondes après son ouverture, et elle
+ne le fait qu&#39;une fois par jour au plus. Si une version plus récente existe, une fenêtre
+intitulée « Mbox Viewer X est disponible » propose <strong>Plus tard</strong> et <strong>Voir la release</strong>. Les deux
+boutons ferment la fenêtre pour cette version, si bien que chaque nouvelle version n&#39;est annoncée
+qu&#39;une fois. <strong>Voir la release</strong> ouvre la page de la version dans votre navigateur.</p>
+<p><strong>Vérifier maintenant</strong>, dans le même onglet, vérifie à tout moment, même quand l&#39;option est
+désactivée. La ligne à côté du bouton indique alors « À jour. » ou « La vérification a échoué.
+Réessayez plus tard. », ou elle nomme la nouvelle version avec un lien <strong>Voir la release</strong>. L&#39;onglet
+affiche aussi la version que vous avez.</p>
+<p>La vérification lit un petit fichier sur GitHub et n&#39;envoie rien sur vous ni sur votre courrier.
+La page <a href="../../../fr/docs/about/privacy.html#l-application-se-connecte-t-elle-a-internet">Confidentialité</a> liste
+cette connexion avec les autres. L&#39;application ne télécharge ni n&#39;installe jamais une nouvelle
+version d&#39;elle-même. Vous l&#39;installez comme le décrit la section suivante.</p>
+<p>Pour être averti par GitHub à la place, ouvrez le
+<a href="https://github.com/baptgb/mbox-viewer">dépôt GitHub</a>, cliquez sur <strong>Watch</strong>, choisissez <strong>Custom</strong>
+et cochez <strong>Releases</strong>. GitHub vous avertit alors à chaque nouvelle version.</p>
+<h2 id="comment-installer-une-nouvelle-version">Comment installer une nouvelle version ?</h2>
+<ol>
+<li>Téléchargez l&#39;installateur de votre système sur la page des versions.</li>
+<li>Sur macOS, ouvrez le <code>.dmg</code> et faites glisser Mbox Viewer dans Applications pour remplacer
+l&#39;ancienne copie. Sur Windows, lancez le fichier <code>-setup.exe</code>. Sous Linux, installez le nouveau paquet <code>.deb</code>
+avec apt, ou remplacez le fichier AppImage et rendez-le exécutable.</li>
+<li>Ouvrez l&#39;application. Une boîte mail dont le format d&#39;index a changé affiche
+<strong>Index à reconstruire</strong>, et l&#39;application la réindexe dès que vous l&#39;ouvrez.</li>
+<li>Si vous utilisez l&#39;extension Claude Desktop, exportez-la de nouveau depuis
+<strong>Paramètres › Serveur MCP (agents IA)</strong> et ouvrez le nouveau fichier <code>.mcpb</code>.</li>
+</ol>
+<p>Les pages <a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a>,
+<a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a> et
+<a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a> détaillent le premier lancement
+d&#39;une version non signée.</p>
+<h2 id="que-conserve-une-mise-a-jour">Que conserve une mise à jour ?</h2>
+<p>Une mise à jour remplace le programme et ne touche pas à vos données. Les deux dossiers de
+l&#39;application gardent les index, les tags, les dossiers virtuels, les réglages et les journaux.
+Les tags et les dossiers sont rattachés au Message-ID de chaque message, si bien qu&#39;ils survivent à
+la reconstruction de l&#39;index. La page <a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a>
+donne les chemins sur macOS, sur Windows et sous Linux.</p>
+<p>Une extension Claude Desktop embarque sa propre copie du serveur : exportez-la de nouveau après
+chaque mise à jour. Depuis la version 0.7.0, les tags et les dossiers d&#39;une boîte mail qui a un
+dossier dynamique utilisent un format que les versions antérieures ne lisent pas, et une extension
+plus ancienne les indique comme indisponibles.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Où se trouve le journal des modifications de Mbox Viewer ?</summary>
+        <div class="faq-answer"><p>Il se trouve dans le fichier <code>CHANGELOG.md</code> à la racine du dépôt GitHub. Chaque version depuis la 0.2.0 y figure avec sa date, et ses changements sont rangés sous les titres New, Changes, Fixes et Good to know. Le fichier est rédigé en anglais.</p></div>
+      </details>
+      <details>
+        <summary>Quelle est la dernière version de Mbox Viewer ?</summary>
+        <div class="faq-answer"><p>La dernière version est la 0.13.1. Cette documentation la décrit, et le tableau de cette page donne la date et les principaux changements de chaque version.</p></div>
+      </details>
+      <details>
+        <summary>Quelle version a ajouté l'annuaire des personnes ?</summary>
+        <div class="faq-answer"><p>La version 0.13.0 l&#39;a ajouté. L&#39;entrée <strong>Personnes</strong> de la barre latérale liste tous vos correspondants, et une fiche par personne recherche ses messages en un clic.</p></div>
+      </details>
+      <details>
+        <summary>Quelle version a ajouté la recherche IA ?</summary>
+        <div class="faq-answer"><p>La version 0.9.0 l&#39;a ajoutée. La recherche IA retrouve les messages sur un sujet même sans les mots exacts, en français et en anglais, avec un modèle facultatif de 149 Mo qui fonctionne hors connexion une fois téléchargé.</p></div>
+      </details>
+      <details>
+        <summary>Quelle version a ajouté les Maildir, les zip Takeout et les fichiers .mbox.gz ?</summary>
+        <div class="faq-answer"><p>La version 0.8.0 a ajouté les trois. Un dossier Maildir s&#39;ouvre avec ses sous-dossiers en libellés, un <code>.zip</code> Takeout s&#39;ouvre sans décompression, parties d&#39;un export scindé comprises, et un fichier <code>.mbox.gz</code> s&#39;ouvre directement.</p></div>
+      </details>
+      <details>
+        <summary>Quelle version a ajouté les dossiers dynamiques et l'export depuis l'application ?</summary>
+        <div class="faq-answer"><p>La version 0.7.0 a ajouté les deux. Un dossier dynamique tire ses messages d&#39;une requête enregistrée, et un clic droit sur un dossier ou une sélection exporte ses messages en un fichier <code>.mbox</code> ou en un zip de fichiers <code>.eml</code>.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer me prévient-il quand une mise à jour sort ?</summary>
+        <div class="faq-answer"><p>Oui, si vous l&#39;activez. Cochez <strong>Me prévenir quand une nouvelle version sort</strong> dans l&#39;onglet <strong>Mises à jour</strong> des Paramètres. L&#39;application interroge alors GitHub à son démarrage, et elle le fait au plus une fois par jour. Elle affiche une fenêtre une seule fois par nouvelle version, et <strong>Vérifier maintenant</strong> dans le même onglet vérifie à tout moment.</p></div>
+      </details>
+      <details>
+        <summary>Comment mettre Mbox Viewer à jour ?</summary>
+        <div class="faq-answer"><p>Téléchargez l&#39;installateur de la nouvelle version sur la page des versions et installez-le par-dessus l&#39;ancienne. Vos boîtes mail, vos tags, vos dossiers virtuels et vos réglages restent en place.</p></div>
+      </details>
+      <details>
+        <summary>Mes tags et mes dossiers virtuels survivent-ils à une mise à jour ?</summary>
+        <div class="faq-answer"><p>Oui. Ils sont rangés dans le dossier <code>annotations</code>, à part de l&#39;index, et chacun est rattaché au Message-ID du message. Une mise à jour ou une reconstruction de l&#39;index ne les touche pas.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi une boîte mail se réindexe-t-elle après une mise à jour ?</summary>
+        <div class="faq-answer"><p>La nouvelle version a changé le format de l&#39;index. La barre latérale affiche alors <strong>Index à reconstruire</strong>, et l&#39;application reconstruit l&#39;index à partir du fichier <code>.mbox</code> à la première ouverture de la boîte mail. Le fichier lui-même ne change pas.</p></div>
+      </details>
+      <details>
+        <summary>Faut-il réexporter l'extension Claude Desktop après une mise à jour ?</summary>
+        <div class="faq-answer"><p>Oui. Le paquet <code>.mcpb</code> contient une copie de l&#39;exécutable de l&#39;application. Exportez-le de nouveau depuis <strong>Paramètres › Serveur MCP (agents IA)</strong>, puis ouvrez le nouveau fichier. Si Claude Desktop redemande le jeton, cliquez sur <strong>Copier le jeton</strong> dans Mbox Viewer et collez-le.</p></div>
+      </details>
+      <details>
+        <summary>Quelle version a ajouté la recherche dans les pièces jointes ?</summary>
+        <div class="faq-answer"><p>C&#39;est la version 0.6.0. L&#39;application indexe le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte, HTML et <code>.eml</code>, et chaque boîte mail est donc réindexée une fois après la mise à jour.</p></div>
+      </details>
+      <details>
+        <summary>Quelle version a ajouté Linux et la ligne de commande ?</summary>
+        <div class="faq-answer"><p>C&#39;est la version 0.5.1. Chaque version publiée propose désormais une AppImage et un paquet <code>.deb</code> pour Linux x86_64, et l&#39;exécutable liste les boîtes mail indexées et y cherche depuis un terminal.</p></div>
+      </details>
+      <details>
+        <summary>Quelle version a ajouté la prise en charge des fichiers .eml et des dossiers ?</summary>
+        <div class="faq-answer"><p>C&#39;est la version 0.5.0. Depuis cette version, Mbox Viewer importe un fichier <code>.eml</code> ou <code>.emlx</code> isolé, ou un dossier qui en contient, dans une copie mbox qu&#39;il indexe comme n&#39;importe quel fichier mbox.</p></div>
+      </details>
+      <details>
+        <summary>Quelle version a ajouté le serveur MCP pour les agents IA ?</summary>
+        <div class="faq-answer"><p>C&#39;est la version 0.4.0. Depuis, Claude Desktop, Claude Code, Cursor et les autres clients MCP peuvent chercher dans les boîtes mail que vous partagez. Le serveur comptait alors 13 outils, et il en compte 18 depuis la version 0.6.0.</p></div>
+      </details>
+      <details>
+        <summary>Quelle version a ajouté l'interface en français ?</summary>
+        <div class="faq-answer"><p>C&#39;est la version 0.3.0, qui a introduit le choix de la langue entre l&#39;anglais et le français. Par défaut, l&#39;application suit la langue du système.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a><span>Installez Mbox Viewer sur macOS 10.15 ou plus récent depuis le .dmg, puis levez l'alerte de Gatekeeper au premier lancement avec une commande.</span></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a><span>Installez Mbox Viewer sur Windows 10 ou 11 (x64) sans droits d'administrateur et passez l'alerte SmartScreen que déclenche l'installateur non signé.</span></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a><span>Installez Mbox Viewer sur Linux (x86_64) avec l'AppImage ou le paquet .deb, rendez l'AppImage exécutable et trouvez où l'application range ses données.</span></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a><span>Mbox Viewer range ses index, ses imports et ses tags dans un dossier et ses journaux dans un autre. Cette page dit où ils sont sur macOS, Windows et Linux.</span></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a><span>Cette page réunit les limites de taille de Mbox Viewer 0.13.1 et les problèmes connus sur macOS, sur Windows et avec les agents IA.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-14">14 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/about/changelog.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/about/changelog.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+From - Mon Jan 01 00:00:00 2024
+X-Mozilla-Status: 0001
+X-Mozilla-Status2: 00800008
+From: Kept <kept@example.com>
+Subject: Kept read
+Message-ID: <tb-0@example.com>
+
+Zero: kept (X-Mozilla-Status2 is not X-Mozilla-Status).
+
+From - Tue Jan 02 00:00:00 2024
+X-Mozilla-Status: 0009
+From: Deleted <deleted@example.com>
+Subject: Deleted read
+Message-ID: <tb-1@example.com>
+
+One: deleted (expunged + read), keyword vanishedghost.
+
+From - Wed Jan 03 00:00:00 2024
+From: No status <nostatus@example.com>
+Subject: No status
+Message-ID: <tb-2@example.com>
+
+Two: no Mozilla header, kept.
+
+From - Thu Jan 04 00:00:00 2024
+x-mozilla-status:   0008
+From: Deleted <deleted@example.com>
+Subject: Deleted unread
+Message-ID: <tb-3@example.com>
+
+Three: deleted (lowercase header), keyword vanishedghost.
+
+From - Fri Jan 05 00:00:00 2024
+X-Mozilla-Status: zz08
+From: Invalid <invalid@example.com>
+Subject: Invalid status
+Message-ID: <tb-4@example.com>
+
+Four: unreadable value, kept.

@@ -1,0 +1,220 @@
+/* Facets panel (senders, months, labels of the results) and the chips of the active filters. */
+
+.list-facets {
+  height: 24px;
+  padding: 0 6px;
+  gap: 5px;
+  color: var(--text-2);
+  font-size: var(--fs-s);
+}
+.list-facets:hover {
+  color: var(--text);
+}
+.list-facets[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+@container list (max-width: 560px) {
+  .list-facets-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+.facets {
+  flex: none;
+  max-height: 42%;
+  overflow: auto;
+  padding: 10px 12px 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: var(--fs-s);
+}
+.facets.is-stale .facet-groups {
+  opacity: 0.6;
+}
+.facet-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px 20px;
+  transition: opacity 0.12s;
+}
+.facet-group {
+  min-width: 0;
+}
+.facet-group h3 {
+  margin: 0 0 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.facet-none,
+.facet-error {
+  margin: 0;
+  color: var(--text-3);
+}
+.facet-error {
+  color: var(--danger);
+}
+
+.facet-list,
+.facet-label-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.facet-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.facet-item:hover {
+  background: var(--hover);
+}
+.facet-item[aria-pressed="true"],
+.facet-label[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.facet-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.facet-count {
+  flex: none;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.facet-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 56px;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.facet-bar {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  min-width: 4px;
+  max-width: 18px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.facet-bar:disabled {
+  cursor: default;
+}
+.facet-bar-fill {
+  display: block;
+  width: 100%;
+  height: max(var(--bar, 0%), 2px);
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
+  opacity: 0.55;
+}
+.facet-bar:disabled .facet-bar-fill {
+  height: 2px;
+  background: var(--border-strong);
+}
+.facet-bar:hover:not(:disabled) .facet-bar-fill,
+.facet-bar:focus-visible .facet-bar-fill {
+  opacity: 1;
+}
+.facet-bar[aria-pressed="true"] .facet-bar-fill {
+  opacity: 1;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.facet-strip-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+
+.facet-label-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.facet-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 100%;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.facet-label:hover {
+  background: var(--hover);
+}
+
+.facet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: none;
+  margin: 0;
+  padding: 6px 12px 6px 16px;
+  list-style: none;
+  border-bottom: 1px solid var(--border);
+}
+.facet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  height: 22px;
+  padding: 0 2px 0 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-s);
+}
+.facet-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.facet-chip-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.facet-chip-remove:hover {
+  background: var(--selected-strong);
+}

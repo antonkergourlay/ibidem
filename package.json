@@ -1,0 +1,44 @@
+{
+  "name": "mbox-viewer",
+  "private": true,
+  "version": "0.13.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test",
+    "docs:build": "node scripts/build-docs.cjs",
+    "docs:check": "node scripts/build-docs.cjs --check",
+    "check:versions": "node scripts/check-versions.cjs",
+    "index:google": "node scripts/submit-indexing.cjs"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-opener": "^2",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tanstack/react-virtual": "^3.14.34",
+    "dompurify": "^3.5.1",
+    "zustand": "^5.1.0",
+    "@tauri-apps/plugin-clipboard-manager": "^2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.2",
+    "@tauri-apps/cli": "^2",
+    "vitest": "^5.1.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/jest-dom": "^8.0.0",
+    "jsdom": "^31.3.0",
+    "@types/node": "^26.6.12",
+    "marked": "^18.4.1"
+  }
+}

@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporter depuis Yahoo Mail | Mbox Viewer</title>
+<meta name="description" content="Exportez Yahoo Mail avec Thunderbird en IMAP, un mot de passe d'application et le module ImportExportTools NG, puis ouvrez les fichiers mbox dans Mbox Viewer.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-yahoo-mail.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-yahoo-mail.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-yahoo-mail.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-yahoo-mail.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Exporter depuis Yahoo Mail">
+<meta property="og:description" content="Exportez Yahoo Mail avec Thunderbird en IMAP, un mot de passe d'application et le module ImportExportTools NG, puis ouvrez les fichiers mbox dans Mbox Viewer.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-yahoo-mail.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exporter depuis Yahoo Mail">
+<meta name="twitter:description" content="Exportez Yahoo Mail avec Thunderbird en IMAP, un mot de passe d'application et le module ImportExportTools NG, puis ouvrez les fichiers mbox dans Mbox Viewer.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Exporter depuis Yahoo Mail",
+  "description": "Exportez Yahoo Mail avec Thunderbird en IMAP, un mot de passe d'application et le module ImportExportTools NG, puis ouvrez les fichiers mbox dans Mbox Viewer.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-yahoo-mail.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-yahoo-mail.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Exporter depuis Yahoo Mail",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-yahoo-mail.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Puis-je exporter Yahoo Mail en mbox ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Thunderbird fait la conversion. Ajoutez le compte Yahoo à Thunderbird en IMAP, laissez-le télécharger les dossiers, puis exportez chaque dossier en fichier mbox avec le module ImportExportTools NG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel mot de passe Thunderbird demande-t-il pour Yahoo ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il demande un mot de passe d'application. La page des paramètres IMAP de Yahoo en exige un, et vous le créez sur la page de sécurité de votre compte Yahoo avec Créer un mot de passe d'application."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quels sont les paramètres IMAP de Yahoo ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le serveur imap.mail.yahoo.com répond sur le port 993 avec SSL. Thunderbird trouve en général ces valeurs tout seul quand vous saisissez une adresse Yahoo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Et le téléchargement de données proposé par Yahoo ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yahoo le décrit dans View and manage data associated with your account (en anglais) : Download My Data, dans les réglages de confidentialité, fournit vos informations en JSON, et le courrier passe par une page « Get my data ». Yahoo n'indique pas le format du courrier. Ce guide s'appuie donc sur Thunderbird, qui donne des fichiers mbox standard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mes dossiers Yahoo sont-ils conservés ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Thunderbird garde un fichier par dossier Yahoo, et chaque fichier que vous ouvrez devient une boîte mail dans la barre latérale de Mbox Viewer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ai-je besoin d'ImportExportTools NG ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Vous pouvez aussi quitter Thunderbird et copier les fichiers des dossiers hors de son profil. Le module ajoute une commande de menu et vous évite de chercher le profil."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je retirer le compte de Thunderbird ensuite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Les fichiers mbox exportés ne dépendent pas de Thunderbird. Retirer le compte de Thunderbird ne supprime pas le courrier sur le serveur de Yahoo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer se connecte-t-il à Yahoo ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. L'application ne se connecte jamais à un serveur de messagerie. Thunderbird fait le téléchargement, et Mbox Viewer lit les fichiers présents sur votre disque."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/getting-started/export-from-yahoo-mail.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/getting-started/export-from-yahoo-mail.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html" aria-current="page">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#getting-started">Premiers pas</a></li><li aria-current="page">Exporter depuis Yahoo Mail</li></ol></nav>
+    <article class="doc-article">
+      <h1>Exporter depuis Yahoo Mail</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-exporter-yahoo-mail-avec-thunderbird">Comment exporter Yahoo Mail avec Thunderbird ?</a></li><li><a href="#et-le-telechargement-de-donnees-de-yahoo">Et le téléchargement de données de Yahoo ?</a></li><li><a href="#qu-est-ce-que-j-obtiens-dans-mbox-viewer">Qu'est-ce que j'obtiens dans Mbox Viewer ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Les pages d&#39;aide de Yahoo ne décrivent aucun export d&#39;une boîte vers un fichier de courrier
+standard, et la méthode
+fiable passe donc par Thunderbird. Créez un mot de passe d&#39;application Yahoo, ajoutez le compte à
+Thunderbird en IMAP, laissez-le télécharger les dossiers et exportez chaque dossier en fichier mbox
+avec le module ImportExportTools NG. Ouvrez ensuite les fichiers mbox dans Mbox Viewer. Ce guide
+décrit Mbox Viewer 0.13.1.</p>
+<h2 id="comment-exporter-yahoo-mail-avec-thunderbird">Comment exporter Yahoo Mail avec Thunderbird ?</h2>
+<ol>
+<li>Connectez-vous à la page de sécurité de votre compte Yahoo. Dans la section <strong>Connexions
+externes</strong>, cliquez sur <strong>Créer un mot de passe d&#39;application</strong>, saisissez un nom comme
+Thunderbird et cliquez sur <strong>Générer le mot de passe</strong>. Yahoo décrit ces étapes dans
+<a href="https://fr.aide.yahoo.com/kb/SLN15241.html">Générer et gérer des mots de passe d&#39;applications tierces</a>.</li>
+<li>Ajoutez le compte à Thunderbird avec votre adresse Yahoo et ce mot de passe d&#39;application. Si
+Thunderbird ne trouve pas les paramètres, saisissez les valeurs du tableau ci-dessous.</li>
+<li>Activez l&#39;option qui conserve les messages du compte sur cet ordinateur, dans les paramètres de
+synchronisation et d&#39;espace disque du compte. Attendez que les dossiers soient téléchargés.</li>
+<li>Installez le module <a href="https://github.com/thunderbird/import-export-tools-ng">ImportExportTools NG</a>.
+Faites un clic droit sur un dossier, ouvrez <strong>ImportExportTools NG</strong>, puis choisissez
+<strong>Exporter les dossiers (mbox)</strong> et <strong>Sous forme de fichier mbox</strong>. Pour garder les
+sous-dossiers, choisissez plutôt <strong>Structuré avec les sous-dossiers</strong>.</li>
+<li>Ouvrez le fichier exporté dans Mbox Viewer. S&#39;il n&#39;a pas d&#39;extension, ajoutez d&#39;abord <code>.mbox</code> à
+son nom.</li>
+</ol>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Paramètre du serveur, Valeur donnée par Yahoo">
+<table>
+<thead>
+<tr>
+<th>Paramètre du serveur</th>
+<th>Valeur donnée par Yahoo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Serveur IMAP</td>
+<td><code>imap.mail.yahoo.com</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td>993</td>
+</tr>
+<tr>
+<td>SSL</td>
+<td>Obligatoire</td>
+</tr>
+<tr>
+<td>Mot de passe</td>
+<td>Un mot de passe d&#39;application</td>
+</tr>
+</tbody></table>
+</div>
+<p>Les valeurs viennent de la page de Yahoo
+<a href="https://help.yahoo.com/kb/SLN4075.html">IMAP server settings for Yahoo Mail</a> (en anglais). La page
+<a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a> explique comment copier
+les fichiers des dossiers depuis le profil au lieu d&#39;utiliser le module.</p>
+<h2 id="et-le-telechargement-de-donnees-de-yahoo">Et le téléchargement de données de Yahoo ?</h2>
+<p>Yahoo le décrit dans
+<a href="https://help.yahoo.com/kb/SLN28671.html">View and manage data associated with your account</a> (en
+anglais). Dans la partie <strong>Manage Your Information</strong> des réglages de confidentialité, <strong>Download
+and view your data</strong> mène à <strong>Download My Data</strong>, où vous choisissez les produits puis demandez le
+téléchargement. Yahoo indique que les informations arrivent au format JSON, que le téléchargement
+peut demander jusqu&#39;à 30 jours de préparation et qu&#39;il reste disponible 30 jours. Pour le courrier,
+la page renvoie à une page « Get my data » sans indiquer le format des messages, et ce guide ne
+s&#39;en sert donc pas. Si vous avez un tel téléchargement, ouvrez-le et vérifiez son contenu. Un
+fichier <code>.mbox</code> s&#39;ouvre directement, et un dossier de fichiers <code>.eml</code> s&#39;ouvre comme un dossier.</p>
+<h2 id="qu-est-ce-que-j-obtiens-dans-mbox-viewer">Qu&#39;est-ce que j&#39;obtiens dans Mbox Viewer ?</h2>
+<p>Chaque dossier exporté devient une boîte mail qui porte le nom de son fichier, avec chaque message
+et ses pièces jointes. Les suivis et l&#39;état lu de Yahoo ne sont pas lus dans les fichiers. Marquez
+donc de nouveau les messages importants avec les <a href="../../../fr/docs/sort-and-classify/tags.html">tags</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Puis-je exporter Yahoo Mail en mbox ?</summary>
+        <div class="faq-answer"><p>Oui. Thunderbird fait la conversion. Ajoutez le compte Yahoo à Thunderbird en IMAP, laissez-le télécharger les dossiers, puis exportez chaque dossier en fichier mbox avec le module ImportExportTools NG.</p></div>
+      </details>
+      <details>
+        <summary>Quel mot de passe Thunderbird demande-t-il pour Yahoo ?</summary>
+        <div class="faq-answer"><p>Il demande un mot de passe d&#39;application. La page des paramètres IMAP de Yahoo en exige un, et vous le créez sur la page de sécurité de votre compte Yahoo avec <strong>Créer un mot de passe d&#39;application</strong>.</p></div>
+      </details>
+      <details>
+        <summary>Quels sont les paramètres IMAP de Yahoo ?</summary>
+        <div class="faq-answer"><p>Le serveur <code>imap.mail.yahoo.com</code> répond sur le port 993 avec SSL. Thunderbird trouve en général ces valeurs tout seul quand vous saisissez une adresse Yahoo.</p></div>
+      </details>
+      <details>
+        <summary>Et le téléchargement de données proposé par Yahoo ?</summary>
+        <div class="faq-answer"><p>Yahoo le décrit dans <a href="https://help.yahoo.com/kb/SLN28671.html">View and manage data associated with your account</a> (en anglais) : <strong>Download My Data</strong>, dans les réglages de confidentialité, fournit vos informations en JSON, et le courrier passe par une page « Get my data ». Yahoo n&#39;indique pas le format du courrier. Ce guide s&#39;appuie donc sur Thunderbird, qui donne des fichiers mbox standard.</p></div>
+      </details>
+      <details>
+        <summary>Mes dossiers Yahoo sont-ils conservés ?</summary>
+        <div class="faq-answer"><p>Oui. Thunderbird garde un fichier par dossier Yahoo, et chaque fichier que vous ouvrez devient une boîte mail dans la barre latérale de Mbox Viewer.</p></div>
+      </details>
+      <details>
+        <summary>Ai-je besoin d'ImportExportTools NG ?</summary>
+        <div class="faq-answer"><p>Non. Vous pouvez aussi quitter Thunderbird et copier les fichiers des dossiers hors de son profil. Le module ajoute une commande de menu et vous évite de chercher le profil.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je retirer le compte de Thunderbird ensuite ?</summary>
+        <div class="faq-answer"><p>Oui. Les fichiers mbox exportés ne dépendent pas de Thunderbird. Retirer le compte de Thunderbird ne supprime pas le courrier sur le serveur de Yahoo.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer se connecte-t-il à Yahoo ?</summary>
+        <div class="faq-answer"><p>Non. L&#39;application ne se connecte jamais à un serveur de messagerie. Thunderbird fait le téléchargement, et Mbox Viewer lit les fichiers présents sur votre disque.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a><span>Un seul tableau indique, pour chaque client et service de messagerie, la méthode d'export à suivre, les fichiers obtenus et la façon dont Mbox Viewer les ouvre.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a><span>Copiez le fichier d'un dossier Thunderbird et ajoutez .mbox, exportez-le avec ImportExportTools NG, ou ouvrez un dossier maildir dans Mbox Viewer.</span></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a><span>Ouvrez un fichier .mbox, .mbox.gz ou un zip Takeout dans Mbox Viewer, suivez l'indexation unique et découvrez ce que montre la barre latérale.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a><span>Exportez votre courrier Outlook.com ou Hotmail avec Thunderbird en IMAP, ou téléchargez des messages en .eml, puis ouvrez-les dans Mbox Viewer.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-03">3 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/getting-started/export-from-yahoo-mail.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/getting-started/export-from-yahoo-mail.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

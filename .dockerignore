@@ -1,0 +1,10 @@
+# Docker build context: only what `cargo build --release --no-default-features` reads (Dockerfile)
+# and the license copied into the image. Everything else (node_modules, target, site, dist, docs,
+# tests, fixtures, .git) stays out.
+*
+!LICENSE
+!src-tauri/Cargo.toml
+!src-tauri/Cargo.lock
+!src-tauri/build.rs
+!src-tauri/src
+!src-tauri/icons/128x128@2x.png

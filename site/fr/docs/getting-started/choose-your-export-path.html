@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choisir votre méthode d'export | Mbox Viewer</title>
+<meta name="description" content="Un seul tableau indique, pour chaque client et service de messagerie, la méthode d'export à suivre, les fichiers obtenus et la façon dont Mbox Viewer les ouvre.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/choose-your-export-path.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/choose-your-export-path.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/choose-your-export-path.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/choose-your-export-path.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Choisir votre méthode d'export">
+<meta property="og:description" content="Un seul tableau indique, pour chaque client et service de messagerie, la méthode d'export à suivre, les fichiers obtenus et la façon dont Mbox Viewer les ouvre.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/choose-your-export-path.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Choisir votre méthode d'export">
+<meta name="twitter:description" content="Un seul tableau indique, pour chaque client et service de messagerie, la méthode d'export à suivre, les fichiers obtenus et la façon dont Mbox Viewer les ouvre.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Choisir votre méthode d'export",
+  "description": "Un seul tableau indique, pour chaque client et service de messagerie, la méthode d'export à suivre, les fichiers obtenus et la façon dont Mbox Viewer les ouvre.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/choose-your-export-path.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/choose-your-export-path.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Choisir votre méthode d'export",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/choose-your-export-path.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quels formats Mbox Viewer ouvre-t-il ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer ouvre les fichiers .mbox et .mbx, les fichiers .mbox.gz et .mbx.gz, les archives .zip qui contiennent des fichiers .mbox, les fichiers .eml et .emlx, les dossiers qui en contiennent et les dossiers Maildir. Toute source autre qu'un fichier mbox simple est d'abord copiée dans un fichier mbox qui appartient à l'application. Les sources .zip, .mbox.gz et Maildir demandent Mbox Viewer 0.8.0 ou une version ultérieure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle méthode conserve le plus d'informations ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Takeout conserve le plus d'informations, car il écrit les libellés Gmail, l'état lu et les conversations dans les messages. Les autres méthodes conservent les messages et leurs pièces jointes. Leurs dossiers se perdent, sauf pour les fichiers issus d'un Maildir, dont les sous-dossiers deviennent des libellés. Leurs indicateurs se perdent dans tous les cas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer lit-il les fichiers .pst, .ost, .olm ou .msg d'Outlook ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Ce sont des formats propres à Outlook, et l'application ne lit que les fichiers de messages standard. Enregistrez les messages en fichiers .eml ou passez par Thunderbird, comme l'expliquent les guides Outlook."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi presque tous les guides parlent-ils de Thunderbird ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Thunderbird est gratuit, fonctionne sur macOS, Windows et Linux et se connecte à la plupart des services de messagerie en IMAP. Il range chaque dossier dans un fichier mbox. Il transforme donc n'importe quel compte IMAP en fichiers que Mbox Viewer sait ouvrir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer peut-il se connecter directement à mon compte de messagerie ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. L'application ne se connecte jamais à un serveur de messagerie. Elle travaille sur des fichiers exportés sur votre ordinateur, et chaque méthode de cette page aboutit donc à un fichier ou à un dossier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dois-je décompresser l'archive zip de Google Takeout ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Mbox Viewer ouvre le fichier .zip tel quel et extrait le fichier mbox qu'il contient dans son propre dossier de données. Une archive .tgz de Takeout doit être décompressée avant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je ouvrir ensemble des exports de plusieurs services ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Chaque export devient une boîte mail distincte dans la barre latérale. Le serveur MCP peut chercher dans toutes les boîtes partagées à la fois, et l'application cherche dans une boîte à la fois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L'export d'un service contient-il mes messages supprimés ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cela dépend du service. Takeout inclut la corbeille et le spam quand vous exportez tout le courrier. Une copie IMAP faite avec Thunderbird contient les dossiers que vous téléchargez, y compris la corbeille si vous la téléchargez."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où vont les copies que fait Mbox Viewer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elles vont dans le dossier imports du dossier de données de l'application, où chaque boîte mail reçoit un fichier .mbox. Vos fichiers d'origine restent à leur place. Retirer de la liste supprime la copie et l'index."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/getting-started/choose-your-export-path.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/getting-started/choose-your-export-path.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html" aria-current="page">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#getting-started">Premiers pas</a></li><li aria-current="page">Choisir votre méthode d'export</li></ol></nav>
+    <article class="doc-article">
+      <h1>Choisir votre méthode d'export</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#quelle-methode-convient-a-mon-client-de-messagerie">Quelle méthode convient à mon client de messagerie ?</a></li><li><a href="#quels-types-de-fichiers-mbox-viewer-accepte-t-il">Quels types de fichiers Mbox Viewer accepte-t-il ?</a></li><li><a href="#pourquoi-la-methode-thunderbird-revient-elle-si-souvent">Pourquoi la méthode Thunderbird revient-elle si souvent ?</a></li><li><a href="#quels-formats-restent-hors-de-portee">Quels formats restent hors de portée ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Chaque client de messagerie exporte à sa façon, et Mbox Viewer ouvre directement les résultats les
+plus courants. Cherchez votre client ou votre service dans le tableau ci-dessous, suivez le guide
+indiqué, puis ouvrez le résultat avec le bouton <strong>Ouvrir</strong> ou en le déposant sur la fenêtre.
+L&#39;application ne se connecte jamais à votre compte. Chaque méthode aboutit donc à un fichier ou à
+un dossier sur votre ordinateur. Cette page décrit Mbox Viewer 0.13.1.
+Mbox Viewer 0.8.0 ou une version ultérieure ouvre directement les archives <code>.zip</code>, les fichiers <code>.mbox.gz</code> et les
+dossiers Maildir, qu&#39;une version plus ancienne refuse.</p>
+<h2 id="quelle-methode-convient-a-mon-client-de-messagerie">Quelle méthode convient à mon client de messagerie ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Client ou service, Méthode conseillée, Ce que vous obtenez, Comment Mbox Viewer l'ouvre">
+<table>
+<thead>
+<tr>
+<th>Client ou service</th>
+<th>Méthode conseillée</th>
+<th>Ce que vous obtenez</th>
+<th>Comment Mbox Viewer l&#39;ouvre</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gmail</td>
+<td>Google Takeout, avec la messagerie seule (<a href="../../../fr/docs/getting-started/export-from-gmail.html">guide</a>)</td>
+<td>Un <code>.zip</code> qui contient un fichier <code>.mbox</code>, ou plusieurs parties pour une grande boîte</td>
+<td>Ouvrez le <code>.zip</code> directement, et sélectionnez toutes les parties ensemble</td>
+</tr>
+<tr>
+<td>Thunderbird</td>
+<td>Copie du fichier du dossier, ou module ImportExportTools NG (<a href="../../../fr/docs/getting-started/export-from-thunderbird.html">guide</a>)</td>
+<td>Un fichier mbox sans extension, ou un dossier Maildir</td>
+<td>Ajoutez <code>.mbox</code> à la copie, ou ouvrez le dossier Maildir</td>
+</tr>
+<tr>
+<td>Apple Mail</td>
+<td><strong>Boîte aux lettres › Exporter la boîte aux lettres</strong> (<a href="../../../fr/docs/getting-started/export-from-apple-mail.html">guide</a>)</td>
+<td>Un paquet <code>Nom.mbox</code> qui contient un fichier nommé <code>mbox</code></td>
+<td>Déposez le paquet sur la fenêtre</td>
+</tr>
+<tr>
+<td>Outlook pour Windows ou Mac</td>
+<td>Passage par Thunderbird, ou fichiers <code>.eml</code> du nouvel Outlook pour Windows (<a href="../../../fr/docs/getting-started/export-from-outlook.html">guide</a>)</td>
+<td>Des fichiers mbox venus de Thunderbird, ou des fichiers <code>.eml</code></td>
+<td>Ouvrez le fichier mbox, ou le dossier de fichiers <code>.eml</code></td>
+</tr>
+<tr>
+<td>Outlook.com</td>
+<td>Thunderbird en IMAP, ou <strong>Télécharger</strong> dans Outlook sur le web (<a href="../../../fr/docs/getting-started/export-from-outlook-com.html">guide</a>)</td>
+<td>Des fichiers mbox, ou des fichiers <code>.eml</code></td>
+<td>Ouvrez le fichier ou le dossier</td>
+</tr>
+<tr>
+<td>Mail iCloud</td>
+<td>Apple Mail sur un Mac, ou Thunderbird (<a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">guide</a>)</td>
+<td>Un paquet <code>Nom.mbox</code>, ou des fichiers mbox</td>
+<td>Déposez le paquet, ou ouvrez le fichier</td>
+</tr>
+<tr>
+<td>Proton Mail</td>
+<td>Proton Mail Export Tool (<a href="../../../fr/docs/getting-started/export-from-proton-mail.html">guide</a>)</td>
+<td>Un dossier de fichiers <code>.eml</code> et <code>.json</code></td>
+<td>Ouvrez le dossier</td>
+</tr>
+<tr>
+<td>Fastmail</td>
+<td>L&#39;export de courrier de Fastmail, ou Thunderbird (<a href="../../../fr/docs/getting-started/export-from-fastmail.html">guide</a>)</td>
+<td>Un <code>.zip</code> par dossier, ou des fichiers mbox</td>
+<td>Décompressez le zip et ouvrez son contenu, ou ouvrez le fichier mbox</td>
+</tr>
+<tr>
+<td>Yahoo Mail</td>
+<td>Thunderbird en IMAP avec ImportExportTools NG (<a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">guide</a>)</td>
+<td>Des fichiers mbox</td>
+<td>Ouvrez le fichier</td>
+</tr>
+<tr>
+<td>Microsoft 365 et Exchange</td>
+<td>Fichiers <code>.eml</code> d&#39;Outlook, ou Thunderbird (<a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">guide</a>)</td>
+<td>Des fichiers <code>.eml</code>, ou des fichiers mbox</td>
+<td>Ouvrez le dossier ou le fichier</td>
+</tr>
+<tr>
+<td>Zimbra</td>
+<td><strong>Préférences › Import/Export</strong> dans le client web (<a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">guide</a>)</td>
+<td>Une archive <code>.tgz</code> de fichiers <code>.eml</code></td>
+<td>Décompressez l&#39;archive et ouvrez le dossier</td>
+</tr>
+<tr>
+<td>Un serveur de messagerie ou un outil de synchronisation</td>
+<td>Copie du dossier Maildir (<a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">guide</a>)</td>
+<td>Un dossier avec des sous-dossiers <code>cur</code> et <code>new</code></td>
+<td>Ouvrez le dossier</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="quels-types-de-fichiers-mbox-viewer-accepte-t-il">Quels types de fichiers Mbox Viewer accepte-t-il ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Ce que vous ouvrez, Ce que fait Mbox Viewer">
+<table>
+<thead>
+<tr>
+<th>Ce que vous ouvrez</th>
+<th>Ce que fait Mbox Viewer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fichier <code>.mbox</code> ou <code>.mbx</code></td>
+<td>Il indexe le fichier sur place, en lecture seule</td>
+</tr>
+<tr>
+<td>Fichier <code>.mbox.gz</code> ou <code>.mbx.gz</code></td>
+<td>Il le décompresse dans une copie mbox, puis indexe la copie</td>
+</tr>
+<tr>
+<td>Archive <code>.zip</code></td>
+<td>Il liste les fichiers <code>.mbox</code> et <code>.mbox.gz</code> qu&#39;elle contient, copie chacun d&#39;eux dans sa propre boîte mail, puis indexe les copies</td>
+</tr>
+<tr>
+<td>Fichier <code>.eml</code> ou <code>.emlx</code>, ou plusieurs fichiers <code>.eml</code></td>
+<td>Il importe les messages dans une copie mbox</td>
+</tr>
+<tr>
+<td>Dossier de fichiers <code>.eml</code> ou <code>.emlx</code></td>
+<td>Il importe chaque fichier de messages du dossier et de ses sous-dossiers</td>
+</tr>
+<tr>
+<td>Dossier Maildir, avec <code>cur</code> ou <code>new</code> à l&#39;intérieur</td>
+<td>Il importe chaque message et transforme chaque sous-dossier en libellé</td>
+</tr>
+<tr>
+<td>Paquet <code>Nom.mbox</code> d&#39;Apple Mail</td>
+<td>Il ouvre le fichier <code>mbox</code> qu&#39;il contient</td>
+</tr>
+</tbody></table>
+</div>
+<p>Le détail de chaque import se trouve dans
+<a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a> et dans
+<a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a>.</p>
+<h2 id="pourquoi-la-methode-thunderbird-revient-elle-si-souvent">Pourquoi la méthode Thunderbird revient-elle si souvent ?</h2>
+<p>Beaucoup de services n&#39;ont pas de bouton d&#39;export qui écrit des fichiers standard. Thunderbird
+comble ce manque. C&#39;est un client de messagerie gratuit pour macOS, Windows et Linux, qui se
+connecte à la plupart des services en IMAP et range chaque dossier dans un fichier mbox. La méthode
+compte trois étapes :</p>
+<ol>
+<li>Ajoutez le compte à Thunderbird et laissez-le télécharger les dossiers voulus.</li>
+<li>Exportez chaque dossier avec le module ImportExportTools NG, ou copiez le fichier du dossier hors
+du profil Thunderbird.</li>
+<li>Ouvrez le fichier mbox dans Mbox Viewer.</li>
+</ol>
+<p>La page <a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a> détaille
+chaque étape. Une fois l&#39;export terminé, vous pouvez retirer le compte de Thunderbird.</p>
+<h2 id="quels-formats-restent-hors-de-portee">Quels formats restent hors de portée ?</h2>
+<p>Mbox Viewer ne lit que les fichiers de messages standard. Il n&#39;ouvre pas ces formats :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Format, Produit par, Que faire à la place">
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Produit par</th>
+<th>Que faire à la place</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.pst</code> et <code>.ost</code></td>
+<td>Outlook pour Windows</td>
+<td>Passez par Thunderbird, ou enregistrez les messages en <code>.eml</code></td>
+</tr>
+<tr>
+<td><code>.olm</code></td>
+<td>Outlook pour Mac</td>
+<td>Passez par Thunderbird</td>
+</tr>
+<tr>
+<td><code>.msg</code></td>
+<td>Outlook classique pour Windows</td>
+<td>Passez par Thunderbird, ou téléchargez le message en <code>.eml</code> depuis Outlook sur le web</td>
+</tr>
+<tr>
+<td><code>.tgz</code> et <code>.tar.gz</code></td>
+<td>Takeout, Zimbra</td>
+<td>Décompressez l&#39;archive, puis ouvrez le fichier <code>.mbox</code> ou le dossier</td>
+</tr>
+</tbody></table>
+</div>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Remarque :</strong> Les services de messagerie changent parfois leurs menus. Chaque guide renvoie vers la
+page d&#39;aide de l&#39;éditeur, qui donne le chemin de menu à jour.</p>
+</aside>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Quels formats Mbox Viewer ouvre-t-il ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer ouvre les fichiers <code>.mbox</code> et <code>.mbx</code>, les fichiers <code>.mbox.gz</code> et <code>.mbx.gz</code>, les archives <code>.zip</code> qui contiennent des fichiers <code>.mbox</code>, les fichiers <code>.eml</code> et <code>.emlx</code>, les dossiers qui en contiennent et les dossiers Maildir. Toute source autre qu&#39;un fichier mbox simple est d&#39;abord copiée dans un fichier mbox qui appartient à l&#39;application. Les sources <code>.zip</code>, <code>.mbox.gz</code> et Maildir demandent Mbox Viewer 0.8.0 ou une version ultérieure.</p></div>
+      </details>
+      <details>
+        <summary>Quelle méthode conserve le plus d'informations ?</summary>
+        <div class="faq-answer"><p>Google Takeout conserve le plus d&#39;informations, car il écrit les libellés Gmail, l&#39;état lu et les conversations dans les messages. Les autres méthodes conservent les messages et leurs pièces jointes. Leurs dossiers se perdent, sauf pour les fichiers issus d&#39;un Maildir, dont les sous-dossiers deviennent des libellés. Leurs indicateurs se perdent dans tous les cas.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer lit-il les fichiers .pst, .ost, .olm ou .msg d'Outlook ?</summary>
+        <div class="faq-answer"><p>Non. Ce sont des formats propres à Outlook, et l&#39;application ne lit que les fichiers de messages standard. Enregistrez les messages en fichiers <code>.eml</code> ou passez par Thunderbird, comme l&#39;expliquent les guides Outlook.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi presque tous les guides parlent-ils de Thunderbird ?</summary>
+        <div class="faq-answer"><p>Thunderbird est gratuit, fonctionne sur macOS, Windows et Linux et se connecte à la plupart des services de messagerie en IMAP. Il range chaque dossier dans un fichier mbox. Il transforme donc n&#39;importe quel compte IMAP en fichiers que Mbox Viewer sait ouvrir.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer peut-il se connecter directement à mon compte de messagerie ?</summary>
+        <div class="faq-answer"><p>Non. L&#39;application ne se connecte jamais à un serveur de messagerie. Elle travaille sur des fichiers exportés sur votre ordinateur, et chaque méthode de cette page aboutit donc à un fichier ou à un dossier.</p></div>
+      </details>
+      <details>
+        <summary>Dois-je décompresser l'archive zip de Google Takeout ?</summary>
+        <div class="faq-answer"><p>Non. Mbox Viewer ouvre le fichier <code>.zip</code> tel quel et extrait le fichier mbox qu&#39;il contient dans son propre dossier de données. Une archive <code>.tgz</code> de Takeout doit être décompressée avant.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je ouvrir ensemble des exports de plusieurs services ?</summary>
+        <div class="faq-answer"><p>Oui. Chaque export devient une boîte mail distincte dans la barre latérale. Le serveur MCP peut chercher dans toutes les boîtes partagées à la fois, et l&#39;application cherche dans une boîte à la fois.</p></div>
+      </details>
+      <details>
+        <summary>L'export d'un service contient-il mes messages supprimés ?</summary>
+        <div class="faq-answer"><p>Cela dépend du service. Takeout inclut la corbeille et le spam quand vous exportez tout le courrier. Une copie IMAP faite avec Thunderbird contient les dossiers que vous téléchargez, y compris la corbeille si vous la téléchargez.</p></div>
+      </details>
+      <details>
+        <summary>Où vont les copies que fait Mbox Viewer ?</summary>
+        <div class="faq-answer"><p>Elles vont dans le dossier <code>imports</code> du dossier de données de l&#39;application, où chaque boîte mail reçoit un fichier <code>.mbox</code>. Vos fichiers d&#39;origine restent à leur place. <strong>Retirer de la liste</strong> supprime la copie et l&#39;index.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a><span>Exportez Gmail avec Google Takeout et ouvrez le .zip tel quel dans Mbox Viewer, parties d'un export scindé comprises, avec libellés, état lu et fils.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a><span>Enregistrez vos messages Outlook en .eml depuis le nouvel Outlook ou Outlook sur le web, ou exportez un compte entier avec Thunderbird.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a><span>Exportez votre courrier Outlook.com ou Hotmail avec Thunderbird en IMAP, ou téléchargez des messages en .eml, puis ouvrez-les dans Mbox Viewer.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a><span>Exportez votre courrier iCloud avec Apple Mail sur un Mac ou avec Thunderbird en IMAP, puis ouvrez les fichiers mbox dans Mbox Viewer.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a><span>Exportez Proton Mail avec l'outil officiel Proton Mail Export Tool, qui écrit des fichiers .eml que Mbox Viewer ouvre en dossier, ou avec Bridge et Thunderbird.</span></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a><span>Ouvrez un fichier .eml ou .emlx, tout un dossier ou un dossier Maildir. Mbox Viewer importe les messages dans une copie mbox et l'indexe.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-03">3 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/getting-started/choose-your-export-path.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/getting-started/choose-your-export-path.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

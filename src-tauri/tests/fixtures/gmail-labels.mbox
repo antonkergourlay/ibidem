@@ -1,0 +1,21 @@
+From 1790000000000000001@xxx Tue Oct  1 08:00:00 +0000 2024
+X-GM-THRID: 1790000000000000001
+X-Gmail-Labels: Inbox,Important,Catégorie: Réseaux sociaux
+From: Network <notification@social.example>
+To: me@example.net
+Subject: You have 3 new notifications
+Date: Tue, 01 Oct 2024 08:00:00 +0000
+Message-ID: <labels-1@social.example>
+
+Notifications.
+
+From 1790000000000000002@xxx Tue Oct  1 09:00:00 +0000 2024
+X-GM-THRID: 1790000000000000002
+X-Gmail-Labels: Ouvert, Inbox,Inbox ,"Projets, perso",Envoyés,  ,Important
+From: Me <me@example.net>
+To: friend@example.org
+Subject: Labels with duplicates and a quoted comma
+Date: Tue, 01 Oct 2024 09:00:00 +0000
+Message-ID: <labels-2@example.net>
+
+Labels.

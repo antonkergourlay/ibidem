@@ -1,0 +1,16 @@
+214        
+From: Claire Lefevre <claire@example.org>
+To: sam.owner@example.net
+Subject: Apple Mail message
+Date: Thu, 04 Jan 2024 18:45:00 +0100
+Message-ID: <emlx-1@example.org>
+
+Sent from Apple Mail, stored as an emlx file.
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>flags</key>
+	<integer>8590195713</integer>
+</dict>
+</plist>

@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indexer des boîtes mail en ligne de commande | Mbox Viewer</title>
+<meta name="description" content="Ajoutez des fichiers mail, des dossiers et des archives Google Takeout à Mbox Viewer depuis un terminal, tenez-les à jour et planifiez une mise à jour nocturne.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/index-mailboxes.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/command-line/index-mailboxes.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/index-mailboxes.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/command-line/index-mailboxes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Indexer des boîtes mail en ligne de commande">
+<meta property="og:description" content="Ajoutez des fichiers mail, des dossiers et des archives Google Takeout à Mbox Viewer depuis un terminal, tenez-les à jour et planifiez une mise à jour nocturne.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/index-mailboxes.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Indexer des boîtes mail en ligne de commande">
+<meta name="twitter:description" content="Ajoutez des fichiers mail, des dossiers et des archives Google Takeout à Mbox Viewer depuis un terminal, tenez-les à jour et planifiez une mise à jour nocturne.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Indexer des boîtes mail en ligne de commande",
+  "description": "Ajoutez des fichiers mail, des dossiers et des archives Google Takeout à Mbox Viewer depuis un terminal, tenez-les à jour et planifiez une mise à jour nocturne.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/command-line/index-mailboxes.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/command-line/index-mailboxes.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Indexer des boîtes mail en ligne de commande",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/command-line/index-mailboxes.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Peut-on indexer une boîte mail pendant que l'application est ouverte ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. --index, --update, --reindex, --remove et --embed modifient la liste des boîtes mail et les index : elles s'arrêtent donc avec le code de sortie 5 tant que l'application tourne. Quittez l'application, ou ajoutez --wait 2h pour démarrer dès qu'elle se ferme."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "--index copie-t-il ou modifie-t-il mes fichiers de messagerie ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. La commande lit vos fichiers et écrit l'index dans le dossier de données de l'application. Une archive zip ou un fichier .gz est extrait dans ce dossier de données, et le fichier d'origine reste tel quel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment indexer un export Google Takeout découpé en plusieurs fichiers zip ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Donnez toutes les parties dans la même commande, comme le fait mbox-viewer --index takeout-001.zip takeout-002.zip. Les parties d'une même boîte mail sont réunies, et chaque boîte mail de l'archive n'apparaît qu'une fois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle différence entre --update et --reindex ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "--update indexe de nouveau seulement les boîtes mail dont le fichier a changé et signale les autres comme unchanged. --reindex reconstruit l'index des boîtes mail que vous nommez, même si rien n'a changé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "--remove supprime-t-il mes messages ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. La commande retire la boîte mail de la liste et supprime son index, et le fichier de messagerie reste où il est. Les tags et les dossiers sont mis de côté et reviennent quand vous rouvrez le même fichier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que se passe-t-il si j'appuie sur Ctrl-C pendant l'indexation ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La commande annule l'indexation et s'arrête avec le code 130. Une boîte mail qui avait un index le garde, et une nouvelle boîte mail est marquée comme annulée jusqu'à ce que --reindex l'indexe de nouveau."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi la commande s'arrête-t-elle avec le code 6 ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Une tâche a tourné et a échoué pour au moins un chemin ou une boîte mail. Un chemin qui n'existe pas et une boîte mail qui n'a pas pu être préparée à la recherche IA comptent aussi. Le résultat est quand même écrit, et la sortie d'erreur contient une ligne par échec avec son code et son message."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il lancer --embed après --index ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Quand le modèle de recherche IA est installé, --index, --update et --reindex préparent d'eux-mêmes les boîtes mail pour la recherche IA, sauf si vous ajoutez --no-embed. --embed prépare les boîtes mail qui ont été sautées."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment lancer une mise à jour chaque nuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Utilisez cron, launchd ou le Planificateur de tâches de Windows pour lancer mbox-viewer --update --progress none --wait 6h --json. Les exemples de cette page gardent le résultat dans un fichier."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/command-line/index-mailboxes.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/command-line/index-mailboxes.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html" aria-current="page">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#command-line">Ligne de commande</a></li><li aria-current="page">Indexer des boîtes mail en ligne de commande</li></ol></nav>
+    <article class="doc-article">
+      <h1>Indexer des boîtes mail en ligne de commande</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-ajouter-une-boite-mail">Comment ajouter une boîte mail ?</a></li><li><a href="#comment-indexer-une-archive-google-takeout">Comment indexer une archive Google Takeout ?</a></li><li><a href="#comment-lire-le-resultat">Comment lire le résultat ?</a></li><li><a href="#comment-tenir-les-boites-mail-a-jour">Comment tenir les boîtes mail à jour ?</a></li><li><a href="#comment-retirer-une-boite-mail">Comment retirer une boîte mail ?</a></li><li><a href="#comment-preparer-les-boites-mail-pour-la-recherche-ia">Comment préparer les boîtes mail pour la recherche IA ?</a></li><li><a href="#que-se-passe-t-il-quand-j-appuie-sur-ctrl-c">Que se passe-t-il quand j'appuie sur Ctrl-C ?</a></li><li><a href="#comment-planifier-une-mise-a-jour-nocturne">Comment planifier une mise à jour nocturne ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Les commandes de boîtes mail font ce que font les boutons <strong>Ouvrir</strong> et le menu des boîtes mail de
+l&#39;application. Elles ajoutent des fichiers de messagerie, des dossiers et des archives zip à la
+liste des boîtes mail, les indexent, vérifient s&#39;ils ont changé, reconstruisent un index, retirent
+une boîte mail de la liste et préparent les boîtes mail pour la recherche IA. Comme elles modifient
+la liste des boîtes mail et les index, elles ont besoin que l&#39;application soit fermée. Tant que
+l&#39;application tourne, elles s&#39;arrêtent avec le code de sortie 5 et ne changent rien, sauf si
+<code>--wait</code> leur permet de l&#39;attendre. <a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un
+terminal</a> explique <code>--wait</code>, l&#39;affichage de la progression et les
+codes de sortie.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Commande, Arguments, Ce qu'elle fait">
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Arguments</th>
+<th>Ce qu&#39;elle fait</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--list-archive</code></td>
+<td><code>&lt;zip&gt;</code></td>
+<td>Elle liste les boîtes mail d&#39;une archive zip. Elle fonctionne à tout moment.</td>
+</tr>
+<tr>
+<td><code>--index</code></td>
+<td><code>&lt;path&gt;...</code></td>
+<td>Elle ajoute des fichiers, des dossiers et des archives zip à la liste des boîtes mail et les indexe.</td>
+</tr>
+<tr>
+<td><code>--update</code></td>
+<td><code>[&lt;mailbox&gt;...]</code></td>
+<td>Elle indexe de nouveau les boîtes mail dont la source a changé. Sans boîte mail, elle vérifie toutes les boîtes mail.</td>
+</tr>
+<tr>
+<td><code>--reindex</code></td>
+<td><code>&lt;mailbox&gt;...</code></td>
+<td>Elle reconstruit l&#39;index des boîtes mail, même si rien n&#39;a changé.</td>
+</tr>
+<tr>
+<td><code>--remove</code></td>
+<td><code>&lt;mailbox&gt;... --yes</code></td>
+<td>Elle retire des boîtes mail de la liste et supprime leur index. Les fichiers de messagerie sont conservés.</td>
+</tr>
+<tr>
+<td><code>--embed</code></td>
+<td><code>[&lt;mailbox&gt;...]</code></td>
+<td>Elle prépare des boîtes mail pour la recherche IA. Sans boîte mail, chaque boîte mail prête qui en a besoin est préparée.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="comment-ajouter-une-boite-mail">Comment ajouter une boîte mail ?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --index ~/Mail/Archive.mbox
+</code></pre>
+<pre tabindex="0"><code class="language-text">ACTION   NAME     STATUS  MESSAGES  ERRORS  PATH
+indexed  Archive  ready     48,213       0  /Users/alex/Mail/Archive.mbox
+Indexed 1 mailbox (48,213 messages).
+</code></pre>
+<p><code>--index</code> accepte plusieurs chemins à la fois et les regroupe comme le fait l&#39;application :</p>
+<ul>
+<li>Un fichier dont le nom se termine par <code>.mbox</code>, <code>.mbx</code>, <code>.mbox.gz</code> ou <code>.mbx.gz</code> devient une boîte
+mail.</li>
+<li>Un dossier devient une boîte mail. C&#39;est le cas d&#39;un Maildir et d&#39;un dossier de fichiers <code>.eml</code>
+ou <code>.emlx</code>.</li>
+<li>Deux fichiers <code>.eml</code> ou <code>.emlx</code> ou plus, donnés dans la même commande, deviennent une seule
+boîte mail.</li>
+<li>Tous les chemins <code>.zip</code> de la commande sont ouverts ensemble. Chaque boîte mail qu&#39;ils
+contiennent devient une boîte mail à part, et les parties d&#39;un export Google Takeout découpé
+sont réunies.</li>
+<li><code>--entry</code> ouvre une seule entrée d&#39;une archive zip. L&#39;option demande exactement un chemin
+<code>.zip</code>.</li>
+</ul>
+<p>Un chemin déjà présent dans la liste et inchangé est signalé <code>unchanged</code>, et la commande s&#39;arrête
+avec le code 0. Un fichier qui a changé est indexé de nouveau. Un chemin impossible à ouvrir
+n&#39;arrête pas les autres. Il reçoit une ligne <code>failed</code>, et la commande s&#39;arrête avec le code 6 une
+fois tous les autres chemins traités. Un chemin qui n&#39;existe pas reçoit une ligne <code>missing</code> avec le
+code d&#39;erreur <code>missing</code>. Quand aucun des chemins n&#39;existe, la commande s&#39;arrête avec le code 6 sans
+toucher au dossier de données.</p>
+<h2 id="comment-indexer-une-archive-google-takeout">Comment indexer une archive Google Takeout ?</h2>
+<p>Google Takeout exporte Gmail sous forme d&#39;un ou de plusieurs fichiers zip. Listez d&#39;abord le
+contenu d&#39;une archive :</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --list-archive ~/Downloads/takeout-20241201T101500Z-001.zip
+</code></pre>
+<pre tabindex="0"><code class="language-text">ENTRY                                                KIND  SIZE
+Takeout/Mail/All mail Including Spam and Trash.mbox  mbox  2.1 GB
+Takeout/Mail/Important.mbox                          mbox  80.3 MB
+</code></pre>
+<p><code>--list-archive</code> lit seulement le zip. La commande n&#39;a besoin d&#39;aucun dossier de données et
+fonctionne pendant que l&#39;application est ouverte. Avec <code>--json</code>, elle écrit
+<code>{ &quot;entries&quot;: [ { &quot;name&quot;, &quot;kind&quot;, &quot;size&quot; } ] }</code>. Indexez ensuite toutes les parties dans une seule
+commande :</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --index ~/Downloads/takeout-20241201T101500Z-001.zip ~/Downloads/takeout-20241201T101500Z-002.zip
+mbox-viewer --index ~/Downloads/takeout-20241201T101500Z-001.zip --entry &quot;Takeout/Mail/Important.mbox&quot;
+</code></pre>
+<p>La première commande ajoute toutes les boîtes mail de l&#39;archive. La seconde n&#39;ajoute qu&#39;une
+entrée. Une fois un zip indexé, son chemin désigne aussi sa boîte mail dans les autres commandes,
+à condition que l&#39;archive ne contienne qu&#39;une boîte mail. <a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google
+Takeout</a> explique comment obtenir l&#39;archive.</p>
+<h2 id="comment-lire-le-resultat">Comment lire le résultat ?</h2>
+<p>Chaque commande de boîtes mail affiche une ligne de tableau par cible, puis une phrase qui résume
+le résultat. Avec <code>--json</code>, elle écrit un élément par cible :</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;results&quot;: [
+    {
+      &quot;input&quot;: &quot;/Users/alex/Mail/Archive.mbox&quot;,
+      &quot;action&quot;: &quot;indexed&quot;,
+      &quot;messages&quot;: 48213,
+      &quot;errors&quot;: 0,
+      &quot;mailbox&quot;: { &quot;id&quot;: &quot;3f9a1c0d5b7e2a64&quot;, &quot;name&quot;: &quot;Archive&quot;, &quot;status&quot;: &quot;ready&quot;, &quot;message_count&quot;: 48213 }
+    }
+  ]
+}
+</code></pre>
+<p><code>mailbox</code> est le même objet que dans <code>--list-mailboxes</code>, raccourci ici, ou <code>null</code> quand aucune
+boîte mail n&#39;a été créée. Une cible en échec porte <code>error</code> avec un <code>code</code>, un <code>message</code> et ses
+<code>params</code>, et une boîte mail qui a fini en erreur porte son <code>status_reason</code>. Quand <code>--index</code>,
+<code>--update</code> ou <code>--reindex</code> prépare une boîte mail pour la recherche IA, son élément porte aussi
+<code>ai_search</code>. Un exemple est <code>{ &quot;state&quot;: &quot;ready&quot; }</code>. L&#39;état vaut <code>queued</code>, <code>running</code>, <code>ready</code>,
+<code>partial</code>, <code>cancelled</code> ou <code>failed</code>, et un état en échec ajoute <code>error</code> avec un <code>code</code> et un
+<code>message</code>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Action, Signification">
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>indexed</code></td>
+<td>La boîte mail est nouvelle et son index a été construit.</td>
+</tr>
+<tr>
+<td><code>reindexed</code></td>
+<td>L&#39;index a été reconstruit.</td>
+</tr>
+<tr>
+<td><code>unchanged</code></td>
+<td>Rien n&#39;avait besoin de changer.</td>
+</tr>
+<tr>
+<td><code>prepared</code></td>
+<td>La boîte mail a été préparée pour la recherche IA (<code>--embed</code>).</td>
+</tr>
+<tr>
+<td><code>removed</code></td>
+<td>La boîte mail a été retirée de la liste (<code>--remove</code>).</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>Le chemin n&#39;a pas pu être ouvert, ou la tâche a fini en erreur.</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>Le chemin n&#39;existe pas, ou le fichier ou le dossier source n&#39;est plus à son emplacement.</td>
+</tr>
+<tr>
+<td><code>cancelled</code></td>
+<td>Un signal a annulé la tâche.</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>failed</code>, <code>missing</code> et <code>cancelled</code> font sortir la commande avec le code 6, et la sortie d&#39;erreur
+reçoit une ligne par cible de la forme <code>&lt;input&gt;: &lt;code&gt;: &lt;message&gt;</code>. Une préparation à la
+recherche IA en échec donne aussi le code 6. La ligne garde son action, comme <code>indexed</code>, car l&#39;index
+lui-même est correct. La sortie d&#39;erreur dit alors <code>preparing &quot;&lt;name&gt;&quot; for AI search failed: &lt;code&gt;: &lt;message&gt;</code>, et <code>--embed</code> prépare la boîte mail plus tard.</p>
+<h2 id="comment-tenir-les-boites-mail-a-jour">Comment tenir les boîtes mail à jour ?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --update
+mbox-viewer --update &quot;All mail&quot; invoices
+mbox-viewer --reindex &quot;All mail&quot;
+</code></pre>
+<p><code>--update</code> compare chaque boîte mail à sa source et indexe de nouveau celles qui ont changé. Un
+dossier est parcouru pour trouver les fichiers ajoutés et supprimés. Sans argument, la commande
+vérifie toutes les boîtes mail de la liste, et chaque ligne indique <code>unchanged</code>, <code>reindexed</code>,
+<code>missing</code> ou <code>failed</code>. Une boîte mail <code>stale</code>, <code>error</code> ou annulée est indexée de nouveau quand sa
+source est revenue.</p>
+<p><code>--reindex</code> reconstruit l&#39;index des boîtes mail que vous nommez, même si la source n&#39;a pas changé.
+La boîte mail garde son identifiant, ses tags et ses dossiers. Sur Windows, un index reconstruit ne
+peut pas remplacer le précédent tant qu&#39;un autre programme, comme un agent IA connecté par MCP,
+garde ses fichiers ouverts. La ligne indique alors <code>unchanged</code>, et la sortie d&#39;erreur dit <code>the rebuilt index of &quot;&lt;name&gt;&quot; could not replace the previous one because another program uses its files; run --reindex again later</code>.</p>
+<h2 id="comment-retirer-une-boite-mail">Comment retirer une boîte mail ?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --remove &quot;Old archive&quot; --yes
+</code></pre>
+<p><code>--remove</code> retire la boîte mail de la liste et supprime son index. Votre fichier de messagerie
+reste où il est. Les tags et les dossiers de la boîte mail sont mis de côté et reviennent quand
+vous rouvrez le même fichier. Sans <code>--yes</code>, la commande ne change rien, s&#39;arrête avec le code 2 et
+dit ce qu&#39;elle ferait :</p>
+<pre tabindex="0"><code class="language-text">mbox-viewer: --remove would remove the mailbox &quot;Old archive&quot; (9,120 messages) from the mailbox list, with the index. Its tags and folders are set aside and come back when the same file is opened again. Run the command again with --yes to confirm.
+</code></pre>
+<p>Quand la boîte mail est partagée avec les agents IA, le texte ajoute cette phrase avant la
+dernière : <code>It is no longer shared with AI assistants: run --share again after opening it.</code> Ce
+refus arrive avant que la commande prenne le dossier de données, si bien qu&#39;il répond même quand
+l&#39;application est ouverte.</p>
+<h2 id="comment-preparer-les-boites-mail-pour-la-recherche-ia">Comment préparer les boîtes mail pour la recherche IA ?</h2>
+<p>Quand le <a href="../../../fr/docs/search/ai-search.html">modèle de recherche IA</a> est installé, <code>--index</code>, <code>--update</code> et
+<code>--reindex</code> préparent chaque boîte mail nouvelle ou reconstruite pour la recherche IA avant de
+s&#39;arrêter. <code>--no-embed</code> saute cette étape, ce qui fait finir plus tôt une grosse indexation.
+<code>--embed</code> prépare les boîtes mail plus tard :</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --index ~/Mail/Archive.mbox --no-embed
+mbox-viewer --embed &quot;Archive&quot;
+mbox-viewer --embed
+</code></pre>
+<p>Sans argument, <code>--embed</code> prépare chaque boîte mail prête qui en a encore besoin. Une boîte mail
+dont les données de recherche IA sont complètes est signalée <code>unchanged</code>, et une boîte mail
+préparée est signalée <code>prepared</code>. Sans le modèle, la commande s&#39;arrête avec <code>model_not_installed</code>
+et le code de sortie 1. <a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un
+terminal</a> explique comment l&#39;installer.</p>
+<h2 id="que-se-passe-t-il-quand-j-appuie-sur-ctrl-c">Que se passe-t-il quand j&#39;appuie sur Ctrl-C ?</h2>
+<p>Le premier Ctrl-C annule les tâches en cours, et les chemins ou les boîtes mail que la commande
+n&#39;avait pas encore lancés sont annulés aussi. La commande attend l&#39;arrêt des tâches, libère le
+dossier de données et s&#39;arrête avec le code 130. La sortie standard reste vide, et la sortie d&#39;erreur dit ce
+qui a été annulé :</p>
+<pre tabindex="0"><code class="language-text">mbox-viewer: cancelling, press Ctrl-C again to stop at once
+mbox-viewer: interrupted: indexing of &quot;Takeout&quot; was cancelled. Its previous index is kept.
+</code></pre>
+<p>Une boîte mail qui avait un index le garde. Une boîte mail indexée pour la première fois est
+marquée comme annulée, et le message dit <code>It is marked cancelled: run --reindex to index it again.</code> Un second Ctrl-C termine la commande tout de suite. La prochaine commande de boîtes mail,
+ou le prochain démarrage de l&#39;application, supprime les fichiers inachevés. SIGTERM et SIGHUP font
+le même nettoyage et s&#39;arrêtent avec les codes 143 et 129.</p>
+<h2 id="comment-planifier-une-mise-a-jour-nocturne">Comment planifier une mise à jour nocturne ?</h2>
+<p>Une tâche planifiée ne doit pas afficher de progression, doit garder le résultat JSON et doit
+attendre l&#39;application si celle-ci est encore ouverte. Cette ligne de commande fait les trois :</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --update --progress none --wait 6h --json
+</code></pre>
+<p><code>--wait 6h</code> permet à la tâche de démarrer dès que vous quittez l&#39;application. Si l&#39;application est
+encore ouverte au bout de six heures, la tâche s&#39;arrête avec le code 5 et ne change rien. Lisez le
+code de sortie dans le journal du planificateur pour distinguer une mise à jour qui a échoué d&#39;un
+dossier de données occupé. La tâche ne lit la liste des boîtes mail qu&#39;une fois l&#39;application
+quittée. Une boîte mail que vous avez ajoutée ou retirée dans l&#39;application pendant l&#39;attente est
+donc vérifiée ou laissée de côté comme il se doit. Une boîte mail nommée sur la ligne de commande
+et retirée entre-temps arrête la tâche avec <code>mailbox not found</code> et le code de sortie 1.</p>
+<h3 id="avec-cron-sur-linux">Avec cron sur Linux</h3>
+<p>Lancez <code>crontab -e</code> et ajoutez cette ligne, qui lance la mise à jour chaque nuit à 2 h :</p>
+<pre tabindex="0"><code class="language-sh">0 2 * * * /usr/bin/mbox-viewer --update --progress none --wait 6h --json &gt; &quot;$HOME/mbox-update.json&quot; 2&gt;&gt; &quot;$HOME/mbox-update.log&quot;
+</code></pre>
+<p>Avec l&#39;AppImage, écrivez le chemin du fichier <code>.AppImage</code> à la place de <code>/usr/bin/mbox-viewer</code>.</p>
+<h3 id="avec-launchd-sur-macos">Avec launchd sur macOS</h3>
+<p>Enregistrez ce fichier sous <code>~/Library/LaunchAgents/com.example.mbox-viewer-update.plist</code> :</p>
+<pre tabindex="0"><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;
+&lt;dict&gt;
+  &lt;key&gt;Label&lt;/key&gt;
+  &lt;string&gt;com.example.mbox-viewer-update&lt;/string&gt;
+  &lt;key&gt;ProgramArguments&lt;/key&gt;
+  &lt;array&gt;
+    &lt;string&gt;/bin/sh&lt;/string&gt;
+    &lt;string&gt;-c&lt;/string&gt;
+    &lt;string&gt;&quot;/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer&quot; --update --progress none --wait 6h --json &amp;gt; &quot;$HOME/mbox-update.json&quot; 2&amp;gt;&amp;gt; &quot;$HOME/mbox-update.log&quot;&lt;/string&gt;
+  &lt;/array&gt;
+  &lt;key&gt;StartCalendarInterval&lt;/key&gt;
+  &lt;dict&gt;
+    &lt;key&gt;Hour&lt;/key&gt;
+    &lt;integer&gt;2&lt;/integer&gt;
+    &lt;key&gt;Minute&lt;/key&gt;
+    &lt;integer&gt;0&lt;/integer&gt;
+  &lt;/dict&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;
+</code></pre>
+<p>Chargez-le ensuite une fois :</p>
+<pre tabindex="0"><code class="language-sh">launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.mbox-viewer-update.plist
+</code></pre>
+<p>launchd lance la tâche à 2 h, ou au réveil suivant si le Mac était en veille.
+<code>launchctl bootout gui/$(id -u)/com.example.mbox-viewer-update</code> l&#39;arrête.</p>
+<h3 id="avec-le-planificateur-de-taches-sur-windows">Avec le Planificateur de tâches sur Windows</h3>
+<p>L&#39;exécutable est un programme fenêtré, et un fichier batch l&#39;attend. Enregistrez ces deux lignes
+sous <code>%USERPROFILE%\mbox-update.bat</code> :</p>
+<pre tabindex="0"><code class="language-bat">@echo off
+&quot;%LOCALAPPDATA%\Mbox Viewer\mbox-viewer.exe&quot; --update --progress none --wait 6h --json &gt; &quot;%USERPROFILE%\mbox-update.json&quot; 2&gt;&gt; &quot;%USERPROFILE%\mbox-update.log&quot;
+</code></pre>
+<p>Créez ensuite la tâche depuis <code>cmd.exe</code> :</p>
+<pre tabindex="0"><code class="language-bat">schtasks /Create /TN &quot;Mbox Viewer update&quot; /SC DAILY /ST 02:00 /TR &quot;\&quot;%USERPROFILE%\mbox-update.bat\&quot;&quot;
+</code></pre>
+<p>La tâche tourne sous votre compte pendant que votre session est ouverte, ce dont la commande a
+besoin pour trouver votre dossier de données. La colonne <strong>Résultat de la dernière exécution</strong> du
+Planificateur de tâches affiche le code de sortie, par exemple <code>0x5</code> quand l&#39;application est
+restée ouverte.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Peut-on indexer une boîte mail pendant que l'application est ouverte ?</summary>
+        <div class="faq-answer"><p>Non. <code>--index</code>, <code>--update</code>, <code>--reindex</code>, <code>--remove</code> et <code>--embed</code> modifient la liste des boîtes mail et les index : elles s&#39;arrêtent donc avec le code de sortie 5 tant que l&#39;application tourne. Quittez l&#39;application, ou ajoutez <code>--wait 2h</code> pour démarrer dès qu&#39;elle se ferme.</p></div>
+      </details>
+      <details>
+        <summary>--index copie-t-il ou modifie-t-il mes fichiers de messagerie ?</summary>
+        <div class="faq-answer"><p>Non. La commande lit vos fichiers et écrit l&#39;index dans le dossier de données de l&#39;application. Une archive zip ou un fichier <code>.gz</code> est extrait dans ce dossier de données, et le fichier d&#39;origine reste tel quel.</p></div>
+      </details>
+      <details>
+        <summary>Comment indexer un export Google Takeout découpé en plusieurs fichiers zip ?</summary>
+        <div class="faq-answer"><p>Donnez toutes les parties dans la même commande, comme le fait <code>mbox-viewer --index takeout-001.zip takeout-002.zip</code>. Les parties d&#39;une même boîte mail sont réunies, et chaque boîte mail de l&#39;archive n&#39;apparaît qu&#39;une fois.</p></div>
+      </details>
+      <details>
+        <summary>Quelle différence entre --update et --reindex ?</summary>
+        <div class="faq-answer"><p><code>--update</code> indexe de nouveau seulement les boîtes mail dont le fichier a changé et signale les autres comme <code>unchanged</code>. <code>--reindex</code> reconstruit l&#39;index des boîtes mail que vous nommez, même si rien n&#39;a changé.</p></div>
+      </details>
+      <details>
+        <summary>--remove supprime-t-il mes messages ?</summary>
+        <div class="faq-answer"><p>Non. La commande retire la boîte mail de la liste et supprime son index, et le fichier de messagerie reste où il est. Les tags et les dossiers sont mis de côté et reviennent quand vous rouvrez le même fichier.</p></div>
+      </details>
+      <details>
+        <summary>Que se passe-t-il si j'appuie sur Ctrl-C pendant l'indexation ?</summary>
+        <div class="faq-answer"><p>La commande annule l&#39;indexation et s&#39;arrête avec le code 130. Une boîte mail qui avait un index le garde, et une nouvelle boîte mail est marquée comme annulée jusqu&#39;à ce que <code>--reindex</code> l&#39;indexe de nouveau.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi la commande s'arrête-t-elle avec le code 6 ?</summary>
+        <div class="faq-answer"><p>Une tâche a tourné et a échoué pour au moins un chemin ou une boîte mail. Un chemin qui n&#39;existe pas et une boîte mail qui n&#39;a pas pu être préparée à la recherche IA comptent aussi. Le résultat est quand même écrit, et la sortie d&#39;erreur contient une ligne par échec avec son code et son message.</p></div>
+      </details>
+      <details>
+        <summary>Faut-il lancer --embed après --index ?</summary>
+        <div class="faq-answer"><p>Non. Quand le modèle de recherche IA est installé, <code>--index</code>, <code>--update</code> et <code>--reindex</code> préparent d&#39;eux-mêmes les boîtes mail pour la recherche IA, sauf si vous ajoutez <code>--no-embed</code>. <code>--embed</code> prépare les boîtes mail qui ont été sautées.</p></div>
+      </details>
+      <details>
+        <summary>Comment lancer une mise à jour chaque nuit ?</summary>
+        <div class="faq-answer"><p>Utilisez cron, launchd ou le Planificateur de tâches de Windows pour lancer <code>mbox-viewer --update --progress none --wait 6h --json</code>. Les exemples de cette page gardent le résultat dans un fichier.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a><span>Lancez Mbox Viewer depuis un terminal. Cette page indique où est l'exécutable, ce qui marche avec l'application ouverte et le sens des codes de sortie.</span></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a><span>Exportez les résultats d'une requête depuis un fichier mbox ou une archive Takeout. L'archive n'entre pas dans l'application, qui peut rester ouverte.</span></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a><span>Lisez et modifiez les réglages de Mbox Viewer, partagez des boîtes mail avec les agents IA, affichez la configuration MCP et installez le modèle IA.</span></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a><span>Cette page liste chaque commande de la ligne de commande de Mbox Viewer avec ses arguments, ses options, sa classe, sa sortie JSON et ses codes de sortie.</span></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a><span>Ouvrez un fichier .mbox, .mbox.gz ou un zip Takeout dans Mbox Viewer, suivez l'indexation unique et découvrez ce que montre la barre latérale.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a><span>Exportez Gmail avec Google Takeout et ouvrez le .zip tel quel dans Mbox Viewer, parties d'un export scindé comprises, avec libellés, état lu et fils.</span></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a><span>Débloquez une boîte mail restée En attente, marquée Fichier modifié, Fichier introuvable ou Index à reconstruire, ou indexée avec trop peu de messages.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-06">6 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/command-line/index-mailboxes.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/command-line/index-mailboxes.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

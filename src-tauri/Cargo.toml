@@ -1,0 +1,105 @@
+[package]
+name = "mbox-viewer"
+version = "0.13.1"
+description = "Open, index and search mbox files (Gmail-style search)"
+authors = ["Mbox Viewer contributors"]
+edition = "2024"
+rust-version = "1.94"
+
+[lib]
+name = "mbox_viewer_lib"
+# rlib only: the staticlib and cdylib types of the Tauri template serve mobile targets, which this
+# project does not build; with `lto = true` each of them cost a full extra LTO link.
+crate-type = ["rlib"]
+
+# The desktop app (window, menus, native dialogs) is the default feature. Without it
+# (`cargo build --no-default-features`), the same `mbox-viewer` executable keeps the command line,
+# the MCP server and `--export-mcpb`, and links no GTK, WebKitGTK or libsoup library (servers,
+# Docker image). Spec: docs/superpowers/specs/2026-12-07-headless-build-and-docker-design.md.
+[features]
+default = ["gui"]
+gui = [
+    "dep:tauri",
+    "dep:tauri-build",
+    "dep:tauri-plugin-opener",
+    "dep:tauri-plugin-dialog",
+    "dep:tauri-plugin-window-state",
+    "dep:tauri-plugin-log",
+    "dep:tauri-plugin-clipboard-manager",
+    "dep:tauri-plugin-single-instance",
+    "dep:sys-locale",
+]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [], optional = true }
+
+[dependencies]
+tauri = { version = "2", features = [], optional = true }
+tauri-plugin-opener = { version = "2", optional = true }
+tauri-plugin-dialog = { version = "2", optional = true }
+tauri-plugin-window-state = { version = "2", optional = true }
+tauri-plugin-log = { version = "2", optional = true }
+tauri-plugin-clipboard-manager = { version = "2", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+log = "0.4"
+tantivy = "0.27"
+mail-parser = { version = "1.0", features = ["full_encoding"] }
+memchr = "2"
+blake3 = "1"
+chrono = "0.4"
+rayon = "1"
+regex = "1"
+base64 = "0.23"
+html-escape = "0.3"
+# Language of the native menus and dialogs (desktop app only).
+sys-locale = { version = "0.3", optional = true }
+# MCP server (v0.4): official Rust SDK over stdio, runtime, token and data directory helpers.
+rmcp = { version = "3.12", default-features = false, features = ["server", "transport-io"] }
+tokio = { version = "1", features = ["rt", "macros", "sync", "signal"] }
+getrandom = "0.4"
+subtle = "2.6"
+dirs = "7"
+# MCP bundles (v0.4.1): .mcpb zip writer, deflate through flate2 + zlib-rs (pure Rust, cross-compiles).
+zip = { version = "9.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+# Archives (v0.8): .mbox.gz and gzip entries of a zip (flate2, already in the tree through zip),
+# free disk space before an extraction (fs4, already in the tree through tantivy).
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
+fs4 = "1.1"
+# Command line (v0.5.1): mailbox names compared in NFC (already a transitive dependency).
+unicode-normalization = "0.1"
+# Attachment text (v0.6): PDF through lopdf (pure Rust, bounded stream decompression), Office and
+# OpenDocument XML through quick-xml (already a transitive dependency).
+lopdf = { version = "0.48", default-features = false }
+quick-xml = "0.42"
+# Local model (meaning search): vocabulary FST (already in the tree through
+# tantivy), the precompiled charsmap of the tokenizer, grapheme clusters, checksums of the pinned
+# files (sha2 already in the tree), and the HTTPS client of the one-time model download (ureq with
+# rustls and ring, reachable only from install_model).
+tantivy-fst = "=0.5.0"
+spm_precompiled = "=0.1.4"
+unicode-segmentation = "1.13"
+sha2 = "0.11"
+ureq = { version = "=3.6.0", default-features = false, features = ["rustls"] }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = { version = "2", optional = true }
+
+# macOS: quarantine attribute. Unix: user id of the private attachments folder.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+rmcp = { version = "3.12", default-features = false, features = ["server", "client", "transport-io", "transport-child-process"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "unwind" # unwind: required so that catch_unwind protects the app from a mail-parser panic
+strip = true
+
+[profile.dev]
+opt-level = 1

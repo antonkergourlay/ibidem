@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automate Mbox Viewer with scheduled jobs | Mbox Viewer</title>
+<meta name="description" content="Run Mbox Viewer on a schedule with cron, systemd, launchd or GitHub Actions, with examples for archive checks, GDPR extracts and jq pipelines.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/command-line/automation.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/command-line/automation.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/automation.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/command-line/automation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Automate Mbox Viewer with scheduled jobs">
+<meta property="og:description" content="Run Mbox Viewer on a schedule with cron, systemd, launchd or GitHub Actions, with examples for archive checks, GDPR extracts and jq pipelines.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/command-line/automation.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Automate Mbox Viewer with scheduled jobs">
+<meta name="twitter:description" content="Run Mbox Viewer on a schedule with cron, systemd, launchd or GitHub Actions, with examples for archive checks, GDPR extracts and jq pipelines.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Automate Mbox Viewer with scheduled jobs",
+  "description": "Run Mbox Viewer on a schedule with cron, systemd, launchd or GitHub Actions, with examples for archive checks, GDPR extracts and jq pipelines.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/command-line/automation.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/command-line/automation.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Automate Mbox Viewer with scheduled jobs",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/command-line/automation.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can a job run while the app is open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when it reads, searches, exports, extracts or tags messages. The commands that change the mailbox list, the indexes, the settings or the AI search model exit with code 5 while the app is open. Add --wait 6h so that they start as soon as you quit the app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the job runs while the app indexes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A read command answers mailbox_not_ready for the mailbox that the app is indexing, and it exits with code 1. A command that needs the app to be closed waits with --wait, or exits with code 5 and changes nothing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know a job failed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Test its exit code. 0 means success, 5 means that the data folder was busy and 6 means that a job ran and failed for at least one mailbox. The error text goes to standard error, which the scheduler can keep in a log or send by mail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does --update reindex everything every night?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It compares each mailbox with its source and indexes again only the ones that changed. A changed file is read again from the start, because the index is never updated in place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep two libraries apart in jobs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. With Docker, give each library its own volume for /state. On Linux, set XDG_DATA_HOME to a different folder for each job, because the data folder is $XDG_DATA_HOME/com.mboxviewer.viewer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a scheduled extraction leave anything behind?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. --extract deletes its work folder when it ends, also after an error or a signal. Only the files in the --out folder stay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I keep the logs of a job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Redirect standard output to a JSON file and standard error to a log file, as the examples of this page do. With systemd, both go to the journal, and journalctl --user -u shows them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run jobs in parallel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, read commands, tag and folder commands and --extract run side by side. The commands that need the library for themselves take turns. The second one waits with --wait, or exits with code 5."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/command-line/automation.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/command-line/automation.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html" aria-current="page">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#command-line">Command line</a></li><li aria-current="page">Automate Mbox Viewer with scheduled jobs</li></ol></nav>
+    <article class="doc-article">
+      <h1>Automate Mbox Viewer with scheduled jobs</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#what-should-a-scheduled-command-look-like">What should a scheduled command look like?</a></li><li><a href="#how-do-i-run-it-with-cron">How do I run it with cron?</a></li><li><a href="#how-do-i-use-a-systemd-timer">How do I use a systemd timer?</a></li><li><a href="#how-do-i-schedule-it-on-macos">How do I schedule it on macOS?</a></li><li><a href="#how-do-i-check-an-exported-archive-in-github-actions">How do I check an exported archive in GitHub Actions?</a></li><li><a href="#how-do-i-extract-the-mail-of-one-person">How do I extract the mail of one person?</a></li><li><a href="#how-do-i-count-messages-past-a-retention-period">How do I count messages past a retention period?</a></li><li><a href="#how-do-i-process-the-results-with-jq">How do I process the results with jq?</a></li><li><a href="#what-are-the-limits">What are the limits?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Every command of Mbox Viewer prints one JSON document with <code>--json</code>, writes its progress to
+standard error and returns an exit code that a scheduler can test. That makes it fit for nightly
+jobs. A job can keep the library up to date, check an exported archive, extract the mail of one
+person or count old messages. This page shows how to write such a job, then how to run it with
+cron, systemd, launchd and GitHub Actions. The examples write <code>mbox-viewer</code>. The
+<a href="../../docs/command-line/overview.html">overview</a> gives the full path of the executable on each system.</p>
+<h2 id="what-should-a-scheduled-command-look-like">What should a scheduled command look like?</h2>
+<p>A job has no terminal, so it should print no progress, keep the result and report failures by its
+exit code:</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --update --wait 6h --json --progress none &gt; update.json
+status=$?
+</code></pre>
+<ul>
+<li><code>--json</code> prints the result as one JSON document on standard output.</li>
+<li><code>--progress none</code> keeps standard error for the errors and the notes.</li>
+<li><code>--wait 6h</code> lets a command that needs the app to be closed start as soon as you quit the app. It
+exits with code 5 after six hours if the app is still open.</li>
+<li><code>$?</code> holds the exit code. Test it before you read the JSON file.</li>
+</ul>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Code, Meaning for a job">
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning for a job</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>The command succeeded.</td>
+</tr>
+<tr>
+<td>1 to 4</td>
+<td>Nothing was done. Something was not found, the command line is wrong, or a file cannot be read or written.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The app or another command held the data folder, and nothing was changed.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A job ran and failed for at least one mailbox. The JSON result is still printed.</td>
+</tr>
+<tr>
+<td>129, 130, 143</td>
+<td>A signal stopped the command, and its jobs were cancelled cleanly.</td>
+</tr>
+</tbody></table>
+</div>
+<p><a href="../../docs/command-line/overview.html#which-exit-codes-does-it-return">Which exit codes does it return?</a>
+gives every case.</p>
+<h2 id="how-do-i-run-it-with-cron">How do I run it with cron?</h2>
+<p>Run <code>crontab -e</code> and add a line. This one updates the library at 02:00 every night:</p>
+<pre tabindex="0"><code class="language-sh">0 2 * * * /usr/bin/mbox-viewer --update --wait 6h --json --progress none &gt; &quot;$HOME/mbox-update.json&quot; 2&gt;&gt; &quot;$HOME/mbox-update.log&quot;
+</code></pre>
+<p>cron starts jobs with a short <code>PATH</code>, so write the full path of the executable. With the AppImage,
+write the path of the <code>.AppImage</code> file instead of <code>/usr/bin/mbox-viewer</code>. With the Docker image,
+the same job reads:</p>
+<pre tabindex="0"><code class="language-sh">0 2 * * * /usr/bin/docker run --rm --init -v mbox-viewer-state:/state -v /home/alex/Mail:/data:ro ghcr.io/baptgb/mbox-viewer:0.13.1 --update --wait 1h --json --progress none &gt; &quot;$HOME/mbox-update.json&quot; 2&gt;&gt; &quot;$HOME/mbox-update.log&quot;
+</code></pre>
+<p>In the container, <code>--wait</code> covers another container that uses the same volume.
+<a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a> explains the volume and the mounts.</p>
+<h2 id="how-do-i-use-a-systemd-timer">How do I use a systemd timer?</h2>
+<p>A user timer runs the job under your account. Save this service as
+<code>~/.config/systemd/user/mbox-viewer-update.service</code>:</p>
+<pre tabindex="0"><code class="language-ini">[Unit]
+Description=Update the Mbox Viewer mailboxes
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/mbox-viewer --update --wait 6h --json --progress none
+</code></pre>
+<p>Save the timer next to it as <code>~/.config/systemd/user/mbox-viewer-update.timer</code>:</p>
+<pre tabindex="0"><code class="language-ini">[Unit]
+Description=Update the Mbox Viewer mailboxes every day
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+</code></pre>
+<p>Then turn the timer on:</p>
+<pre tabindex="0"><code class="language-sh">systemctl --user daemon-reload
+systemctl --user enable --now mbox-viewer-update.timer
+journalctl --user -u mbox-viewer-update
+</code></pre>
+<p><code>Persistent=true</code> runs a missed job at the next start of the computer. The JSON result and the
+errors go to the journal, and the last command shows them. A user timer runs only while you are
+logged in, unless <code>loginctl enable-linger</code> allows it to run without a session.</p>
+<h2 id="how-do-i-schedule-it-on-macos">How do I schedule it on macOS?</h2>
+<p>launchd runs the job with the executable of the app. Save this file as
+<code>~/Library/LaunchAgents/com.example.mbox-viewer-update.plist</code> and replace <code>alex</code> with your user
+name:</p>
+<pre tabindex="0"><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;
+&lt;dict&gt;
+  &lt;key&gt;Label&lt;/key&gt;
+  &lt;string&gt;com.example.mbox-viewer-update&lt;/string&gt;
+  &lt;key&gt;ProgramArguments&lt;/key&gt;
+  &lt;array&gt;
+    &lt;string&gt;/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer&lt;/string&gt;
+    &lt;string&gt;--update&lt;/string&gt;
+    &lt;string&gt;--wait&lt;/string&gt;
+    &lt;string&gt;6h&lt;/string&gt;
+    &lt;string&gt;--json&lt;/string&gt;
+    &lt;string&gt;--progress&lt;/string&gt;
+    &lt;string&gt;none&lt;/string&gt;
+  &lt;/array&gt;
+  &lt;key&gt;StandardOutPath&lt;/key&gt;
+  &lt;string&gt;/Users/alex/mbox-update.json&lt;/string&gt;
+  &lt;key&gt;StandardErrorPath&lt;/key&gt;
+  &lt;string&gt;/Users/alex/mbox-update.log&lt;/string&gt;
+  &lt;key&gt;StartCalendarInterval&lt;/key&gt;
+  &lt;dict&gt;
+    &lt;key&gt;Hour&lt;/key&gt;
+    &lt;integer&gt;2&lt;/integer&gt;
+    &lt;key&gt;Minute&lt;/key&gt;
+    &lt;integer&gt;0&lt;/integer&gt;
+  &lt;/dict&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;
+</code></pre>
+<p>Load it once:</p>
+<pre tabindex="0"><code class="language-sh">launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.mbox-viewer-update.plist
+</code></pre>
+<p>launchd runs the job at 02:00, or at the next wake if the Mac was asleep. The Windows Task
+Scheduler works too, and
+<a href="../../docs/command-line/index-mailboxes.html#how-do-i-schedule-a-nightly-update">Index and update mailboxes from a terminal</a>
+shows the batch file and the <code>schtasks</code> command.</p>
+<h2 id="how-do-i-check-an-exported-archive-in-github-actions">How do I check an exported archive in GitHub Actions?</h2>
+<p>A workflow can index an mbox file with the Docker image and fail when the file is damaged or
+incomplete. In this example, an earlier job named <code>export-archive</code> uploads the file as the
+artifact <code>mail-archive</code>. The check expects 12,000 messages:</p>
+<pre tabindex="0"><code class="language-yaml">jobs:
+  # export-archive: the job that uploads the artifact mail-archive (not shown)
+  check-archive:
+    needs: export-archive
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mail-archive
+          path: mail
+
+      - name: Index the archive
+        run: |
+          mkdir -p &quot;$RUNNER_TEMP/state&quot;
+          docker run --rm --user &quot;$(id -u):$(id -g)&quot; \
+            -v &quot;$RUNNER_TEMP/state:/state&quot; -v &quot;$PWD/mail:/data:ro&quot; \
+            ghcr.io/baptgb/mbox-viewer:0.13.1 \
+            --index /data/archive.mbox --json --progress none &gt; index.json
+          jq -e &#39;.results[0].action == &quot;indexed&quot;
+            and .results[0].mailbox.status == &quot;ready&quot;
+            and (.results[0].errors // 0) == 0&#39; index.json
+
+      - name: Count the messages
+        run: |
+          total=&quot;$(docker run --rm --user &quot;$(id -u):$(id -g)&quot; \
+            -v &quot;$RUNNER_TEMP/state:/state&quot; -v &quot;$PWD/mail:/data:ro&quot; \
+            ghcr.io/baptgb/mbox-viewer:0.13.1 \
+            --count /data/archive.mbox --json | jq .total)&quot;
+          test &quot;$total&quot; -eq 12000
+</code></pre>
+<ul>
+<li>The runner user has the id 1001, and the image runs as 1000 by default. Every <code>docker run</code> of
+the job therefore passes <code>--user &quot;$(id -u):$(id -g)&quot;</code>.</li>
+<li><code>/state</code> comes from a folder that the job creates with <code>mkdir -p</code>. A named volume would belong to
+id 1000, and the runner user could not open it.</li>
+<li>An output folder, such as the one of an <code>--export</code>, must also be created in the workspace before
+the first run.</li>
+<li><code>--index</code> exits with code 6 when the file cannot be indexed, which fails the step at once.
+<code>jq -e</code> fails it when messages could not be read.</li>
+</ul>
+<h2 id="how-do-i-extract-the-mail-of-one-person">How do I extract the mail of one person?</h2>
+<p>A GDPR access request asks for every message that a person sent or received. <code>--extract</code> exports
+them straight from an archive, without adding it to the library:</p>
+<pre tabindex="0"><code class="language-sh">mkdir -p requests/alice
+mbox-viewer --extract ~/Archives/takeout-001.zip \
+  --query &#39;from:alice@example.com OR to:alice@example.com OR cc:alice@example.com&#39; \
+  --out requests/alice --format eml_zip
+</code></pre>
+<p><code>--format</code> takes <code>mbox</code>, the default, or <code>eml_zip</code> for one <code>.eml</code> file per message in a zip file.
+On a mailbox that is already indexed, <code>--export &quot;All mail&quot; --query ...</code> does the same without the
+private copy. A loop handles a list of addresses, one per line in <code>addresses.txt</code>:</p>
+<pre tabindex="0"><code class="language-sh">while read -r address; do
+  mkdir -p &quot;requests/$address&quot;
+  mbox-viewer --extract ~/Archives/takeout-001.zip \
+    --query &quot;from:$address OR to:$address OR cc:$address&quot; \
+    --out &quot;requests/$address&quot; --format eml_zip --progress none
+done &lt; addresses.txt
+</code></pre>
+<p>With the Docker image, create <code>requests/</code> first, mount it as <code>-v &quot;$PWD/requests:/out&quot;</code> and write
+<code>--out /out/alice</code>. The folder must be writable by the user of the container, as
+<a href="../../docs/command-line/docker.html#which-user-does-the-container-run-as">Which user does the container run as?</a>
+explains. A query that matches nothing exits with code 1 and writes no file.</p>
+<h2 id="how-do-i-count-messages-past-a-retention-period">How do I count messages past a retention period?</h2>
+<p><code>--count</code> gives the number of messages older than a date, and <code>--stats</code> shows how they spread
+over the months:</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --count &quot;All mail&quot; &#39;before:2019-01-01&#39;
+mbox-viewer --stats &quot;All mail&quot; &#39;before:2019-01-01&#39; --group-by month --limit 100 --json
+</code></pre>
+<p>The date is an example of a retention limit. Mbox Viewer never deletes mail from a source file, so
+the count is a report for the person who cleans the mail server or the archive. Months are
+counted in the time zone of the computer.</p>
+<h2 id="how-do-i-process-the-results-with-jq">How do I process the results with jq?</h2>
+<p>The JSON output is stable, so <code>jq</code> can turn it into the input of another command or into a CSV
+file.</p>
+<p>Tag the 50 most recent messages of a search. <code>--add-tag</code> reads the ids from standard input with
+<code>--ids -</code>, and the tag must exist:</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --create-tag &quot;All mail&quot; review
+mbox-viewer --search &quot;All mail&quot; &#39;from:bank has:attachment&#39; --limit 50 --json \
+  | jq -r &#39;.items[].id&#39; \
+  | mbox-viewer --add-tag &quot;All mail&quot; review --ids -
+</code></pre>
+<p>Write the senders of the last year into a CSV file:</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --stats &quot;All mail&quot; &#39;newer_than:1y&#39; --group-by sender --limit 100 --json \
+  | jq -r &#39;.buckets[] | [.key, .count] | @csv&#39; &gt; senders.csv
+</code></pre>
+<p>List the mailboxes that are ready, one name per line:</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --list-mailboxes --json | jq -r &#39;.mailboxes[] | select(.status == &quot;ready&quot;) | .name&#39;
+</code></pre>
+<p>The <a href="../../docs/command-line/reference.html">reference</a> gives the JSON shape of every command.</p>
+<h2 id="what-are-the-limits">What are the limits?</h2>
+<ul>
+<li><code>--update</code> reads a changed source file again from the start and rebuilds its index. It does not
+append new messages to an existing index.</li>
+<li>The commands that need the app to be closed exit with code 5 while it is open, unless <code>--wait</code>
+is given.</li>
+<li>On Windows, the executable is a windowed program. A scheduled batch file waits for it, but an
+interactive <code>cmd.exe</code> needs <code>start &quot;&quot; /wait</code>, and PowerShell needs <code>Start-Process -Wait</code>.</li>
+<li>Mbox Viewer sends no notification of its own. Use the mail of cron, the journal of systemd or the
+exit code to learn about a failure.</li>
+</ul>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Can a job run while the app is open?</summary>
+        <div class="faq-answer"><p>Yes, when it reads, searches, exports, extracts or tags messages. The commands that change the mailbox list, the indexes, the settings or the AI search model exit with code 5 while the app is open. Add <code>--wait 6h</code> so that they start as soon as you quit the app.</p></div>
+      </details>
+      <details>
+        <summary>What happens if the job runs while the app indexes?</summary>
+        <div class="faq-answer"><p>A read command answers <code>mailbox_not_ready</code> for the mailbox that the app is indexing, and it exits with code 1. A command that needs the app to be closed waits with <code>--wait</code>, or exits with code 5 and changes nothing.</p></div>
+      </details>
+      <details>
+        <summary>How do I know a job failed?</summary>
+        <div class="faq-answer"><p>Test its exit code. 0 means success, 5 means that the data folder was busy and 6 means that a job ran and failed for at least one mailbox. The error text goes to standard error, which the scheduler can keep in a log or send by mail.</p></div>
+      </details>
+      <details>
+        <summary>Does --update reindex everything every night?</summary>
+        <div class="faq-answer"><p>No. It compares each mailbox with its source and indexes again only the ones that changed. A changed file is read again from the start, because the index is never updated in place.</p></div>
+      </details>
+      <details>
+        <summary>Can I keep two libraries apart in jobs?</summary>
+        <div class="faq-answer"><p>Yes. With Docker, give each library its own volume for <code>/state</code>. On Linux, set <code>XDG_DATA_HOME</code> to a different folder for each job, because the data folder is <code>$XDG_DATA_HOME/com.mboxviewer.viewer</code>.</p></div>
+      </details>
+      <details>
+        <summary>Does a scheduled extraction leave anything behind?</summary>
+        <div class="faq-answer"><p>No. <code>--extract</code> deletes its work folder when it ends, also after an error or a signal. Only the files in the <code>--out</code> folder stay.</p></div>
+      </details>
+      <details>
+        <summary>How do I keep the logs of a job?</summary>
+        <div class="faq-answer"><p>Redirect standard output to a JSON file and standard error to a log file, as the examples of this page do. With systemd, both go to the journal, and <code>journalctl --user -u</code> shows them.</p></div>
+      </details>
+      <details>
+        <summary>Can I run jobs in parallel?</summary>
+        <div class="faq-answer"><p>Yes, read commands, tag and folder commands and <code>--extract</code> run side by side. The commands that need the library for themselves take turns. The second one waits with <code>--wait</code>, or exits with code 5.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a><span>Run Mbox Viewer from a terminal or a script. This page shows where the executable is, what works while the app is open and what each exit code means.</span></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a><span>Run the Mbox Viewer command line and MCP server in Docker. This page covers the image tags, the /state volume, indexing, search, the AI model and backups.</span></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a><span>Add mail files, folders and Google Takeout archives to Mbox Viewer from a terminal, keep them up to date and schedule a nightly update.</span></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a><span>Export the messages that match a query straight from an mbox file or a Google Takeout archive, without adding it to the library and while the app stays open.</span></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a><span>List, search, count and read the messages of your mailboxes from a terminal. Save attachments and message sources, and print JSON for scripts.</span></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a><span>This page lists every command of the Mbox Viewer command line with its arguments, options, class, JSON output and exit codes.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-07">7 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/command-line/automation.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/command-line/automation.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

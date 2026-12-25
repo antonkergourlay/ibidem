@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select several messages and drag and drop | Mbox Viewer</title>
+<meta name="description" content="Select several messages in Mbox Viewer with Cmd or Ctrl click, Shift click or Cmd+A, then tag them or drag them onto a folder or a tag in the sidebar.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/multiple-selection.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/multiple-selection.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/multiple-selection.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/multiple-selection.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Select several messages and drag and drop">
+<meta property="og:description" content="Select several messages in Mbox Viewer with Cmd or Ctrl click, Shift click or Cmd+A, then tag them or drag them onto a folder or a tag in the sidebar.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/multiple-selection.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/context-menu.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="The context menu of a message shows the open Tags submenu with two tags and the New tag item.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Select several messages and drag and drop">
+<meta name="twitter:description" content="Select several messages in Mbox Viewer with Cmd or Ctrl click, Shift click or Cmd+A, then tag them or drag them onto a folder or a tag in the sidebar.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/context-menu.png">
+<meta name="twitter:image:alt" content="The context menu of a message shows the open Tags submenu with two tags and the New tag item.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Select several messages and drag and drop",
+  "description": "Select several messages in Mbox Viewer with Cmd or Ctrl click, Shift click or Cmd+A, then tag them or drag them onto a folder or a tag in the sidebar.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/multiple-selection.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/multiple-selection.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/context-menu.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Select several messages and drag and drop",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/multiple-selection.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I select several messages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hold ⌘ on macOS or Ctrl on Windows and click each message. Each click adds a message to the selection, or removes it if it was already selected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I select a range of messages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click the first message, then hold Shift and click the last one. The app selects every message between the two."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Cmd+A select every result of the search?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. ⌘A or Ctrl+A selects the messages loaded in the list, which loads 50 at a time as you scroll. To act on every result of a search, use Save to folder, which has no such limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I clear the selection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Esc, or click the cross next to the \"selected\" counter in the list header. The message you selected last stays selected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I drag messages onto a tag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Drop the messages on a tag in the sidebar and the app applies that tag to all of them. Dropping never removes a tag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I cancel a drag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Esc before you release the button, or release it anywhere outside a folder or a tag. Nothing changes in either case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does drag and drop work on a touch screen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Dragging messages works with a mouse, a trackpad or a pen. A touch on a row selects it, and you can then use the context menu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I drag messages from Mbox Viewer to another app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Messages can be dropped only on the folders and tags of the sidebar. To copy messages into a file, right-click them and use Export selected messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a right-click do when several messages are selected?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It opens one menu for the whole selection. Its tags, folders and removal items act on every selected message, and the menu is titled \"Actions for 3 messages\" for assistive tools."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/sort-and-classify/multiple-selection.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/sort-and-classify/multiple-selection.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html" aria-current="page">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#sort-and-classify">Sort and classify</a></li><li aria-current="page">Select several messages and drag and drop</li></ol></nav>
+    <article class="doc-article">
+      <h1>Select several messages and drag and drop</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-select-several-messages">How do I select several messages?</a></li><li><a href="#what-can-i-do-with-the-selection">What can I do with the selection?</a></li><li><a href="#how-do-i-drag-messages-onto-a-folder-or-a-tag">How do I drag messages onto a folder or a tag?</a></li><li><a href="#does-selection-work-in-the-sidebar-too">Does selection work in the sidebar too?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer lets you select several messages and act on all of them at once. Hold <code>⌘</code> on macOS or
+<code>Ctrl</code> on Windows to add messages one by one, hold <code>Shift</code> to select a range, or press <code>⌘A</code> or
+<code>Ctrl+A</code> to select every loaded message. You can then tag the selection, add it to a folder, or
+drag it onto a folder or a tag in the sidebar.</p>
+<h2 id="how-do-i-select-several-messages">How do I select several messages?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Action, macOS, Windows">
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Select one message</td>
+<td>Click</td>
+<td>Click</td>
+</tr>
+<tr>
+<td>Add or remove one message</td>
+<td><code>⌘</code>-click</td>
+<td><code>Ctrl</code>-click</td>
+</tr>
+<tr>
+<td>Select a range</td>
+<td><code>Shift</code>-click</td>
+<td><code>Shift</code>-click</td>
+</tr>
+<tr>
+<td>Select every loaded message</td>
+<td><code>⌘A</code></td>
+<td><code>Ctrl+A</code></td>
+</tr>
+<tr>
+<td>Clear the selection</td>
+<td><code>Esc</code></td>
+<td><code>Esc</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>When two or more messages are selected, the list header shows a counter such as &quot;3 selected&quot; with
+a cross that clears the selection. A range runs from the message you clicked last to the one you
+<code>Shift</code>-click.</p>
+<p><code>⌘A</code> and <code>Ctrl+A</code> work only when the focus is outside a text field. The list loads messages 50 at
+a time while you scroll, so these keys select the messages loaded so far. Scroll to the end of the
+list first if you want them all.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> To file every result of a search, select nothing. Click <strong>Save to folder</strong> in the list
+header instead. It adds up to 500,000 results to one of your
+<a href="../../docs/sort-and-classify/virtual-folders.html">virtual folders</a>.</p>
+</aside>
+<h2 id="what-can-i-do-with-the-selection">What can I do with the selection?</h2>
+<p>Right-click any selected message, or press <code>Shift+F10</code> or the Menu key. The menu acts on the whole
+selection.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Menu item, Effect">
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tags</strong></td>
+<td>Ticks or unticks a tag on every selected message. <strong>New tag…</strong> creates a tag and applies it.</td>
+</tr>
+<tr>
+<td><strong>Add to folder</strong></td>
+<td>Adds the selection to a static folder. <strong>New folder…</strong> creates a folder that holds it.</td>
+</tr>
+<tr>
+<td><strong>Remove from “Name”</strong></td>
+<td>Takes the selection out of the folder you are viewing. It appears only inside a static folder.</td>
+</tr>
+<tr>
+<td><strong>Export selected messages</strong></td>
+<td>Writes the selection into one <code>.mbox</code> file or a zip of <code>.eml</code> files. See <a href="../../docs/sort-and-classify/export-messages.html">Export messages</a>.</td>
+</tr>
+<tr>
+<td><strong>Copy sender address</strong></td>
+<td>Copies the sender address of the message you right-clicked.</td>
+</tr>
+</tbody></table>
+</div>
+<figure class="doc-figure">
+  <img src="../../docs/img/context-menu.png" width="2560" height="1640" alt="The context menu of a message shows the open Tags submenu with two tags and the New tag item." loading="lazy" decoding="async">
+  <figcaption>A right-click on the selection opens the menu with Tags, Add to folder and Copy sender address.</figcaption>
+</figure>
+<p>If you right-click a message outside the selection, that message becomes the new selection, as in
+the Finder or Explorer. Press <code>t</code> to open the
+<a href="../../docs/sort-and-classify/tags.html">tag picker</a> on the selection without the menu.</p>
+<h2 id="how-do-i-drag-messages-onto-a-folder-or-a-tag">How do I drag messages onto a folder or a tag?</h2>
+<ol>
+<li>Select the messages.</li>
+<li>Press the mouse button on one of them and move the pointer. A small label follows the pointer
+and shows the number of messages.</li>
+<li>Move over the <strong>Folders</strong> or <strong>Tags</strong> section of the sidebar. The folder or tag under the
+pointer is highlighted.</li>
+<li>Release the button.</li>
+</ol>
+<p>Dropping on a folder adds the messages to it. Dropping on a tag applies the tag to them. In both
+cases the app shows a confirmation with the name and the number of messages. A drop never removes a tag
+and never takes a message out of a folder.</p>
+<p>A <a href="../../docs/sort-and-classify/dynamic-folders.html">dynamic folder</a> refuses a drop, because its query
+decides its messages. The app then shows a hint that says to edit the query.</p>
+<p>If you start the drag on a message outside the selection, only that message moves. The drag starts
+after the pointer travels 5 pixels, so a plain click still selects. Press <code>Esc</code> during the drag to
+cancel it.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> Drag and drop works inside the app only. Mbox Viewer opens the mbox file read-only, so
+nothing you drop changes the file itself.</p>
+</aside>
+<h2 id="does-selection-work-in-the-sidebar-too">Does selection work in the sidebar too?</h2>
+<p>The sidebar has its own way to combine items. A click on a label, a tag or a folder shows only that
+item. A <code>⌘</code>-click, <code>Ctrl</code>-click or <code>Shift</code>-click adds the item to the current search, and the
+messages must then match every item. This combines searches and does not select messages. Both
+sets of keys appear among the <a href="../../docs/getting-started/keyboard-shortcuts.html">keyboard shortcuts</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>How do I select several messages?</summary>
+        <div class="faq-answer"><p>Hold <code>⌘</code> on macOS or <code>Ctrl</code> on Windows and click each message. Each click adds a message to the selection, or removes it if it was already selected.</p></div>
+      </details>
+      <details>
+        <summary>How do I select a range of messages?</summary>
+        <div class="faq-answer"><p>Click the first message, then hold <code>Shift</code> and click the last one. The app selects every message between the two.</p></div>
+      </details>
+      <details>
+        <summary>Does Cmd+A select every result of the search?</summary>
+        <div class="faq-answer"><p>No. <code>⌘A</code> or <code>Ctrl+A</code> selects the messages loaded in the list, which loads 50 at a time as you scroll. To act on every result of a search, use <strong>Save to folder</strong>, which has no such limit.</p></div>
+      </details>
+      <details>
+        <summary>How do I clear the selection?</summary>
+        <div class="faq-answer"><p>Press <code>Esc</code>, or click the cross next to the &quot;selected&quot; counter in the list header. The message you selected last stays selected.</p></div>
+      </details>
+      <details>
+        <summary>Can I drag messages onto a tag?</summary>
+        <div class="faq-answer"><p>Yes. Drop the messages on a tag in the sidebar and the app applies that tag to all of them. Dropping never removes a tag.</p></div>
+      </details>
+      <details>
+        <summary>How do I cancel a drag?</summary>
+        <div class="faq-answer"><p>Press <code>Esc</code> before you release the button, or release it anywhere outside a folder or a tag. Nothing changes in either case.</p></div>
+      </details>
+      <details>
+        <summary>Does drag and drop work on a touch screen?</summary>
+        <div class="faq-answer"><p>No. Dragging messages works with a mouse, a trackpad or a pen. A touch on a row selects it, and you can then use the context menu.</p></div>
+      </details>
+      <details>
+        <summary>Can I drag messages from Mbox Viewer to another app?</summary>
+        <div class="faq-answer"><p>No. Messages can be dropped only on the folders and tags of the sidebar. To copy messages into a file, right-click them and use <strong>Export selected messages</strong>.</p></div>
+      </details>
+      <details>
+        <summary>What does a right-click do when several messages are selected?</summary>
+        <div class="faq-answer"><p>It opens one menu for the whole selection. Its tags, folders and removal items act on every selected message, and the menu is titled &quot;Actions for 3 messages&quot; for assistive tools.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a><span>Tag messages in Mbox Viewer with a name and one of 16 colors, then find them with tag:&quot;Name&quot;. The mbox file is never modified.</span></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a><span>Save search results to a virtual folder in Mbox Viewer, add or remove messages by hand and find them with folder:&quot;Name&quot;. Folders hold up to 500,000 results.</span></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a><span>Export a folder or selected messages from Mbox Viewer as one .mbox file or as a zip of .eml files. One export holds 10,000 messages and 2 GiB.</span></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a><span>This page lists every keyboard shortcut of Mbox Viewer on macOS and Windows for search, the list, selection, tags, menus and dialogs.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/sort-and-classify/multiple-selection.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/sort-and-classify/multiple-selection.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

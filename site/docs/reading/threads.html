@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversations and threads | Mbox Viewer</title>
+<meta name="description" content="Mbox Viewer groups messages into conversations from their headers and lists them under the body. The thread: operator finds every message of one thread.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/reading/threads.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/reading/threads.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/reading/threads.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/reading/threads.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Conversations and threads">
+<meta property="og:description" content="Mbox Viewer groups messages into conversations from their headers and lists them under the body. The thread: operator finds every message of one thread.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/reading/threads.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/reading-pane.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Reading pane of Mbox Viewer showing a message and, below its body, a section titled Conversation (2 messages) that lists the original message and the reply">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Conversations and threads">
+<meta name="twitter:description" content="Mbox Viewer groups messages into conversations from their headers and lists them under the body. The thread: operator finds every message of one thread.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/reading-pane.png">
+<meta name="twitter:image:alt" content="Reading pane of Mbox Viewer showing a message and, below its body, a section titled Conversation (2 messages) that lists the original message and the reply">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Conversations and threads",
+  "description": "Mbox Viewer groups messages into conversations from their headers and lists them under the body. The thread: operator finds every message of one thread.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/reading/threads.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/reading/threads.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/reading-pane.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Conversations and threads",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/reading/threads.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer group messages into conversations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The reading pane groups them. The message list shows one row per message, and the reading pane lists the other messages of the same thread under the body in a section titled \"Conversation (N messages)\"."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the Conversation section not appear?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The section appears only when the thread has at least two messages in the mailbox. A message with no reply and no earlier message in the same mbox file has no Conversation section."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "In what order are the messages of a conversation listed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are listed from the oldest to the newest. The message you are reading is highlighted in the list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Mbox Viewer decide that two messages belong to the same thread?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer uses the Gmail thread header X-GM-THRID when the message has one. Otherwise it uses the first entry of References, then In-Reply-To, then the message's own Message-ID. The subject plays no part."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a conversation span several mbox files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Each mailbox has its own index, so a thread only contains messages from the same mbox file. A reply stored in another archive does not appear in the Conversation section."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many messages can a conversation show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The reading pane shows up to 200 messages of a thread. Longer threads are cut after the 200 oldest messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I search for every message of a thread?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the thread: operator with the thread identifier. A Gmail thread gives a query such as thread:1784394528463917153. You can read the identifier in the X-GM-THRID or References header with Show original."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are two replies with the same subject in different conversations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer groups messages by their headers and ignores the subject. If a mail client did not write References or In-Reply-To, the reply starts a new thread of its own."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an AI agent read a whole conversation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The MCP tool get_thread returns the messages of a thread around a given message. It returns 10 messages by default and 50 at most. Each message text is cut at 2,000 characters, and the whole answer holds at most 40,000 characters."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/reading/threads.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/reading/threads.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html" aria-current="page">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#reading">Reading</a></li><li aria-current="page">Conversations and threads</li></ol></nav>
+    <article class="doc-article">
+      <h1>Conversations and threads</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#where-do-i-see-the-rest-of-a-conversation">Where do I see the rest of a conversation?</a></li><li><a href="#how-does-mbox-viewer-build-a-thread">How does Mbox Viewer build a thread?</a></li><li><a href="#what-are-the-limits-of-a-conversation">What are the limits of a conversation?</a></li><li><a href="#how-do-i-search-one-thread">How do I search one thread?</a></li><li><a href="#can-an-ai-agent-read-a-conversation">Can an AI agent read a conversation?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer keeps one row per message in the list and shows the conversation in the reading pane.
+When the message you open belongs to a thread of two or more messages, a section titled
+&quot;Conversation (N messages)&quot; appears under the body. It lists every message of the thread from the
+oldest to the newest, and a click on one of them opens it.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/reading-pane.png" width="2560" height="1640" alt="Reading pane of Mbox Viewer showing a message and, below its body, a section titled Conversation (2 messages) that lists the original message and the reply" loading="lazy" decoding="async">
+  <figcaption>The Conversation section lists every message of the thread in date order and highlights the one you are reading.</figcaption>
+</figure>
+<h2 id="where-do-i-see-the-rest-of-a-conversation">Where do I see the rest of a conversation?</h2>
+<p>Open a message and scroll to the bottom of the reading pane. The <strong>Conversation</strong> section lists the
+messages of the thread with these details:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Column, Content">
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sender</td>
+<td>The name or address of the sender. &quot;(unknown sender)&quot; replaces a missing one.</td>
+</tr>
+<tr>
+<td>Preview</td>
+<td>The first words of the body.</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>A short date. Hover over it to read the full date and time.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The message you are reading is highlighted. Click another line to open that message in the same
+pane. A <strong>Copy</strong> button appears next to each sender when you hover over the line, and it copies the
+sender address, like the other <a href="../../docs/reading/addresses-and-links.html">copy buttons for addresses</a>.</p>
+<p>The Conversation section ignores the current search. It always lists the whole thread. Messages that
+the search filters out of the list still appear there.</p>
+<h2 id="how-does-mbox-viewer-build-a-thread">How does Mbox Viewer build a thread?</h2>
+<p>Mbox Viewer computes a thread identifier for each message when it indexes the file. It takes the
+first of these headers that the message has:</p>
+<ol>
+<li><code>X-GM-THRID</code> holds the Gmail thread identifier. Google Takeout writes it in each message.</li>
+<li>The first entry of <code>References</code> is usually the <code>Message-ID</code> of the first message of the
+conversation.</li>
+<li><code>In-Reply-To</code> holds the <code>Message-ID</code> of the message being answered.</li>
+<li>The message&#39;s own <code>Message-ID</code> comes last.</li>
+</ol>
+<p>A message without any of these headers forms a thread of its own. The identifier is compared
+without the angle brackets and without regard to case. Messages that share the same identifier
+belong to the same conversation.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Source of the mbox, How threads are grouped">
+<table>
+<thead>
+<tr>
+<th>Source of the mbox</th>
+<th>How threads are grouped</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gmail (Google Takeout)</td>
+<td>Threads follow <code>X-GM-THRID</code>, so the conversations match the ones in Gmail.</td>
+</tr>
+<tr>
+<td>Thunderbird, Apple Mail and other clients</td>
+<td>Threads follow <code>References</code>, <code>In-Reply-To</code> and <code>Message-ID</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> Mbox Viewer does not group by subject. Two messages titled &quot;Re: Budget&quot; belong to different
+conversations when their headers do not link them. A reply written by a client that drops the
+<code>References</code> and <code>In-Reply-To</code> headers starts a new thread.</p>
+</aside>
+<h2 id="what-are-the-limits-of-a-conversation">What are the limits of a conversation?</h2>
+<ul>
+<li>The reading pane shows up to 200 messages of a thread. Longer threads show their 200 oldest
+messages.</li>
+<li>A thread only contains messages of the same mailbox, because each mbox file has its own index.</li>
+<li>The message list does not fold conversations. Each message keeps its own row, its own tags and its
+own virtual folders.</li>
+</ul>
+<h2 id="how-do-i-search-one-thread">How do I search one thread?</h2>
+<p>The <code>thread:</code> operator finds every message whose thread identifier matches the value you give.</p>
+<ol>
+<li>Open a message of the conversation and click <strong>Show original</strong>.</li>
+<li>Find the <code>X-GM-THRID</code> header in a Gmail export. In other exports, find the first entry of
+<code>References</code>, or the <code>Message-ID</code> of the first message.</li>
+<li>Search for <code>thread:</code> followed by that value.</li>
+</ol>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Example, What it finds">
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>What it finds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>thread:1784394528463917153</code></td>
+<td>The messages of a Gmail thread</td>
+</tr>
+<tr>
+<td><code>thread:&quot;abc123@mail.example.com&quot;</code></td>
+<td>The messages whose thread starts with that <code>Message-ID</code></td>
+</tr>
+<tr>
+<td><code>thread:1784394528463917153 has:attachment</code></td>
+<td>The messages of that thread that carry an attachment</td>
+</tr>
+</tbody></table>
+</div>
+<p>The operator combines with every other operator. The result list then shows the thread with the
+usual sort. You can save the results to a virtual folder with <strong>Save to folder</strong>, or select the
+loaded messages with <code>⌘A</code> or <code>Ctrl+A</code> and press <code>t</code> to tag them.</p>
+<h2 id="can-an-ai-agent-read-a-conversation">Can an AI agent read a conversation?</h2>
+<p>Yes. An agent connected through the MCP server can call <code>get_thread</code> with the id of any message of
+the thread. The tool returns a window of the thread around that message in date order. The window
+holds 10 messages by default and 50 at most. Each message text is cut at 2,000 characters, and the
+whole answer holds at most 40,000 characters. To connect an agent, see
+<a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Does Mbox Viewer group messages into conversations?</summary>
+        <div class="faq-answer"><p>Yes. The reading pane groups them. The message list shows one row per message, and the reading pane lists the other messages of the same thread under the body in a section titled &quot;Conversation (N messages)&quot;.</p></div>
+      </details>
+      <details>
+        <summary>Why does the Conversation section not appear?</summary>
+        <div class="faq-answer"><p>The section appears only when the thread has at least two messages in the mailbox. A message with no reply and no earlier message in the same mbox file has no Conversation section.</p></div>
+      </details>
+      <details>
+        <summary>In what order are the messages of a conversation listed?</summary>
+        <div class="faq-answer"><p>They are listed from the oldest to the newest. The message you are reading is highlighted in the list.</p></div>
+      </details>
+      <details>
+        <summary>How does Mbox Viewer decide that two messages belong to the same thread?</summary>
+        <div class="faq-answer"><p>Mbox Viewer uses the Gmail thread header <code>X-GM-THRID</code> when the message has one. Otherwise it uses the first entry of <code>References</code>, then <code>In-Reply-To</code>, then the message&#39;s own <code>Message-ID</code>. The subject plays no part.</p></div>
+      </details>
+      <details>
+        <summary>Can a conversation span several mbox files?</summary>
+        <div class="faq-answer"><p>No. Each mailbox has its own index, so a thread only contains messages from the same mbox file. A reply stored in another archive does not appear in the Conversation section.</p></div>
+      </details>
+      <details>
+        <summary>How many messages can a conversation show?</summary>
+        <div class="faq-answer"><p>The reading pane shows up to 200 messages of a thread. Longer threads are cut after the 200 oldest messages.</p></div>
+      </details>
+      <details>
+        <summary>How do I search for every message of a thread?</summary>
+        <div class="faq-answer"><p>Use the <code>thread:</code> operator with the thread identifier. A Gmail thread gives a query such as <code>thread:1784394528463917153</code>. You can read the identifier in the <code>X-GM-THRID</code> or <code>References</code> header with <strong>Show original</strong>.</p></div>
+      </details>
+      <details>
+        <summary>Why are two replies with the same subject in different conversations?</summary>
+        <div class="faq-answer"><p>Mbox Viewer groups messages by their headers and ignores the subject. If a mail client did not write <code>References</code> or <code>In-Reply-To</code>, the reply starts a new thread of its own.</p></div>
+      </details>
+      <details>
+        <summary>Can an AI agent read a whole conversation?</summary>
+        <div class="faq-answer"><p>Yes. The MCP tool <code>get_thread</code> returns the messages of a thread around a given message. It returns 10 messages by default and 50 at most. Each message text is cut at 2,000 characters, and the whole answer holds at most 40,000 characters.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a><span>The reading pane shows the message you select. You can hide it, move between messages with j and k, block remote images and view the original source.</span></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a><span>Copy an email address from a message or the list in Mbox Viewer, and learn which links open in your browser and which ones the app ignores.</span></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a><span>Connect Claude Desktop to Mbox Viewer in three steps. Export the .mcpb extension from Settings, install it with a double-click and paste the token.</span></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a><span>The reading pane of Mbox Viewer lists messages similar to the one you read, found from the words of its subject, body and attachments.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/reading/threads.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/reading/threads.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

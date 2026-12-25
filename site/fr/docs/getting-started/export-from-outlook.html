@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporter depuis Outlook pour Windows et Mac | Mbox Viewer</title>
+<meta name="description" content="Enregistrez vos messages Outlook en .eml depuis le nouvel Outlook ou Outlook sur le web, ou exportez un compte entier avec Thunderbird.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-outlook.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-outlook.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-outlook.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-outlook.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Exporter depuis Outlook pour Windows et Mac">
+<meta property="og:description" content="Enregistrez vos messages Outlook en .eml depuis le nouvel Outlook ou Outlook sur le web, ou exportez un compte entier avec Thunderbird.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-outlook.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exporter depuis Outlook pour Windows et Mac">
+<meta name="twitter:description" content="Enregistrez vos messages Outlook en .eml depuis le nouvel Outlook ou Outlook sur le web, ou exportez un compte entier avec Thunderbird.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Exporter depuis Outlook pour Windows et Mac",
+  "description": "Enregistrez vos messages Outlook en .eml depuis le nouvel Outlook ou Outlook sur le web, ou exportez un compte entier avec Thunderbird.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-outlook.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-outlook.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Exporter depuis Outlook pour Windows et Mac",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-outlook.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer peut-il ouvrir un fichier .pst ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Un fichier .pst est une base de données dans un format propre à Outlook, pas une suite de messages standard, et le lire demanderait de réimplémenter ce format. Enregistrez plutôt les messages en fichiers .eml ou passez par Thunderbird."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer peut-il ouvrir des fichiers .msg ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le .msg est un format d'Outlook. Téléchargez le message en .eml depuis Outlook sur le web, ou passez par Thunderbird pour des dossiers entiers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel Outlook produit des fichiers .eml ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Outlook sur le web est celui que Microsoft documente : sa commande Télécharger enregistre un message en .eml ou en .msg. La page de Microsoft sur le nouvel Outlook pour Windows montre une commande Enregistrer sous sans nommer le format, et elle n'a pas de partie pour Outlook pour Mac. Thunderbird donne des fichiers mbox pour tout compte qu'il lit sur un serveur."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment exporter un compte Outlook entier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ajoutez le compte à Thunderbird, laissez-le télécharger les dossiers et exportez chaque dossier en fichier mbox. La méthode convient à tout compte qu'Outlook lit sur un serveur, comme Outlook.com, Microsoft 365 ou un compte IMAP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que faire d'une ancienne archive .pst dont le courrier n'est plus sur aucun serveur ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ouvrez le fichier .pst dans Outlook classique, puis déplacez ses messages vers un compte que Thunderbird lit en IMAP, ou enregistrez-les en .eml depuis le nouvel Outlook. Mbox Viewer ne lit pas le fichier .pst lui-même."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Outlook pour Mac exporte-t-il en mbox ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Microsoft ne documente que le format .olm pour les exports d'Outlook pour Mac (ancienne version), et Mbox Viewer ne le lit pas. Ajoutez plutôt le compte à Thunderbird et exportez ses dossiers en fichiers mbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les catégories et les indicateurs d'Outlook sont-ils conservés ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Un fichier .eml contient le message tel qu'il a été envoyé, sans les catégories, les indicateurs ni le dossier où il se trouvait. Utilisez les tags et les dossiers virtuels de Mbox Viewer pour classer de nouveau les messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les pièces jointes accompagnent-elles les messages enregistrés ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Un fichier .eml contient le message entier avec ses pièces jointes. Mbox Viewer les liste dans le volet de lecture et indexe le texte des documents comme les PDF et les fichiers Word."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il qu'Outlook soit installé pour lire les fichiers ensuite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Une fois les messages en fichiers .eml ou mbox, Mbox Viewer les lit sans Outlook, sur macOS, Windows ou Linux."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/getting-started/export-from-outlook.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/getting-started/export-from-outlook.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html" aria-current="page">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#getting-started">Premiers pas</a></li><li aria-current="page">Exporter depuis Outlook pour Windows et Mac</li></ol></nav>
+    <article class="doc-article">
+      <h1>Exporter depuis Outlook pour Windows et Mac</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#quelle-version-d-outlook-ai-je">Quelle version d'Outlook ai-je ?</a></li><li><a href="#comment-enregistrer-des-messages-depuis-le-nouvel-outlook-pour-windows">Comment enregistrer des messages depuis le nouvel Outlook pour Windows ?</a></li><li><a href="#comment-sortir-des-messages-d-outlook-pour-mac">Comment sortir des messages d'Outlook pour Mac ?</a></li><li><a href="#que-faire-avec-outlook-classique-pour-windows">Que faire avec Outlook classique pour Windows ?</a></li><li><a href="#comment-exporter-un-compte-entier-avec-thunderbird">Comment exporter un compte entier avec Thunderbird ?</a></li><li><a href="#pourquoi-mbox-viewer-ne-lit-il-pas-les-fichiers-pst">Pourquoi Mbox Viewer ne lit-il pas les fichiers .pst ?</a></li><li><a href="#que-montre-mbox-viewer-des-messages-outlook">Que montre Mbox Viewer des messages Outlook ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer lit les fichiers <code>.eml</code> et les fichiers mbox, pas les fichiers <code>.pst</code>, <code>.ost</code>, <code>.olm</code>
+ou <code>.msg</code> d&#39;Outlook. Pour quelques messages, enregistrez-les en fichiers <code>.eml</code>, rangez-les dans un
+dossier et ouvrez ce dossier. Pour un compte entier, ajoutez-le à Thunderbird et exportez chaque
+dossier en fichier mbox. La méthode dépend de la version d&#39;Outlook que vous utilisez. Ce guide décrit Mbox Viewer 0.13.1.</p>
+<h2 id="quelle-version-d-outlook-ai-je">Quelle version d&#39;Outlook ai-je ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Outlook, Comment il enregistre un message, Méthode pour Mbox Viewer">
+<table>
+<thead>
+<tr>
+<th>Outlook</th>
+<th>Comment il enregistre un message</th>
+<th>Méthode pour Mbox Viewer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nouvel Outlook pour Windows</td>
+<td><strong>Autres actions › Enregistrer sous</strong> (Microsoft ne nomme pas le format)</td>
+<td>Enregistrez les messages en <code>.eml</code> si c&#39;est proposé, ou passez par Thunderbird</td>
+</tr>
+<tr>
+<td>Outlook classique pour Windows</td>
+<td><strong>Fichier › Enregistrer sous</strong> dans un message ouvert</td>
+<td>Passez par Thunderbird</td>
+</tr>
+<tr>
+<td>Outlook pour Mac</td>
+<td>Aucun export <code>.eml</code> documenté par Microsoft</td>
+<td>Passez par Thunderbird</td>
+</tr>
+<tr>
+<td>Outlook sur le web</td>
+<td><strong>Autres actions › Télécharger</strong>, en <code>.eml</code> ou en <code>.msg</code></td>
+<td>Voir <a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></td>
+</tr>
+</tbody></table>
+</div>
+<p>Microsoft décrit le nouvel Outlook, Outlook classique et Outlook sur le web dans
+<a href="https://support.microsoft.com/fr-fr/office/enregistrer-un-message-en-tant-que-fichier-4821bcd4-7687-4d6d-a486-b89a291a56e2">Enregistrer un message en tant que fichier</a>.
+Cette page donne les chemins de menu à jour. Elle n&#39;a pas de partie pour Outlook pour Mac.</p>
+<h2 id="comment-enregistrer-des-messages-depuis-le-nouvel-outlook-pour-windows">Comment enregistrer des messages depuis le nouvel Outlook pour Windows ?</h2>
+<ol>
+<li>Sélectionnez le message dans la liste.</li>
+<li>Cliquez sur <strong>Autres actions</strong> (les trois points à côté de <strong>Répondre</strong>), puis sur
+<strong>Enregistrer sous</strong>. Un clic droit sur le message dans la liste propose aussi
+<strong>Enregistrer sous</strong>.</li>
+<li>Si Outlook propose un choix de format, choisissez EML. La page de Microsoft ne nomme pas le
+format qu&#39;écrit <strong>Enregistrer sous</strong> : vérifiez que le fichier enregistré se termine par <code>.eml</code>.</li>
+<li>Choisissez un dossier comme <code>Documents/Export Outlook</code> et enregistrez.</li>
+</ol>
+<p>Répétez ces étapes pour chaque message et enregistrez chaque fichier dans le même dossier.
+Déposez ensuite le dossier sur la fenêtre de Mbox Viewer, ou choisissez <strong>Fichier › Ouvrir un
+dossier…</strong>. L&#39;application importe chaque fichier <code>.eml</code> du dossier dans une boîte mail qui porte le
+nom du dossier. Si les fichiers se terminent par <code>.msg</code>, passez par Thunderbird comme ci-dessous.</p>
+<h2 id="comment-sortir-des-messages-d-outlook-pour-mac">Comment sortir des messages d&#39;Outlook pour Mac ?</h2>
+<p>Passez par Thunderbird comme ci-dessous. Le seul format d&#39;export que Microsoft documente pour
+Outlook pour Mac est le <code>.olm</code>, dans
+<a href="https://support.microsoft.com/fr-fr/office/281a62bf-cc42-46b1-9ad5-6bda80ca3106">Exporter des éléments vers un fichier d&#39;archive dans Outlook pour Mac</a>,
+et Mbox Viewer ne lit pas les fichiers <code>.olm</code>.</p>
+<p>Des guides d&#39;éditeurs tiers, comme le
+<a href="https://www.codetwo.com/kb/export-email-to-file/">guide de CodeTwo sur l&#39;enregistrement des e-mails en fichiers</a>
+(en anglais), indiquent qu&#39;un glisser des messages de la liste d&#39;Outlook pour Mac vers un dossier
+du Finder écrit un fichier <code>.eml</code> par message. Microsoft ne le documente pas, et le résultat peut
+dépendre de la version d&#39;Outlook pour Mac. Si cela fonctionne sur votre Mac, déposez ce dossier sur
+la fenêtre de Mbox Viewer.</p>
+<h2 id="que-faire-avec-outlook-classique-pour-windows">Que faire avec Outlook classique pour Windows ?</h2>
+<p>Outlook classique enregistre un message en fichier <code>.msg</code> quand vous le faites glisser vers un
+dossier. Sa commande <strong>Fichier › Enregistrer sous</strong> propose le format de message Outlook, le HTML
+et le texte. Aucun de ces formats n&#39;est le <code>.eml</code>. Deux méthodes fonctionnent :</p>
+<ul>
+<li>Suivez la méthode Thunderbird ci-dessous, qui exporte des dossiers entiers d&#39;un coup.</li>
+<li>Ouvrez le même compte dans le nouvel Outlook pour Windows et enregistrez les messages en suivant
+les étapes ci-dessus, s&#39;il les enregistre en <code>.eml</code>.</li>
+</ul>
+<h2 id="comment-exporter-un-compte-entier-avec-thunderbird">Comment exporter un compte entier avec Thunderbird ?</h2>
+<p>Thunderbird est un client de messagerie gratuit qui range chaque dossier dans un fichier mbox. Il
+lit le compte sur le serveur. La méthode convient donc à Outlook.com, à Microsoft 365, à Exchange
+quand l&#39;IMAP est activé et à tout compte IMAP.</p>
+<ol>
+<li>Installez Thunderbird et ajoutez le compte. Thunderbird trouve les paramètres du serveur pour la
+plupart des fournisseurs. Le <a href="https://support.mozilla.org/fr/products/thunderbird">site d&#39;assistance de Thunderbird</a>
+donne les étapes à jour pour ajouter un compte.</li>
+<li>Laissez Thunderbird télécharger les dossiers. Activez l&#39;option qui conserve les messages du
+compte sur cet ordinateur, dans les paramètres de synchronisation et d&#39;espace disque du compte,
+pour que chaque dossier contienne tous ses messages.</li>
+<li>Installez le module <a href="https://github.com/thunderbird/import-export-tools-ng">ImportExportTools NG</a>.
+Faites un clic droit sur un dossier, ouvrez <strong>ImportExportTools NG</strong>, puis choisissez
+<strong>Exporter les dossiers (mbox)</strong> et <strong>Sous forme de fichier mbox</strong>.</li>
+<li>Ouvrez le fichier exporté dans Mbox Viewer. S&#39;il n&#39;a pas d&#39;extension, ajoutez d&#39;abord <code>.mbox</code> à
+son nom.</li>
+</ol>
+<p>La page <a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a> présente les
+autres façons d&#39;obtenir les fichiers mbox. Vous pouvez par exemple copier les fichiers depuis le
+profil.</p>
+<h2 id="pourquoi-mbox-viewer-ne-lit-il-pas-les-fichiers-pst">Pourquoi Mbox Viewer ne lit-il pas les fichiers .pst ?</h2>
+<p>Un fichier <code>.pst</code> est une base de données dans un format propre à Outlook, pas une suite de
+messages standard, et le lire demanderait de réimplémenter ce format dans une application conçue
+pour les fichiers mbox. Les méthodes ci-dessus transforment le même courrier en fichiers <code>.eml</code> ou
+mbox, qui gardent chaque message et ses pièces jointes.</p>
+<h2 id="que-montre-mbox-viewer-des-messages-outlook">Que montre Mbox Viewer des messages Outlook ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Dans Mbox Viewer">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Dans Mbox Viewer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>En-têtes, texte et corps HTML</td>
+<td>Affichés dans le volet de lecture, avec les images distantes bloquées par défaut</td>
+</tr>
+<tr>
+<td>Pièces jointes</td>
+<td>Listées dans le volet de lecture et indexées pour la recherche</td>
+</tr>
+<tr>
+<td>Conversations</td>
+<td>Regroupées grâce aux en-têtes <code>References</code> et <code>In-Reply-To</code></td>
+</tr>
+<tr>
+<td>Dossiers Outlook</td>
+<td>Perdus dans les fichiers <code>.eml</code>. Un export par Thunderbird donne une boîte mail par dossier</td>
+</tr>
+<tr>
+<td>Catégories et indicateurs</td>
+<td>Non conservés</td>
+</tr>
+</tbody></table>
+</div>
+<p>Classez de nouveau les messages avec les <a href="../../../fr/docs/sort-and-classify/tags.html">tags</a> et les
+<a href="../../../fr/docs/sort-and-classify/virtual-folders.html">dossiers virtuels</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Mbox Viewer peut-il ouvrir un fichier .pst ?</summary>
+        <div class="faq-answer"><p>Non. Un fichier <code>.pst</code> est une base de données dans un format propre à Outlook, pas une suite de messages standard, et le lire demanderait de réimplémenter ce format. Enregistrez plutôt les messages en fichiers <code>.eml</code> ou passez par Thunderbird.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer peut-il ouvrir des fichiers .msg ?</summary>
+        <div class="faq-answer"><p>Non. Le <code>.msg</code> est un format d&#39;Outlook. Téléchargez le message en <code>.eml</code> depuis Outlook sur le web, ou passez par Thunderbird pour des dossiers entiers.</p></div>
+      </details>
+      <details>
+        <summary>Quel Outlook produit des fichiers .eml ?</summary>
+        <div class="faq-answer"><p>Outlook sur le web est celui que Microsoft documente : sa commande <strong>Télécharger</strong> enregistre un message en <code>.eml</code> ou en <code>.msg</code>. La page de Microsoft sur le nouvel Outlook pour Windows montre une commande <strong>Enregistrer sous</strong> sans nommer le format, et elle n&#39;a pas de partie pour Outlook pour Mac. Thunderbird donne des fichiers mbox pour tout compte qu&#39;il lit sur un serveur.</p></div>
+      </details>
+      <details>
+        <summary>Comment exporter un compte Outlook entier ?</summary>
+        <div class="faq-answer"><p>Ajoutez le compte à Thunderbird, laissez-le télécharger les dossiers et exportez chaque dossier en fichier mbox. La méthode convient à tout compte qu&#39;Outlook lit sur un serveur, comme Outlook.com, Microsoft 365 ou un compte IMAP.</p></div>
+      </details>
+      <details>
+        <summary>Que faire d'une ancienne archive .pst dont le courrier n'est plus sur aucun serveur ?</summary>
+        <div class="faq-answer"><p>Ouvrez le fichier <code>.pst</code> dans Outlook classique, puis déplacez ses messages vers un compte que Thunderbird lit en IMAP, ou enregistrez-les en <code>.eml</code> depuis le nouvel Outlook. Mbox Viewer ne lit pas le fichier <code>.pst</code> lui-même.</p></div>
+      </details>
+      <details>
+        <summary>Outlook pour Mac exporte-t-il en mbox ?</summary>
+        <div class="faq-answer"><p>Non. Microsoft ne documente que le format <code>.olm</code> pour les exports d&#39;Outlook pour Mac (ancienne version), et Mbox Viewer ne le lit pas. Ajoutez plutôt le compte à Thunderbird et exportez ses dossiers en fichiers mbox.</p></div>
+      </details>
+      <details>
+        <summary>Les catégories et les indicateurs d'Outlook sont-ils conservés ?</summary>
+        <div class="faq-answer"><p>Non. Un fichier <code>.eml</code> contient le message tel qu&#39;il a été envoyé, sans les catégories, les indicateurs ni le dossier où il se trouvait. Utilisez les tags et les dossiers virtuels de Mbox Viewer pour classer de nouveau les messages.</p></div>
+      </details>
+      <details>
+        <summary>Les pièces jointes accompagnent-elles les messages enregistrés ?</summary>
+        <div class="faq-answer"><p>Oui. Un fichier <code>.eml</code> contient le message entier avec ses pièces jointes. Mbox Viewer les liste dans le volet de lecture et indexe le texte des documents comme les PDF et les fichiers Word.</p></div>
+      </details>
+      <details>
+        <summary>Faut-il qu'Outlook soit installé pour lire les fichiers ensuite ?</summary>
+        <div class="faq-answer"><p>Non. Une fois les messages en fichiers <code>.eml</code> ou mbox, Mbox Viewer les lit sans Outlook, sur macOS, Windows ou Linux.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a><span>Un seul tableau indique, pour chaque client et service de messagerie, la méthode d'export à suivre, les fichiers obtenus et la façon dont Mbox Viewer les ouvre.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a><span>Exportez votre courrier Outlook.com ou Hotmail avec Thunderbird en IMAP, ou téléchargez des messages en .eml, puis ouvrez-les dans Mbox Viewer.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a><span>Sortez votre courrier professionnel de Microsoft 365, Exchange ou Zimbra en fichiers .eml ou mbox, avec Outlook, Thunderbird ou le client web Zimbra.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a><span>Copiez le fichier d'un dossier Thunderbird et ajoutez .mbox, exportez-le avec ImportExportTools NG, ou ouvrez un dossier maildir dans Mbox Viewer.</span></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a><span>Ouvrez un fichier .eml ou .emlx, tout un dossier ou un dossier Maildir. Mbox Viewer importe les messages dans une copie mbox et l'indexe.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-03">3 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/getting-started/export-from-outlook.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/getting-started/export-from-outlook.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

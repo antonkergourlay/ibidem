@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI search | Mbox Viewer</title>
+<meta name="description" content="AI search uses an optional 149 MB local model to find messages about a topic without the exact words, in French and English. See examples and limits.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/search/ai-search.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/ai-search.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/ai-search.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/ai-search.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="AI search">
+<meta property="og:description" content="AI search uses an optional 149 MB local model to find messages about a topic without the exact words, in French and English. See examples and limits.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/search/ai-search.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/ai-search-dialog.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="The dialog &quot;Enable AI search with a local model?&quot; over the message list, with a drawing that links the query March invoice to three messages, three examples of queries, the download size of 149 MB, a note about the MCP server and the buttons Never, Not now and Install">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI search">
+<meta name="twitter:description" content="AI search uses an optional 149 MB local model to find messages about a topic without the exact words, in French and English. See examples and limits.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/ai-search-dialog.png">
+<meta name="twitter:image:alt" content="The dialog &quot;Enable AI search with a local model?&quot; over the message list, with a drawing that links the query March invoice to three messages, three examples of queries, the download size of 149 MB, a note about the MCP server and the buttons Never, Not now and Install">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "AI search",
+  "description": "AI search uses an optional 149 MB local model to find messages about a topic without the exact words, in French and English. See examples and limits.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/search/ai-search.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/search/ai-search.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/ai-search-dialog.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI search",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/search/ai-search.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need the model to use Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every feature works without it, and search by keywords stays exactly the same. The model only adds AI search and better similar messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How large is the download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The download is 149 MB, made of two files. The app also stores about 28 MB of prepared data per 100,000 messages, inside the index folder of each mailbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does AI search send my mail to the Internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The model runs on your computer, and your messages never leave it. The download of the model sends nothing about your mail, and Privacy and offline use lists every connection the app can make."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the model come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It comes from Hugging Face. The model is potion-multilingual-128M by The Minish Lab, published under the MIT licence, and the app downloads an int8 copy of it that is 4 times smaller. The app checks each file against a SHA-256 checksum built into it before it installs anything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I search in French and find English messages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The model places French and English text about the same topic close together, so a query in one language finds messages in the other. The model covers about 100 languages, and the app is tested with French and English."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a result carry the badge By meaning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The badge marks a message that contains none of your words in the way keyword search needs. The app found it because its topic is close to your query."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do operators such as from or after still work with AI search on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Operators, negations and words under an operator keep filtering the results. Only the plain words of the query are compared by meaning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove the model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Settings, go to the AI search tab and click Remove the model…. The app deletes the model and the prepared data of every mailbox, and the AI search button offers the installation again. The startup dialog no longer offers the model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did the app not find a message that I know is there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The model compares topics and can miss a paraphrase that shares no concept with your query. Turn AI search off and search for a word that the message contains, or add a synonym."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I stop the startup dialog from coming back?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Never in the dialog, or untick Suggest the installation at startup in Settings. Not now hides the dialog for 7 days. After you remove the model, the dialog no longer comes back until you tick the checkbox again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an AI agent search by meaning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, once you installed the model in the app. The MCP tools search_messages and search_all_mailboxes accept mode, and the server never downloads anything itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you give an example?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. With AI search on, the query March invoice also finds a message titled \"Facture de mars\" and another titled \"Your payment of 03/2026\", although neither contains the words you typed. The Examples section lists four more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I install the model from a terminal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Close the app, then run mbox-viewer --install-model. The option --allow-fallback accepts the larger download from the fallback server in advance, --model-status shows whether the model is installed, and --uninstall-model --yes removes it. Settings and the AI model from a terminal gives the details."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/search/ai-search.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/search/ai-search.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html" aria-current="page">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#search">Search</a></li><li aria-current="page">AI search</li></ol></nav>
+    <article class="doc-article">
+      <h1>AI search</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#what-does-ai-search-add">What does AI search add?</a></li><li><a href="#examples">Examples</a></li><li><a href="#what-it-does-not-do">What it does not do</a></li><li><a href="#two-ways-to-use-ai">Two ways to use AI</a></li><li><a href="#how-do-i-install-the-model">How do I install the model?</a></li><li><a href="#what-is-downloaded-and-from-where">What is downloaded, and from where?</a></li><li><a href="#where-are-the-model-and-the-prepared-data-stored">Where are the model and the prepared data stored?</a></li><li><a href="#how-does-the-app-prepare-a-mailbox">How does the app prepare a mailbox?</a></li><li><a href="#how-do-i-use-ai-search">How do I use AI search?</a></li><li><a href="#how-does-ai-search-rank-the-results">How does AI search rank the results?</a></li><li><a href="#what-changes-for-similar-messages">What changes for similar messages?</a></li><li><a href="#can-an-ai-agent-or-the-command-line-search-by-meaning">Can an AI agent or the command line search by meaning?</a></li><li><a href="#how-do-i-remove-or-reinstall-the-model">How do I remove or reinstall the model?</a></li><li><a href="#what-are-the-other-limits-of-ai-search">What are the other limits of AI search?</a></li><li><a href="#what-do-the-warnings-and-errors-mean">What do the warnings and errors mean?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>AI search finds the messages that talk about a topic, even when they do not contain the words you
+type: it searches by meaning, in French and in English. A search for <code>flight cancelled</code> can find
+&quot;Your trip to Lisbon will not take place&quot;, and a French query such as <code>facture impayée</code> can find
+an English reminder about an unpaid invoice. It needs a small language model that you download
+once, on request, and that runs on your computer. In Mbox Viewer 0.13.1 the model is
+optional, so the app works exactly as before until you install it.</p>
+<h2 id="what-does-ai-search-add">What does AI search add?</h2>
+<p>Keyword search finds the messages that contain your words. AI search turns each message and
+each query into a list of numbers that describes its topic, then finds the messages whose topic is
+closest to the query. It adds three things to the app.</p>
+<ul>
+<li>The <strong>AI search</strong> button of the search bar finds messages about the same topic as your query, in
+French or in English.</li>
+<li>The <strong>Similar messages</strong> section of the reading pane finds messages with the same topic as the
+one you read, even when they use other words.</li>
+<li>An AI agent and the command line can ask for the same kind of search with a <code>mode</code> setting.</li>
+</ul>
+<p>The model is potion-multilingual-128M by The Minish Lab. It covers about 100 languages and is
+published under the MIT licence. Its vocabulary comes from BAAI/bge-m3, which is also published under the MIT licence.</p>
+<h2 id="examples">Examples</h2>
+<p>Each line below shows a query typed with <strong>AI search</strong> on, then subjects of messages that it also
+finds. None of these subjects contains the words of the query, and some of them are in the other
+language.</p>
+<ul>
+<li><code>March invoice</code> finds &quot;Facture de mars&quot;, &quot;Invoice for March services&quot; and &quot;Your payment of
+03/2026&quot;.</li>
+<li><code>wifi connection problem</code> finds &quot;Le routeur ne répond plus&quot;, &quot;Can&#39;t connect to the network&quot; and
+&quot;Box en panne depuis hier&quot;.</li>
+<li><code>dentist appointment</code> finds &quot;Rappel : consultation du 12 mai&quot; and &quot;Dental appointment
+confirmation&quot;.</li>
+<li><code>hotel booking in Lisbon</code> finds &quot;Your booking confirmation, Lisbon&quot; and &quot;Confirmation de séjour&quot;.</li>
+<li><code>late refund</code> finds &quot;Refund status&quot; and &quot;Votre avoir sera crédité sous 10 jours&quot;.</li>
+</ul>
+<p>Exact words still come first: an order number or an address is found as before. The startup
+dialog shows the first three examples under the heading &quot;You type / it also finds&quot;.</p>
+<h2 id="what-it-does-not-do">What it does not do</h2>
+<p>AI search compares the topic of your query with the topic of each message. It does not read the
+query the way a person would, so some queries work better as keywords.</p>
+<ul>
+<li>It does not understand negation. A query such as <code>messages without an invoice</code> finds messages
+about invoices, because the word &quot;without&quot; barely changes the topic. Use an operator with a minus
+sign instead: <code>-invoice</code> leaves out the messages that contain the word.</li>
+<li>It does not look up exact identifiers. An order number such as <code>A-48213</code> or an email address
+carries little meaning, so keyword search is the right tool for it. With <strong>AI search</strong> on, the
+hybrid ranking keeps the exact matches first.</li>
+<li>It ignores word order. &quot;Olivia paid Noah&quot; and &quot;Noah paid Olivia&quot; look the same to the model.</li>
+<li>It does little with a short query of one common word, such as <code>meeting</code> or <code>update</code>. Describe the
+topic in a few words instead. For instance, type <code>budget meeting moved to Friday</code>.</li>
+</ul>
+<h2 id="two-ways-to-use-ai">Two ways to use AI</h2>
+<p>Mbox Viewer offers two separate ways to use AI with your mail. They differ in where your mail goes.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label=", AI search, MCP server">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>AI search</th>
+<th>MCP server</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What it does</td>
+<td>It finds messages about a topic when you search in the app.</td>
+<td>It lets an external AI agent search and read the mailboxes that you choose.</td>
+</tr>
+<tr>
+<td>Where it runs</td>
+<td>A local model runs on this computer and works offline after its download.</td>
+<td>The agent runs in Claude Desktop, Claude Code or another MCP client.</td>
+</tr>
+<tr>
+<td>Where your mail goes</td>
+<td>Your mail stays on this computer.</td>
+<td>What the agent reads is sent to its model provider (Anthropic for Claude, or another).</td>
+</tr>
+<tr>
+<td>How to turn it on</td>
+<td>Install the model, then click <strong>AI search</strong> in the search bar.</td>
+<td>Enable the MCP server in <strong>Settings</strong>.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The dialog that offers the model presents the second option in these words.</p>
+<blockquote>
+<p>To let an external AI agent read your mail instead (Claude Desktop, Claude Code or another MCP
+client), enable the MCP server in Settings. What that agent reads is sent to its model provider
+(Anthropic for Claude, or another), unlike AI search, which stays on this computer.</p>
+</blockquote>
+<p>In the dialog, <strong>Settings</strong> is a button. It closes the dialog and opens the Settings on the MCP
+server section. The <a href="../../docs/mcp/overview.html">MCP server overview</a> explains how to connect an agent and
+which mailboxes it can read.</p>
+<h2 id="how-do-i-install-the-model">How do I install the model?</h2>
+<p>Mbox Viewer offers the model in a dialog once per start, when at least one mailbox is open. On
+your first use, the dialog appears as soon as your first mailbox is ready. The dialog reads as
+follows.</p>
+<blockquote>
+<p><strong>Enable AI search with a local model?</strong></p>
+<p>Mbox Viewer can then find messages about a topic even when they do not contain the words you
+type, in French and in English, and suggest better similar messages.</p>
+<p><strong>You type / it also finds</strong></p>
+<ul>
+<li><code>March invoice</code> finds &quot;Facture de mars&quot;, &quot;Invoice for March services&quot; and &quot;Your payment of
+03/2026&quot;.</li>
+<li><code>wifi connection problem</code> finds &quot;Le routeur ne répond plus&quot;, &quot;Can&#39;t connect to the network&quot;
+and &quot;Box en panne depuis hier&quot;.</li>
+<li><code>dentist appointment</code> finds &quot;Rappel : consultation du 12 mai&quot; and &quot;Dental appointment
+confirmation&quot;.</li>
+</ul>
+<p>Exact words still come first: an order number or an address is found as before.</p>
+<p>This needs a one-time download of 149 MB. The model is stored in the app data folder on this
+computer, and you can remove it at any time in Settings.</p>
+<p>After this download, the model works offline, and AI search sends nothing over the Internet.</p>
+<p>To let an external AI agent read your mail instead (Claude Desktop, Claude Code or another MCP
+client), enable the MCP server in Settings. What that agent reads is sent to its model provider
+(Anthropic for Claude, or another), unlike AI search, which stays on this computer.</p>
+</blockquote>
+<p>Above the examples, a small drawing links the query <code>March invoice</code> to the three messages that it
+finds. The examples and the paragraph about the MCP server stay in the dialog while the download
+runs.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/ai-search-dialog.png" width="2560" height="1640" alt="The dialog &quot;Enable AI search with a local model?&quot; over the message list, with a drawing that links the query March invoice to three messages, three examples of queries, the download size of 149 MB, a note about the MCP server and the buttons Never, Not now and Install" loading="lazy" decoding="async">
+  <figcaption>The dialog offers the model once your first mailbox is ready. It shows examples of what AI search finds and the size of the download.</figcaption>
+</figure>
+<p>The dialog has three buttons.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Button, What it does">
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Install</strong></td>
+<td>The download starts, and the dialog shows its progress. You can close the dialog, and the download goes on in the background.</td>
+</tr>
+<tr>
+<td><strong>Not now</strong></td>
+<td>The dialog closes and comes back in 7 days.</td>
+</tr>
+<tr>
+<td><strong>Never</strong></td>
+<td>The dialog never comes back. You can still install the model from Settings.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The <strong>AI search</strong> button of the search bar opens the same dialog at any time while the model is not
+installed. Without the model, the button has a dashed outline, and its tooltip reads &quot;AI search:
+install the local model (149 MB, once)&quot;. During the download, a thin line under its label
+shows the progress, and a click opens the dialog with the progress and <strong>Cancel</strong>.</p>
+<p>You can also install the model at any time from Settings.</p>
+<ol>
+<li>Click the gear button in the top bar to open <strong>Settings</strong>.</li>
+<li>In the <strong>AI search</strong> tab, click <strong>Install</strong>.</li>
+<li>Wait until the status reads &quot;Installed&quot;. The section shows the progress of the download, and
+<strong>Cancel</strong> stops it.</li>
+</ol>
+<p>A cancelled or interrupted download resumes where it stopped at the next <strong>Install</strong>. Once the
+model is installed, the app prepares your mailboxes in the background. The next sections describe
+this step.</p>
+<h2 id="what-is-downloaded-and-from-where">What is downloaded, and from where?</h2>
+<p>The app downloads two files from Hugging Face over HTTPS. Their addresses name a fixed revision,
+and their sizes and SHA-256 checksums are built into the app.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="File, Source, Size">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Source</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>model.safetensors</code></td>
+<td><code>huggingface.co/soubruno/potion-multilingual-128M-int8</code>, an int8 copy of the official model</td>
+<td>130 MB</td>
+</tr>
+<tr>
+<td><code>tokenizer.json</code></td>
+<td><code>huggingface.co/minishlab/potion-multilingual-128M</code>, the official repository</td>
+<td>18.6 MB</td>
+</tr>
+</tbody></table>
+</div>
+<p>The app follows redirects only to <code>huggingface.co</code> and to the Hugging Face download servers, whose
+names end in <code>.hf.co</code>. It stops as soon as a file grows beyond its expected size. A file whose size
+or checksum differs from the expected value is deleted, and nothing is installed. The files are
+data only, so the app never runs anything that it downloads.</p>
+<p>When the int8 copy is no longer available, the app offers to download the original model instead.
+That download weighs 531 MB, and the app converts it on your computer into the same 149 MB model. It
+starts this download only after you confirm the new size.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> As with any download, Hugging Face sees the IP address of your computer and the names of
+the two files. The request carries no cookie, no account and nothing about your mail.</p>
+</aside>
+<h2 id="where-are-the-model-and-the-prepared-data-stored">Where are the model and the prepared data stored?</h2>
+<p>The model goes into the app data folder, where the indexes also live. The prepared data of each mailbox
+goes into its index folder, in a file named <code>vectors.bin</code>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="What, macOS, Windows, Linux">
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>macOS</th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Model (149 MB)</td>
+<td><code>~/Library/Application Support/com.mboxviewer.viewer/models/</code></td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\models\</code></td>
+<td><code>~/.local/share/com.mboxviewer.viewer/models/</code></td>
+</tr>
+<tr>
+<td>Prepared data of a mailbox</td>
+<td><code>indexes/&lt;mailbox id&gt;/vectors.bin</code> in the same folder</td>
+<td><code>indexes\&lt;mailbox id&gt;\vectors.bin</code> in the same folder</td>
+<td><code>indexes/&lt;mailbox id&gt;/vectors.bin</code> in the same folder</td>
+</tr>
+</tbody></table>
+</div>
+<p>The prepared data takes about 28 MB per 100,000 messages, so a mailbox of 500,000 messages needs
+about 140 MB. It is deleted with the index when you remove the mailbox from the list. The model
+takes about 200 MB of memory while the app uses it, and the app unloads it after 5 minutes
+without an AI search or a preparation.</p>
+<p><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a> lists the other files of the
+app data folder.</p>
+<h2 id="how-does-the-app-prepare-a-mailbox">How does the app prepare a mailbox?</h2>
+<p>The app computes one vector per message. It reads the subject and the first 2,000 characters of
+the body. It leaves out quoted lines and everything after a signature line. The text of attachments
+is not used.</p>
+<ul>
+<li>A mailbox opened after the installation is prepared right after its indexing.</li>
+<li>A mailbox indexed before the installation is prepared in the background. The app prepares one
+mailbox at a time, and an AI search moves its mailbox to the front of the queue.</li>
+<li>An interrupted preparation continues at the next start.</li>
+<li>After a reindex, the app checks every message against its vector and prepares only the
+messages that changed. Until this check ends, AI search shows its coverage warning and the
+results come from keywords.</li>
+</ul>
+<p>Preparation is fast: in the tests of the developers, a mailbox of 50,000 short messages took
+about one second on an Apple M1 Pro. The <strong>AI search</strong> tab of Settings shows how many
+mailboxes are prepared and the progress of the mailbox being prepared. You can search while
+a mailbox is being prepared. A warning under the search bar then tells you how many messages AI
+search already covers. For instance, it can read &quot;AI search covers 12,000 of 50,000 messages for
+now&quot;.</p>
+<h2 id="how-do-i-use-ai-search">How do I use AI search?</h2>
+<ol>
+<li>Select a mailbox and type your query in the <strong>Search mail</strong> bar.</li>
+<li>Click the <strong>AI search</strong> button at the right of the bar. It stays on until you click it again.</li>
+<li>Read the results. Messages that match your words come first, and messages found only by
+meaning carry the badge <strong>By meaning</strong>.</li>
+</ol>
+<p>Without the model, a click on <strong>AI search</strong> opens the dialog that installs the model. Once the model
+is installed, the button turns AI search on and off. When you turn it on, the list
+switches to <strong>Relevance</strong> order, and you can still pick <strong>Newest</strong> or <strong>Oldest</strong>. The button
+keeps its state until you close the app.</p>
+<p>Write the topic in a few words, the way you would describe it to someone. The query works best with
+nouns and verbs that name the subject, such as <code>contract renewal</code> or <code>retard de livraison</code>.
+Operators keep filtering the results, so <code>from:olivia budget meeting</code> compares &quot;budget meeting&quot; by
+meaning and keeps only the messages from Olivia.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Part of the query, With AI search on">
+<table>
+<thead>
+<tr>
+<th>Part of the query</th>
+<th>With <strong>AI search</strong> on</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Plain words and quoted phrases</td>
+<td>They are compared by meaning, and they also match as keywords.</td>
+</tr>
+<tr>
+<td><code>from:</code>, <code>label:</code>, <code>after:</code>, <code>has:attachment</code>, <code>tag:</code> and the other operators</td>
+<td>They filter the results as usual.</td>
+</tr>
+<tr>
+<td>A word with a minus sign, such as <code>-newsletter</code></td>
+<td>It excludes the messages that contain it.</td>
+</tr>
+<tr>
+<td>A query with operators only</td>
+<td>It runs as a keyword search, and a warning says so.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="how-does-ai-search-rank-the-results">How does AI search rank the results?</h2>
+<p>With <strong>AI search</strong> on, the app runs two searches and merges their results.</p>
+<ol>
+<li>The keyword search of the full query ranks the messages that contain your words.</li>
+<li>The search by meaning ranks the messages that pass the filters of the query by how close their
+topic is to the plain words of the query. It keeps the 1,000 closest messages and drops the
+messages that are too far from the query.</li>
+<li>The app merges the two lists by reciprocal rank fusion. Each message gets the sum of
+1 / (60 + its rank) over the lists that contain it, and the highest sum comes first. A tie puts
+the newest message first.</li>
+</ol>
+<p>A message that ranks well in both lists comes first. Exact keyword matches therefore stay near the
+top, and the messages found only by meaning follow them. The total in the header of the list
+counts the messages of both lists.</p>
+<p>The merge uses the 1,000 best keyword matches. When a query has more keyword matches, the others
+follow the merged list by relevance, so every exact match stays in the results. A date sort orders
+all of them by date.</p>
+<h2 id="what-changes-for-similar-messages">What changes for similar messages?</h2>
+<p>When the model is installed and the open message is prepared, the <strong>Similar messages</strong> section
+merges two lists in the same way. One list holds the messages that share the most distinctive
+words with the open message. The other holds the messages whose topic is closest to it. The
+section still leaves out the message itself, its conversation and its copies with the same
+Message-ID. Without the model, the section works on words only. The page
+<a href="../../docs/reading/similar-messages.html">Similar messages</a> describes that method.</p>
+<h2 id="can-an-ai-agent-or-the-command-line-search-by-meaning">Can an AI agent or the command line search by meaning?</h2>
+<p>Yes. Both use the model that you installed in the app, and neither downloads anything.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Tool, Setting, Values">
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Setting</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MCP tools <code>search_messages</code> and <code>search_all_mailboxes</code></td>
+<td><code>mode</code></td>
+<td><code>keyword</code> (the default), <code>semantic</code> or <code>hybrid</code></td>
+</tr>
+<tr>
+<td>Command line <code>--search</code> and <code>--search-all</code></td>
+<td><code>--mode</code></td>
+<td><code>keyword</code> (the default), <code>semantic</code> or <code>hybrid</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>The <code>hybrid</code> mode works like the <strong>AI search</strong> button. The <code>semantic</code> mode returns only the messages
+found by meaning, ordered by closeness or by date. Without the model, <code>semantic</code> and <code>hybrid</code> fail
+with the code <code>model_not_installed</code>. The <a href="../../docs/mcp/tools.html">Tools reference</a> and the
+<a href="../../docs/about/command-line.html">Command line</a> page give the details.</p>
+<h2 id="how-do-i-remove-or-reinstall-the-model">How do I remove or reinstall the model?</h2>
+<ol>
+<li>Open <strong>Settings</strong> and go to the <strong>AI search</strong> tab.</li>
+<li>Click <strong>Remove the model…</strong> and confirm.</li>
+</ol>
+<p>The app stops the preparations, deletes the <code>models</code> folder and deletes the <code>vectors.bin</code> file of
+every mailbox. The <strong>AI search</strong> button offers the installation again, and search works on keywords
+only. Your
+mailboxes, indexes, tags and folders stay as they are.</p>
+<p><strong>Download again</strong> replaces the model files with a fresh copy and keeps the prepared data. Use it
+when the status says that the model cannot be read.</p>
+<h2 id="what-are-the-other-limits-of-ai-search">What are the other limits of AI search?</h2>
+<p>The model is small and fast, and it compares the general topic of short texts. These limits
+follow from that design, in addition to the cases of <a href="#what-it-does-not-do">What it does not do</a>.</p>
+<ul>
+<li>It can miss a paraphrase that shares no concept with your query. In the tests of the
+developers, it ranked the expected message first for 10 queries out of 12.</li>
+<li>It reads the subject and the first 2,000 characters of the body. The text of attachments and
+the end of long messages are not compared.</li>
+<li>Rare proper nouns carry little meaning. Search for them as keywords.</li>
+</ul>
+<p>Keyword search keeps every exact match in the results, which covers most of these cases. The
+badge <strong>By meaning</strong> tells you which results come only from the model.</p>
+<h2 id="what-do-the-warnings-and-errors-mean">What do the warnings and errors mean?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Message, What happened, What to do">
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What happened</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AI search covers 12,000 of 50,000 messages for now</td>
+<td>The mailbox is still being prepared.</td>
+<td>Wait for the preparation to finish. Keyword matches are complete.</td>
+</tr>
+<tr>
+<td>AI search needs words to compare: the query was searched by keywords only</td>
+<td>The query holds only operators.</td>
+<td>Add a few words that describe the topic.</td>
+</tr>
+<tr>
+<td>The AI search model is not installed</td>
+<td>An agent or the command line asked for an AI search.</td>
+<td>Install the model in Settings, or search by keywords.</td>
+</tr>
+<tr>
+<td>The download of the AI search model failed</td>
+<td>The network or the server stopped the download.</td>
+<td>Check the connection and click <strong>Install</strong> again. The download resumes.</td>
+</tr>
+<tr>
+<td>The downloaded file … is not the expected one, so nothing was installed</td>
+<td>A file differs from its checksum.</td>
+<td>Click <strong>Install</strong> again. If it fails again, report it.</td>
+</tr>
+<tr>
+<td>There isn&#39;t enough disk space to install the AI search model</td>
+<td>The disk of the app data folder has less free space than the download needs.</td>
+<td>Free some space and click <strong>Install</strong> again.</td>
+</tr>
+<tr>
+<td>The AI search model can&#39;t be read. Download it again in Settings.</td>
+<td>A model file is missing or damaged.</td>
+<td>Click <strong>Download again</strong> in Settings.</td>
+</tr>
+</tbody></table>
+</div>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Do I need the model to use Mbox Viewer?</summary>
+        <div class="faq-answer"><p>No. Every feature works without it, and search by keywords stays exactly the same. The model only adds AI search and better similar messages.</p></div>
+      </details>
+      <details>
+        <summary>How large is the download?</summary>
+        <div class="faq-answer"><p>The download is 149 MB, made of two files. The app also stores about 28 MB of prepared data per 100,000 messages, inside the index folder of each mailbox.</p></div>
+      </details>
+      <details>
+        <summary>Does AI search send my mail to the Internet?</summary>
+        <div class="faq-answer"><p>No. The model runs on your computer, and your messages never leave it. The download of the model sends nothing about your mail, and <a href="../../docs/about/privacy.html">Privacy and offline use</a> lists every connection the app can make.</p></div>
+      </details>
+      <details>
+        <summary>Where does the model come from?</summary>
+        <div class="faq-answer"><p>It comes from Hugging Face. The model is potion-multilingual-128M by The Minish Lab, published under the MIT licence, and the app downloads an int8 copy of it that is 4 times smaller. The app checks each file against a SHA-256 checksum built into it before it installs anything.</p></div>
+      </details>
+      <details>
+        <summary>Can I search in French and find English messages?</summary>
+        <div class="faq-answer"><p>Yes. The model places French and English text about the same topic close together, so a query in one language finds messages in the other. The model covers about 100 languages, and the app is tested with French and English.</p></div>
+      </details>
+      <details>
+        <summary>Why does a result carry the badge By meaning?</summary>
+        <div class="faq-answer"><p>The badge marks a message that contains none of your words in the way keyword search needs. The app found it because its topic is close to your query.</p></div>
+      </details>
+      <details>
+        <summary>Do operators such as from or after still work with AI search on?</summary>
+        <div class="faq-answer"><p>Yes. Operators, negations and words under an operator keep filtering the results. Only the plain words of the query are compared by meaning.</p></div>
+      </details>
+      <details>
+        <summary>How do I remove the model?</summary>
+        <div class="faq-answer"><p>Open <strong>Settings</strong>, go to the <strong>AI search</strong> tab and click <strong>Remove the model…</strong>. The app deletes the model and the prepared data of every mailbox, and the <strong>AI search</strong> button offers the installation again. The startup dialog no longer offers the model.</p></div>
+      </details>
+      <details>
+        <summary>Why did the app not find a message that I know is there?</summary>
+        <div class="faq-answer"><p>The model compares topics and can miss a paraphrase that shares no concept with your query. Turn <strong>AI search</strong> off and search for a word that the message contains, or add a synonym.</p></div>
+      </details>
+      <details>
+        <summary>Can I stop the startup dialog from coming back?</summary>
+        <div class="faq-answer"><p>Yes. Click <strong>Never</strong> in the dialog, or untick <strong>Suggest the installation at startup</strong> in Settings. <strong>Not now</strong> hides the dialog for 7 days. After you remove the model, the dialog no longer comes back until you tick the checkbox again.</p></div>
+      </details>
+      <details>
+        <summary>Can an AI agent search by meaning?</summary>
+        <div class="faq-answer"><p>Yes, once you installed the model in the app. The MCP tools <code>search_messages</code> and <code>search_all_mailboxes</code> accept <code>mode</code>, and the server never downloads anything itself.</p></div>
+      </details>
+      <details>
+        <summary>Can you give an example?</summary>
+        <div class="faq-answer"><p>Yes. With <strong>AI search</strong> on, the query <code>March invoice</code> also finds a message titled &quot;Facture de mars&quot; and another titled &quot;Your payment of 03/2026&quot;, although neither contains the words you typed. The <a href="#examples">Examples</a> section lists four more.</p></div>
+      </details>
+      <details>
+        <summary>Can I install the model from a terminal?</summary>
+        <div class="faq-answer"><p>Yes. Close the app, then run <code>mbox-viewer --install-model</code>. The option <code>--allow-fallback</code> accepts the larger download from the fallback server in advance, <code>--model-status</code> shows whether the model is installed, and <code>--uninstall-model --yes</code> removes it. <a href="../../docs/command-line/settings-and-ai-model.html">Settings and the AI model from a terminal</a> gives the details.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/search/search-basics.html">Search basics</a><span>Type words in the search bar to find messages in an mbox file. Every word must match, and accents and case are ignored.</span></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a><span>The reading pane of Mbox Viewer lists messages similar to the one you read, found from the words of its subject, body and attachments.</span></li>
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a><span>Mbox Viewer works offline and keeps your mail on your computer. See what it stores, what it blocks and what an AI agent can read.</span></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a><span>The Settings dialog has four tabs. This page gives the label and default value of each option, the fields of settings.json and where they are stored.</span></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a><span>The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.</span></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a><span>Mbox Viewer has a command line that indexes, searches, tags, exports and extracts mail from scripts. This page links the guide for each task.</span></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a><span>Read and change the settings of Mbox Viewer, share mailboxes with AI assistants, print the MCP configuration and install the AI search model from a terminal.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-07">7 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/search/ai-search.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/search/ai-search.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

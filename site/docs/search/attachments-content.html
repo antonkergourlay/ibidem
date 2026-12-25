@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search inside attachments | Mbox Viewer</title>
+<meta name="description" content="Mbox Viewer 0.13.1 indexes the text found in PDF, Office, OpenDocument, RTF, text and HTML attachments, and the attachment operator searches it.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/search/attachments-content.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/attachments-content.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/attachments-content.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/attachments-content.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Search inside attachments">
+<meta property="og:description" content="Mbox Viewer 0.13.1 indexes the text found in PDF, Office, OpenDocument, RTF, text and HTML attachments, and the attachment operator searches it.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/search/attachments-content.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/attachment-match.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="The search attachment:percentile finds one message, and its row in the list shows an In attachment badge. The reading pane says that the search matches the text of an attachment and lists the file Q3_report_draft.pdf.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Search inside attachments">
+<meta name="twitter:description" content="Mbox Viewer 0.13.1 indexes the text found in PDF, Office, OpenDocument, RTF, text and HTML attachments, and the attachment operator searches it.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/attachment-match.png">
+<meta name="twitter:image:alt" content="The search attachment:percentile finds one message, and its row in the list shows an In attachment badge. The reading pane says that the search matches the text of an attachment and lists the file Q3_report_draft.pdf.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Search inside attachments",
+  "description": "Mbox Viewer 0.13.1 indexes the text found in PDF, Office, OpenDocument, RTF, text and HTML attachments, and the attachment operator searches it.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/search/attachments-content.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/search/attachments-content.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/attachment-match.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Search inside attachments",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/search/attachments-content.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer search inside attachments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Since version 0.6.0, the app extracts the text of PDF, Word, PowerPoint, Excel, OpenDocument, RTF, plain text, CSV, Markdown, HTML and .eml attachments when it indexes a mailbox, and a plain search word also matches that text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I search only inside attachments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the attachment: operator. attachment:invoice finds the word in the text of an attachment, and attachment:\"purchase order\" finds the exact phrase. The subject and the body are left out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my mailboxes reindex after the update to 0.6.0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Version 0.6.0 changed the format of the index to hold the text of attachments. Each mailbox shows Index needs rebuilding once and is indexed again from its file the first time you open it. Your tags and virtual folders stay in place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer read scanned PDFs or images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The app reads the text layer of a file and does no optical character recognition. A scanned PDF without a text layer, a photo or a screenshot adds no searchable text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the badge \"In attachment\" in the message list mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It marks a message that matches your search only through the text of one of its attachments. The subject, the addresses and the body of that message do not contain the words you typed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a size limit for attachments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The app reads an attachment of up to 20 MiB and indexes the first 2 MiB of the text it extracts. A larger PDF, Office or OpenDocument file keeps its name searchable with filename:, but its content is not indexed. A larger text, CSV, Markdown, HTML or RTF file is read on its first 20 MiB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does extracting attachment text send my files anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The extraction runs inside the app on your computer, with no model, no external program and no network connection. The text goes into the local index next to the other fields."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a damaged attachment crash the app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. When a file is corrupt, encrypted or in a format the app does not read, the app skips its content and carries on with the next attachment. The message stays searchable by its other fields."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an AI agent read the text of an attachment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The MCP tool get_attachment_text returns the extracted text of one attachment. It returns 200,000 characters at most. It works on the mailboxes you share and needs no extra permission."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/search/attachments-content.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/search/attachments-content.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html" aria-current="page">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#search">Search</a></li><li aria-current="page">Search inside attachments</li></ol></nav>
+    <article class="doc-article">
+      <h1>Search inside attachments</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#which-attachment-formats-are-read">Which attachment formats are read?</a></li><li><a href="#how-do-i-search-inside-attachments">How do I search inside attachments?</a></li><li><a href="#how-do-i-see-where-an-attachment-matched">How do I see where an attachment matched?</a></li><li><a href="#why-does-my-mailbox-reindex-after-the-update">Why does my mailbox reindex after the update?</a></li><li><a href="#which-limits-apply">Which limits apply?</a></li><li><a href="#can-an-ai-agent-or-a-script-read-attachment-text">Can an AI agent or a script read attachment text?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Since version 0.6.0, Mbox Viewer searches the text inside attachments as well as the messages
+themselves. When it indexes a mailbox, the app opens each PDF, Office, OpenDocument, RTF, text and
+HTML attachment, extracts its text and stores it in the index. A plain search word then finds a contract
+quoted only in a PDF, and the <code>attachment:</code> operator restricts the search to that text. Everything
+happens on your computer.</p>
+<h2 id="which-attachment-formats-are-read">Which attachment formats are read?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Format, Extensions, What is indexed">
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Extensions</th>
+<th>What is indexed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PDF</td>
+<td><code>.pdf</code></td>
+<td>The text layer of every page</td>
+</tr>
+<tr>
+<td>Word</td>
+<td><code>.docx</code></td>
+<td>The text of the document, tables included</td>
+</tr>
+<tr>
+<td>PowerPoint</td>
+<td><code>.pptx</code></td>
+<td>The text of the slides</td>
+</tr>
+<tr>
+<td>Excel</td>
+<td><code>.xlsx</code></td>
+<td>The text and numbers of the cells</td>
+</tr>
+<tr>
+<td>OpenDocument</td>
+<td><code>.odt</code>, <code>.ods</code>, <code>.odp</code></td>
+<td>The text of the document, spreadsheet or presentation</td>
+</tr>
+<tr>
+<td>Rich Text</td>
+<td><code>.rtf</code></td>
+<td>The text of the document, without its formatting</td>
+</tr>
+<tr>
+<td>Plain text</td>
+<td><code>.txt</code>, <code>.csv</code>, <code>.md</code></td>
+<td>The text itself</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td><code>.html</code>, <code>.htm</code></td>
+<td>The visible text, converted the same way as an HTML body</td>
+</tr>
+<tr>
+<td>Email</td>
+<td><code>.eml</code></td>
+<td>The text of the attached message</td>
+</tr>
+</tbody></table>
+</div>
+<p>The app recognises a format from the content type of the attachment and from its extension. Other
+files, such as images, audio, video, archives and the old <code>.doc</code>, <code>.xls</code> and <code>.ppt</code> formats, keep
+their name searchable with <code>filename:</code>. Their content is not indexed.</p>
+<h2 id="how-do-i-search-inside-attachments">How do I search inside attachments?</h2>
+<p>A plain word searches every field, attachment text included. When you sort by relevance, every
+message that matches through its subject, addresses or body comes before the messages found only
+through the text of an attachment. A long newsletter that names your word once thus stays above a
+PDF that repeats it.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Query, Finds">
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Finds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>budget</code></td>
+<td>&quot;budget&quot; in the subject, the addresses, the body, the attachment names or the attachment text</td>
+</tr>
+<tr>
+<td><code>attachment:budget</code></td>
+<td>&quot;budget&quot; in the text of an attachment only</td>
+</tr>
+<tr>
+<td><code>attachment:&quot;purchase order&quot;</code></td>
+<td>the exact phrase in the text of an attachment</td>
+</tr>
+<tr>
+<td><code>-attachment:draft</code></td>
+<td>messages whose attachments do not contain &quot;draft&quot;</td>
+</tr>
+<tr>
+<td><code>from:olivia attachment:contract</code></td>
+<td>messages from Olivia with &quot;contract&quot; in an attachment</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>attachment:</code> searches the content of a file, while <code>filename:</code> searches its name. Combine them to
+look for a word in one kind of file. The query <code>filename:pdf attachment:signature</code> finds &quot;signature&quot;
+inside PDF files.</p>
+<h2 id="how-do-i-see-where-an-attachment-matched">How do I see where an attachment matched?</h2>
+<p>When a message matches only through an attachment, its row in the message list shows an
+<strong>In attachment</strong> badge. The snippet under the subject then comes from the text of the attachment
+instead of the body, with the matching words highlighted. When the body also matches, the snippet
+comes from the body and the row shows no badge.</p>
+<p>Open the message to see the attachment in the reading pane. A line above the attachments says
+&quot;Your search matches the text of an attachment of this message.&quot; The reading pane lists the
+attachments under the headers. <strong>Open</strong> and <strong>Save…</strong> give you the file itself, as
+<a href="../../docs/reading/attachments.html">Attachments</a> describes.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/attachment-match.png" width="2560" height="1640" alt="The search attachment:percentile finds one message, and its row in the list shows an In attachment badge. The reading pane says that the search matches the text of an attachment and lists the file Q3_report_draft.pdf." loading="lazy" decoding="async">
+  <figcaption>The In attachment badge and the line above the attachments show that the word percentile appears only inside the PDF.</figcaption>
+</figure>
+<h2 id="why-does-my-mailbox-reindex-after-the-update">Why does my mailbox reindex after the update?</h2>
+<p>The text of attachments lives in a new field of the index, so version 0.6.0 uses a new index
+format. The first time you open a mailbox after the update, the app shows <strong>Index needs
+rebuilding</strong> and indexes the file again. A mailbox of a few gigabytes takes about as long as its
+first indexing. PDF and Office attachments add some time, because the app reads each one.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> The rebuild reads your <code>.mbox</code> file and never changes it. Tags and virtual folders are tied
+to the Message-ID of each message and stay in place.</p>
+</aside>
+<h2 id="which-limits-apply">Which limits apply?</h2>
+<p>The app bounds the work on each attachment to keep indexing fast and the index small.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Item, Limit, What happens beyond it">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Limit</th>
+<th>What happens beyond it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Size of an attachment that is read</td>
+<td>20 MiB</td>
+<td>A PDF, Office or OpenDocument file is skipped and its name stays searchable. A text, CSV, Markdown, HTML or RTF file is read up to 20 MiB.</td>
+</tr>
+<tr>
+<td>Text indexed per attachment</td>
+<td>2 MiB</td>
+<td>The rest of the text is ignored.</td>
+</tr>
+<tr>
+<td>Attachments read per message</td>
+<td>64</td>
+<td>Further attachments keep their name searchable.</td>
+</tr>
+<tr>
+<td>Attachment text indexed per message</td>
+<td>8 MiB</td>
+<td>The text of further attachments is ignored.</td>
+</tr>
+<tr>
+<td>Attachment text kept for snippets per message</td>
+<td>64 KiB for all the attachments together</td>
+<td>A match further in the text finds the message, and the row shows the start of the message body instead of a snippet.</td>
+</tr>
+<tr>
+<td>Work on one PDF</td>
+<td>64 MiB of decompressed content and 10 seconds</td>
+<td>The text read so far is indexed.</td>
+</tr>
+<tr>
+<td>Scanned pages and images</td>
+<td>No text</td>
+<td>The app does no optical character recognition.</td>
+</tr>
+<tr>
+<td>Encrypted or password-protected files</td>
+<td>No text</td>
+<td>The content is skipped.</td>
+</tr>
+<tr>
+<td>Hidden text</td>
+<td>Left out</td>
+<td>Word text marked hidden and OpenDocument text set to <code>display: none</code> are not indexed.</td>
+</tr>
+</tbody></table>
+</div>
+<p>A corrupt or unusual file never stops the indexing. The app gives up on that attachment, keeps the
+rest of the message and moves on.</p>
+<h2 id="can-an-ai-agent-or-a-script-read-attachment-text">Can an AI agent or a script read attachment text?</h2>
+<p>Yes. The MCP tool <code>get_attachment_text</code> returns the extracted text of one attachment, given the
+message id and the <code>attachment_index</code> that <code>get_message</code> lists. It returns 20,000 characters by
+default and 200,000 at most. The command line offers the same text with
+<code>mbox-viewer --attachment-text &lt;mailbox&gt; &lt;id&gt; &lt;index&gt;</code>. The <a href="../../docs/mcp/tools.html">Tools reference</a> and
+the <a href="../../docs/about/command-line.html">command line page</a> give the details.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Does Mbox Viewer search inside attachments?</summary>
+        <div class="faq-answer"><p>Yes. Since version 0.6.0, the app extracts the text of PDF, Word, PowerPoint, Excel, OpenDocument, RTF, plain text, CSV, Markdown, HTML and <code>.eml</code> attachments when it indexes a mailbox, and a plain search word also matches that text.</p></div>
+      </details>
+      <details>
+        <summary>How do I search only inside attachments?</summary>
+        <div class="faq-answer"><p>Use the <code>attachment:</code> operator. <code>attachment:invoice</code> finds the word in the text of an attachment, and <code>attachment:&quot;purchase order&quot;</code> finds the exact phrase. The subject and the body are left out.</p></div>
+      </details>
+      <details>
+        <summary>Why did my mailboxes reindex after the update to 0.6.0?</summary>
+        <div class="faq-answer"><p>Version 0.6.0 changed the format of the index to hold the text of attachments. Each mailbox shows <strong>Index needs rebuilding</strong> once and is indexed again from its file the first time you open it. Your tags and virtual folders stay in place.</p></div>
+      </details>
+      <details>
+        <summary>Does Mbox Viewer read scanned PDFs or images?</summary>
+        <div class="faq-answer"><p>No. The app reads the text layer of a file and does no optical character recognition. A scanned PDF without a text layer, a photo or a screenshot adds no searchable text.</p></div>
+      </details>
+      <details>
+        <summary>What does the badge &quot;In attachment&quot; in the message list mean?</summary>
+        <div class="faq-answer"><p>It marks a message that matches your search only through the text of one of its attachments. The subject, the addresses and the body of that message do not contain the words you typed.</p></div>
+      </details>
+      <details>
+        <summary>Is there a size limit for attachments?</summary>
+        <div class="faq-answer"><p>Yes. The app reads an attachment of up to 20 MiB and indexes the first 2 MiB of the text it extracts. A larger PDF, Office or OpenDocument file keeps its name searchable with <code>filename:</code>, but its content is not indexed. A larger text, CSV, Markdown, HTML or RTF file is read on its first 20 MiB.</p></div>
+      </details>
+      <details>
+        <summary>Does extracting attachment text send my files anywhere?</summary>
+        <div class="faq-answer"><p>No. The extraction runs inside the app on your computer, with no model, no external program and no network connection. The text goes into the local index next to the other fields.</p></div>
+      </details>
+      <details>
+        <summary>Can a damaged attachment crash the app?</summary>
+        <div class="faq-answer"><p>No. When a file is corrupt, encrypted or in a format the app does not read, the app skips its content and carries on with the next attachment. The message stays searchable by its other fields.</p></div>
+      </details>
+      <details>
+        <summary>Can an AI agent read the text of an attachment?</summary>
+        <div class="faq-answer"><p>Yes. The MCP tool <code>get_attachment_text</code> returns the extracted text of one attachment. It returns 200,000 characters at most. It works on the mailboxes you share and needs no extra permission.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/search/operators.html">Operators reference</a><span>This page lists every search operator of Mbox Viewer with an example and explains how OR, the minus sign and parentheses combine them.</span></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a><span>Mbox Viewer filters messages by date, age, size and attachment. This page gives the formats and units that each of these operators accepts.</span></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a><span>Open or save the attachments of a message in Mbox Viewer, find messages by file name, and learn which file types the app refuses to open.</span></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a><span>Mbox Viewer 0.13.1 parses the first 64 MiB of a message and reads attachments up to 20 MiB. This page lists every limit and the known issues.</span></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a><span>The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/search/attachments-content.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/search/attachments-content.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

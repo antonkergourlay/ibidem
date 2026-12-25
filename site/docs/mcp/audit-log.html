@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit log | Mbox Viewer</title>
+<meta name="description" content="Mbox Viewer records every MCP request in mcp-audit.jsonl with the tool, mailbox, arguments and result. The log never holds message content.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/mcp/audit-log.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/mcp/audit-log.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/mcp/audit-log.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/mcp/audit-log.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Audit log">
+<meta property="og:description" content="Mbox Viewer records every MCP request in mcp-audit.jsonl with the tool, mailbox, arguments and result. The log never holds message content.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/mcp/audit-log.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audit log">
+<meta name="twitter:description" content="Mbox Viewer records every MCP request in mcp-audit.jsonl with the tool, mailbox, arguments and result. The log never holds message content.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Audit log",
+  "description": "Mbox Viewer records every MCP request in mcp-audit.jsonl with the tool, mailbox, arguments and result. The log never holds message content.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/mcp/audit-log.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/mcp/audit-log.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Audit log",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/mcp/audit-log.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where is the MCP audit log?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The audit log is the file mcp-audit.jsonl in the logs folder of the app. On macOS that folder is ~/Library/Logs/com.mboxviewer.viewer/, and on Windows it is %LOCALAPPDATA%\\com.mboxviewer.viewer\\logs\\."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I open the audit log from the app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Show audit log at the bottom of the MCP server (AI agents) section of Settings. The app shows the file in Finder or Explorer and creates it first if it does not exist yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the audit log contain my emails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The log never contains message bodies, subjects, snippets or the token. It records the search queries and the message ids that the agent sent, which can still reveal what you asked about."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I turn the audit log off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The server records every request, and it refuses a request that it cannot record. A full disk or a locked file therefore blocks the agent instead of leaving a gap in the log."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How big can the audit log get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file is rotated at 10 MiB. The server renames it to mcp-audit.1.jsonl and starts a new file, so the logs folder holds at most about 20 MiB of audit lines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do some changes appear twice in the log?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A tool that changes something writes an intent line with \"result\": \"started\" before it acts, then a second line with its outcome. If the outcome line is missing, the change may have happened."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can someone edit the audit log?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Any program running under your account can edit the file, so the log is a record and not a proof. On macOS the file is readable and writable by your account only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are refused requests recorded too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A request refused because the server is off, the token is wrong or the mailbox is not shared gets a line with its error code, such as mcp_disabled or mailbox_not_allowed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is mcp-server.log?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the diagnostic log of the server process, kept in the same logs folder. It holds startup problems and internal errors, and it never contains message content, arguments or the token."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/mcp/audit-log.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/mcp/audit-log.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html" aria-current="page">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#mcp">AI agents (MCP)</a></li><li aria-current="page">Audit log</li></ol></nav>
+    <article class="doc-article">
+      <h1>Audit log</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#where-is-the-audit-log">Where is the audit log?</a></li><li><a href="#what-does-one-line-look-like">What does one line look like?</a></li><li><a href="#what-does-the-log-record-and-what-does-it-leave-out">What does the log record, and what does it leave out?</a></li><li><a href="#how-are-changes-recorded">How are changes recorded?</a></li><li><a href="#how-big-does-the-file-get">How big does the file get?</a></li><li><a href="#how-do-i-watch-the-log-while-the-agent-works">How do I watch the log while the agent works?</a></li><li><a href="#which-other-logs-can-help">Which other logs can help?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer records every request of an AI agent in the file <code>mcp-audit.jsonl</code>. Each line holds the
+time, the tool, the mailbox, a summary of the arguments and the result or the error code. Message
+content and the token never appear there. You open the folder of the file with <strong>Show audit log</strong>
+in Settings.</p>
+<h2 id="where-is-the-audit-log">Where is the audit log?</h2>
+<p>The file sits in the logs folder of the app.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="System, Audit log">
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Audit log</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td><code>~/Library/Logs/com.mboxviewer.viewer/mcp-audit.jsonl</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\logs\mcp-audit.jsonl</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>To find it from the app, open <strong>Settings</strong>, go to <strong>MCP server (AI agents)</strong> and click
+<strong>Show audit log</strong>. The app shows the file in Finder or Explorer. It never opens the file with
+another application.</p>
+<h2 id="what-does-one-line-look-like">What does one line look like?</h2>
+<p>Each line is one JSON object. A search looks like this:</p>
+<pre tabindex="0"><code class="language-json">{&quot;ts&quot;:&quot;2026-12-02T09:14:03.512Z&quot;,&quot;tool&quot;:&quot;search_messages&quot;,&quot;mailbox&quot;:&quot;3f2a9c0d1b4e5f67&quot;,&quot;args_summary&quot;:{&quot;limit&quot;:20,&quot;query&quot;:&quot;from:olivia has:attachment&quot;},&quot;result&quot;:{&quot;returned&quot;:12,&quot;total&quot;:12},&quot;error&quot;:null}
+</code></pre>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Field, Content">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ts</code></td>
+<td>The time of the request in UTC with milliseconds</td>
+</tr>
+<tr>
+<td><code>tool</code></td>
+<td>The tool name, or <code>resources/list</code>, <code>resources/templates/list</code> or <code>resources/read</code> for a resource request</td>
+</tr>
+<tr>
+<td><code>mailbox</code></td>
+<td>The mailbox id, or <code>null</code> when the request names none</td>
+</tr>
+<tr>
+<td><code>args_summary</code></td>
+<td>A short summary of the arguments</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>A summary of the result, or <code>null</code> after an error</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>The error code, or <code>null</code> after a success</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="what-does-the-log-record-and-what-does-it-leave-out">What does the log record, and what does it leave out?</h2>
+<p>The argument summary keeps these values:</p>
+<ul>
+<li>the search query or the sender prefix, cut at 200 characters, with control characters removed;</li>
+<li>the number of message ids and the first 20 of them;</li>
+<li>the tag and folder names or ids, the file name and the limits.</li>
+</ul>
+<p>The result summary keeps counts, such as the number of results, the <code>created</code> flag of a new tag or
+folder and the name and size of a saved file.</p>
+<p>The log never contains message bodies, subjects, snippets, the token or the command line of the
+server.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> Search queries can still reveal what you asked the agent. A query such as
+<code>from:doctor subject:results</code> appears in the log as it was sent.</p>
+</aside>
+<h2 id="how-are-changes-recorded">How are changes recorded?</h2>
+<p>The tools that change something are the five tag and folder tools and <code>save_attachment</code>. Each one
+writes an intent line with <code>&quot;result&quot;: &quot;started&quot;</code> before it acts. A second line with the outcome
+follows.</p>
+<ul>
+<li>If the server cannot write the intent line, it refuses the call before acting.</li>
+<li>If only the outcome line fails, the change is already recorded by its intent line. The agent then
+gets the real outcome.</li>
+<li>A read whose line cannot be written is withheld, and the agent gets the <code>internal</code> error.</li>
+</ul>
+<p>The log therefore fails closed. A full disk or an unwritable logs folder blocks the agent rather
+than leaving a request out of the log.</p>
+<h2 id="how-big-does-the-file-get">How big does the file get?</h2>
+<p>The server rotates the file when it reaches 10 MiB. It renames it to <code>mcp-audit.1.jsonl</code>, which
+replaces the previous rotated file, and starts a new <code>mcp-audit.jsonl</code>. Each client starts its own
+server process, and all of them write to the same file. The lock file <code>mcp-audit.lock</code> in the same folder keeps
+their lines and the rotation in order.</p>
+<p>One line holds at most 4 KiB. A request with oversized arguments keeps its time, tool, mailbox and
+error, and its <code>args_summary</code> becomes <code>{&quot;truncated&quot;: true}</code>. A client therefore cannot push the
+earlier lines out of the two files with a few huge requests.</p>
+<h2 id="how-do-i-watch-the-log-while-the-agent-works">How do I watch the log while the agent works?</h2>
+<p>Follow the file in a terminal. On macOS run:</p>
+<pre tabindex="0"><code class="language-sh">tail -f ~/Library/Logs/com.mboxviewer.viewer/mcp-audit.jsonl
+</code></pre>
+<p>On Windows run this in PowerShell:</p>
+<pre tabindex="0"><code class="language-powershell">Get-Content -Wait &quot;$env:LOCALAPPDATA\com.mboxviewer.viewer\logs\mcp-audit.jsonl&quot;
+</code></pre>
+<h2 id="which-other-logs-can-help">Which other logs can help?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Log, Where, Content">
+<table>
+<thead>
+<tr>
+<th>Log</th>
+<th>Where</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mcp-server.log</code></td>
+<td>The logs folder of the app</td>
+<td>Startup problems and internal errors of the server. At startup a file over 5 MiB is renamed to <code>mcp-server.1.log</code>.</td>
+</tr>
+<tr>
+<td>Claude Desktop</td>
+<td><code>~/Library/Logs/Claude/</code> on macOS, <code>%APPDATA%\Claude\logs\</code> on Windows</td>
+<td>The messages of the server as Claude Desktop sees them, in <code>mcp-server-mbox-viewer.log</code> or a file named after Mbox Viewer for the extension.</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>The <code>/mcp</code> command and <code>claude --debug</code></td>
+<td>The status and the messages of the server.</td>
+</tr>
+</tbody></table>
+</div>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> The audit log is not tamper-proof. Any program running under your account can edit or
+delete it. On macOS the file is readable and writable by your account only.</p>
+</aside>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Where is the MCP audit log?</summary>
+        <div class="faq-answer"><p>The audit log is the file <code>mcp-audit.jsonl</code> in the logs folder of the app. On macOS that folder is <code>~/Library/Logs/com.mboxviewer.viewer/</code>, and on Windows it is <code>%LOCALAPPDATA%\com.mboxviewer.viewer\logs\</code>.</p></div>
+      </details>
+      <details>
+        <summary>How do I open the audit log from the app?</summary>
+        <div class="faq-answer"><p>Click <strong>Show audit log</strong> at the bottom of the <strong>MCP server (AI agents)</strong> section of Settings. The app shows the file in Finder or Explorer and creates it first if it does not exist yet.</p></div>
+      </details>
+      <details>
+        <summary>Does the audit log contain my emails?</summary>
+        <div class="faq-answer"><p>No. The log never contains message bodies, subjects, snippets or the token. It records the search queries and the message ids that the agent sent, which can still reveal what you asked about.</p></div>
+      </details>
+      <details>
+        <summary>Can I turn the audit log off?</summary>
+        <div class="faq-answer"><p>No. The server records every request, and it refuses a request that it cannot record. A full disk or a locked file therefore blocks the agent instead of leaving a gap in the log.</p></div>
+      </details>
+      <details>
+        <summary>How big can the audit log get?</summary>
+        <div class="faq-answer"><p>The file is rotated at 10 MiB. The server renames it to <code>mcp-audit.1.jsonl</code> and starts a new file, so the logs folder holds at most about 20 MiB of audit lines.</p></div>
+      </details>
+      <details>
+        <summary>Why do some changes appear twice in the log?</summary>
+        <div class="faq-answer"><p>A tool that changes something writes an intent line with <code>&quot;result&quot;: &quot;started&quot;</code> before it acts, then a second line with its outcome. If the outcome line is missing, the change may have happened.</p></div>
+      </details>
+      <details>
+        <summary>Can someone edit the audit log?</summary>
+        <div class="faq-answer"><p>Yes. Any program running under your account can edit the file, so the log is a record and not a proof. On macOS the file is readable and writable by your account only.</p></div>
+      </details>
+      <details>
+        <summary>Are refused requests recorded too?</summary>
+        <div class="faq-answer"><p>Yes. A request refused because the server is off, the token is wrong or the mailbox is not shared gets a line with its error code, such as <code>mcp_disabled</code> or <code>mailbox_not_allowed</code>.</p></div>
+      </details>
+      <details>
+        <summary>What is mcp-server.log?</summary>
+        <div class="faq-answer"><p>It is the diagnostic log of the server process, kept in the same logs folder. It holds startup problems and internal errors, and it never contains message content, arguments or the token.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a><span>The MCP server shares only the mailboxes you tick, stays read-only unless you allow changes and writes files only into one folder you choose.</span></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a><span>The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.</span></li>
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a><span>Mbox Viewer includes a local MCP server that lets Claude Desktop, Claude Code, Cursor or another AI agent search the mailboxes you choose.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/mcp/audit-log.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/mcp/audit-log.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

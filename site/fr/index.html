@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mbox Viewer : recherche mbox pour bureau, agents IA et terminal</title>
+<meta name="description" content="Cherchez et triez vos mbox de trois façons : une application gratuite pour Mac, Windows et Linux, les agents IA que vous y connectez, ou le terminal pour vos scripts. Open source.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/">
+<meta name="google-site-verification" content="JOxIbISDjxdixZPZrXQukR2rGmHa24a05wQW4xYJvEo" />
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Mbox Viewer : recherche mbox pour bureau, agents IA et terminal">
+<meta property="og:description" content="Cherchez et triez vos mbox de trois façons : une application gratuite pour Mac, Windows et Linux, les agents IA que vous y connectez, ou le terminal pour vos scripts. Open source.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mbox Viewer : recherche mbox pour bureau, agents IA et terminal">
+<meta name="twitter:description" content="Cherchez et triez vos mbox de trois façons : une application gratuite pour Mac, Windows et Linux, les agents IA que vous y connectez, ou le terminal pour vos scripts. Open source.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="preload" href="../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json" id="ld-app">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mbox Viewer",
+  "description": "Application de bureau qui ouvre, cherche et trie les fichiers mbox. Tout reste sur votre ordinateur.",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/",
+  "operatingSystem": "macOS, Windows, Linux",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareVersion": "0.13.1",
+  "downloadUrl": "https://github.com/baptgb/mbox-viewer/releases/latest",
+  "license": "https://github.com/baptgb/mbox-viewer/blob/main/LICENSE",
+  "inLanguage": ["en", "fr"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "screenshot": [
+    "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+    "https://baptgb.github.io/mbox-viewer/screenshots/search.png",
+    "https://baptgb.github.io/mbox-viewer/screenshots/tags-folders.png",
+    "https://baptgb.github.io/mbox-viewer/screenshots/dark.png"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {"@type": "Question", "name": "Mbox Viewer est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Mbox Viewer est gratuit et son code est publié sous licence MIT. Il n'y a ni version payante, ni compte, ni publicité. Le code source est sur GitHub."}},
+    {"@type": "Question", "name": "Modifie-t-il mon fichier mbox ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le fichier mbox est ouvert en lecture seule et n'est jamais modifié. L'index de recherche, les tags et les dossiers virtuels sont stockés à part. Si le fichier change, l'application propose de le réindexer."}},
+    {"@type": "Question", "name": "Où sont stockées mes données ?", "acceptedAnswer": {"@type": "Answer", "text": "Vos données restent sur votre ordinateur. Mbox Viewer les range dans ~/Library/Application Support/com.mboxviewer.viewer/ sur macOS, dans %LOCALAPPDATA%\\com.mboxviewer.viewer\\ sur Windows et dans ~/.local/share/com.mboxviewer.viewer/ sous Linux. Les tags et les dossiers sont dans le sous-dossier annotations. Sauvegardez-le s'ils comptent pour vous, car les index se reconstruisent mais pas les annotations."}},
+    {"@type": "Question", "name": "Fonctionne-t-il sous Linux ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Chaque version publiée propose une AppImage et un paquet .deb pour Linux x86_64. Le paquet .deb a besoin de WebKitGTK 4.1, qu'apt installe sur Ubuntu 22.04, Debian 12 ou plus récent. Rendez l'AppImage exécutable avec chmod +x avant le premier lancement. Les fichiers Linux ne sont pas signés : comparez-les avec le fichier SHA256SUMS.txt de la version."}},
+    {"@type": "Question", "name": "Envoie-t-il quelque chose sur Internet ?", "acceptedAnswer": {"@type": "Answer", "text": "Votre courrier ne quitte jamais votre ordinateur, et l'application n'envoie ni télémétrie ni identifiant. La page Confidentialité liste chaque connexion que l'application peut ouvrir, et quand."}},
+    {"@type": "Question", "name": "Quels formats peut-il ouvrir ?", "acceptedAnswer": {"@type": "Answer", "text": "Mbox Viewer ouvre les fichiers .mbox et .mbx, les fichiers .mbox.gz et .mbx.gz, les archives .zip qui contiennent des fichiers .mbox, comme un export Google Takeout, et les dossiers Maildir. Il ouvre aussi les fichiers .eml et .emlx isolés et les dossiers qui en contiennent. Toute source autre qu'un fichier mbox simple est copiée dans un fichier mbox du dossier de données de l'application, et l'original est seulement lu. Les fichiers .pst, .ost, .olm et .msg d'Outlook ne sont pas lus. Les guides d'export passent donc par des fichiers .eml ou par Thunderbird."}},
+    {"@type": "Question", "name": "Comment ouvrir mon archive Gmail ?", "acceptedAnswer": {"@type": "Answer", "text": "Exportez votre courrier avec Google Takeout, puis ouvrez le fichier .zip tel quel. Rendez-vous sur takeout.google.com, sélectionnez uniquement la messagerie et exportez en .zip. Ouvrez le zip téléchargé avec Mbox Viewer, qui extrait le fichier .mbox qu'il contient (par exemple All mail Including Spam and Trash.mbox). Quand Google scinde l'export en plusieurs fichiers zip, sélectionnez-les tous à la fois. Les libellés Gmail sont conservés et interrogeables avec label:, is: et in:."}},
+    {"@type": "Question", "name": "Gère-t-il les gros fichiers ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Mbox Viewer indexe une seule fois les exports Gmail Takeout de plusieurs Go et affiche une barre de progression que vous pouvez annuler. L'index est conservé, donc rouvrir un fichier mbox déjà indexé est instantané."}},
+    {"@type": "Question", "name": "Quelles langues sont disponibles ?", "acceptedAnswer": {"@type": "Answer", "text": "Mbox Viewer est disponible en anglais et en français. L'application suit la langue du système par défaut. Si vous choisissez English ou Français dans les Paramètres, le changement s'applique aussitôt à toute l'interface et touche aussi les menus et les boîtes de dialogue."}},
+    {"@type": "Question", "name": "Cherche-t-il dans les pièces jointes ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Mbox Viewer indexe sur votre ordinateur le texte des pièces jointes PDF, Word, PowerPoint, Excel, OpenDocument, RTF, texte brut, CSV, Markdown, HTML et .eml. Un mot de recherche ordinaire trouve aussi ce texte, et attachment: cherche seulement dans celui-ci. Les pages scannées et les images n'apportent aucun texte, car l'application ne fait pas de reconnaissance de caractères."}},
+    {"@type": "Question", "name": "Puis-je voir tous mes correspondants ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La vue Personnes liste chaque adresse vue dans le champ De, À ou Cc d'une boîte mail, avec le nombre de messages, le premier et le dernier échange, les conversations et les pièces jointes. Un clic sur une personne affiche tous ses messages."}},
+    {"@type": "Question", "name": "Qu'est-ce qu'un dossier dynamique ?", "acceptedAnswer": {"@type": "Answer", "text": "Un dossier dynamique est une recherche enregistrée qui garde ses résultats à jour. Vous pouvez transformer n'importe quelle recherche en dossier dynamique depuis le menu Enregistrer dans un dossier. L'application relance sa requête après une réindexation ou une modification des tags ou des dossiers. Elle n'utilise pas de minuterie, et le bouton d'actualisation du dossier relance la requête quand vous le voulez. Comme tout dossier, il fonctionne dans les recherches folder: et s'exporte en fichier .mbox ou en zip de fichiers .eml."}},
+    {"@type": "Question", "name": "Existe-t-il une ligne de commande ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. L'exécutable de l'application fonctionne aussi depuis un terminal. Il indexe et réindexe des boîtes mail, extrait d'une archive les messages qui correspondent à une recherche, cherche, étiquette et classe des messages, installe le modèle de recherche IA et modifie les réglages. Ajoutez --json pour les scripts. Les commandes qui modifient la liste des boîtes mail ne s'exécutent que lorsque l'application est fermée, et --wait les fait attendre qu'elle se ferme. Une version sans fenêtre tourne aussi sur les serveurs, et une image Docker officielle est publiée sous ghcr.io/baptgb/mbox-viewer."}},
+    {"@type": "Question", "name": "Un agent IA peut-il l'utiliser ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Mbox Viewer inclut un serveur MCP local pour Claude Desktop, Claude Code, Cursor ou tout client MCP. Il est désactivé par défaut. Activez-le dans la section Serveur MCP (agents IA) des Paramètres et cochez les boîtes que l'agent peut voir. Pour Claude Desktop, cliquez sur Exporter l'extension Claude Desktop (ou téléchargez le paquet .mcpb de votre plateforme sur la page des versions), double-cliquez sur le fichier et collez le jeton d'accès donné par Copier le jeton. Les autres clients utilisent une configuration copiée depuis la même section. L'agent peut chercher et lire dans ces boîtes, et poser des tags ou classer des messages seulement si vous autorisez les modifications. Chaque appel est journalisé. Ce que l'agent lit part chez son fournisseur de modèle : ne partagez que ce que vous acceptez d'envoyer."}},
+    {"@type": "Question", "name": "Utilise-t-il l'IA, et que sort de mon ordinateur ?", "acceptedAnswer": {"@type": "Answer", "text": "Deux fonctions facultatives utilisent l'IA. La recherche IA utilise un modèle local de 149 Mo téléchargé une fois, qui tourne ensuite sur votre ordinateur et fonctionne hors connexion : votre courrier y reste. Le serveur MCP permet à un agent IA externe de lire les boîtes mail que vous partagez, et ce que cet agent lit part chez son fournisseur de modèle (Anthropic pour Claude, ou un autre). Les deux restent désactivés tant que vous ne les activez pas."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Accueil Mbox Viewer">
+      <img src="../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="#features">Fonctionnalités</a>
+      <a class="hide-sm" href="#agent">Agents IA</a>
+      <a class="hide-sm" href="#cli">CLI</a>
+      <a class="hide-sm hide-md" href="#install">Installation</a>
+      <a class="hide-sm hide-md" href="#faq">FAQ</a>
+      <a href="docs/">Documentation</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="title">Ouvrez, cherchez et triez vos fichiers mbox.</h1>
+        <p class="lede">Mbox Viewer ouvre, fouille et trie les fichiers mbox exportés de Google Takeout, de Thunderbird ou d'Apple Mail, de trois façons : une application de bureau gratuite et open source pour macOS, Windows et Linux, les agents IA que vous y connectez, ou le terminal pour vos scripts et vos serveurs. Elle indexe chaque fichier une seule fois, ne demande aucun compte et garde votre courrier sur votre ordinateur.</p>
+        <div class="downloads">
+          <a class="btn btn-primary" id="dl-mac" href="https://github.com/baptgb/mbox-viewer/releases/latest">
+            Télécharger pour macOS
+            <small>.dmg, macOS 10.15+, Intel et Apple Silicon</small>
+          </a>
+          <a class="btn btn-secondary" id="dl-win" href="https://github.com/baptgb/mbox-viewer/releases/latest">
+            Télécharger pour Windows
+            <small>.exe, Windows 10 et 11 (x64)</small>
+          </a>
+          <a class="btn btn-secondary" id="dl-linux" href="https://github.com/baptgb/mbox-viewer/releases/latest">
+            Télécharger pour Linux
+            <small>.AppImage, Linux x86_64</small>
+          </a>
+          <a class="btn btn-secondary btn-wide" href="docs/command-line/overview.html">
+            Guide ligne de commande et Docker
+            <small>Même exécutable, headless</small>
+          </a>
+        </div>
+        <p class="release-note">La version <span id="version" data-version>0.13.1</span> est distribuée sous licence MIT. Sous Debian ou Ubuntu, vous pouvez installer le <a id="dl-deb" href="https://github.com/baptgb/mbox-viewer/releases/latest">paquet .deb</a> à la place. <a href="https://github.com/baptgb/mbox-viewer/releases">Toutes les versions et sommes de contrôle</a></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="72 30 466 520" focusable="false" font-family="Nunito, ui-rounded, 'Segoe UI', system-ui, sans-serif">
+          <defs>
+            <clipPath id="letter-clip"><rect x="90" y="0" width="380" height="420"/></clipPath>
+            <path id="postmark-arc" d="M365 336 A31 31 0 0 1 427 336" fill="none"/>
+          </defs>
+          <circle class="sun" cx="300" cy="250" r="214"/>
+          <g transform="translate(0 120) rotate(-0.9 110 410)"><rect class="env env-4" x="90" y="200" width="380" height="220" rx="18"/><text class="year" x="114" y="412" font-size="15" font-weight="800">2006</text></g>
+          <g transform="translate(0 90) rotate(1.1 110 410)"><rect class="env env-3" x="90" y="200" width="380" height="220" rx="18"/><text class="year" x="114" y="412" font-size="15" font-weight="800">2011</text></g>
+          <g transform="translate(0 60) rotate(-0.7 110 410)"><rect class="env env-2" x="90" y="200" width="380" height="220" rx="18"/><text class="year" x="114" y="412" font-size="15" font-weight="800">2016</text></g>
+          <g transform="translate(0 30) rotate(0.6 110 410)"><rect class="env env-1" x="90" y="200" width="380" height="220" rx="18"/><text class="year" x="114" y="412" font-size="15" font-weight="800">2021</text></g>
+          <rect class="env env-back" x="90" y="200" width="380" height="220" rx="18"/>
+          <path class="env flap" d="M96 204 L280 92 L464 204 Z" stroke-linejoin="round"/>
+          <g clip-path="url(#letter-clip)">
+            <g class="letter">
+              <rect class="paper" x="128" y="64" width="304" height="312" rx="14" stroke-width="1.5"/>
+              <rect class="pill" x="148" y="86" width="264" height="38" rx="19" stroke-width="1.5"/>
+              <circle class="l-accent" cx="170" cy="104" r="6.5" fill="none" stroke-width="2.2"/>
+              <path class="l-accent" d="M175 109 L180.5 114.5" stroke-width="2.2" stroke-linecap="round"/>
+              <text class="l-ink" x="189" y="110" font-size="15" font-weight="600" textLength="78" lengthAdjust="spacingAndGlyphs">from:olivia</text>
+              <rect class="hl hl-1" x="273" y="93" width="70" height="23" rx="6"/>
+              <text class="l-ink" x="277" y="110" font-size="15" font-weight="600" textLength="62" lengthAdjust="spacingAndGlyphs">mockups</text>
+              <g class="l-ink" font-family="Alegreya, 'Iowan Old Style', Palatino, Georgia, serif" font-size="23" font-weight="800">
+                <text x="150" y="163" textLength="58" lengthAdjust="spacingAndGlyphs">Atlas:</text>
+                <rect class="hl hl-2" x="214" y="144" width="90" height="27" rx="6"/>
+                <text x="219" y="163" textLength="80" lengthAdjust="spacingAndGlyphs">mockups</text>
+                <text x="311" y="163" textLength="22" lengthAdjust="spacingAndGlyphs">v2</text>
+              </g>
+              <text class="l-muted" x="150" y="189" font-size="13" font-weight="700" textLength="92" lengthAdjust="spacingAndGlyphs">Olivia Bennett</text>
+              <rect class="l-line" x="150" y="204" width="248" height="9" rx="4.5"/>
+              <rect class="l-line" x="150" y="222" width="120" height="9" rx="4.5"/>
+              <rect class="hl hl-3" x="276" y="219" width="58" height="15" rx="4"/>
+              <rect class="l-line" x="340" y="222" width="58" height="9" rx="4.5"/>
+              <rect class="l-line" x="150" y="240" width="212" height="9" rx="4.5"/>
+            </g>
+          </g>
+          <path class="env pocket" d="M90 248 L280 346 L470 248 V402 Q470 420 452 420 H108 Q90 420 90 402 Z" stroke-linejoin="round"/>
+          <path class="fold" d="M94 416 L236 352 M466 416 L324 352" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <g class="cancel" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+            <path d="M235 366 q9 -6 18 0 t18 0 t18 0 t18 0 t18 0" stroke-width="1.8"/>
+            <path d="M235 378 q9 -6 18 0 t18 0 t18 0 t18 0 t18 0" stroke-width="1.8"/>
+            <path d="M235 390 q9 -6 18 0 t18 0 t18 0 t18 0 t18 0" stroke-width="1.8"/>
+            <circle cx="396" cy="336" r="42" stroke-width="2"/>
+            <circle cx="396" cy="336" r="24" stroke-width="1.2"/>
+            <path d="M386 344 V335 L396 326.5 L406 335 V344 Z M393 344 V338 H399 V344" stroke-width="2"/>
+          </g>
+          <text class="postmark-text" font-size="10.5" font-weight="800"><textPath href="#postmark-arc" startOffset="7" textLength="84" lengthAdjust="spacingAndGlyphs">confidentiel</textPath></text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase" aria-label="Captures d'écran">
+    <div class="wrap">
+      <figure class="shot-main">
+        <img src="../screenshots/main.png" width="2560" height="1640" fetchpriority="high"
+             alt="Fenêtre de Mbox Viewer avec les libellés Gmail, les tags et les dossiers dans la barre latérale, la liste des messages au centre et un message ouvert à droite">
+        <figcaption>La barre latérale liste les libellés Gmail, les tags et les dossiers. Le message sélectionné s'ouvre à droite.</figcaption>
+      </figure>
+      <div class="shots">
+        <figure>
+          <img src="../screenshots/search.png" width="2560" height="1640" loading="lazy" decoding="async"
+               alt="Recherche from:olivia mockups has:attachment qui renvoie un résultat dont les mots trouvés sont surlignés">
+          <figcaption>Les opérateurs fonctionnent comme dans Gmail et les mots trouvés sont surlignés dans les résultats.</figcaption>
+        </figure>
+        <figure>
+          <img src="../screenshots/tags-folders.png" width="2560" height="1640" loading="lazy" decoding="async"
+               alt="Menu contextuel d'un message avec le sous-menu Tags ouvert, listant les tags Client Atlas et To review">
+          <figcaption>Un clic droit sur un message permet de lui poser un tag ou de l'ajouter à un dossier virtuel.</figcaption>
+        </figure>
+        <figure>
+          <img src="../screenshots/dark.png" width="2560" height="1640" loading="lazy" decoding="async"
+               alt="Mbox Viewer en thème sombre">
+          <figcaption>L'application suit le thème clair ou sombre de votre système.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block steps-block" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow">Prise en main</p>
+      <h2 id="how-title">Comment ça marche</h2>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Exportez, puis ouvrez</h3>
+            <p>Exportez votre courrier avec le <a href="docs/getting-started/choose-your-export-path.html">guide de votre client de messagerie</a>. Déposez ensuite le fichier, le zip ou le dossier sur la fenêtre, ou utilisez le bouton Ouvrir.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Il est indexé une fois</h3>
+            <p>Une barre de progression suit le premier passage. Rouvrir le même fichier est instantané.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Cherchez et triez</h3>
+            <p>Tapez une requête à la Gmail, puis posez des tags ou enregistrez les résultats dans des dossiers.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <p class="eyebrow">Fonctions</p>
+      <h2 id="features-title">Ce qu'il fait</h2>
+      <p class="section-intro">Mbox Viewer ouvre un fichier mbox en lecture seule et vous permet d'en retrouver et d'en classer les messages sans rien importer dans un logiciel de messagerie.</p>
+
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/></svg></span>
+          <p class="card-eyebrow">Gmail, Thunderbird, Apple Mail, Outlook et d'autres</p>
+          <h3>Ouvrir des archives mbox</h3>
+          <p>Ouvrez un fichier <code>.mbox</code> ou <code>.mbx</code> avec le bouton Ouvrir, par glisser-déposer ou d'un double-clic. Les archives <code>.zip</code> de Takeout, les fichiers <code>.mbox.gz</code>, les dossiers Maildir, les fichiers <code>.eml</code> et <code>.emlx</code> isolés et les dossiers qui en contiennent s'ouvrent aussi. L'application les copie d'abord dans un fichier mbox qui lui appartient. Plusieurs boîtes peuvent être ouvertes en même temps.</p>
+          <ul class="checks">
+            <li>Un <code>.zip</code> <strong>Gmail Takeout</strong> s'ouvre sans décompression et garde ses libellés. Les parties d'un export scindé s'ouvrent ensemble en une seule boîte mail.</li>
+            <li>Un dossier <strong>Maildir</strong> s'ouvre avec chacun de ses sous-dossiers en libellé.</li>
+            <li>Un fichier <code>.mbox.gz</code> s'ouvre directement, après une vérification de l'espace disque libre.</li>
+            <li>Un export <strong>Apple Mail</strong> s'ouvre quand vous déposez son dossier <code>Nom.mbox</code> sur la fenêtre, et les fichiers <code>.emlx</code> de Mail s'ouvrent aussi.</li>
+            <li>Un <strong>dossier</strong> de fichiers <code>.eml</code> ou <code>.emlx</code> devient une seule boîte mail, sous-dossiers compris. <a href="docs/getting-started/choose-your-export-path.html">Guides d'export pour chaque client de messagerie</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8.5l9.5 9.5-8.5 8.5L3 11.5z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+          <p class="card-eyebrow">Tags et dossiers virtuels</p>
+          <h3>Trier et classer</h3>
+          <p>Posez des tags sur les messages (un nom et une couleur parmi 16) et rangez-les dans des dossiers virtuels.</p>
+          <ul class="checks">
+            <li>Enregistrez tous les résultats d'une recherche dans un dossier en un clic.</li>
+            <li>Affinez par glisser-déposer ou clic droit.</li>
+            <li>Les tags et les dossiers sont stockés à côté de l'index et non dans le fichier mbox. Ils survivent à une réindexation.</li>
+            <li>Transformez une recherche en dossier dynamique, actualisé après une réindexation ou un changement de tags.</li>
+            <li>Exportez un dossier ou une sélection en fichier .mbox ou en zip de fichiers .eml.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+          <p class="card-eyebrow">Recherche plein texte</p>
+          <h3>Retrouver n'importe quel message</h3>
+          <p>Cherchez dans toute l'archive d'un coup, avec les opérateurs que vous connaissez déjà dans Gmail.</p>
+          <ul class="checks">
+            <li>Un mot sans opérateur est cherché dans l'objet, l'expéditeur, les destinataires À et Cc, le corps du message, les noms des pièces jointes et le texte qu'elles contiennent.</li>
+            <li>Le formulaire Recherche avancée écrit la syntaxe à votre place. <a href="#search">Voir les opérateurs</a></li>
+            <li>Activez la recherche IA pour trouver les messages sur un sujet même sans les mots exacts. <a href="docs/search/ai-search.html">Recherche IA</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+          <p class="card-eyebrow">PDF, Office, OpenDocument</p>
+          <h3>Chercher dans les pièces jointes</h3>
+          <p>L'application lit le texte des pièces jointes PDF, Word, PowerPoint, Excel, OpenDocument, RTF, texte et HTML pendant l'indexation. Un contrat cité seulement dans un PDF apparaît dans vos résultats.</p>
+          <ul class="checks">
+            <li><code>attachment:facture</code> cherche seulement dans le texte des pièces jointes.</li>
+            <li>Un badge signale les messages qui ne correspondent que par une pièce jointe.</li>
+            <li>L'extraction se fait sur votre ordinateur et n'utilise ni modèle ni réseau. <a href="docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <p class="card-eyebrow">Filtres</p>
+          <h3>Voir qui écrit et quand</h3>
+          <p>Le panneau Filtres compte les principaux expéditeurs, les mois et les libellés de la recherche en cours.</p>
+          <ul class="checks">
+            <li>Cliquez sur un expéditeur, un mois ou un libellé pour resserrer la recherche.</li>
+            <li>Une puce montre chaque filtre, et sa croix le retire.</li>
+            <li>Les mois s'affichent sous forme de petites barres. <a href="docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></svg></span>
+          <p class="card-eyebrow">Personnes</p>
+          <h3>Tous vos correspondants, dans une liste</h3>
+          <p>La vue Personnes liste chaque correspondant d'une boîte mail avec le nombre de messages, le premier et le dernier échange, les conversations et les pièces jointes.</p>
+          <ul class="checks">
+            <li>Triez selon n'importe quelle colonne, ou filtrez par nom, adresse ou domaine.</li>
+            <li>Un clic affiche tous les messages d'une personne, ou seulement ceux qu'elle a envoyés ou reçus. <a href="docs/search/people-directory.html">Annuaire des personnes</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="12" height="9" rx="1.5"/><path d="M9 17h10a2 2 0 0 0 2-2V8"/></svg></span>
+          <p class="card-eyebrow">Volet de lecture</p>
+          <h3>Messages similaires</h3>
+          <p>Sous le message que vous lisez, l'application liste les messages qui partagent ses mots marquants.</p>
+          <ul class="checks">
+            <li>Retrouvez une ancienne discussion sur le même sujet ou une autre facture du même fournisseur.</li>
+            <li>Les autres messages de la conversation et les copies qui portent le même Message-ID sont écartés. <a href="docs/reading/similar-messages.html">Messages similaires</a></li>
+          </ul>
+        </article>
+        <article class="card card-ai">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 16l-1.8-4.8L5.5 9.4l4.7-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/><path d="M5 16l.6 1.4L7 18l-1.4.6L5 20l-.6-1.4L3 18l1.4-.6z"/></svg></span>
+          <p class="card-eyebrow">Intégration IA</p>
+          <h3>Recherche IA et agents IA</h3>
+          <p>La recherche IA comprend ce que vous cherchez, même sans les mots exacts, grâce à un petit modèle installé une fois sur votre ordinateur, en français et en anglais, hors connexion. Un serveur MCP local permet à Claude Desktop, à Claude Code ou à tout client MCP de chercher et de lire les boîtes que vous choisissez. L'agent peut aussi lire le texte des pièces jointes, compter les messages par expéditeur ou par mois, lister vos correspondants, trouver des messages similaires, chercher dans toutes les boîtes partagées à la fois et exporter des messages dans un dossier choisi. Vous décidez quelles boîtes il voit et s'il peut taguer, classer ou exporter des messages, et chaque requête est journalisée.</p>
+          <ul class="checks">
+            <li>Recherche IA&nbsp;: un modèle facultatif de 149 Mo, téléchargé une fois, qui fonctionne hors connexion&nbsp;; rien ne quitte votre ordinateur. <a href="docs/search/ai-search.html">Recherche IA</a></li>
+            <li>Exportez l'extension Claude Desktop depuis les Réglages et installez-la d'un double-clic.</li>
+            <li>Lecture seule par défaut, avec des interrupteurs séparés pour les écritures et les exports.</li>
+            <li>Ses 19 outils comprennent <code>get_attachment_text</code>, <code>get_statistics</code>, <code>list_people</code>, <code>search_similar</code>, <code>search_all_mailboxes</code> et <code>export_messages</code>, et il propose trois prompts.</li>
+            <li>Le serveur tourne sur votre ordinateur et n'ouvre aucun port réseau. <a href="#agent">Comment ça marche</a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="search" aria-labelledby="search-title">
+    <div class="wrap search-feature">
+      <div>
+        <p class="eyebrow">Recherche</p>
+        <h2 id="search-title">Cherchez avec les opérateurs de Gmail</h2>
+        <p>La recherche porte sur le texte intégral de chaque message de l'archive et sur le texte des pièces jointes PDF, Office, OpenDocument, RTF, texte et HTML. Elle ignore les accents et la casse&nbsp;: <code>reunion</code> trouve «&nbsp;Réunion&nbsp;». Chaque résultat affiche un extrait où les mots trouvés sont surlignés.</p>
+        <p>Plusieurs termes sont tous requis. Utilisez <code>OR</code> pour une alternative, <code>-</code> pour exclure, des parenthèses pour grouper, des guillemets pour une phrase exacte et <code>mot*</code> pour un préfixe. Un formulaire de recherche avancée écrit la syntaxe pour vous.</p>
+      </div>
+      <div class="table-card">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Opérateurs de recherche">
+          <table>
+            <caption class="sr-only">Opérateurs de recherche</caption>
+            <thead><tr><th scope="col">Opérateur</th><th scope="col">Exemple</th></tr></thead>
+            <tbody>
+              <tr><td><code>from:</code> <code>to:</code> <code>cc:</code> <code>bcc:</code></td><td><code>from:alice</code>, <code>to:bob@example.com</code></td></tr>
+              <tr><td><code>subject:</code> <code>body:</code></td><td><code>subject:"compte rendu"</code></td></tr>
+              <tr><td><code>attachment:</code></td><td><code>attachment:facture</code>, <code>attachment:"bon de commande"</code></td></tr>
+              <tr><td><code>has:attachment</code> <code>filename:</code></td><td><code>filename:pdf</code>, <code>filename:facture</code></td></tr>
+              <tr><td><code>label:</code> <code>is:</code> <code>in:</code></td><td><code>label:Projects/Atlas</code>, <code>is:unread</code>, <code>in:sent</code></td></tr>
+              <tr><td><code>after:</code> <code>before:</code></td><td><code>after:2024/01/01 before:2024/07/01</code></td></tr>
+              <tr><td><code>older_than:</code> <code>newer_than:</code></td><td><code>newer_than:7d</code> (jours, semaines, mois, années)</td></tr>
+              <tr><td><code>larger:</code> <code>smaller:</code></td><td><code>larger:5M</code>, <code>smaller:500K</code></td></tr>
+              <tr><td><code>thread:</code></td><td>messages du même fil</td></tr>
+              <tr><td><code>tag:</code> <code>folder:</code></td><td><code>tag:"Client Atlas"</code>, <code>folder:Factures</code> <code>-tag:payé</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="agent" aria-labelledby="agent-title">
+    <div class="wrap">
+      <p class="eyebrow">Agents IA (MCP)</p>
+      <h2 id="agent-title">Fonctionne avec votre agent IA</h2>
+      <p class="section-intro">Mbox Viewer inclut un serveur MCP local. Claude Desktop, Claude Code, Cursor ou tout client MCP peut chercher dans les boîtes que vous choisissez avec les mêmes opérateurs, lire les messages, les fils et le texte des pièces jointes, compter les messages et trouver des messages similaires. L'agent ne peut poser des tags, classer dans des dossiers ou exporter que si vous l'autorisez. Il est désactivé par défaut, tourne sur votre ordinateur via stdio et n'ouvre aucun port réseau.</p>
+
+      <div class="agent">
+        <article class="card agent-card">
+          <h3>Configurez Claude Desktop en trois étapes</h3>
+          <ol class="agent-steps">
+            <li>Dans Mbox Viewer, ouvrez les Paramètres et allez à la section <strong>Serveur MCP (agents IA)</strong>. Activez le serveur, cochez les boîtes à partager et cliquez sur <strong>Exporter l'extension Claude Desktop</strong>, ou téléchargez le paquet <code>.mcpb</code> de votre plateforme sur la <a href="https://github.com/baptgb/mbox-viewer/releases/latest">page des versions</a>.</li>
+            <li>Double-cliquez sur le fichier <code>.mcpb</code>&nbsp;: Claude Desktop affiche sa fenêtre d'installation. Cliquez sur Install.</li>
+            <li>Cliquez sur <strong>Copier le jeton</strong> dans Mbox Viewer et collez le jeton dans le formulaire de Claude Desktop. Vous n'avez aucun fichier à modifier.</li>
+          </ol>
+          <p class="agent-note">Les paquets des versions s'appellent <code>Mbox Viewer_&lt;version&gt;_macos.mcpb</code>, <code>Mbox Viewer_&lt;version&gt;_windows.mcpb</code> et <code>Mbox Viewer_&lt;version&gt;_linux.mcpb</code>&nbsp;: prenez celui qui correspond à la version installée.</p>
+          <p class="snippet-label">Autre méthode&nbsp;: le fichier de configuration de Claude Desktop</p>
+          <p class="snippet-hint">Dans Claude Desktop, ouvrez Settings › Desktop App › Extensions › Manage › Local MCP Server › Edit Config. Ajoutez <code>mcpServers</code> comme clé de premier niveau, à côté des clés déjà présentes dans le fichier (Copier pour Claude Desktop renseigne le chemin et le jeton), puis quittez complètement Claude et rouvrez-le.</p>
+          <pre tabindex="0" aria-label="Configuration Claude Desktop"><code>{
+  "mcpServers": {
+    "mbox-viewer": {
+      "command": "/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer",
+      "args": ["--mcp"],
+      "env": { "MBOX_VIEWER_MCP_TOKEN": "&lt;jeton&gt;" }
+    }
+  }
+}</code></pre>
+          <p class="snippet-label">Claude Code (Copier pour Claude Code)</p>
+          <pre tabindex="0" aria-label="Commande Claude Code"><code>claude mcp add --scope user mbox-viewer -e MBOX_VIEWER_MCP_TOKEN=&lt;jeton&gt; -- '&lt;chemin de mbox-viewer&gt;' --mcp</code></pre>
+          <p class="agent-note">Cursor lit le même JSON dans <code>~/.cursor/mcp.json</code>. Le guide <a href="docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a> indique l'emplacement des fichiers de configuration et les chemins Windows et Linux. La page <a href="docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a> détaille le dépannage.</p>
+        </article>
+
+        <article class="card tools-card">
+          <h3>Ce que l'agent peut faire</h3>
+          <div class="tool-group">
+            <p class="tool-head"><span class="access">Lecture</span> sur les boîtes partagées</p>
+            <ul class="tool-list">
+              <li><code>search_messages</code></li>
+              <li><code>get_message</code></li>
+              <li><code>get_thread</code></li>
+              <li><code>list_mailboxes</code></li>
+              <li><code>list_labels</code></li>
+              <li><code>list_tags_and_folders</code></li>
+              <li><code>suggest_senders</code></li>
+              <li><code>get_attachment_text</code></li>
+              <li><code>get_statistics</code></li>
+              <li><code>list_people</code></li>
+              <li><code>search_similar</code></li>
+              <li><code>search_all_mailboxes</code></li>
+            </ul>
+          </div>
+          <div class="tool-group">
+            <p class="tool-head"><span class="access access-write">Écriture</span> seulement si vous autorisez les modifications</p>
+            <ul class="tool-list">
+              <li><code>create_tag</code></li>
+              <li><code>set_message_tags</code></li>
+              <li><code>create_folder</code></li>
+              <li><code>add_to_folder</code></li>
+              <li><code>remove_from_folder</code></li>
+            </ul>
+          </div>
+          <div class="tool-group">
+            <p class="tool-head"><span class="access access-write">Export</span> seulement dans le dossier choisi</p>
+            <ul class="tool-list">
+              <li><code>save_attachment</code></li>
+              <li><code>export_messages</code></li>
+            </ul>
+          </div>
+          <p class="agent-note">Une recherche renvoie au plus 50 résultats par page (20 par défaut), un message est coupé à 20&nbsp;000 caractères et un fil renvoie au plus 50 messages. Le texte d'une pièce jointe est coupé à 200&nbsp;000 caractères, et un export contient 10&nbsp;000 messages au plus. Le serveur ne transmet jamais à l'agent de HTML brut ni les octets des pièces jointes.</p>
+        </article>
+      </div>
+
+      <h3 class="agent-sub">Modèle de sécurité</h3>
+      <ul class="checks agent-security">
+        <li><strong>Consentement explicite.</strong> Le serveur est désactivé par défaut, ne voit que les boîtes cochées et reste en lecture seule sauf si vous autorisez les modifications. Le désactiver prend effet au prochain appel de l'agent.</li>
+        <li><strong>Le jeton est une clé révocable.</strong> Ce n'est pas un mot de passe&nbsp;: il est stocké en clair dans la configuration de votre client et prouve seulement que vous l'avez copié depuis l'application. Régénérez-le pour couper tous les clients.</li>
+        <li><strong>Chaque appel est journalisé.</strong> <code>mcp-audit.jsonl</code> enregistre chaque appel mais pas le contenu des messages. Tout programme lancé sous votre compte pourrait le modifier.</li>
+        <li><strong>Attention à l'injection de prompt.</strong> Un e-mail peut contenir des instructions destinées à l'agent. Laissez modifications et export désactivés si vous n'en avez pas besoin.</li>
+        <li><strong>Votre fournisseur de modèle voit ce que l'agent lit.</strong> Le serveur lui-même n'envoie rien sur Internet&nbsp;: vous choisissez quoi partager et quoi demander.</li>
+        <li><strong>Ce n'est pas un bouclier contre les logiciels malveillants.</strong> Les réglages de consentement évitent une exposition accidentelle. Un programme qui tourne déjà sous votre compte peut lire vos fichiers de toute façon.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="cli" aria-labelledby="cli-title">
+    <div class="wrap">
+      <p class="eyebrow">Ligne de commande et automatisation</p>
+      <h2 id="cli-title">Fonctionne en ligne de commande</h2>
+      <p class="section-intro">L'exécutable de l'application est aussi une ligne de commande. Sans ouvrir de fenêtre, il indexe des boîtes mail, cherche et lit des messages, leur ajoute des tags et les range dans des dossiers, les exporte et les extrait d'une archive. Vous obtenez un texte lisible ou un seul document JSON avec <code>--json</code>, et un code de sortie qu'un script peut tester.</p>
+
+      <div class="cli">
+        <figure class="cli-term">
+          <pre class="term" tabindex="0" role="region" aria-label="Une session de terminal dans laquelle mbox-viewer indexe une archive, y lance une recherche et affiche un décompte en JSON"><code><span class="blk"><span class="ln cmd rv" style="--d:150ms"><span class="ps">$</span> mbox-viewer <span class="fl">--index</span> ~/Mail/Archive.mbox</span><span class="rv" style="--d:750ms"><span class="ln out tbl hd">ACTION   NAME     STATUS  MESSAGES  ERRORS  PATH</span><span class="ln out tbl">indexed  Archive  ready     12,384       0  /Users/alex/Mail/Archive.mbox</span><span class="ln out say">Indexed 1 mailbox (12,384 messages).</span></span></span><span class="blk"><span class="ln cmd rv" style="--d:1450ms"><span class="ps">$</span> mbox-viewer <span class="fl">--search</span> Archive <span class="q">'from:olivia mockups'</span> <span class="fl">--limit</span> 3</span><span class="rv" style="--d:2000ms"><span class="ln out tbl hd">   ID  DATE              FROM                                 SUBJECT</span><span class="ln out tbl">12378  2026-11-27 17:05  Olivia Bennett &lt;olivia@example.com&gt;  Atlas: final <mark class="hit" style="--d:2250ms">mockups</mark></span><span class="ln out tbl">12376  2026-11-18 10:12  Olivia Bennett &lt;olivia@example.com&gt;  Atlas: <mark class="hit" style="--d:2400ms">mockups</mark> v2</span><span class="ln out tbl">12379  2026-10-02 16:30  Olivia Bennett &lt;olivia@example.com&gt;  Atlas: first <mark class="hit" style="--d:2550ms">mockups</mark></span><span class="ln out say">Messages 1 to 3 of 4. Use --offset 3 for the next page.</span></span></span><span class="blk"><span class="ln cmd rv" style="--d:3150ms"><span class="ps">$</span> mbox-viewer <span class="fl">--count</span> Archive <span class="q">'from:olivia has:attachment'</span> <span class="fl">--json</span></span><span class="rv" style="--d:3700ms"><span class="ln out">{</span><span class="ln out">  "total": 3</span><span class="ln out">}</span></span></span><span class="blk"><span class="ln cmd rv" style="--d:4200ms"><span class="ps">$</span> <span class="caret"></span></span></span></code></pre>
+          <figcaption>Mbox Viewer indexe une archive de 12&nbsp;384 messages, y lance une recherche, puis affiche un décompte en JSON. Le programme affiche ses résultats en anglais. <a href="docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></figcaption>
+        </figure>
+
+        <ul class="cli-uses">
+          <li>
+            <h3>Tâches planifiées</h3>
+            <p>Une tâche cron, un timer systemd ou launchd peut mettre la bibliothèque à jour chaque nuit, <a href="docs/command-line/extract-from-an-archive.html">extraire le courrier d'une personne</a> d'une sauvegarde pour une demande RGPD, ou compter les messages qui dépassent votre durée de conservation. Une tâche passe <code>--json --progress none</code>, garde le résultat dans un fichier et lit le code de sortie.</p>
+            <pre class="cli-oneline"><code>0 2 * * * <span class="nw">/usr/bin/mbox-viewer</span> <span class="nw">--update</span> <span class="nw">--wait 6h</span> <span class="nw">--json</span> <span class="nw">--progress none</span> &gt; <span class="nw">"$HOME/mbox-update.json"</span></code></pre>
+            <p class="cli-link"><a href="docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></p>
+          </li>
+          <li>
+            <h3>Intégration continue</h3>
+            <p>Un workflow GitHub Actions peut indexer une archive exportée avec l'image Docker et échouer quand le fichier est abîmé ou incomplet. <code>jq</code> vérifie le résultat JSON et le nombre de messages, et le code de sortie dit à la tâche ce qui s'est passé.</p>
+            <dl class="cli-codes">
+              <div><dt>0</dt><dd>La commande a réussi.</dd></div>
+              <div><dt>5</dt><dd>L'application ou une autre commande occupait le dossier de données, et rien n'a changé.</dd></div>
+              <div><dt>6</dt><dd>Une tâche a tourné et a échoué pour au moins une boîte mail. Le résultat JSON est quand même écrit.</dd></div>
+            </dl>
+            <p class="cli-link"><a href="docs/command-line/automation.html#comment-verifier-une-archive-exportee-dans-github-actions">Vérifier une archive exportée dans GitHub Actions</a></p>
+          </li>
+          <li>
+            <h3>Serveurs et conteneurs</h3>
+            <p>Une version sans fenêtre garde toutes les commandes et le serveur MCP, et n'a besoin d'aucune bibliothèque graphique. L'image Docker officielle <code>ghcr.io/baptgb/mbox-viewer</code> la fournit pour <code>linux/amd64</code> et <code>linux/arm64</code>. La bibliothèque vit dans un volume <code>/state</code>, et votre courrier est monté en lecture seule.</p>
+            <pre class="cli-lines" tabindex="0" role="region" aria-label="Indexer une archive Takeout avec l'image Docker"><code>docker run <span class="nw">--rm</span> \
+  -v <span class="nw">mbox-viewer-state:/state</span> \
+  -v <span class="nw">"$HOME/Mail:/data:ro"</span> \
+  <span class="nw">ghcr.io/baptgb/mbox-viewer:<span data-version>0.13.1</span></span> \
+  <span class="nw">--index</span> <span class="nw">/data/Takeout/takeout-001.zip</span></code></pre>
+            <p class="cli-link"><a href="docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <p class="eyebrow">Confidentialité</p>
+      <h2 id="privacy-title">Confidentiel par conception</h2>
+      <ul class="privacy">
+        <li>
+          <span class="band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span>
+          <h3>Uniquement en local</h3>
+          <p>L'application ne demande aucun compte, n'envoie aucune télémétrie et garde votre courrier sur votre ordinateur. <a href="docs/about/privacy.html">Confidentialité</a></p>
+        </li>
+        <li>
+          <span class="band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 2-2"/><path d="m3 3 18 18"/></svg></span>
+          <h3>Images distantes bloquées</h3>
+          <p>Les images distantes restent bloquées tant que vous ne choisissez pas de les afficher. Les pixels espions ne se chargent donc pas.</p>
+        </li>
+        <li>
+          <span class="band-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Aucun script</h3>
+          <p>Les e-mails HTML sont nettoyés et affichés dans un cadre isolé.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="eyebrow">macOS, Windows et Linux</p>
+      <h2 id="install-title">Installation</h2>
+      <div class="callout" role="note">
+        <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5"/><path d="M12 17h.01"/></svg></span>
+        <p><strong>Attention&nbsp;:</strong> ces versions ne sont signées ni avec un identifiant Apple Developer, ni avec un certificat Windows, ni avec une clé GPG. macOS et Windows affichent un avertissement à la première ouverture de l'application. Sous Linux, comparez votre téléchargement avec <code>SHA256SUMS.txt</code>.</p>
+      </div>
+      <div class="install">
+        <article class="card install-card">
+          <h3>macOS</h3>
+          <p class="install-meta">image disque <code>.dmg</code>, macOS 10.15 ou plus récent</p>
+          <ol>
+            <li>Ouvrez <code>Mbox Viewer_&lt;version&gt;_universal.dmg</code> et glissez Mbox Viewer dans Applications.</li>
+            <li>Gatekeeper bloque le premier lancement. Dans le Terminal, lancez&nbsp;:
+              <pre><code>xattr -cr "/Applications/Mbox Viewer.app"</code></pre>
+              Cela corrige aussi le message indiquant que l'application «&nbsp;est endommagée&nbsp;». Sinon, faites Contrôle-clic sur l'application puis Ouvrir (macOS 14 et antérieur), ou ouvrez Réglages Système › Confidentialité et sécurité et cliquez sur Ouvrir quand même (macOS 15 et plus récent).</li>
+          </ol>
+        </article>
+        <article class="card install-card">
+          <h3>Windows</h3>
+          <p class="install-meta">installateur <code>.exe</code>, Windows 10 et 11 (x64)</p>
+          <ol>
+            <li>Lancez <code>Mbox Viewer_&lt;version&gt;_x64-setup.exe</code>. Il s'installe pour l'utilisateur courant et ne demande pas de droits d'administrateur.</li>
+            <li>SmartScreen affiche «&nbsp;Windows a protégé votre ordinateur&nbsp;». Cliquez sur&nbsp;:
+              <pre class="clicks"><code>Informations complémentaires &gt; Exécuter quand même</code></pre></li>
+            <li>Si le moteur WebView2 manque (il est déjà présent sur Windows 11 et la plupart des Windows 10), l'installateur le télécharge, ce qui demande une connexion Internet.</li>
+          </ol>
+        </article>
+        <article class="card install-card">
+          <h3>Linux</h3>
+          <p class="install-meta"><code>.AppImage</code> ou paquet <code>.deb</code>, x86_64</p>
+          <ol>
+            <li>Sur Debian, Ubuntu 22.04 ou plus récent et leurs dérivées, installez le paquet. apt ajoute WebKitGTK 4.1 s'il manque&nbsp;:
+              <pre><code>sudo apt install "./Mbox Viewer_&lt;version&gt;_<wbr>amd64.deb"</code></pre></li>
+            <li>Sur toute autre distribution, rendez l'AppImage exécutable, puis ouvrez-la&nbsp;:
+              <pre><code>chmod +x "Mbox Viewer_&lt;version&gt;_<wbr>amd64.AppImage"</code></pre>
+              Si elle réclame <code>libfuse.so.2</code>, installez le paquet FUSE 2 (<code>libfuse2</code>, ou <code>libfuse2t64</code> sur Ubuntu 24.04). La page <a href="docs/getting-started/install-linux.html">Installer sur Linux</a> donne les détails.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>Mbox Viewer est-il gratuit&nbsp;?</summary>
+          <p>Oui. Mbox Viewer est gratuit et son code est publié sous licence MIT. Il n'y a ni version payante, ni compte, ni publicité. Le code source est sur <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>.</p>
+        </details>
+        <details>
+          <summary>Modifie-t-il mon fichier mbox&nbsp;?</summary>
+          <p>Non. Le fichier mbox est ouvert en lecture seule et n'est jamais modifié. L'index de recherche, les tags et les dossiers virtuels sont stockés à part. Si le fichier change, l'application propose de le réindexer.</p>
+        </details>
+        <details>
+          <summary>Où sont stockées mes données&nbsp;?</summary>
+          <p>Vos données restent sur votre ordinateur. Mbox Viewer les range dans <code>~/Library/Application Support/com.mboxviewer.viewer/</code> sur macOS, dans <code>%LOCALAPPDATA%\com.mboxviewer.viewer\</code> sur Windows et dans <code>~/.local/share/com.mboxviewer.viewer/</code> sous Linux. Les tags et les dossiers sont dans le sous-dossier <code>annotations</code>. Sauvegardez-le s'ils comptent pour vous, car les index se reconstruisent mais pas les annotations.</p>
+        </details>
+        <details>
+          <summary>Fonctionne-t-il sous Linux&nbsp;?</summary>
+          <p>Oui. Chaque version publiée propose une AppImage et un paquet <code>.deb</code> pour Linux x86_64. Le paquet <code>.deb</code> a besoin de WebKitGTK 4.1, qu'apt installe sur Ubuntu 22.04, Debian 12 ou plus récent. Rendez l'AppImage exécutable avec <code>chmod +x</code> avant le premier lancement. Les fichiers Linux ne sont pas signés&nbsp;: comparez-les avec le fichier <code>SHA256SUMS.txt</code> de la version. <a href="docs/getting-started/install-linux.html">Installer sur Linux</a></p>
+        </details>
+        <details>
+          <summary>Envoie-t-il quelque chose sur Internet&nbsp;?</summary>
+          <p>Votre courrier ne quitte jamais votre ordinateur, et l'application n'envoie ni télémétrie ni identifiant. La page Confidentialité liste chaque connexion que l'application peut ouvrir, et quand. <a href="docs/about/privacy.html">Confidentialité</a></p>
+        </details>
+        <details>
+          <summary>Quels formats peut-il ouvrir&nbsp;?</summary>
+          <p>Mbox Viewer ouvre les fichiers <code>.mbox</code> et <code>.mbx</code>, les fichiers <code>.mbox.gz</code> et <code>.mbx.gz</code>, les archives <code>.zip</code> qui contiennent des fichiers <code>.mbox</code>, comme un export Google Takeout, et les dossiers Maildir. Il ouvre aussi les fichiers <code>.eml</code> et <code>.emlx</code> isolés et les dossiers qui en contiennent. Toute source autre qu'un fichier mbox simple est copiée dans un fichier mbox du dossier de données de l'application, et l'original est seulement lu. Les fichiers <code>.pst</code>, <code>.ost</code>, <code>.olm</code> et <code>.msg</code> d'Outlook ne sont pas lus. Les guides d'export passent donc par des fichiers <code>.eml</code> ou par Thunderbird. <a href="docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></p>
+        </details>
+        <details>
+          <summary>Comment ouvrir mon archive Gmail&nbsp;?</summary>
+          <p>Exportez votre courrier avec Google Takeout, puis ouvrez le fichier <code>.zip</code> tel quel. Rendez-vous sur <a href="https://takeout.google.com">takeout.google.com</a>, sélectionnez uniquement la messagerie et exportez en <code>.zip</code>. Ouvrez le zip téléchargé avec Mbox Viewer, qui extrait le fichier <code>.mbox</code> qu'il contient (par exemple <code>All mail Including Spam and Trash.mbox</code>). Quand Google scinde l'export en plusieurs fichiers zip, sélectionnez-les tous à la fois. Les libellés Gmail sont conservés et interrogeables avec <code>label:</code>, <code>is:</code> et <code>in:</code>. <a href="docs/getting-started/export-from-gmail.html">Exporter depuis Gmail</a></p>
+        </details>
+        <details>
+          <summary>Gère-t-il les gros fichiers&nbsp;?</summary>
+          <p>Oui. Mbox Viewer indexe une seule fois les exports Gmail Takeout de plusieurs Go et affiche une barre de progression que vous pouvez annuler. L'index est conservé, donc rouvrir un fichier mbox déjà indexé est instantané.</p>
+        </details>
+        <details>
+          <summary>Quelles langues sont disponibles&nbsp;?</summary>
+          <p>Mbox Viewer est disponible en anglais et en français. L'application suit la langue du système par défaut. Si vous choisissez English ou Français dans les Paramètres, le changement s'applique aussitôt à toute l'interface et touche aussi les menus et les boîtes de dialogue.</p>
+        </details>
+        <details>
+          <summary>Cherche-t-il dans les pièces jointes&nbsp;?</summary>
+          <p>Oui. Mbox Viewer indexe sur votre ordinateur le texte des pièces jointes PDF, Word, PowerPoint, Excel, OpenDocument, RTF, texte brut, CSV, Markdown, HTML et <code>.eml</code>. Un mot de recherche ordinaire trouve aussi ce texte, et <code>attachment:</code> cherche seulement dans celui-ci. Les pages scannées et les images n'apportent aucun texte, car l'application ne fait pas de reconnaissance de caractères. <a href="docs/search/attachments-content.html">Chercher dans les pièces jointes</a></p>
+        </details>
+        <details>
+          <summary>Puis-je voir tous mes correspondants&nbsp;?</summary>
+          <p>Oui. La vue Personnes liste chaque adresse vue dans le champ De, À ou Cc d'une boîte mail, avec le nombre de messages, le premier et le dernier échange, les conversations et les pièces jointes. Un clic sur une personne affiche tous ses messages. <a href="docs/search/people-directory.html">Annuaire des personnes</a></p>
+        </details>
+        <details>
+          <summary>Qu'est-ce qu'un dossier dynamique&nbsp;?</summary>
+          <p>Un dossier dynamique est une recherche enregistrée qui garde ses résultats à jour. Vous pouvez transformer n'importe quelle recherche en dossier dynamique depuis le menu <strong>Enregistrer dans un dossier</strong>. L'application relance sa requête après une réindexation ou une modification des tags ou des dossiers. Elle n'utilise pas de minuterie, et le bouton d'actualisation du dossier relance la requête quand vous le voulez. Comme tout dossier, il fonctionne dans les recherches <code>folder:</code> et s'exporte en fichier <code>.mbox</code> ou en zip de fichiers <code>.eml</code>. <a href="docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></p>
+        </details>
+        <details>
+          <summary>Existe-t-il une ligne de commande&nbsp;?</summary>
+          <p>Oui. L'exécutable de l'application fonctionne aussi depuis un terminal. Il indexe et réindexe des boîtes mail, extrait d'une archive les messages qui correspondent à une recherche, cherche, étiquette et classe des messages, installe le modèle de recherche IA et modifie les réglages. Ajoutez <code>--json</code> pour les scripts. Les commandes qui modifient la liste des boîtes mail ne s'exécutent que lorsque l'application est fermée, et <code>--wait</code> les fait attendre qu'elle se ferme. Une version sans fenêtre tourne aussi sur les serveurs, et une <a href="docs/command-line/docker.html">image Docker officielle</a> est publiée sous <code>ghcr.io/baptgb/mbox-viewer</code>. <a href="docs/about/command-line.html">Documentation de la ligne de commande</a></p>
+        </details>
+        <details>
+          <summary>Un agent IA peut-il l'utiliser&nbsp;?</summary>
+          <p>Oui. Mbox Viewer inclut un serveur MCP local pour Claude Desktop, Claude Code, Cursor ou tout client MCP. Il est désactivé par défaut. Activez-le dans la section Serveur MCP (agents IA) des Paramètres et cochez les boîtes que l'agent peut voir. Pour Claude Desktop, cliquez sur Exporter l'extension Claude Desktop (ou téléchargez le paquet .mcpb de votre plateforme sur la page des versions), double-cliquez sur le fichier et collez le jeton d'accès donné par Copier le jeton. Les autres clients utilisent une configuration copiée depuis la même section. L'agent peut chercher et lire dans ces boîtes, et poser des tags ou classer des messages seulement si vous autorisez les modifications. Chaque appel est journalisé. Ce que l'agent lit part chez son fournisseur de modèle&nbsp;: ne partagez que ce que vous acceptez d'envoyer. <a href="#agent">Comment le configurer</a></p>
+        </details>
+        <details>
+          <summary>Utilise-t-il l'IA, et que sort de mon ordinateur&nbsp;?</summary>
+          <p>Deux fonctions facultatives utilisent l'IA. La recherche IA utilise un modèle local de 149 Mo téléchargé une fois, qui tourne ensuite sur votre ordinateur et fonctionne hors connexion&nbsp;: votre courrier y reste. Le serveur MCP permet à un agent IA externe de lire les boîtes mail que vous partagez, et ce que cet agent lit part chez son fournisseur de modèle (Anthropic pour Claude, ou un autre). Les deux restent désactivés tant que vous ne les activez pas. <a href="docs/search/ai-search.html">Recherche IA</a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="docs" aria-labelledby="docs-title">
+    <div class="wrap">
+      <p class="eyebrow">Documentation</p>
+      <h2 id="docs-title">Guides et réponses</h2>
+      <p class="section-intro">La documentation explique chaque tâche pas à pas, et chaque page se termine par les réponses aux questions les plus fréquentes. <a href="docs/">Parcourir la documentation</a></p>
+      <ul class="doc-cards">
+        <li><a href="docs/getting-started/install-macos.html">Installer sur macOS</a><p>Installez le <code>.dmg</code>, puis passez l'avertissement de Gatekeeper au premier lancement.</p></li>
+        <li><a href="docs/getting-started/install-linux.html">Installer sur Linux</a><p>Installez le paquet <code>.deb</code>, ou rendez l'AppImage exécutable et ajoutez FUSE 2 s'il manque.</p></li>
+        <li><a href="docs/search/operators.html">Référence des opérateurs</a><p>Chaque opérateur de recherche est présenté avec un exemple et les règles qui régissent OR, le signe moins et les parenthèses.</p></li>
+        <li><a href="docs/sort-and-classify/tags.html">Tags</a><p>Créez un tag avec l'une des 16 couleurs et posez-le depuis le menu contextuel.</p></li>
+        <li><a href="docs/mcp/claude-desktop.html">Configurer Claude Desktop</a><p>Exportez l'extension <code>.mcpb</code>, installez-la d'un double-clic et collez le jeton.</p></li>
+        <li><a href="docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a><p>Passez l'avertissement de Gatekeeper ou de SmartScreen qui bloque le premier lancement.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../theme.js" defer></script>
+<script src="../main.js" defer></script>
+</body>
+</html>

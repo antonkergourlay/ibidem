@@ -1,0 +1,52 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "ghcr.io/baptgb/mbox-viewer:latest",
+  "ArtifactType": "container_image",
+  "Results": [
+    {
+      "Target": "ghcr.io/baptgb/mbox-viewer:latest (debian 12.8)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2024-13176",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.0.15-1~deb12u1",
+          "Severity": "MEDIUM",
+          "Title": "openssl: Timing side-channel in ECDSA signature computation",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-13176"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-0395",
+          "PkgName": "libc6",
+          "InstalledVersion": "2.36-9+deb12u9",
+          "FixedVersion": "2.36-9+deb12u10",
+          "Severity": "MEDIUM",
+          "Title": "glibc: buffer overflow in the assert() function",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-0395"
+        },
+        {
+          "VulnerabilityID": "CVE-2011-3374",
+          "PkgName": "apt",
+          "InstalledVersion": "2.6.1",
+          "Severity": "LOW",
+          "Title": "It was found that apt-key in apt, all versions, do not correctly validate gpg keys",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-3374"
+        },
+        {
+          "VulnerabilityID": "TEMP-0841856-B18BAF",
+          "PkgName": "bash",
+          "InstalledVersion": "5.2.15-2+b7",
+          "Severity": "UNKNOWN",
+          "Title": "[Privilege escalation possible to other user than root]",
+          "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0841856-B18BAF"
+        }
+      ]
+    },
+    {
+      "Target": "usr/local/bin/mbox-viewer",
+      "Class": "lang-pkgs",
+      "Type": "rustbinary"
+    }
+  ]
+}

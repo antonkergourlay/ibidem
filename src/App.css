@@ -1,0 +1,335 @@
+/* Design tokens + base styles. Light/dark theme following the system. */
+
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface-2: #f8f9fb;
+  --hover: #eef0f4;
+  --selected: #e6eefb;
+  --selected-strong: #d6e3f8;
+  --text: #1d2129;
+  --text-2: #5f6672;
+  --text-3: #8a909a;
+  --border: #e1e4e9;
+  --border-strong: #cdd2d9;
+  --accent: #1f5fbf;
+  --accent-text: #ffffff;
+  --accent-soft: #e3ecfa;
+  --hl: #ffe08a;
+  --hl-text: inherit;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --warn: #8a5a00;
+  --warn-soft: #fff4d6;
+  --ok: #1d7a46;
+  --chip-l: 92%;
+  --chip-s: 55%;
+  --chip-text-l: 28%;
+  --shadow-pop: 0 10px 30px rgba(20, 28, 40, 0.16), 0 1px 3px rgba(20, 28, 40, 0.12);
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-pill: 999px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", monospace;
+  --fs-xs: 11px;
+  --fs-s: 12px;
+  --fs-m: 13px;
+  --fs-l: 15px;
+  --fs-xl: 19px;
+  --sidebar-w: 232px;
+  color-scheme: light dark;
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --sidebar-w: 196px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1d21;
+    --surface: #23262b;
+    --surface-2: #272a30;
+    --hover: #2d3138;
+    --selected: #2b3a52;
+    --selected-strong: #334766;
+    --text: #e6e8eb;
+    --text-2: #a3aab4;
+    --text-3: #7d848e;
+    --border: #33373e;
+    --border-strong: #454a53;
+    --accent: #86aef7;
+    --accent-text: #10213f;
+    --accent-soft: #263552;
+    --hl: rgba(255, 196, 61, 0.38);
+    --hl-text: #fff6dc;
+    --danger: #f2b8b5;
+    --danger-soft: #3d2423;
+    --warn: #f3cf7a;
+    --warn-soft: #3a3121;
+    --ok: #7fd3a0;
+    --chip-l: 26%;
+    --chip-s: 30%;
+    --chip-text-l: 84%;
+    --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--fs-m);
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Highlighter: the distinctive element of the interface. */
+mark {
+  color: var(--hl-text);
+  background: linear-gradient(180deg, transparent 12%, var(--hl) 12%, var(--hl) 92%, transparent 92%);
+  border-radius: 2px;
+  padding: 0 1px;
+  margin: 0 -1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--hover);
+}
+.btn:disabled {
+  opacity: 0.5;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+/* Split button: main action on the left, menu of the other actions on the right. In the toolbar
+   it is as quiet as the icon buttons around it: no border, a hover band per part. */
+.split-btn {
+  display: inline-flex;
+}
+.toolbar-actions .split-btn .btn {
+  padding: 0 8px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-2);
+}
+.toolbar-actions .split-btn .btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.toolbar-actions .split-btn .split-toggle {
+  padding: 0 4px;
+}
+.split-btn .split-main {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.split-btn .split-toggle {
+  padding: 0 6px;
+  border-left-width: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.btn-quiet {
+  border-color: transparent;
+  background: transparent;
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-2);
+}
+.icon-btn:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+}
+.icon-btn[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+/* Label chips: hue derived from the name (--chip-h). */
+.chip {
+  display: inline-block;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: 1px;
+  padding: 0 6px;
+  border-radius: var(--radius-s);
+  font-size: var(--fs-xs);
+  line-height: 17px;
+  background: hsl(var(--chip-h, 220) var(--chip-s) var(--chip-l));
+  color: hsl(var(--chip-h, 220) 45% var(--chip-text-l));
+}
+
+kbd {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  padding: 1px 5px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+}
+
+/* Window layout */
+.app {
+  display: grid;
+  grid-template-rows: 56px minmax(0, 1fr);
+  height: 100%;
+  min-width: 900px;
+  min-height: 600px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 0 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 18px;
+  font-size: var(--fs-l);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  user-select: none;
+}
+.brand-mark {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+.main.split {
+  grid-template-columns: minmax(280px, 2fr) minmax(320px, 3fr);
+}
+.main.split > :first-child {
+  border-right: 1px solid var(--border);
+}
+
+.boot {
+  display: grid;
+  place-items: center;
+  color: var(--text-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.main-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.main-wrap > .main {
+  flex: 1;
+}

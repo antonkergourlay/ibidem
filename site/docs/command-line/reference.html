@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command line reference | Mbox Viewer</title>
+<meta name="description" content="This page lists every command of the Mbox Viewer command line with its arguments, options, class, JSON output and exit codes.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/command-line/reference.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/command-line/reference.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/reference.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/command-line/reference.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Command line reference">
+<meta property="og:description" content="This page lists every command of the Mbox Viewer command line with its arguments, options, class, JSON output and exit codes.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/command-line/reference.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Command line reference">
+<meta name="twitter:description" content="This page lists every command of the Mbox Viewer command line with its arguments, options, class, JSON output and exit codes.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Command line reference",
+  "description": "This page lists every command of the Mbox Viewer command line with its arguments, options, class, JSON output and exit codes.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-09",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/command-line/reference.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/command-line/reference.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Command line reference",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/command-line/reference.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many commands are there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There are 49 commands in seven groups. mbox-viewer --help lists them in the same order as this page, and mbox-viewer --help <command> prints the details of one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which commands need the app to be closed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Twelve commands do. They are --index, --update, --reindex, --remove, --embed, --set-settings, --share, --unshare, --regenerate-mcp-token, --install-model, --reinstall-model and --uninstall-model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which commands need --yes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Five commands need it. They are --remove, --delete-tag, --delete-folder, --regenerate-mcp-token and --uninstall-model. --set-settings needs it only to replace a settings file that cannot be read."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the JSON output stable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A command that has an MCP twin prints the JSON of that MCP tool, and the other commands print the shapes listed on this page. New fields can appear, so a script should ignore the fields it does not know."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which exit codes can a command return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on its class. Every command can return 0, 2 and 4, and commands that read mail can also return 1 and 3. Commands that need the app to be closed add 5, 6 and the signal codes 129, 130 and 143. --extract adds 6 and the signal codes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I abbreviate an option?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every option is written in full, and an unknown option stops the command with exit code 2. An option with a value accepts both --limit 20 and --limit=20."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I find the JSON fields of the MCP results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Tools reference describes them. --search prints the result of search_messages, --message the result of get_message, and so on for each command that names an MCP tool in the tables."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are --mcp and --export-mcpb?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They start the MCP server and write the MCP bundle of Claude Desktop. They are not commands of this list. An AI assistant starts --mcp, and the app runs --export-mcpb for you."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/command-line/reference.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/command-line/reference.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html" aria-current="page">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#command-line">Command line</a></li><li aria-current="page">Command line reference</li></ol></nav>
+    <article class="doc-article">
+      <h1>Command line reference</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#read">Read</a></li><li><a href="#mailboxes">Mailboxes</a></li><li><a href="#extract">Extract</a></li><li><a href="#tags-and-folders">Tags and folders</a></li><li><a href="#settings-and-mcp">Settings and MCP</a></li><li><a href="#ai-search-model">AI search model</a></li><li><a href="#info">Info</a></li><li><a href="#which-options-are-there">Which options are there?</a></li><li><a href="#which-exit-codes-does-each-class-return">Which exit codes does each class return?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>This page lists the 49 commands of Mbox Viewer 0.13.1 in the order of <code>mbox-viewer --help</code>.
+<a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a> explains how to start the
+executable, how to name a mailbox and what the classes mean. Each class appears in the tables as
+one of three phrases:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Class phrase, Classes, Meaning">
+<table>
+<thead>
+<tr>
+<th>Class phrase</th>
+<th>Classes</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Works while the app is open</td>
+<td>Info, read, tags and folders</td>
+<td>The command runs whether the app is open or not.</td>
+</tr>
+<tr>
+<td>Needs the app to be closed</td>
+<td>Exclusive</td>
+<td>While the app or another such command uses the data folder, the command exits with code 5 and changes nothing, unless <code>--wait</code> is given.</td>
+</tr>
+<tr>
+<td>Works on a private copy</td>
+<td>Private</td>
+<td>The command works in its own temporary folder and leaves nothing in the library.</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>&lt;mailbox&gt;</code> is a mailbox id, name, path or the start of a name. <code>&lt;query&gt;</code> is a query in the
+syntax of the app search box. <code>&lt;id&gt;</code> is a message id printed by <code>--search</code>, and <code>&lt;index&gt;</code> is an
+attachment number printed by <code>--message</code>. &quot;Selection&quot; means exactly one of <code>--query QUERY</code>,
+<code>--ids LIST</code>, <code>--ids -</code> and <code>--folder FOLDER</code>. A JSON field followed by <code>?</code> appears only when it
+has a value.</p>
+<h2 id="read">Read</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Command, Arguments, Options, Class, --json">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>Options</th>
+<th>Class</th>
+<th><code>--json</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--list-mailboxes</code></td>
+<td>(none)</td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;mailboxes&quot;: [ { &quot;id&quot;, &quot;name&quot;, &quot;path&quot;, &quot;kind&quot;, &quot;status&quot;, &quot;message_count&quot;, ... } ] }</code> (the <code>list_mailboxes</code> result)</td>
+</tr>
+<tr>
+<td><code>--search</code></td>
+<td><code>&lt;mailbox&gt; [&lt;query&gt;...]</code></td>
+<td><code>--limit N</code>, <code>--offset N</code>, <code>--sort ORDER</code>, <code>--mode MODE</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;total&quot;, &quot;offset&quot;, &quot;limit&quot;, &quot;items&quot;: [...], &quot;next_offset&quot;, &quot;warnings&quot;? }</code> (the <code>search_messages</code> result)</td>
+</tr>
+<tr>
+<td><code>--search-all</code></td>
+<td><code>[&lt;query&gt;...]</code></td>
+<td><code>--limit N</code>, <code>--offset N</code>, <code>--sort ORDER</code>, <code>--mode MODE</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td>the <code>search_all_mailboxes</code> result</td>
+</tr>
+<tr>
+<td><code>--count</code></td>
+<td><code>&lt;mailbox&gt; [&lt;query&gt;...]</code></td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;total&quot;, &quot;warnings&quot;? }</code></td>
+</tr>
+<tr>
+<td><code>--message</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt;</code></td>
+<td><code>--max-chars N</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td>the <code>get_message</code> result</td>
+</tr>
+<tr>
+<td><code>--thread</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt;</code></td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td>the <code>get_thread</code> result</td>
+</tr>
+<tr>
+<td><code>--raw</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt;</code></td>
+<td><code>--out FILE</code>, <code>--overwrite</code> (needs <code>--out</code>), <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;id&quot;, &quot;size&quot;, &quot;raw&quot; }</code>, or <code>{ &quot;id&quot;, &quot;size&quot;, &quot;path&quot; }</code> with <code>--out</code></td>
+</tr>
+<tr>
+<td><code>--attachment-text</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt; &lt;index&gt;</code></td>
+<td><code>--max-chars N</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td>the <code>get_attachment_text</code> result</td>
+</tr>
+<tr>
+<td><code>--save-attachment</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt; &lt;index&gt;</code></td>
+<td><code>--out FOLDER</code> or <code>--out -</code> (required), <code>--file-name NAME</code>, <code>--overwrite</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;path&quot;, &quot;file_name&quot;, &quot;size&quot; }</code> (the <code>save_attachment</code> result). <code>--out -</code> writes the bytes and refuses <code>--json</code>, <code>--file-name</code> and <code>--overwrite</code>.</td>
+</tr>
+<tr>
+<td><code>--similar</code></td>
+<td><code>&lt;mailbox&gt; &lt;id&gt;</code></td>
+<td><code>--limit N</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td>the <code>search_similar</code> result</td>
+</tr>
+<tr>
+<td><code>--stats</code></td>
+<td><code>&lt;mailbox&gt; [&lt;query&gt;...]</code></td>
+<td><code>--group-by GROUP</code> (required), <code>--limit N</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td>the <code>get_statistics</code> result</td>
+</tr>
+<tr>
+<td><code>--people</code></td>
+<td><code>&lt;mailbox&gt;</code></td>
+<td><code>--query TEXT</code>, <code>--sort FIELD</code>, <code>--order asc|desc</code>, <code>--offset N</code>, <code>--limit N</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;total&quot;, &quot;offset&quot;, &quot;limit&quot;, &quot;people&quot;: [ { &quot;address&quot;, &quot;name&quot;?, &quot;names&quot;?, &quot;domain&quot;?, &quot;messages&quot;, &quot;from&quot;, &quot;to&quot;, &quot;first_date&quot;?, &quot;last_date&quot;?, &quot;threads&quot;, &quot;attachments&quot; } ], &quot;next_offset&quot;? }</code> (the <code>list_people</code> result, where <code>next_offset</code> is the <code>--offset</code> of the next page)</td>
+</tr>
+<tr>
+<td><code>--labels</code></td>
+<td><code>&lt;mailbox&gt;</code></td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td>the <code>list_labels</code> result</td>
+</tr>
+<tr>
+<td><code>--suggest-senders</code></td>
+<td><code>&lt;mailbox&gt; &lt;prefix&gt;</code></td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;suggestions&quot;: [ { &quot;value&quot;, &quot;count&quot; } ] }</code></td>
+</tr>
+</tbody></table>
+</div>
+<p><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a> describes these
+commands with examples.</p>
+<h2 id="mailboxes">Mailboxes</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Command, Arguments, Options, Class, --json">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>Options</th>
+<th>Class</th>
+<th><code>--json</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--list-archive</code></td>
+<td><code>&lt;zip&gt;</code></td>
+<td><code>--json</code></td>
+<td>Works while the app is open (it reads no data folder)</td>
+<td><code>{ &quot;entries&quot;: [ { &quot;name&quot;, &quot;kind&quot;, &quot;size&quot; } ] }</code></td>
+</tr>
+<tr>
+<td><code>--index</code></td>
+<td><code>&lt;path&gt;...</code></td>
+<td><code>--entry NAME</code> (exactly one <code>.zip</code> path), <code>--no-embed</code>, <code>--wait DURATION</code>, <code>--progress FORMAT</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>results</td>
+</tr>
+<tr>
+<td><code>--update</code></td>
+<td><code>[&lt;mailbox&gt;...]</code>, every mailbox when none is given</td>
+<td><code>--no-embed</code>, <code>--wait DURATION</code>, <code>--progress FORMAT</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>results</td>
+</tr>
+<tr>
+<td><code>--reindex</code></td>
+<td><code>&lt;mailbox&gt;...</code></td>
+<td><code>--no-embed</code>, <code>--wait DURATION</code>, <code>--progress FORMAT</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>results</td>
+</tr>
+<tr>
+<td><code>--remove</code></td>
+<td><code>&lt;mailbox&gt;...</code></td>
+<td><code>--yes</code> (required), <code>--wait DURATION</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>results</td>
+</tr>
+<tr>
+<td><code>--embed</code></td>
+<td><code>[&lt;mailbox&gt;...]</code>, every ready mailbox when none is given</td>
+<td><code>--wait DURATION</code>, <code>--progress FORMAT</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>results</td>
+</tr>
+</tbody></table>
+</div>
+<p>&quot;results&quot; is this object, with one item per path or mailbox:</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;results&quot;: [
+    {
+      &quot;input&quot;: &quot;&lt;the argument&gt;&quot;,
+      &quot;action&quot;: &quot;indexed&quot;,
+      &quot;mailbox&quot;: { &quot;id&quot;: &quot;...&quot;, &quot;name&quot;: &quot;...&quot;, &quot;status&quot;: &quot;ready&quot; },
+      &quot;messages&quot;: 48213,
+      &quot;errors&quot;: 0,
+      &quot;status_reason&quot;: &quot;&lt;when the mailbox ended in an error state&gt;&quot;,
+      &quot;error&quot;: { &quot;code&quot;: &quot;...&quot;, &quot;message&quot;: &quot;...&quot;, &quot;params&quot;: {} },
+      &quot;ai_search&quot;: { &quot;state&quot;: &quot;failed&quot;, &quot;error&quot;: { &quot;code&quot;: &quot;internal&quot;, &quot;message&quot;: &quot;...&quot; } }
+    }
+  ]
+}
+</code></pre>
+<p><code>action</code> is <code>indexed</code>, <code>reindexed</code>, <code>unchanged</code>, <code>prepared</code>, <code>removed</code>, <code>failed</code>, <code>missing</code> or
+<code>cancelled</code>. <code>mailbox</code> is the <code>list_mailboxes</code> item, or <code>null</code> when no mailbox exists for the
+target. <code>messages</code>, <code>errors</code>, <code>status_reason</code> and <code>error</code> appear only when they apply.
+<code>ai_search</code> appears when <code>--index</code>, <code>--update</code> or <code>--reindex</code> prepared the mailbox for AI search.
+Its <code>state</code> is <code>queued</code>, <code>running</code>, <code>ready</code>, <code>partial</code>, <code>cancelled</code> or <code>failed</code>, and a failed state
+adds <code>error</code> and makes the command exit with code 6. <a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a
+terminal</a> describes these commands.</p>
+<h2 id="extract">Extract</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Command, Arguments, Options, Class, --json">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>Options</th>
+<th>Class</th>
+<th><code>--json</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--export</code></td>
+<td><code>&lt;mailbox&gt;</code></td>
+<td>Selection (required), <code>--out FOLDER</code> (required), <code>--format FORMAT</code>, <code>--file-name NAME</code>, <code>--overwrite</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;path&quot;, &quot;file_name&quot;, &quot;format&quot;, &quot;messages&quot;, &quot;size&quot; }</code> (the <code>export_messages</code> result)</td>
+</tr>
+<tr>
+<td><code>--extract</code></td>
+<td><code>&lt;path&gt;...</code></td>
+<td><code>--out FOLDER</code> (required), <code>--query QUERY</code> (default: every message), <code>--entry NAME</code>, <code>--format FORMAT</code>, <code>--file-name NAME</code> (one mailbox only), <code>--overwrite</code>, <code>--work-dir FOLDER</code>, <code>--progress FORMAT</code>, <code>--json</code></td>
+<td>Works on a private copy</td>
+<td><code>{ &quot;indexed&quot;, &quot;sources&quot;: [ &lt;list_mailboxes item&gt; ], &quot;exports&quot;: [ &lt;export_messages result&gt; ] }</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>One export file holds 10,000 messages and 2 GiB at most, and <code>--ids</code> accepts 10,000 ids for
+<code>--export</code>. A larger selection stops both commands with <code>export_too_many</code> or <code>export_too_large</code>
+and exit code 1 before any file is written. <a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a
+search</a> describes both commands.</p>
+<h2 id="tags-and-folders">Tags and folders</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Command, Arguments, Options, Class, --json">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>Options</th>
+<th>Class</th>
+<th><code>--json</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--tags-and-folders</code></td>
+<td><code>&lt;mailbox&gt;</code></td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td>the <code>list_tags_and_folders</code> result</td>
+</tr>
+<tr>
+<td><code>--create-tag</code></td>
+<td><code>&lt;mailbox&gt; &lt;name&gt;</code></td>
+<td><code>--color COLOR</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;tag&quot;, &quot;created&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--update-tag</code></td>
+<td><code>&lt;mailbox&gt; &lt;tag&gt;</code></td>
+<td><code>--name NAME</code>, <code>--color COLOR</code> (at least one), <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;tag&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--delete-tag</code></td>
+<td><code>&lt;mailbox&gt; &lt;tag&gt;</code></td>
+<td><code>--yes</code> (required), <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;tag&quot;, &quot;deleted&quot;: true }</code></td>
+</tr>
+<tr>
+<td><code>--add-tag</code></td>
+<td><code>&lt;mailbox&gt; &lt;tag&gt;...</code></td>
+<td>Selection (required), <code>--dry-run</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;updated&quot;, &quot;unknown_ids&quot;, &quot;matched&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--remove-tag</code></td>
+<td><code>&lt;mailbox&gt; &lt;tag&gt;...</code></td>
+<td>Selection (required), <code>--dry-run</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;updated&quot;, &quot;unknown_ids&quot;, &quot;matched&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--create-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;name&gt;</code></td>
+<td><code>--query QUERY</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;folder&quot;, &quot;created&quot;, &quot;added&quot;? }</code></td>
+</tr>
+<tr>
+<td><code>--create-dynamic-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;name&gt;</code></td>
+<td><code>--query QUERY</code> (required), <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;folder&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--rename-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;folder&gt; &lt;new name&gt;</code></td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;folder&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--delete-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;folder&gt;</code></td>
+<td><code>--yes</code> (required), <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;folder&quot;, &quot;deleted&quot;: true }</code></td>
+</tr>
+<tr>
+<td><code>--add-to-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;folder&gt;</code></td>
+<td>Selection (required), <code>--dry-run</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;updated&quot;, &quot;unknown_ids&quot;, &quot;matched&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--remove-from-folder</code></td>
+<td><code>&lt;mailbox&gt; &lt;folder&gt;</code></td>
+<td>Selection (required), <code>--dry-run</code>, <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;updated&quot;, &quot;unknown_ids&quot;, &quot;matched&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--set-folder-query</code></td>
+<td><code>&lt;mailbox&gt; &lt;folder&gt;</code></td>
+<td><code>--query QUERY</code> (required), <code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;folder&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--refresh-folders</code></td>
+<td><code>&lt;mailbox&gt; [&lt;folder&gt;...]</code>, the out-of-date folders when none is given</td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;folders&quot;: [ &lt;folder item&gt; ] }</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>With <code>--dry-run</code>, the four bulk commands print <code>{ &quot;matched&quot;, &quot;unknown_ids&quot;, &quot;dry_run&quot;: true }</code>.
+Their selection accepts up to 500,000 messages. Tag and folder objects are the items of the
+<code>list_tags_and_folders</code> result. <a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a
+script</a> describes these commands.</p>
+<h2 id="settings-and-mcp">Settings and MCP</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Command, Arguments, Options, Class, --json">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>Options</th>
+<th>Class</th>
+<th><code>--json</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--settings</code></td>
+<td>(none)</td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td>the settings, with <code>mcp.token</code> always <code>null</code> and <code>mcp.token_set</code></td>
+</tr>
+<tr>
+<td><code>--set-settings</code></td>
+<td>(none)</td>
+<td><code>--language LANGUAGE</code>, <code>--mcp on|off</code>, <code>--mcp-writes on|off</code>, <code>--mcp-export-dir FOLDER|none</code>, <code>--model-prompt ask|never</code> (at least one), <code>--yes</code>, <code>--wait DURATION</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>the settings, as <code>--settings</code> prints them</td>
+</tr>
+<tr>
+<td><code>--share</code></td>
+<td><code>&lt;mailbox&gt;...</code></td>
+<td><code>--wait DURATION</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>the settings, as <code>--settings</code> prints them</td>
+</tr>
+<tr>
+<td><code>--unshare</code></td>
+<td><code>&lt;mailbox&gt;...</code></td>
+<td><code>--wait DURATION</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>the settings, as <code>--settings</code> prints them</td>
+</tr>
+<tr>
+<td><code>--regenerate-mcp-token</code></td>
+<td>(none)</td>
+<td><code>--yes</code> (required), <code>--wait DURATION</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>the settings, as <code>--settings</code> prints them</td>
+</tr>
+<tr>
+<td><code>--mcp-config</code></td>
+<td>(none)</td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td>the MCP configuration snippets, token included</td>
+</tr>
+</tbody></table>
+</div>
+<p><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a>
+describes these commands.</p>
+<h2 id="ai-search-model">AI search model</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Command, Arguments, Options, Class, --json">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>Options</th>
+<th>Class</th>
+<th><code>--json</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--model-status</code></td>
+<td>(none)</td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td>the model status, <code>{ &quot;state&quot;, &quot;model_id&quot;, &quot;download_bytes&quot;, &quot;bytes_done&quot;, &quot;installed_at&quot;, &quot;error&quot;, &quot;fallback_available&quot;, &quot;prompt&quot;, &quot;snoozed_until&quot;, &quot;model_dir&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--install-model</code></td>
+<td>(none)</td>
+<td><code>--allow-fallback</code>, <code>--no-embed</code>, <code>--wait DURATION</code>, <code>--progress FORMAT</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>the model status</td>
+</tr>
+<tr>
+<td><code>--reinstall-model</code></td>
+<td>(none)</td>
+<td><code>--no-embed</code>, <code>--wait DURATION</code>, <code>--progress FORMAT</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>the model status</td>
+</tr>
+<tr>
+<td><code>--uninstall-model</code></td>
+<td>(none)</td>
+<td><code>--yes</code> (required), <code>--wait DURATION</code>, <code>--json</code></td>
+<td>Needs the app to be closed</td>
+<td>the model status</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>state</code> is <code>not_installed</code>, <code>downloading</code>, <code>verifying</code>, <code>installed</code> or <code>failed</code>. <code>--model-status</code>
+reports only <code>not_installed</code>, <code>installed</code> or <code>failed</code>, because it never reads a download of
+another process. <code>--uninstall-model --yes</code> without an installed model changes nothing and
+exits with code 0, even while the app is open.</p>
+<h2 id="info">Info</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Command, Arguments, Options, Class, --json">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Arguments</th>
+<th>Options</th>
+<th>Class</th>
+<th><code>--json</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--paths</code></td>
+<td>(none)</td>
+<td><code>--json</code></td>
+<td>Works while the app is open</td>
+<td><code>{ &quot;data_dir&quot;, &quot;logs_dir&quot;, &quot;audit_log&quot;, &quot;settings_file&quot;, &quot;model_dir&quot;, &quot;executable&quot; }</code></td>
+</tr>
+<tr>
+<td><code>--help</code></td>
+<td><code>[&lt;command&gt;]</code></td>
+<td>(none)</td>
+<td>Works while the app is open</td>
+<td>(text only)</td>
+</tr>
+<tr>
+<td><code>--version</code></td>
+<td>(none)</td>
+<td>(none)</td>
+<td>Works while the app is open</td>
+<td>(text only: <code>mbox-viewer 0.13.1</code>, followed by <code> (headless)</code> in the build without a window)</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>--help add-tag</code> and <code>--help --add-tag</code> print the same help. Two flags start the app in another
+mode and are not commands of this list. <code>--mcp</code> runs the MCP server that AI assistants start, and
+<code>--export-mcpb &lt;path&gt;</code> writes the bundle that Claude Desktop installs.</p>
+<p>The headless build, compiled without the desktop app, accepts every command of this page and
+both modes. When it starts without a command, it stops with exit code 2 and points to <code>--help</code>. The
+<a href="../../docs/command-line/docker.html">Docker image</a> ships that build.</p>
+<h2 id="which-options-are-there">Which options are there?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Option, Values, Commands, Effect">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Values</th>
+<th>Commands</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--limit N</code></td>
+<td>1 to 1000 (default 50), 1 to 50 for <code>--similar</code> (default 10), 1 to 100 for <code>--stats</code> (default 20)</td>
+<td><code>--search</code>, <code>--search-all</code>, <code>--people</code>, <code>--similar</code>, <code>--stats</code></td>
+<td>It sets how many results are printed.</td>
+</tr>
+<tr>
+<td><code>--offset N</code></td>
+<td>0 to 10000 (default 0), 0 to 100000 for <code>--people</code></td>
+<td><code>--search</code>, <code>--search-all</code>, <code>--people</code></td>
+<td>It skips that many results first.</td>
+</tr>
+<tr>
+<td><code>--sort ORDER</code></td>
+<td><code>date_desc</code> (default), <code>date_asc</code> or <code>relevance</code>, or a field for <code>--people</code></td>
+<td><code>--search</code>, <code>--search-all</code>, <code>--people</code></td>
+<td>It orders the results. With <code>--people</code>, the field is <code>messages</code> (the default), <code>from</code>, <code>to</code>, <code>first</code>, <code>last</code>, <code>threads</code>, <code>attachments</code>, <code>name</code> or <code>address</code>.</td>
+</tr>
+<tr>
+<td><code>--order asc|desc</code></td>
+<td><code>asc</code> or <code>desc</code></td>
+<td><code>--people</code></td>
+<td>It sorts in ascending or descending order. By default, the largest counts and the most recent dates are first, and names and addresses are in alphabetical order.</td>
+</tr>
+<tr>
+<td><code>--mode MODE</code></td>
+<td><code>keyword</code> (default), <code>semantic</code> or <code>hybrid</code></td>
+<td><code>--search</code>, <code>--search-all</code></td>
+<td>It chooses how the query is matched. The last two need the AI search model.</td>
+</tr>
+<tr>
+<td><code>--max-chars N</code></td>
+<td>1000 to 20000 for <code>--message</code>, 1000 to 200000 for <code>--attachment-text</code> (default 20000)</td>
+<td><code>--message</code>, <code>--attachment-text</code></td>
+<td>It cuts the text at N characters.</td>
+</tr>
+<tr>
+<td><code>--group-by GROUP</code></td>
+<td><code>sender</code>, <code>domain</code>, <code>month</code>, <code>label</code> or <code>weekday</code></td>
+<td><code>--stats</code></td>
+<td>It chooses how the messages are counted.</td>
+</tr>
+<tr>
+<td><code>--query QUERY</code></td>
+<td>A query, or for <code>--people</code> some words (up to 200 characters)</td>
+<td><code>--export</code>, <code>--extract</code>, the bulk commands, <code>--create-folder</code>, <code>--create-dynamic-folder</code>, <code>--set-folder-query</code>, <code>--people</code></td>
+<td>It selects the messages that match. An empty query selects every message. With <code>--people</code>, it keeps the people whose name, address or domain contains every word, with case and accents ignored.</td>
+</tr>
+<tr>
+<td><code>--ids LIST</code></td>
+<td>Ids separated by commas, or <code>-</code> for standard input</td>
+<td><code>--export</code>, the bulk commands</td>
+<td>It selects the messages with these ids.</td>
+</tr>
+<tr>
+<td><code>--folder FOLDER</code></td>
+<td>A folder name or id</td>
+<td><code>--export</code>, the bulk commands</td>
+<td>It selects the messages of the folder.</td>
+</tr>
+<tr>
+<td><code>--format FORMAT</code></td>
+<td><code>mbox</code> (default) or <code>eml_zip</code></td>
+<td><code>--export</code>, <code>--extract</code></td>
+<td>It writes one <code>.mbox</code> file or a zip of <code>.eml</code> files.</td>
+</tr>
+<tr>
+<td><code>--out PATH</code></td>
+<td>An existing folder, a file for <code>--raw</code>, or <code>-</code> for <code>--save-attachment</code></td>
+<td><code>--raw</code>, <code>--save-attachment</code>, <code>--export</code>, <code>--extract</code></td>
+<td>It names where the output is written.</td>
+</tr>
+<tr>
+<td><code>--file-name NAME</code></td>
+<td>A plain file name</td>
+<td><code>--save-attachment</code>, <code>--export</code>, <code>--extract</code></td>
+<td>It names the file written.</td>
+</tr>
+<tr>
+<td><code>--overwrite</code></td>
+<td>(none)</td>
+<td><code>--raw</code>, <code>--save-attachment</code>, <code>--export</code>, <code>--extract</code></td>
+<td>It replaces a file of the same name.</td>
+</tr>
+<tr>
+<td><code>--entry NAME</code></td>
+<td>An entry printed by <code>--list-archive</code></td>
+<td><code>--index</code>, <code>--extract</code></td>
+<td>It opens one entry of a single zip archive.</td>
+</tr>
+<tr>
+<td><code>--work-dir FOLDER</code></td>
+<td>An existing folder</td>
+<td><code>--extract</code></td>
+<td>It holds the private copy instead of the system temporary folder.</td>
+</tr>
+<tr>
+<td><code>--color COLOR</code></td>
+<td>0 to 15, or <code>red</code>, <code>orange</code>, <code>amber</code>, <code>yellow</code>, <code>lime</code>, <code>green</code>, <code>emerald</code>, <code>teal</code>, <code>cyan</code>, <code>sky</code>, <code>blue</code>, <code>indigo</code>, <code>violet</code>, <code>purple</code>, <code>pink</code> or <code>rose</code></td>
+<td><code>--create-tag</code>, <code>--update-tag</code></td>
+<td>It sets the colour of the tag.</td>
+</tr>
+<tr>
+<td><code>--name NAME</code></td>
+<td>A tag name</td>
+<td><code>--update-tag</code></td>
+<td>It renames the tag.</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>(none)</td>
+<td><code>--add-tag</code>, <code>--remove-tag</code>, <code>--add-to-folder</code>, <code>--remove-from-folder</code></td>
+<td>It prints how many messages match and changes nothing.</td>
+</tr>
+<tr>
+<td><code>--language LANGUAGE</code></td>
+<td><code>system</code>, <code>en</code> or <code>fr</code></td>
+<td><code>--set-settings</code></td>
+<td>It sets the language of the app.</td>
+</tr>
+<tr>
+<td><code>--mcp on|off</code></td>
+<td><code>on</code> or <code>off</code></td>
+<td><code>--set-settings</code></td>
+<td>It turns the MCP server on or off.</td>
+</tr>
+<tr>
+<td><code>--mcp-writes on|off</code></td>
+<td><code>on</code> or <code>off</code></td>
+<td><code>--set-settings</code></td>
+<td>It lets AI assistants tag, file and export messages, or not.</td>
+</tr>
+<tr>
+<td><code>--mcp-export-dir FOLDER|none</code></td>
+<td>An existing folder, or <code>none</code></td>
+<td><code>--set-settings</code></td>
+<td>It sets or clears the export folder of AI assistants.</td>
+</tr>
+<tr>
+<td><code>--model-prompt ask|never</code></td>
+<td><code>ask</code> or <code>never</code></td>
+<td><code>--set-settings</code></td>
+<td>It shows or hides the proposal to install the AI search model at startup.</td>
+</tr>
+<tr>
+<td><code>--allow-fallback</code></td>
+<td>(none)</td>
+<td><code>--install-model</code></td>
+<td>It accepts the download from the fallback server if the main server fails.</td>
+</tr>
+<tr>
+<td><code>--no-embed</code></td>
+<td>(none)</td>
+<td><code>--index</code>, <code>--update</code>, <code>--reindex</code>, <code>--install-model</code>, <code>--reinstall-model</code></td>
+<td>It prepares no mailbox for AI search afterwards.</td>
+</tr>
+<tr>
+<td><code>--yes</code></td>
+<td>(none)</td>
+<td><code>--remove</code>, <code>--delete-tag</code>, <code>--delete-folder</code>, <code>--regenerate-mcp-token</code>, <code>--uninstall-model</code>, <code>--set-settings</code></td>
+<td>It confirms a change that loses data or breaks connected AI assistants.</td>
+</tr>
+<tr>
+<td><code>--wait DURATION</code></td>
+<td><code>30s</code>, <code>90m</code>, <code>8h</code>, <code>7d</code> (1 second to 7 days)</td>
+<td>Every command that needs the app to be closed</td>
+<td>It waits for the data folder instead of exiting with code 5.</td>
+</tr>
+<tr>
+<td><code>--progress FORMAT</code></td>
+<td><code>text</code> (default), <code>json</code> or <code>none</code></td>
+<td><code>--index</code>, <code>--update</code>, <code>--reindex</code>, <code>--embed</code>, <code>--install-model</code>, <code>--reinstall-model</code>, <code>--extract</code></td>
+<td>It chooses how the progress is written to standard error.</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>(none)</td>
+<td>Every command except <code>--help</code> and <code>--version</code></td>
+<td>It prints the result as JSON.</td>
+</tr>
+<tr>
+<td><code>--</code></td>
+<td>(none)</td>
+<td>Every command</td>
+<td>It ends the options, so that a query word can start with <code>--</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="which-exit-codes-does-each-class-return">Which exit codes does each class return?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Code, Meaning, Info, Read, tags and folders, Needs the app to be closed, Private copy">
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>Info</th>
+<th>Read, tags and folders</th>
+<th>Needs the app to be closed</th>
+<th>Private copy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>The command succeeded.</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Not found or not ready (mailbox, message, attachment, tag, folder, model), an unreadable index or tags file, or a refusal of the app. Nothing was changed.</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The arguments are wrong, a name matches several mailboxes, a name or colour is not valid, or <code>--yes</code> is missing.</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The data folder of the app cannot be read.</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The output or a file cannot be written.</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The app or another command uses the data folder (after <code>--wait</code>, if given). Nothing was changed.</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A job ran and failed for at least one target. The result is still printed.</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>129, 130, 143</td>
+<td>SIGHUP, Ctrl-C or SIGTERM interrupted the command, and the jobs were cancelled cleanly.</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>--help</code> and <code>--version</code> belong to the info class with <code>--paths</code>. A read, tag or folder command
+stopped by Ctrl-C ends at once with the default code of the system, and each of its writes is
+either complete or absent.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>How many commands are there?</summary>
+        <div class="faq-answer"><p>There are 49 commands in seven groups. <code>mbox-viewer --help</code> lists them in the same order as this page, and <code>mbox-viewer --help &lt;command&gt;</code> prints the details of one.</p></div>
+      </details>
+      <details>
+        <summary>Which commands need the app to be closed?</summary>
+        <div class="faq-answer"><p>Twelve commands do. They are <code>--index</code>, <code>--update</code>, <code>--reindex</code>, <code>--remove</code>, <code>--embed</code>, <code>--set-settings</code>, <code>--share</code>, <code>--unshare</code>, <code>--regenerate-mcp-token</code>, <code>--install-model</code>, <code>--reinstall-model</code> and <code>--uninstall-model</code>.</p></div>
+      </details>
+      <details>
+        <summary>Which commands need --yes?</summary>
+        <div class="faq-answer"><p>Five commands need it. They are <code>--remove</code>, <code>--delete-tag</code>, <code>--delete-folder</code>, <code>--regenerate-mcp-token</code> and <code>--uninstall-model</code>. <code>--set-settings</code> needs it only to replace a settings file that cannot be read.</p></div>
+      </details>
+      <details>
+        <summary>Is the JSON output stable?</summary>
+        <div class="faq-answer"><p>Yes. A command that has an MCP twin prints the JSON of that MCP tool, and the other commands print the shapes listed on this page. New fields can appear, so a script should ignore the fields it does not know.</p></div>
+      </details>
+      <details>
+        <summary>Which exit codes can a command return?</summary>
+        <div class="faq-answer"><p>It depends on its class. Every command can return 0, 2 and 4, and commands that read mail can also return 1 and 3. Commands that need the app to be closed add 5, 6 and the signal codes 129, 130 and 143. <code>--extract</code> adds 6 and the signal codes.</p></div>
+      </details>
+      <details>
+        <summary>Can I abbreviate an option?</summary>
+        <div class="faq-answer"><p>No. Every option is written in full, and an unknown option stops the command with exit code 2. An option with a value accepts both <code>--limit 20</code> and <code>--limit=20</code>.</p></div>
+      </details>
+      <details>
+        <summary>Where do I find the JSON fields of the MCP results?</summary>
+        <div class="faq-answer"><p>The <a href="../../docs/mcp/tools.html">Tools reference</a> describes them. <code>--search</code> prints the result of <code>search_messages</code>, <code>--message</code> the result of <code>get_message</code>, and so on for each command that names an MCP tool in the tables.</p></div>
+      </details>
+      <details>
+        <summary>What are --mcp and --export-mcpb?</summary>
+        <div class="faq-answer"><p>They start the MCP server and write the MCP bundle of Claude Desktop. They are not commands of this list. An AI assistant starts <code>--mcp</code>, and the app runs <code>--export-mcpb</code> for you.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a><span>Run Mbox Viewer from a terminal or a script. This page shows where the executable is, what works while the app is open and what each exit code means.</span></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a><span>List, search, count and read the messages of your mailboxes from a terminal. Save attachments and message sources, and print JSON for scripts.</span></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a><span>Add mail files, folders and Google Takeout archives to Mbox Viewer from a terminal, keep them up to date and schedule a nightly update.</span></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a><span>Export the messages that match a query straight from an mbox file or a Google Takeout archive, without adding it to the library and while the app stays open.</span></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a><span>Create tags and folders, tag and file messages by query or by id and refresh dynamic folders from a terminal, while the app stays open.</span></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a><span>Read and change the settings of Mbox Viewer, share mailboxes with AI assistants, print the MCP configuration and install the AI search model from a terminal.</span></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a><span>The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-09">9 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/command-line/reference.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/command-line/reference.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

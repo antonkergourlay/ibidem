@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossiers virtuels | Mbox Viewer</title>
+<meta name="description" content="Rangez les résultats d'une recherche dans un dossier virtuel de Mbox Viewer et ajoutez ou retirez des messages. Un dossier reçoit jusqu'à 500 000 résultats.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/virtual-folders.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/virtual-folders.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/virtual-folders.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/virtual-folders.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Dossiers virtuels">
+<meta property="og:description" content="Rangez les résultats d'une recherche dans un dossier virtuel de Mbox Viewer et ajoutez ou retirez des messages. Un dossier reçoit jusqu'à 500 000 résultats.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/virtual-folders.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/save-to-folder.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Le menu Save to folder est ouvert après une recherche from:olivia et propose le dossier Trips ainsi que l'élément New folder.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dossiers virtuels">
+<meta name="twitter:description" content="Rangez les résultats d'une recherche dans un dossier virtuel de Mbox Viewer et ajoutez ou retirez des messages. Un dossier reçoit jusqu'à 500 000 résultats.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/save-to-folder.png">
+<meta name="twitter:image:alt" content="Le menu Save to folder est ouvert après une recherche from:olivia et propose le dossier Trips ainsi que l'élément New folder.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Dossiers virtuels",
+  "description": "Rangez les résultats d'une recherche dans un dossier virtuel de Mbox Viewer et ajoutez ou retirez des messages. Un dossier reçoit jusqu'à 500 000 résultats.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/virtual-folders.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/virtual-folders.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/save-to-folder.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dossiers virtuels",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/virtual-folders.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qu'est-ce qu'un dossier virtuel ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un dossier virtuel est un ensemble nommé de messages d'une même boîte mail. Les messages restent à leur place dans le fichier mbox, et un message peut appartenir à plusieurs dossiers à la fois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un dossier se met-il à jour quand de nouveaux messages correspondent à sa recherche ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas un dossier statique. Il garde les messages qu'il a reçus : relancez la recherche et enregistrez-la dans le même dossier pour y ajouter les nouveaux résultats. Un dossier dynamique suit sa requête et s'actualise après une réindexation ou une modification des tags ou des dossiers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de messages une recherche peut-elle enregistrer dans un dossier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enregistrer dans un dossier accepte jusqu'à 500 000 résultats. Au-delà, l'application affiche « Trop de résultats » et n'ajoute rien. Il faut alors affiner la recherche."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Enregistrer dans un dossier ajoute-t-il seulement les messages visibles ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le bouton ajoute tous les résultats de la recherche, y compris ceux que la liste n'a pas encore chargés. Avec Nouveau dossier…, la fenêtre indique le nombre de résultats qui seront ajoutés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment retirer un message d'un dossier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ouvrez le dossier, faites un clic droit sur le message et choisissez Retirer du dossier « Nom ». Le message quitte le dossier et reste dans la boîte mail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Supprimer un dossier supprime-t-il ses messages ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. La suppression ne concerne que le dossier lui-même. Tous les messages restent dans la boîte mail, et la fenêtre de confirmation indique combien de messages le dossier contient."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un message peut-il se trouver dans plusieurs dossiers ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Un message peut appartenir à autant de dossiers que vous voulez. Le volet de lecture affiche les dossiers du message ouvert sous son objet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle différence entre un dossier et un tag ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un tag a une couleur et apparaît sous forme de point sur chaque ligne de la liste. Un dossier n'a pas de couleur, mais il peut retenir la recherche qui l'a rempli. Les deux sont enregistrés hors du fichier mbox et fonctionnent tous deux dans les recherches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je exporter les messages d'un dossier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Faites un clic droit sur le dossier et choisissez Exporter en .mbox… ou Exporter en zip de .eml…. Un export contient au plus 10 000 messages, et la boîte mail elle-même n'est pas modifiée."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les dossiers résistent-ils à une réindexation ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Les dossiers sont rattachés à l'en-tête Message-ID de chaque message et enregistrés à part de l'index. Ils restent intacts après une réindexation, un déplacement ou un changement de nom du fichier."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/sort-and-classify/virtual-folders.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/sort-and-classify/virtual-folders.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html" aria-current="page">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#sort-and-classify">Trier et classer</a></li><li aria-current="page">Dossiers virtuels</li></ol></nav>
+    <article class="doc-article">
+      <h1>Dossiers virtuels</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-enregistrer-une-recherche-dans-un-dossier">Comment enregistrer une recherche dans un dossier ?</a></li><li><a href="#comment-creer-un-dossier-vide">Comment créer un dossier vide ?</a></li><li><a href="#comment-ajouter-des-messages-a-la-main">Comment ajouter des messages à la main ?</a></li><li><a href="#comment-retirer-des-messages-d-un-dossier">Comment retirer des messages d'un dossier ?</a></li><li><a href="#comment-ouvrir-un-dossier">Comment ouvrir un dossier ?</a></li><li><a href="#comment-completer-un-dossier-avec-les-nouveaux-resultats">Comment compléter un dossier avec les nouveaux résultats ?</a></li><li><a href="#comment-renommer-exporter-ou-supprimer-un-dossier">Comment renommer, exporter ou supprimer un dossier ?</a></li><li><a href="#ou-les-dossiers-sont-ils-enregistres">Où les dossiers sont-ils enregistrés ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Un dossier virtuel regroupe sous un nom des messages d&#39;une même boîte mail. Les messages ne sont
+ni déplacés ni copiés. On le remplit en général depuis une recherche avec <strong>Enregistrer dans un dossier</strong>, qui
+ajoute tous les résultats d&#39;un coup. Vous pouvez ensuite ajouter ou retirer des messages à la main.
+Un message peut se trouver dans plusieurs dossiers. Le dossier conserve les messages qu&#39;il a reçus
+et retient la recherche qui l&#39;a créé.</p>
+<p>Cette page décrit les dossiers statiques, ceux que vous remplissez vous-même. Un
+<a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">dossier dynamique</a> est l&#39;autre type de dossier. Il tire
+ses messages d&#39;une requête enregistrée, et l&#39;application l&#39;actualise quand les résultats ont pu
+changer.</p>
+<h2 id="comment-enregistrer-une-recherche-dans-un-dossier">Comment enregistrer une recherche dans un dossier ?</h2>
+<ol>
+<li>Lancez une recherche, par exemple <code>from:olivia</code> ou <code>label:Factures after:2026</code>.</li>
+<li>Dans l&#39;en-tête de la liste des messages, cliquez sur <strong>Enregistrer dans un dossier</strong> (l&#39;icône de
+dossier avec une petite flèche).</li>
+<li>Choisissez un dossier existant, ou choisissez <strong>Nouveau dossier…</strong> pour en créer un.</li>
+</ol>
+<figure class="doc-figure">
+  <img src="../../../docs/img/save-to-folder.png" width="2560" height="1640" alt="Le menu Save to folder est ouvert après une recherche from:olivia et propose le dossier Trips ainsi que l'élément New folder." loading="lazy" decoding="async">
+  <figcaption>Après une recherche, le menu Enregistrer dans un dossier ajoute tous les résultats à un dossier.</figcaption>
+</figure>
+<p>Avec <strong>Nouveau dossier…</strong>, la fenêtre propose un nom. Si la recherche se compose d&#39;un seul terme
+<code>label:</code>, <code>tag:</code> ou <code>folder:</code>, elle reprend ce nom. Pour toute autre recherche, elle reprend le texte
+de la recherche. La fenêtre précise aussi combien de résultats seront ajoutés. Quand le
+dossier est rempli, l&#39;application affiche une notification avec son nom.</p>
+<p>Le bouton ajoute tous les résultats de la recherche, jusqu&#39;à 500 000 messages, même ceux que vous
+n&#39;avez pas fait défiler. Une recherche qui en renvoie davantage est refusée et rien n&#39;est ajouté.
+Le bouton n&#39;apparaît que lorsqu&#39;une recherche est active et renvoie au moins un résultat.</p>
+<h2 id="comment-creer-un-dossier-vide">Comment créer un dossier vide ?</h2>
+<p>Cliquez sur le bouton <strong>+</strong> de la section <strong>Dossiers</strong> de la barre latérale (son info-bulle indique
+<strong>Nouveau dossier</strong>). La fenêtre <strong>Nouveau dossier</strong> s&#39;ouvre avec le type <strong>Statique</strong> sélectionné.
+Tapez le nom et cliquez sur <strong>Créer</strong>, ou appuyez sur <code>Échap</code> pour annuler. Un dossier créé ainsi ne
+retient aucune recherche. Dans la même fenêtre, le type <strong>Dynamique</strong> crée plutôt un
+<a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">dossier dynamique</a> à partir d&#39;une requête.</p>
+<p>Les noms de dossier suivent les mêmes règles que les noms de tag :</p>
+<ul>
+<li>Un nom compte au plus 60 caractères.</li>
+<li>Un nom est unique dans sa boîte mail et la casse ne compte pas.</li>
+<li>Un nom ne contient ni guillemets ni caractères de contrôle.</li>
+<li>Un nom ne peut pas ressembler à l&#39;identifiant d&#39;un tag ou d&#39;un dossier. L&#39;application refuse par
+exemple <code>f_3a9c01</code>.</li>
+</ul>
+<h2 id="comment-ajouter-des-messages-a-la-main">Comment ajouter des messages à la main ?</h2>
+<p>Sélectionnez d&#39;abord les messages, comme l&#39;explique la page
+<a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages</a>. Deux méthodes
+permettent ensuite de les ranger :</p>
+<ul>
+<li>Faites un clic droit sur la sélection, ouvrez <strong>Ajouter au dossier</strong> et choisissez un dossier.
+L&#39;élément <strong>Nouveau dossier…</strong>, en bas de ce sous-menu, crée un dossier qui contient la
+sélection. Les dossiers dynamiques apparaissent grisés dans ce sous-menu, car leur requête décide
+de leurs messages.</li>
+<li>Faites glisser la sélection sur un dossier de la barre latérale.</li>
+</ul>
+<p>L&#39;application confirme avec le nom du dossier et le nombre de messages ajoutés. Ajouter un message
+qui se trouve déjà dans le dossier ne change rien.</p>
+<h2 id="comment-retirer-des-messages-d-un-dossier">Comment retirer des messages d&#39;un dossier ?</h2>
+<ol>
+<li>Cliquez sur le dossier dans la barre latérale, pour que la recherche contienne <code>folder:&quot;Nom&quot;</code>.</li>
+<li>Sélectionnez les messages à retirer.</li>
+<li>Faites un clic droit dessus et choisissez <strong>Retirer du dossier « Nom »</strong>.</li>
+</ol>
+<p>Cet élément n&#39;apparaît que si la recherche en cours contient ce dossier, et jamais pour un dossier
+dynamique. Les messages restent dans la boîte mail et dans leurs autres dossiers.</p>
+<h2 id="comment-ouvrir-un-dossier">Comment ouvrir un dossier ?</h2>
+<p>Cliquez sur le dossier dans la section <strong>Dossiers</strong> de la barre latérale. La barre de recherche
+contient alors <code>folder:&quot;Nom&quot;</code>. Un second clic sur le même dossier réaffiche tous les messages. Les
+pastilles de dossier affichées sous l&#39;objet, dans le volet de lecture, ouvrent elles aussi le
+dossier.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/sidebar.png" width="464" height="1528" alt="La barre latérale affiche les sections Mailboxes, Labels, Folders et Tags avec le nombre de messages à côté de chaque élément." loading="lazy" decoding="async">
+  <figcaption>La section Dossiers de la barre latérale liste chaque dossier avec son nombre de messages.</figcaption>
+</figure>
+<p>L&#39;opérateur <code>folder:</code> se combine avec tous les autres opérateurs :</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Recherche, Résultat">
+<table>
+<thead>
+<tr>
+<th>Recherche</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>folder:Voyages</code></td>
+<td>Messages du dossier Voyages</td>
+</tr>
+<tr>
+<td><code>folder:&quot;Factures 2026&quot; -tag:payée</code></td>
+<td>Messages du dossier qui ne portent pas le tag payée</td>
+</tr>
+<tr>
+<td><code>-folder:Voyages from:olivia</code></td>
+<td>Messages d&#39;Olivia qui ne sont pas dans le dossier</td>
+</tr>
+<tr>
+<td><code>folder:Voyages has:attachment</code></td>
+<td>Messages du dossier qui ont une pièce jointe</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="comment-completer-un-dossier-avec-les-nouveaux-resultats">Comment compléter un dossier avec les nouveaux résultats ?</h2>
+<p>Un dossier créé depuis une recherche retient cette recherche. Faites un clic droit sur le dossier
+et choisissez <strong>Relancer la recherche d&#39;origine</strong>. La liste affiche alors les résultats actuels de
+la recherche et le dossier n&#39;est pas modifié. Pour ajouter les nouveaux résultats, cliquez sur
+<strong>Enregistrer dans un dossier</strong> et choisissez le même dossier. Les messages qui s&#39;y trouvent déjà
+n&#39;y figurent qu&#39;une fois.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Remarque :</strong> Un dossier statique ne se met jamais à jour tout seul. C&#39;est un ensemble fixe de
+messages, ce qui garde votre classement stable quand l&#39;archive change. Choisissez un
+<a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">dossier dynamique</a> si vous voulez que le dossier suive
+sa requête.</p>
+</aside>
+<h2 id="comment-renommer-exporter-ou-supprimer-un-dossier">Comment renommer, exporter ou supprimer un dossier ?</h2>
+<p>Faites un clic droit sur le dossier dans la barre latérale, ou cliquez sur son bouton <strong>…</strong>, qui
+apparaît au survol de la ligne.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Effet">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Renommer</strong></td>
+<td>Le nom devient modifiable sur place. <code>Entrée</code> enregistre et <code>Échap</code> annule.</td>
+</tr>
+<tr>
+<td><strong>Relancer la recherche d&#39;origine</strong></td>
+<td>La recherche enregistrée est relancée. L&#39;élément n&#39;apparaît que pour un dossier statique créé depuis une recherche.</td>
+</tr>
+<tr>
+<td><strong>Exporter en .mbox…</strong></td>
+<td>Les messages du dossier sont écrits dans un fichier <code>.mbox</code> que vous nommez dans la fenêtre d&#39;enregistrement.</td>
+</tr>
+<tr>
+<td><strong>Exporter en zip de .eml…</strong></td>
+<td>Chaque message est écrit dans un fichier <code>.eml</code>, et le tout dans un fichier zip que vous nommez dans la fenêtre d&#39;enregistrement.</td>
+</tr>
+<tr>
+<td><strong>Supprimer…</strong></td>
+<td>L&#39;application demande une confirmation, puis supprime le dossier. Les messages restent dans la boîte mail.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Renommer un dossier réécrit aussi les recherches enregistrées des autres dossiers qui le
+mentionnent. La page <a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a> décrit les
+deux formats d&#39;export et leurs limites.</p>
+<h2 id="ou-les-dossiers-sont-ils-enregistres">Où les dossiers sont-ils enregistrés ?</h2>
+<p>Les dossiers sont enregistrés dans le même fichier que les tags. Ce fichier s&#39;appelle
+<code>annotations/&lt;identifiant de la boîte mail&gt;.json</code> et se trouve dans le dossier de données de
+l&#39;application. Sur macOS, il s&#39;agit de <code>~/Library/Application Support/com.mboxviewer.viewer/annotations/</code>.
+Sur Windows, il s&#39;agit de <code>%LOCALAPPDATA%\com.mboxviewer.viewer\annotations\</code>. La page
+<a href="../../../fr/docs/sort-and-classify/tags.html">Tags</a> explique comment l&#39;application les rattache à chaque message.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> Sauvegardez le dossier <code>annotations</code> si vos dossiers virtuels comptent pour vous.
+L&#39;application sait reconstruire un index, mais elle ne peut pas reconstruire vos dossiers.</p>
+</aside>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Qu'est-ce qu'un dossier virtuel ?</summary>
+        <div class="faq-answer"><p>Un dossier virtuel est un ensemble nommé de messages d&#39;une même boîte mail. Les messages restent à leur place dans le fichier mbox, et un message peut appartenir à plusieurs dossiers à la fois.</p></div>
+      </details>
+      <details>
+        <summary>Un dossier se met-il à jour quand de nouveaux messages correspondent à sa recherche ?</summary>
+        <div class="faq-answer"><p>Pas un dossier statique. Il garde les messages qu&#39;il a reçus : relancez la recherche et enregistrez-la dans le même dossier pour y ajouter les nouveaux résultats. Un dossier dynamique suit sa requête et s&#39;actualise après une réindexation ou une modification des tags ou des dossiers.</p></div>
+      </details>
+      <details>
+        <summary>Combien de messages une recherche peut-elle enregistrer dans un dossier ?</summary>
+        <div class="faq-answer"><p><strong>Enregistrer dans un dossier</strong> accepte jusqu&#39;à 500 000 résultats. Au-delà, l&#39;application affiche « Trop de résultats » et n&#39;ajoute rien. Il faut alors affiner la recherche.</p></div>
+      </details>
+      <details>
+        <summary>Enregistrer dans un dossier ajoute-t-il seulement les messages visibles ?</summary>
+        <div class="faq-answer"><p>Non. Le bouton ajoute tous les résultats de la recherche, y compris ceux que la liste n&#39;a pas encore chargés. Avec <strong>Nouveau dossier…</strong>, la fenêtre indique le nombre de résultats qui seront ajoutés.</p></div>
+      </details>
+      <details>
+        <summary>Comment retirer un message d'un dossier ?</summary>
+        <div class="faq-answer"><p>Ouvrez le dossier, faites un clic droit sur le message et choisissez <strong>Retirer du dossier « Nom »</strong>. Le message quitte le dossier et reste dans la boîte mail.</p></div>
+      </details>
+      <details>
+        <summary>Supprimer un dossier supprime-t-il ses messages ?</summary>
+        <div class="faq-answer"><p>Non. La suppression ne concerne que le dossier lui-même. Tous les messages restent dans la boîte mail, et la fenêtre de confirmation indique combien de messages le dossier contient.</p></div>
+      </details>
+      <details>
+        <summary>Un message peut-il se trouver dans plusieurs dossiers ?</summary>
+        <div class="faq-answer"><p>Oui. Un message peut appartenir à autant de dossiers que vous voulez. Le volet de lecture affiche les dossiers du message ouvert sous son objet.</p></div>
+      </details>
+      <details>
+        <summary>Quelle différence entre un dossier et un tag ?</summary>
+        <div class="faq-answer"><p>Un tag a une couleur et apparaît sous forme de point sur chaque ligne de la liste. Un dossier n&#39;a pas de couleur, mais il peut retenir la recherche qui l&#39;a rempli. Les deux sont enregistrés hors du fichier mbox et fonctionnent tous deux dans les recherches.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je exporter les messages d'un dossier ?</summary>
+        <div class="faq-answer"><p>Oui. Faites un clic droit sur le dossier et choisissez <strong>Exporter en .mbox…</strong> ou <strong>Exporter en zip de .eml…</strong>. Un export contient au plus 10 000 messages, et la boîte mail elle-même n&#39;est pas modifiée.</p></div>
+      </details>
+      <details>
+        <summary>Les dossiers résistent-ils à une réindexation ?</summary>
+        <div class="faq-answer"><p>Oui. Les dossiers sont rattachés à l&#39;en-tête Message-ID de chaque message et enregistrés à part de l&#39;index. Ils restent intacts après une réindexation, un déplacement ou un changement de nom du fichier.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a><span>Un dossier dynamique de Mbox Viewer est une recherche enregistrée. Il suit sa requête et se met à jour après une réindexation ou un changement de ses tags.</span></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a><span>Exportez un dossier ou des messages sélectionnés de Mbox Viewer en fichier .mbox ou en zip de fichiers .eml. Un export contient 10 000 messages et 2 Gio.</span></li>
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a><span>Classez vos messages dans Mbox Viewer avec des tags de 16 couleurs, puis retrouvez-les d'un clic ou avec l'opérateur tag. Le fichier mbox reste intact.</span></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a><span>Sélectionnez plusieurs messages dans Mbox Viewer avec Cmd ou Ctrl, Maj ou Cmd+A, puis étiquetez-les ou déposez-les sur un dossier ou un tag.</span></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a><span>Cette page présente les raccourcis clavier de Mbox Viewer sur macOS et Windows pour la recherche, la liste, la sélection, les tags, les menus et les fenêtres.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-03">3 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/sort-and-classify/virtual-folders.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/sort-and-classify/virtual-folders.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

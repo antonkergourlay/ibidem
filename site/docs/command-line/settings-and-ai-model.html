@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change settings and the AI model from a terminal</title>
+<meta name="description" content="Read and change the settings of Mbox Viewer, share mailboxes with AI assistants, print the MCP configuration and install the AI search model from a terminal.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/command-line/settings-and-ai-model.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/command-line/settings-and-ai-model.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/command-line/settings-and-ai-model.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/command-line/settings-and-ai-model.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Change settings and the AI model from a terminal">
+<meta property="og:description" content="Read and change the settings of Mbox Viewer, share mailboxes with AI assistants, print the MCP configuration and install the AI search model from a terminal.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/command-line/settings-and-ai-model.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Change settings and the AI model from a terminal">
+<meta name="twitter:description" content="Read and change the settings of Mbox Viewer, share mailboxes with AI assistants, print the MCP configuration and install the AI search model from a terminal.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Change settings and the AI model from a terminal",
+  "description": "Read and change the settings of Mbox Viewer, share mailboxes with AI assistants, print the MCP configuration and install the AI search model from a terminal.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/command-line/settings-and-ai-model.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/command-line/settings-and-ai-model.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Change settings and the AI model from a terminal",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/command-line/settings-and-ai-model.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I change a setting while the app is open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. --set-settings, --share, --unshare and --regenerate-mcp-token exit with code 5 while the app runs, because the app would write its own copy of the settings over the change. --settings reads them at any time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does --settings not show the MCP token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The token is a secret, and settings often end up in logs and support requests. --settings only says set or not set. --mcp-config prints the token, because an AI assistant needs it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I set up an AI assistant on a machine without a screen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run mbox-viewer --set-settings --mcp on, share the mailboxes with --share, then copy the output of mbox-viewer --mcp-config into the configuration of the assistant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to my AI assistants when I regenerate the token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They stop working until you set them up again. --regenerate-mcp-token asks for --yes, and the output of --mcp-config gives the new configuration."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install the AI search model without the app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Close the app and run mbox-viewer --install-model. It downloads 149 MB, installs the model and prepares the mailboxes for AI search. The progress is shown on standard error."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does --allow-fallback do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It accepts in advance the larger download from the fallback server. When the usual copy of the model is no longer available, the command then downloads the original model (531 MB) and converts it on this computer instead of stopping with exit code 6."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does --install-model download the model twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. When the model is already installed, the command downloads nothing and only prepares the mailboxes that still need it. An interrupted download resumes where it stopped."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does --uninstall-model delete?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It deletes the AI search model and the AI search data of every mailbox. The mailboxes, their indexes, tags and folders stay, and keyword search keeps working. When no model is installed, it changes nothing and exits with code 0, even while the app is open."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are the data folder and the logs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run mbox-viewer --paths. It prints the data folder, the logs folder, the MCP audit log, the settings file, the model folder and the executable, and it creates nothing."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/command-line/settings-and-ai-model.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/command-line/settings-and-ai-model.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html" aria-current="page">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#command-line">Command line</a></li><li aria-current="page">Change settings and the AI model from a terminal</li></ol></nav>
+    <article class="doc-article">
+      <h1>Change settings and the AI model from a terminal</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-read-the-settings">How do I read the settings?</a></li><li><a href="#how-do-i-change-settings">How do I change settings?</a></li><li><a href="#how-do-i-share-mailboxes-with-ai-assistants">How do I share mailboxes with AI assistants?</a></li><li><a href="#where-are-the-files-of-mbox-viewer">Where are the files of Mbox Viewer?</a></li><li><a href="#how-do-i-install-the-ai-search-model">How do I install the AI search model?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>The settings and model commands do what the <strong>Settings</strong> panel of the app does. They read and
+change the settings, choose the mailboxes that AI assistants can see, print the configuration that
+an AI assistant needs and install or remove the AI search model. They are useful on a server, over
+SSH, or in a script that sets up several computers. The commands that change something need the
+app to be closed, as <a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a> explains.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Command, While the app is open, What it does">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>While the app is open</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--settings</code></td>
+<td>It works.</td>
+<td>It prints the settings. The MCP token is never printed.</td>
+</tr>
+<tr>
+<td><code>--set-settings</code></td>
+<td>It exits with code 5.</td>
+<td>It changes one or more settings.</td>
+</tr>
+<tr>
+<td><code>--share</code></td>
+<td>It exits with code 5.</td>
+<td>It shares mailboxes with AI assistants.</td>
+</tr>
+<tr>
+<td><code>--unshare</code></td>
+<td>It exits with code 5.</td>
+<td>It stops sharing mailboxes.</td>
+</tr>
+<tr>
+<td><code>--regenerate-mcp-token</code></td>
+<td>It exits with code 5.</td>
+<td>It replaces the MCP token. It needs <code>--yes</code>.</td>
+</tr>
+<tr>
+<td><code>--mcp-config</code></td>
+<td>It works.</td>
+<td>It prints the MCP configuration of the AI assistants, token included.</td>
+</tr>
+<tr>
+<td><code>--paths</code></td>
+<td>It works.</td>
+<td>It prints the folders and files that Mbox Viewer uses.</td>
+</tr>
+<tr>
+<td><code>--model-status</code></td>
+<td>It works.</td>
+<td>It says whether the AI search model is installed.</td>
+</tr>
+<tr>
+<td><code>--install-model</code></td>
+<td>It exits with code 5.</td>
+<td>It downloads and installs the model. The mailboxes are then prepared for AI search.</td>
+</tr>
+<tr>
+<td><code>--reinstall-model</code></td>
+<td>It exits with code 5.</td>
+<td>It downloads and installs the model again.</td>
+</tr>
+<tr>
+<td><code>--uninstall-model</code></td>
+<td>It exits with code 5, unless no model is installed.</td>
+<td>It removes the model and the AI search data. It needs <code>--yes</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="how-do-i-read-the-settings">How do I read the settings?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --settings
+</code></pre>
+<pre tabindex="0"><code class="language-text">language               system
+mcp.enabled            on
+mcp.token              set
+mcp.allowed_mailboxes  All mail, Work
+mcp.allow_writes       off
+mcp.export_dir         none
+model.status           installed
+model.prompt           ask
+model.installed_at     2026-11-30 18:02:11 UTC
+model.snoozed_until    none
+</code></pre>
+<p>The shared mailboxes are shown by name and the dates in UTC. With <code>--json</code>, the command prints the
+settings object of the app, with <code>mcp.token</code> always <code>null</code> and <code>mcp.token_set</code> set to <code>true</code> or
+<code>false</code>. <code>allowed_mailboxes</code> then holds mailbox ids. When <code>settings.json</code> cannot be read, the
+command shows the default settings and a note on standard error says so.
+<a href="../../docs/settings/reference.html">Settings reference</a> explains each setting.</p>
+<h2 id="how-do-i-change-settings">How do I change settings?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --set-settings --language fr
+mbox-viewer --set-settings --mcp on --mcp-writes on --mcp-export-dir ~/Exports
+mbox-viewer --set-settings --mcp-export-dir none --model-prompt never
+</code></pre>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Option, Values, Setting">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Values</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--language LANGUAGE</code></td>
+<td><code>system</code>, <code>en</code> or <code>fr</code></td>
+<td>The language of the window. <code>system</code> follows the language of the computer.</td>
+</tr>
+<tr>
+<td><code>--mcp on|off</code></td>
+<td><code>on</code> or <code>off</code></td>
+<td>The MCP server that gives AI assistants access. Turning it on for the first time creates the token.</td>
+</tr>
+<tr>
+<td><code>--mcp-writes on|off</code></td>
+<td><code>on</code> or <code>off</code></td>
+<td>Whether AI assistants may tag, file and export messages.</td>
+</tr>
+<tr>
+<td><code>--mcp-export-dir FOLDER|none</code></td>
+<td>An existing folder, or <code>none</code></td>
+<td>The folder where AI assistants may write exports. <code>none</code> clears it.</td>
+</tr>
+<tr>
+<td><code>--model-prompt ask|never</code></td>
+<td><code>ask</code> or <code>never</code></td>
+<td>Whether the app offers to install the AI search model at startup.</td>
+</tr>
+<tr>
+<td><code>--yes</code></td>
+<td>(none)</td>
+<td>It lets the command replace a <code>settings.json</code> that cannot be read.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Give at least one option. The command prints the new settings in the same form as <code>--settings</code>. A
+relative export folder is taken from the current folder. A folder that does not exist, the home folder, a disk root or a folder
+inside the data folder of the app stops the command with <code>invalid_export_dir</code> and exit code 2.
+When the MCP server is off, a note reminds you that AI assistants see the change once it is on.</p>
+<p>When <code>settings.json</code> cannot be read, <code>--set-settings</code> refuses to replace it and exits with code 2,
+because the file may hold your token and your shared mailboxes. The message says <code>--yes replaces it with the default settings plus this change (MCP token and shared mailboxes included)</code>. Run the
+command again with <code>--yes</code> to replace it with the default settings plus your change. <code>--share</code>, <code>--unshare</code> and
+<code>--regenerate-mcp-token</code> refuse in that case too, and the message gives the command that repairs
+the file.</p>
+<h2 id="how-do-i-share-mailboxes-with-ai-assistants">How do I share mailboxes with AI assistants?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --set-settings --mcp on
+mbox-viewer --share &quot;All mail&quot; Work
+mbox-viewer --unshare Work
+mbox-viewer --mcp-config
+</code></pre>
+<p><code>--share</code> adds mailboxes to the list that AI assistants can see, and <code>--unshare</code> takes them off.
+Each mailbox is named as in the other commands, by id, name, path or the start of its name. An
+unknown mailbox stops the command with exit code 1 before anything changes, and sharing a mailbox
+twice changes nothing. <a href="../../docs/mcp/permissions.html">Permissions</a> explains what a shared mailbox gives
+access to.</p>
+<h3 id="how-do-i-get-the-configuration-of-an-ai-assistant">How do I get the configuration of an AI assistant?</h3>
+<p><code>--mcp-config</code> prints the configuration that Claude Desktop, Cursor, Claude Code and other MCP
+clients need, in three labelled parts:</p>
+<pre tabindex="0"><code class="language-text">Claude Desktop and Cursor (mcpServers JSON):
+{ &quot;mcpServers&quot;: { &quot;mbox-viewer&quot;: { &quot;command&quot;: &quot;...&quot;, &quot;args&quot;: [&quot;--mcp&quot;], &quot;env&quot;: { &quot;MBOX_VIEWER_MCP_TOKEN&quot;: &quot;...&quot; } } } }
+
+Claude Code:
+claude mcp add --scope user mbox-viewer -e MBOX_VIEWER_MCP_TOKEN=... -- &#39;/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer&#39; --mcp
+
+Other clients:
+MBOX_VIEWER_MCP_TOKEN=... &#39;/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer&#39; --mcp
+</code></pre>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> The output holds the MCP token, which gives access to your shared mailboxes. Keep it
+out of shared documents, tickets and screenshots. When standard output is a terminal, the
+command reminds you of this on standard error.</p>
+</aside>
+<p>Without a token, the command exits with code 1 and says <code>the MCP server has no token: enable it first with --set-settings --mcp on</code>. It also warns on standard error when the MCP server is off,
+and when the executable runs from a place that the configuration cannot rely on. A removable
+volume and the temporary location that macOS uses for an app outside the Applications folder are
+two examples. With <code>--json</code>, it prints the same snippets as the app. The pages on <a href="../../docs/mcp/claude-desktop.html">Claude
+Desktop</a>, <a href="../../docs/mcp/claude-code.html">Claude Code</a> and <a href="../../docs/mcp/other-clients.html">other
+clients</a> say where each part goes.</p>
+<h3 id="how-do-i-replace-the-mcp-token">How do I replace the MCP token?</h3>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --regenerate-mcp-token --yes
+mbox-viewer --mcp-config
+</code></pre>
+<p>The old token stops working, so every AI assistant must be set up again with the new
+output of <code>--mcp-config</code>. Without <code>--yes</code>, the command explains this, changes nothing and exits
+with code 2.</p>
+<h2 id="where-are-the-files-of-mbox-viewer">Where are the files of Mbox Viewer?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --paths
+</code></pre>
+<pre tabindex="0"><code class="language-text">data_dir       /Users/alex/Library/Application Support/com.mboxviewer.viewer
+logs_dir       /Users/alex/Library/Logs/com.mboxviewer.viewer
+audit_log      /Users/alex/Library/Logs/com.mboxviewer.viewer/mcp-audit.jsonl
+settings_file  /Users/alex/Library/Application Support/com.mboxviewer.viewer/settings.json
+model_dir      /Users/alex/Library/Application Support/com.mboxviewer.viewer/models/potion-multilingual-128M-int8
+executable     /Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer
+</code></pre>
+<p><code>--paths</code> reads nothing and creates nothing, so it also works before the first start of the app.
+With <code>--json</code>, it prints the same six keys, and <code>executable</code> is <code>null</code> when the path of the
+program cannot be found. <a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a>
+describes each folder.</p>
+<h2 id="how-do-i-install-the-ai-search-model">How do I install the AI search model?</h2>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --model-status
+mbox-viewer --install-model
+</code></pre>
+<p><code>--model-status</code> reads the state of the model without changing anything. It prints <code>state</code>
+(<code>not_installed</code>, <code>installed</code> or <code>failed</code>), the model id, the download size and the install date.
+With <code>--json</code>, it prints the model status object of the app, whose <code>state</code> field gives the same
+value. It never reports a download that another process is running.</p>
+<p><code>--install-model</code> downloads the model (149 MB), checks it, installs it and then prepares every
+ready mailbox for AI search. The progress goes to standard error, with sizes in binary units, so
+the 149 MB download reads <code>141.8 MB</code>:</p>
+<pre tabindex="0"><code class="language-text">Downloading the AI search model: 48.6 MB of 141.8 MB (34%)
+</code></pre>
+<ul>
+<li><code>--no-embed</code> installs the model and prepares no mailbox. <code>--embed</code> prepares them later, as
+<a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a> shows.</li>
+<li>When the model is already installed, the command downloads nothing. It prepares the mailboxes
+that still need it and says <code>the AI search model is already installed</code>.</li>
+<li>Ctrl-C cancels the download and exits with code 130. The next <code>--install-model</code> resumes it.</li>
+<li>A download that fails exits with code 6 and gives the reason on standard error. The same
+applies to a mailbox that cannot be prepared.</li>
+</ul>
+<h3 id="what-if-the-usual-copy-of-the-model-is-gone">What if the usual copy of the model is gone?</h3>
+<p>The model comes from an int8 copy that may disappear one day. When it does, the command exits
+with code 6 and suggests <code>--allow-fallback</code>:</p>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --install-model --allow-fallback
+</code></pre>
+<p>With <code>--allow-fallback</code>, the command downloads the original model from its official repository
+(531 MB) when the usual copy fails, and converts it on this computer into the same model. Without
+the option, it never downloads the larger file. <a href="../../docs/search/ai-search.html">AI search</a> explains
+where the files come from.</p>
+<h3 id="how-do-i-reinstall-or-remove-the-model">How do I reinstall or remove the model?</h3>
+<pre tabindex="0"><code class="language-sh">mbox-viewer --reinstall-model
+mbox-viewer --uninstall-model --yes
+</code></pre>
+<p><code>--reinstall-model</code> deletes the installed model and downloads it again, which repairs damaged
+files. It never falls back to the original model, so run <code>--install-model --allow-fallback</code> when
+it asks for that. <code>--uninstall-model</code> deletes the model and the AI search data of every mailbox.
+Without <code>--yes</code>, it explains what it would delete, changes nothing and exits with code 2. Without
+an installed model, <code>--uninstall-model --yes</code> changes nothing, keeps your settings and exits with
+code 0, even while the app is open. It prints the model status and the note <code>the AI search model is not installed; nothing was changed</code>. Both commands print the new model status, and keyword
+search keeps working without the model.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Can I change a setting while the app is open?</summary>
+        <div class="faq-answer"><p>No. <code>--set-settings</code>, <code>--share</code>, <code>--unshare</code> and <code>--regenerate-mcp-token</code> exit with code 5 while the app runs, because the app would write its own copy of the settings over the change. <code>--settings</code> reads them at any time.</p></div>
+      </details>
+      <details>
+        <summary>Why does --settings not show the MCP token?</summary>
+        <div class="faq-answer"><p>The token is a secret, and settings often end up in logs and support requests. <code>--settings</code> only says <code>set</code> or <code>not set</code>. <code>--mcp-config</code> prints the token, because an AI assistant needs it.</p></div>
+      </details>
+      <details>
+        <summary>How do I set up an AI assistant on a machine without a screen?</summary>
+        <div class="faq-answer"><p>Run <code>mbox-viewer --set-settings --mcp on</code>, share the mailboxes with <code>--share</code>, then copy the output of <code>mbox-viewer --mcp-config</code> into the configuration of the assistant.</p></div>
+      </details>
+      <details>
+        <summary>What happens to my AI assistants when I regenerate the token?</summary>
+        <div class="faq-answer"><p>They stop working until you set them up again. <code>--regenerate-mcp-token</code> asks for <code>--yes</code>, and the output of <code>--mcp-config</code> gives the new configuration.</p></div>
+      </details>
+      <details>
+        <summary>How do I install the AI search model without the app?</summary>
+        <div class="faq-answer"><p>Close the app and run <code>mbox-viewer --install-model</code>. It downloads 149 MB, installs the model and prepares the mailboxes for AI search. The progress is shown on standard error.</p></div>
+      </details>
+      <details>
+        <summary>What does --allow-fallback do?</summary>
+        <div class="faq-answer"><p>It accepts in advance the larger download from the fallback server. When the usual copy of the model is no longer available, the command then downloads the original model (531 MB) and converts it on this computer instead of stopping with exit code 6.</p></div>
+      </details>
+      <details>
+        <summary>Does --install-model download the model twice?</summary>
+        <div class="faq-answer"><p>No. When the model is already installed, the command downloads nothing and only prepares the mailboxes that still need it. An interrupted download resumes where it stopped.</p></div>
+      </details>
+      <details>
+        <summary>What does --uninstall-model delete?</summary>
+        <div class="faq-answer"><p>It deletes the AI search model and the AI search data of every mailbox. The mailboxes, their indexes, tags and folders stay, and keyword search keeps working. When no model is installed, it changes nothing and exits with code 0, even while the app is open.</p></div>
+      </details>
+      <details>
+        <summary>Where are the data folder and the logs?</summary>
+        <div class="faq-answer"><p>Run <code>mbox-viewer --paths</code>. It prints the data folder, the logs folder, the MCP audit log, the settings file, the model folder and the executable, and it creates nothing.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a><span>Run Mbox Viewer from a terminal or a script. This page shows where the executable is, what works while the app is open and what each exit code means.</span></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a><span>Add mail files, folders and Google Takeout archives to Mbox Viewer from a terminal, keep them up to date and schedule a nightly update.</span></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a><span>This page lists every command of the Mbox Viewer command line with its arguments, options, class, JSON output and exit codes.</span></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a><span>The Settings dialog has four tabs. This page gives the label and default value of each option, the fields of settings.json and where they are stored.</span></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a><span>AI search uses an optional 149 MB local model to find messages about a topic without the exact words, in French and English. See examples and limits.</span></li>
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a><span>Mbox Viewer includes a local MCP server that lets Claude Desktop, Claude Code, Cursor or another AI agent search the mailboxes you choose.</span></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a><span>The MCP server shares only the mailboxes you tick, stays read-only unless you allow changes and writes files only into one folder you choose.</span></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a><span>Mbox Viewer writes its indexes, imports, tags and logs to two folders. This page gives their paths on macOS, Windows and Linux and says what to back up.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-06">6 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/command-line/settings-and-ai-model.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/command-line/settings-and-ai-model.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Référence des paramètres | Mbox Viewer</title>
+<meta name="description" content="Cette page liste toutes les options de la fenêtre Paramètres avec leur valeur par défaut, les champs de settings.json et leur emplacement.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/settings/reference.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/settings/reference.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/settings/reference.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/settings/reference.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Référence des paramètres">
+<meta property="og:description" content="Cette page liste toutes les options de la fenêtre Paramètres avec leur valeur par défaut, les champs de settings.json et leur emplacement.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/settings/reference.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/settings-mcp-fr.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Section Serveur MCP (agents IA) des Paramètres avec Activer le serveur MCP coché, une boîte mail partagée et le bouton Exporter l'extension Claude Desktop">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Référence des paramètres">
+<meta name="twitter:description" content="Cette page liste toutes les options de la fenêtre Paramètres avec leur valeur par défaut, les champs de settings.json et leur emplacement.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/settings-mcp-fr.png">
+<meta name="twitter:image:alt" content="Section Serveur MCP (agents IA) des Paramètres avec Activer le serveur MCP coché, une boîte mail partagée et le bouton Exporter l'extension Claude Desktop">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Référence des paramètres",
+  "description": "Cette page liste toutes les options de la fenêtre Paramètres avec leur valeur par défaut, les champs de settings.json et leur emplacement.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/settings/reference.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/settings/reference.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/settings-mcp-fr.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Référence des paramètres",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/settings/reference.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Où se trouve settings.json sur macOS ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le fichier se trouve dans ~/Library/Application Support/com.mboxviewer.viewer/settings.json. Seul votre compte peut le lire et le modifier, parce qu'il contient le jeton d'accès MCP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où se trouve settings.json sur Windows ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le fichier se trouve dans %LOCALAPPDATA%\\com.mboxviewer.viewer\\settings.json. Le même dossier contient la liste des boîtes mail, les index ainsi que les tags et les dossiers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que se passe-t-il si settings.json est corrompu ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer démarre avec les réglages par défaut et écrit un avertissement dans son journal. Le serveur MCP reste alors éteint, et un fichier abîmé n'ouvre donc jamais l'accès à votre courrier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment remettre tous les réglages à leur valeur par défaut ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quittez Mbox Viewer, supprimez settings.json, puis rouvrez l'application. Le serveur MCP perd alors son jeton, et chaque client que vous aviez connecté devra recevoir le nouveau."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le serveur MCP est-il activé par défaut ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Activer le serveur MCP est décoché sur une nouvelle installation. Aucune boîte mail n'est partagée, les modifications des tags et des dossiers sont refusées et aucun dossier d'export n'est défini."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Désactiver le serveur MCP supprime-t-il le jeton ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Décocher Activer le serveur MCP conserve le jeton, et vos clients fonctionnent de nouveau dès que vous recochez la case. Le jeton ne change que si vous cliquez sur Régénérer le jeton…."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi l'application refuse-t-elle le dossier d'export que j'ai choisi ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le dossier se trouve à un emplacement protégé. Mbox Viewer refuse la racine du disque, votre dossier personnel, les dossiers cachés qu'il contient, les dossiers de démarrage et les dossiers de l'application elle-même."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les tags et les dossiers virtuels font-ils partie des réglages ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Les tags et les dossiers virtuels sont stockés boîte par boîte dans le dossier annotations, qui se trouve à côté de settings.json. Réinitialiser les réglages ne les touche pas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer synchronise-t-il les réglages entre plusieurs ordinateurs ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Mbox Viewer n'a pas de compte et garde ses réglages sur votre ordinateur uniquement. Pour retrouver vos réglages sur un autre ordinateur, copiez settings.json pendant que l'application est fermée sur les deux machines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment empêcher l'application de proposer le modèle de recherche IA ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Décochez Proposer l'installation au démarrage dans l'onglet Recherche IA, ou cliquez sur Jamais dans la fenêtre du démarrage. Les deux règlent model.prompt sur \"never\" dans settings.json. La suppression du modèle fait de même."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La vérification des mises à jour est-elle active par défaut ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Me prévenir quand une nouvelle version sort est décoché sur une nouvelle installation, donc l'application ne vérifie jamais d'elle-même. Vérifier maintenant dans l'onglet Mises à jour vérifie une fois, quand vous cliquez dessus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quels réglages s'appliquent sans redémarrage ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tous s'appliquent aussitôt dans Mbox Viewer. Un client MCP prend en compte les changements de règles à sa requête suivante, mais il doit être redémarré après la première installation ou un changement de jeton."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je modifier les réglages en ligne de commande ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. La commande mbox-viewer --settings les affiche pendant que l'application est ouverte. Elle n'affiche jamais le jeton MCP. La commande --set-settings change la langue, les options MCP et la proposition du modèle. Elle ne s'exécute que lorsque l'application est fermée, car l'application réécrit settings.json depuis sa mémoire."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/settings/reference.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/settings/reference.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html" aria-current="page">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#settings">Paramètres</a></li><li aria-current="page">Référence des paramètres</li></ol></nav>
+    <article class="doc-article">
+      <h1>Référence des paramètres</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-ouvrir-les-parametres">Comment ouvrir les Paramètres ?</a></li><li><a href="#options-de-langue">Options de langue</a></li><li><a href="#options-de-lecture">Options de lecture</a></li><li><a href="#options-du-modele-local">Options du modèle local</a></li><li><a href="#options-du-serveur-mcp">Options du serveur MCP</a></li><li><a href="#boutons-de-connecter-un-client">Boutons de Connecter un client</a></li><li><a href="#options-de-mise-a-jour">Options de mise à jour</a></li><li><a href="#ou-sont-enregistres-les-parametres">Où sont enregistrés les paramètres ?</a></li><li><a href="#que-contient-settings-json">Que contient settings.json ?</a></li><li><a href="#quels-dossiers-peuvent-servir-de-dossier-d-export">Quels dossiers peuvent servir de dossier d'export ?</a></li><li><a href="#que-retient-encore-l-application">Que retient encore l'application ?</a></li><li><a href="#comment-reinitialiser-les-parametres">Comment réinitialiser les paramètres ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Cette page décrit chaque option de la fenêtre <strong>Paramètres</strong> de Mbox Viewer avec son libellé
+exact, sa valeur par défaut et son effet. La fenêtre compte quatre onglets.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Onglet, Contenu">
+<table>
+<thead>
+<tr>
+<th>Onglet</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Général</strong></td>
+<td>Les sections <strong>Langue</strong> et <strong>Lecture</strong></td>
+</tr>
+<tr>
+<td><strong>Recherche IA</strong></td>
+<td>La section <strong>Modèle local</strong>, qui installe le modèle de la recherche IA</td>
+</tr>
+<tr>
+<td><strong>Serveur MCP</strong></td>
+<td>La section <strong>Serveur MCP (agents IA)</strong> et les boutons qui connectent un client</td>
+</tr>
+<tr>
+<td><strong>Mises à jour</strong></td>
+<td>La vérification facultative des mises à jour et le bouton <strong>Vérifier maintenant</strong></td>
+</tr>
+</tbody></table>
+</div>
+<p>Au cours d&#39;une session, la fenêtre se rouvre sur le dernier onglet utilisé. L&#39;application
+enregistre chaque changement dès que vous le faites. La langue, la proposition du modèle de
+recherche IA au démarrage, les options du serveur MCP et la vérification des mises à jour vont dans
+un fichier nommé <code>settings.json</code>. Les options de lecture restent dans le stockage local de la
+fenêtre.</p>
+<h2 id="comment-ouvrir-les-parametres">Comment ouvrir les Paramètres ?</h2>
+<p>Cliquez sur le bouton en forme d&#39;engrenage de la barre du haut. Sur macOS, vous pouvez aussi
+choisir <strong>Mbox Viewer › Préférences…</strong> ou appuyer sur <code>⌘,</code>. Sur Windows, la commande se trouve
+dans <strong>Fichier › Paramètres…</strong> et le raccourci est <code>Ctrl+,</code>. Appuyez sur <code>Échap</code> pour refermer la
+fenêtre.</p>
+<h2 id="options-de-langue">Options de langue</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Option, Par défaut, Effet">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Par défaut</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Langue du système (…)</strong></td>
+<td>Sélectionnée</td>
+<td>L&#39;application passe en français quand la langue du système commence par <code>fr</code>, et en anglais sinon. Les parenthèses indiquent la langue retenue.</td>
+</tr>
+<tr>
+<td><strong>English</strong></td>
+<td>Non sélectionnée</td>
+<td>L&#39;interface, les menus natifs et les boîtes de dialogue du système passent en anglais.</td>
+</tr>
+<tr>
+<td><strong>Français</strong></td>
+<td>Non sélectionnée</td>
+<td>L&#39;interface, les menus natifs et les boîtes de dialogue du système passent en français.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Le changement s&#39;applique tout de suite à toute l&#39;application. La page
+<a href="../../../fr/docs/settings/language.html">Langue et préférences</a> détaille ce que le réglage traduit et ce qu&#39;il
+laisse tel quel.</p>
+<h2 id="options-de-lecture">Options de lecture</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Option, Par défaut, Effet">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Par défaut</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Afficher le volet de lecture</strong></td>
+<td>Cochée</td>
+<td>La liste des messages et le volet de lecture s&#39;affichent côte à côte. Quand la case est décochée, un message ouvert remplace la liste.</td>
+</tr>
+<tr>
+<td><strong>Toujours afficher les images distantes</strong></td>
+<td>Décochée</td>
+<td>Les images venues d&#39;Internet se chargent dans tous les e-mails HTML. Quand la case est décochée, l&#39;application les bloque jusqu&#39;à ce que vous cliquiez sur <strong>Afficher les images</strong>.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Le bouton <strong>Masquer le volet de lecture</strong> ou <strong>Afficher le volet de lecture</strong> de la barre du haut
+bascule la première option. Le bouton <strong>Toujours afficher les images</strong> du volet de lecture coche
+la seconde.</p>
+<h2 id="options-du-modele-local">Options du modèle local</h2>
+<p>La section <strong>Modèle local</strong> de l&#39;onglet <strong>Recherche IA</strong> installe et supprime le modèle facultatif
+qui permet la
+<a href="../../../fr/docs/search/ai-search.html">recherche IA</a>. Le téléchargement fait 149 Mo, et
+l&#39;application ne le lance jamais d&#39;elle-même.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Par défaut, Effet">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Par défaut</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ligne d&#39;état</td>
+<td>« Non installé. Le téléchargement fait 149 Mo. »</td>
+<td>Elle indique l&#39;état du modèle. Pendant un téléchargement, elle affiche par exemple « Téléchargement : 61 Mo sur 149 Mo. » avec une barre de progression. Une fois le modèle installé, elle donne la date de l&#39;installation.</td>
+</tr>
+<tr>
+<td><strong>Installer</strong></td>
+<td>Sans objet</td>
+<td>Le modèle se télécharge et s&#39;installe en arrière-plan. <strong>Annuler</strong> arrête le téléchargement, et le clic suivant sur <strong>Installer</strong> le reprend.</td>
+</tr>
+<tr>
+<td><strong>Télécharger de nouveau</strong></td>
+<td>Sans objet</td>
+<td>Les fichiers du modèle sont remplacés par une copie neuve, et les données préparées sont conservées. Le bouton remplace <strong>Installer</strong> quand les fichiers du modèle ne peuvent pas être lus.</td>
+</tr>
+<tr>
+<td><strong>Supprimer le modèle…</strong></td>
+<td>Sans objet</td>
+<td>Le modèle et les données préparées de toutes les boîtes sont supprimés après confirmation. La recherche IA s&#39;arrête jusqu&#39;à la prochaine installation, et la fenêtre du démarrage ne propose plus le modèle.</td>
+</tr>
+<tr>
+<td>Ligne de préparation</td>
+<td>Sans objet</td>
+<td>Elle indique combien de boîtes sont prêtes et où en est la boîte en cours de préparation. Elle peut par exemple afficher « Boîtes prêtes : 3 sur 4. » et « Inbox : 12 000 sur 50 000 messages. »</td>
+</tr>
+<tr>
+<td><strong>Proposer l&#39;installation au démarrage</strong></td>
+<td>Cochée</td>
+<td>La fenêtre qui propose le modèle s&#39;affiche une fois par démarrage tant que le modèle n&#39;est pas installé, dès qu&#39;une boîte mail est ouverte. Le bouton <strong>Plus tard</strong> de cette fenêtre la masque pendant 7 jours. Le bouton <strong>Recherche IA</strong> de la barre de recherche ouvre la même fenêtre à tout moment.</td>
+</tr>
+</tbody></table>
+</div>
+<p>La section se termine par les crédits du modèle. Le modèle est potion-multilingual-128M de The
+Minish Lab, publié sous licence MIT, et son vocabulaire vient de BAAI/bge-m3.</p>
+<h2 id="options-du-serveur-mcp">Options du serveur MCP</h2>
+<p>La section <strong>Serveur MCP (agents IA)</strong> de l&#39;onglet <strong>Serveur MCP</strong> pilote le serveur local qui
+permet à des agents IA comme
+Claude Desktop, Claude Code ou Cursor de chercher dans votre courrier.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/settings-mcp-fr.png" width="2560" height="1640" alt="Section Serveur MCP (agents IA) des Paramètres avec Activer le serveur MCP coché, une boîte mail partagée et le bouton Exporter l'extension Claude Desktop" loading="lazy" decoding="async">
+  <figcaption>La section Serveur MCP (agents IA) regroupe les options qui fixent ce qu'un agent IA peut voir et faire.</figcaption>
+</figure>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Option, Par défaut, Effet">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Par défaut</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Activer le serveur MCP</strong></td>
+<td>Décochée</td>
+<td>Le serveur démarre. La première fois, l&#39;application crée un jeton d&#39;accès aléatoire de 64 caractères hexadécimaux.</td>
+</tr>
+<tr>
+<td><strong>Boîtes mail visibles par l&#39;agent</strong></td>
+<td>Aucune cochée</td>
+<td>La liste reprend les boîtes mail ouvertes dans Mbox Viewer. L&#39;agent ne peut chercher et lire que dans celles qui sont cochées.</td>
+</tr>
+<tr>
+<td><strong>Autoriser les modifications des tags et des dossiers</strong></td>
+<td>Décochée</td>
+<td>L&#39;agent peut créer des tags et des dossiers, étiqueter des messages et les ajouter à des dossiers virtuels ou les en retirer.</td>
+</tr>
+<tr>
+<td><strong>Dossier d&#39;export des pièces jointes</strong></td>
+<td>Aucun</td>
+<td>C&#39;est le seul dossier où l&#39;agent a le droit d&#39;enregistrer des pièces jointes. <strong>Choisir…</strong> désigne un dossier et <strong>Effacer</strong> le retire.</td>
+</tr>
+<tr>
+<td><strong>Jeton d&#39;accès</strong></td>
+<td>Créé à la première activation</td>
+<td>La section affiche les 4 premiers caractères du jeton. <strong>Régénérer le jeton…</strong> le remplace après une confirmation.</td>
+</tr>
+<tr>
+<td><strong>Afficher le journal d&#39;audit</strong></td>
+<td>Sans objet</td>
+<td>Le bouton montre le fichier <code>mcp-audit.jsonl</code> dans le Finder ou l&#39;Explorateur de fichiers.</td>
+</tr>
+</tbody></table>
+</div>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> Un e-mail peut contenir des instructions destinées à l&#39;agent, ce qu&#39;on appelle une
+injection de prompt. Quand <strong>Autoriser les modifications des tags et des dossiers</strong> est coché,
+un tel message pourrait amener l&#39;agent à étiqueter ou à classer vos messages. N&#39;activez
+l&#39;option que si vous en avez besoin, et vérifiez ce que fait l&#39;agent.</p>
+</aside>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> L&#39;agent peut écrire dans le dossier d&#39;export toute pièce jointe qu&#39;il lit, y compris
+celle qu&#39;un e-mail malveillant lui demande. Évitez un dossier qui ouvre, exécute ou synchronise
+automatiquement les fichiers.</p>
+</aside>
+<p>Les changements de règles s&#39;appliquent à la prochaine requête de l&#39;agent. La première
+installation et un nouveau jeton demandent de redémarrer le client. Une boîte mail nouvellement
+partagée est tout de suite accessible aux outils, mais la liste des ressources du client ne se met
+à jour qu&#39;après un redémarrage.</p>
+<h2 id="boutons-de-connecter-un-client">Boutons de Connecter un client</h2>
+<p>La partie <strong>Connecter un client</strong> de la section MCP réunit les boutons qui transmettent la
+configuration à un client. Ils restent grisés tant que le serveur est éteint.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Bouton, Ce qu'il fait">
+<table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Ce qu&#39;il fait</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Exporter l&#39;extension Claude Desktop</strong></td>
+<td>Le bouton enregistre un fichier <code>.mcpb</code>, nommé par défaut <code>Mbox Viewer.mcpb</code> et placé dans votre dossier Téléchargements. Double-cliquez dessus pour l&#39;installer dans Claude Desktop.</td>
+</tr>
+<tr>
+<td><strong>Copier le jeton</strong></td>
+<td>Le jeton d&#39;accès complet part dans le presse-papiers. Collez-le quand Claude Desktop le demande.</td>
+</tr>
+<tr>
+<td><strong>Copier pour Claude Desktop</strong></td>
+<td>Le bouton copie un document JSON avec une entrée <code>mcpServers</code> destinée à <code>claude_desktop_config.json</code>. Cursor accepte le même JSON dans <code>~/.cursor/mcp.json</code>.</td>
+</tr>
+<tr>
+<td><strong>Copier pour Claude Code</strong></td>
+<td>Le bouton copie une commande <code>claude mcp add --scope user mbox-viewer</code> à lancer dans un terminal.</td>
+</tr>
+<tr>
+<td><strong>Copier pour les autres clients</strong></td>
+<td>Le bouton copie une ligne de commande générique qui démarre le serveur avec le jeton dans une variable d&#39;environnement.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Les trois derniers boutons se trouvent sous <strong>Autres façons de se connecter</strong>. Chaque texte copié
+contient le chemin absolu de l&#39;application et votre jeton. Si vous déplacez l&#39;application,
+copiez-le de nouveau. La page <a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop</a> détaille pas à
+pas l&#39;extension et la méthode manuelle.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Remarque :</strong> Sur macOS, le bouton d&#39;export reste grisé tant que l&#39;application tourne depuis une
+image disque ou un téléchargement en quarantaine. Déplacez Mbox Viewer dans le dossier
+Applications et ouvrez-le depuis cet endroit.</p>
+</aside>
+<h2 id="options-de-mise-a-jour">Options de mise à jour</h2>
+<p>L&#39;onglet <strong>Mises à jour</strong> vous prévient quand une nouvelle version de Mbox Viewer sort. Il ne
+télécharge et n&#39;installe jamais rien. La page
+<a href="../../../fr/docs/about/changelog.html#comment-installer-une-nouvelle-version">Journal des modifications et versions</a>
+explique comment installer une nouvelle version, et vos boîtes mail, vos tags et vos dossiers
+restent en place.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Par défaut, Effet">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Par défaut</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Me prévenir quand une nouvelle version sort</strong></td>
+<td>Décochée</td>
+<td>Une fois la case cochée, l&#39;application lit un petit fichier sur GitHub environ 5 secondes après son ouverture. Elle saute cette vérification quand la précédente date de moins de 24 heures. Une fenêtre annonce ensuite chaque nouvelle version que vous n&#39;avez pas écartée.</td>
+</tr>
+<tr>
+<td>Ligne de version</td>
+<td>Sans objet</td>
+<td>Elle indique la version en cours d&#39;exécution. Elle affiche par exemple « Vous avez la version 0.13.1. »</td>
+</tr>
+<tr>
+<td><strong>Vérifier maintenant</strong></td>
+<td>Sans objet</td>
+<td>Le bouton vérifie aussitôt, que la case soit cochée ou non. Il affiche « Vérification… » pendant la requête.</td>
+</tr>
+<tr>
+<td>Ligne d&#39;état</td>
+<td>Vide</td>
+<td>Elle donne le résultat de la dernière vérification depuis l&#39;ouverture de l&#39;application. Elle affiche « À jour. » ou « La vérification a échoué. Réessayez plus tard. ». Quand une version plus récente existe, elle affiche « La version X est disponible : » avec le numéro de cette version, suivi d&#39;un lien <strong>Voir la release</strong> qui ouvre la page de la version dans votre navigateur.</td>
+</tr>
+</tbody></table>
+</div>
+<p>La requête n&#39;envoie rien sur vous ni sur votre courrier. Comme pour toute page web, GitHub voit
+l&#39;adresse IP de votre ordinateur. La page
+<a href="../../../fr/docs/about/privacy.html#l-application-se-connecte-t-elle-a-internet">Confidentialité</a> liste cette
+connexion avec les autres.</p>
+<p>Quand la vérification du démarrage trouve une version plus récente, une fenêtre intitulée
+« Mbox Viewer X est disponible » rappelle la version que vous avez. Elle attend qu&#39;aucune autre
+fenêtre ne soit ouverte.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Bouton, Effet">
+<table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Plus tard</strong></td>
+<td>Le bouton ferme la fenêtre. L&#39;application n&#39;annonce plus cette version. <code>Échap</code> fait de même.</td>
+</tr>
+<tr>
+<td><strong>Voir la release</strong></td>
+<td>Le bouton ouvre la page de la version dans votre navigateur et ferme la fenêtre. L&#39;application n&#39;annonce plus cette version.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Une version ultérieure est annoncée une fois de la même manière. L&#39;onglet Mises à jour affiche
+toujours une version écartée quand vous cliquez sur <strong>Vérifier maintenant</strong>.</p>
+<h2 id="ou-sont-enregistres-les-parametres">Où sont enregistrés les paramètres ?</h2>
+<p>Mbox Viewer range ses données dans deux dossiers par système. Il ne modifie jamais vos fichiers
+<code>.mbox</code>.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Contenu, macOS, Windows">
+<table>
+<thead>
+<tr>
+<th>Contenu</th>
+<th>macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>settings.json</code> (langue, proposition du modèle de recherche IA, serveur MCP et vérification des mises à jour)</td>
+<td><code>~/Library/Application Support/com.mboxviewer.viewer/</code></td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\</code></td>
+</tr>
+<tr>
+<td>Liste des boîtes mail et index</td>
+<td>Même dossier</td>
+<td>Même dossier</td>
+</tr>
+<tr>
+<td>Tags et dossiers virtuels</td>
+<td>Même dossier, sous-dossier <code>annotations/</code></td>
+<td>Même dossier, sous-dossier <code>annotations\</code></td>
+</tr>
+<tr>
+<td>Modèle de recherche IA, s&#39;il est installé</td>
+<td>Même dossier, sous-dossier <code>models/</code></td>
+<td>Même dossier, sous-dossier <code>models\</code></td>
+</tr>
+<tr>
+<td>Journaux</td>
+<td><code>~/Library/Logs/com.mboxviewer.viewer/</code></td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\logs\</code></td>
+</tr>
+<tr>
+<td>Journal d&#39;audit MCP</td>
+<td>Fichier <code>mcp-audit.jsonl</code> du dossier des journaux</td>
+<td>Fichier <code>mcp-audit.jsonl</code> du dossier des journaux</td>
+</tr>
+</tbody></table>
+</div>
+<p>Sur macOS, l&#39;application écrit <code>settings.json</code> avec des droits qui réservent la lecture à votre
+compte, parce que le fichier contient le jeton d&#39;accès. Chaque écriture passe par un fichier
+temporaire, et un plantage ne laisse donc jamais un fichier à moitié écrit.</p>
+<h2 id="que-contient-settings-json">Que contient settings.json ?</h2>
+<p>Le fichier contient la langue, la proposition du modèle de recherche IA au démarrage, les règles
+du serveur MCP et la vérification des mises à jour. Un fichier absent équivaut aux
+réglages par défaut. Un fichier corrompu donne aussi les réglages par défaut, et l&#39;application
+écrit alors un avertissement dans son journal.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Champ, Valeurs, Par défaut">
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Valeurs</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>language</code></td>
+<td><code>&quot;system&quot;</code>, <code>&quot;en&quot;</code> ou <code>&quot;fr&quot;</code></td>
+<td><code>&quot;system&quot;</code></td>
+</tr>
+<tr>
+<td><code>mcp.enabled</code></td>
+<td><code>true</code> ou <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>mcp.token</code></td>
+<td>64 caractères hexadécimaux en minuscules, ou <code>null</code></td>
+<td><code>null</code> jusqu&#39;à la première activation du serveur</td>
+</tr>
+<tr>
+<td><code>mcp.allowed_mailboxes</code></td>
+<td>Liste d&#39;identifiants de boîtes mail</td>
+<td>Liste vide</td>
+</tr>
+<tr>
+<td><code>mcp.allow_writes</code></td>
+<td><code>true</code> ou <code>false</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>mcp.export_dir</code></td>
+<td>Chemin absolu d&#39;un dossier, ou <code>null</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td><code>model.prompt</code></td>
+<td><code>&quot;ask&quot;</code> ou <code>&quot;never&quot;</code></td>
+<td><code>&quot;ask&quot;</code></td>
+</tr>
+<tr>
+<td><code>model.snoozed_until</code></td>
+<td>Heure Unix en secondes jusqu&#39;à laquelle la fenêtre du démarrage reste masquée, ou <code>null</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td><code>model.status</code></td>
+<td><code>&quot;not_installed&quot;</code>, <code>&quot;installing&quot;</code>, <code>&quot;installed&quot;</code> ou <code>&quot;failed&quot;</code></td>
+<td><code>&quot;not_installed&quot;</code></td>
+</tr>
+<tr>
+<td><code>model.installed_at</code></td>
+<td>Heure Unix en secondes de l&#39;installation, ou <code>null</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td><code>updates.check</code></td>
+<td><code>true</code> ou <code>false</code>. C&#39;est la case <strong>Me prévenir quand une nouvelle version sort</strong>.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>updates.skipped</code></td>
+<td>La version de la dernière fenêtre de mise à jour que vous avez fermée, ou <code>null</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td><code>updates.last_checked</code></td>
+<td>Heure Unix en secondes de la dernière vérification, ou <code>null</code></td>
+<td><code>null</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Voici un fichier avec le serveur activé et une boîte mail partagée.</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;language&quot;: &quot;fr&quot;,
+  &quot;mcp&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;token&quot;: &quot;&lt;64 hexadecimal characters&gt;&quot;,
+    &quot;allowed_mailboxes&quot;: [&quot;&lt;mailbox id&gt;&quot;],
+    &quot;allow_writes&quot;: false,
+    &quot;export_dir&quot;: null
+  },
+  &quot;model&quot;: {
+    &quot;status&quot;: &quot;not_installed&quot;,
+    &quot;prompt&quot;: &quot;ask&quot;,
+    &quot;installed_at&quot;: null,
+    &quot;snoozed_until&quot;: null
+  },
+  &quot;updates&quot;: {
+    &quot;check&quot;: false,
+    &quot;skipped&quot;: null,
+    &quot;last_checked&quot;: null
+  }
+}
+</code></pre>
+<p>L&#39;application gère elle-même l&#39;objet <code>model</code>. Elle modifie <code>model.prompt</code> et
+<code>model.snoozed_until</code> à travers les boutons de la fenêtre du démarrage et la case de la section
+<strong>Modèle local</strong>, et elle conserve ses propres <code>model.status</code> et <code>model.installed_at</code> quand un
+réglage change. De même, l&#39;application écrit <code>updates.last_checked</code> après chaque vérification,
+réussie ou non, et le conserve quand un réglage change. <code>updates.skipped</code> change quand vous fermez
+la fenêtre de mise à jour.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> Un jeton qui ne compte pas exactement 64 caractères hexadécimaux en minuscules
+éteint le serveur. Ne modifiez le fichier que lorsque Mbox Viewer est fermé, et passez plutôt
+par la fenêtre Paramètres quand c&#39;est possible.</p>
+</aside>
+<h2 id="quels-dossiers-peuvent-servir-de-dossier-d-export">Quels dossiers peuvent servir de dossier d&#39;export ?</h2>
+<p>Le dossier d&#39;export doit exister et être désigné par son chemin absolu. Mbox Viewer refuse les
+emplacements ci-dessous et affiche « Le dossier d&#39;export doit être un dossier existant, autre que
+la racine du disque, votre dossier personnel ou les dossiers de données de l&#39;app. »</p>
+<ul>
+<li>La racine d&#39;un disque est refusée.</li>
+<li>Votre dossier personnel lui-même est refusé. Tout dossier situé sous un dossier caché de votre
+dossier personnel, comme <code>~/.ssh</code>, l&#39;est aussi.</li>
+<li>Les dossiers de démarrage sont refusés. Sur macOS, l&#39;application refuse
+<code>~/Library/LaunchAgents</code>, <code>~/Library/LaunchDaemons</code>, <code>~/Library/StartupItems</code> et leurs
+équivalents sous <code>/Library</code>. Sur Windows, elle refuse le dossier Démarrage de l&#39;utilisateur et
+celui de tous les utilisateurs.</li>
+<li>Le dossier de données et le dossier des journaux de Mbox Viewer sont refusés, de même que tout
+dossier qu&#39;ils contiennent.</li>
+</ul>
+<p>Un sous-dossier de Documents créé exprès pour cet usage convient très bien.</p>
+<h2 id="que-retient-encore-l-application">Que retient encore l&#39;application ?</h2>
+<p>Quelques commodités sont mémorisées en dehors des Paramètres, dans le stockage local de la
+fenêtre de l&#39;application.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Ce qui est conservé">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Ce qui est conservé</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ordre de tri</td>
+<td>L&#39;application garde le dernier choix entre <strong>Plus récents</strong>, <strong>Plus anciens</strong> et <strong>Pertinence</strong>. Le tri par défaut est <strong>Plus récents</strong>.</td>
+</tr>
+<tr>
+<td>Dernière boîte mail</td>
+<td>La boîte mail sélectionnée à la fermeture se rouvre au démarrage suivant.</td>
+</tr>
+<tr>
+<td>Recherches récentes</td>
+<td>L&#39;application garde les 10 dernières recherches et les liste sous <strong>Recherches récentes</strong> dans la zone de recherche.</td>
+</tr>
+<tr>
+<td>Fichiers récents</td>
+<td>L&#39;écran d&#39;accueil liste les 8 derniers fichiers mbox ouverts sous <strong>Ouverts récemment</strong>.</td>
+</tr>
+<tr>
+<td>Bouton <strong>Recherche IA</strong></td>
+<td>L&#39;application garde l&#39;état du bouton <strong>Recherche IA</strong> de la barre de recherche. Il est désactivé par défaut.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="comment-reinitialiser-les-parametres">Comment réinitialiser les paramètres ?</h2>
+<ol>
+<li>Quittez Mbox Viewer.</li>
+<li>Supprimez <code>settings.json</code> du dossier de données indiqué plus haut.</li>
+<li>Rouvrez Mbox Viewer. La langue revient à <strong>Langue du système</strong> et le serveur MCP est éteint.
+Le modèle de recherche IA reste installé.</li>
+</ol>
+<p>Supprimer le fichier supprime aussi le jeton d&#39;accès MCP. Quand vous réactivez le serveur,
+l&#39;application crée un nouveau jeton, et chaque client connecté en aura besoin. Vos boîtes mail,
+vos index, vos tags et vos dossiers virtuels restent à leur place.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Où se trouve settings.json sur macOS ?</summary>
+        <div class="faq-answer"><p>Le fichier se trouve dans <code>~/Library/Application Support/com.mboxviewer.viewer/settings.json</code>. Seul votre compte peut le lire et le modifier, parce qu&#39;il contient le jeton d&#39;accès MCP.</p></div>
+      </details>
+      <details>
+        <summary>Où se trouve settings.json sur Windows ?</summary>
+        <div class="faq-answer"><p>Le fichier se trouve dans <code>%LOCALAPPDATA%\com.mboxviewer.viewer\settings.json</code>. Le même dossier contient la liste des boîtes mail, les index ainsi que les tags et les dossiers.</p></div>
+      </details>
+      <details>
+        <summary>Que se passe-t-il si settings.json est corrompu ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer démarre avec les réglages par défaut et écrit un avertissement dans son journal. Le serveur MCP reste alors éteint, et un fichier abîmé n&#39;ouvre donc jamais l&#39;accès à votre courrier.</p></div>
+      </details>
+      <details>
+        <summary>Comment remettre tous les réglages à leur valeur par défaut ?</summary>
+        <div class="faq-answer"><p>Quittez Mbox Viewer, supprimez <code>settings.json</code>, puis rouvrez l&#39;application. Le serveur MCP perd alors son jeton, et chaque client que vous aviez connecté devra recevoir le nouveau.</p></div>
+      </details>
+      <details>
+        <summary>Le serveur MCP est-il activé par défaut ?</summary>
+        <div class="faq-answer"><p>Non. <strong>Activer le serveur MCP</strong> est décoché sur une nouvelle installation. Aucune boîte mail n&#39;est partagée, les modifications des tags et des dossiers sont refusées et aucun dossier d&#39;export n&#39;est défini.</p></div>
+      </details>
+      <details>
+        <summary>Désactiver le serveur MCP supprime-t-il le jeton ?</summary>
+        <div class="faq-answer"><p>Non. Décocher <strong>Activer le serveur MCP</strong> conserve le jeton, et vos clients fonctionnent de nouveau dès que vous recochez la case. Le jeton ne change que si vous cliquez sur <strong>Régénérer le jeton…</strong>.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi l'application refuse-t-elle le dossier d'export que j'ai choisi ?</summary>
+        <div class="faq-answer"><p>Le dossier se trouve à un emplacement protégé. Mbox Viewer refuse la racine du disque, votre dossier personnel, les dossiers cachés qu&#39;il contient, les dossiers de démarrage et les dossiers de l&#39;application elle-même.</p></div>
+      </details>
+      <details>
+        <summary>Les tags et les dossiers virtuels font-ils partie des réglages ?</summary>
+        <div class="faq-answer"><p>Non. Les tags et les dossiers virtuels sont stockés boîte par boîte dans le dossier <code>annotations</code>, qui se trouve à côté de <code>settings.json</code>. Réinitialiser les réglages ne les touche pas.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer synchronise-t-il les réglages entre plusieurs ordinateurs ?</summary>
+        <div class="faq-answer"><p>Non. Mbox Viewer n&#39;a pas de compte et garde ses réglages sur votre ordinateur uniquement. Pour retrouver vos réglages sur un autre ordinateur, copiez <code>settings.json</code> pendant que l&#39;application est fermée sur les deux machines.</p></div>
+      </details>
+      <details>
+        <summary>Comment empêcher l'application de proposer le modèle de recherche IA ?</summary>
+        <div class="faq-answer"><p>Décochez <strong>Proposer l&#39;installation au démarrage</strong> dans l&#39;onglet <strong>Recherche IA</strong>, ou cliquez sur <strong>Jamais</strong> dans la fenêtre du démarrage. Les deux règlent <code>model.prompt</code> sur <code>&quot;never&quot;</code> dans <code>settings.json</code>. La suppression du modèle fait de même.</p></div>
+      </details>
+      <details>
+        <summary>La vérification des mises à jour est-elle active par défaut ?</summary>
+        <div class="faq-answer"><p>Non. <strong>Me prévenir quand une nouvelle version sort</strong> est décoché sur une nouvelle installation, donc l&#39;application ne vérifie jamais d&#39;elle-même. <strong>Vérifier maintenant</strong> dans l&#39;onglet <strong>Mises à jour</strong> vérifie une fois, quand vous cliquez dessus.</p></div>
+      </details>
+      <details>
+        <summary>Quels réglages s'appliquent sans redémarrage ?</summary>
+        <div class="faq-answer"><p>Tous s&#39;appliquent aussitôt dans Mbox Viewer. Un client MCP prend en compte les changements de règles à sa requête suivante, mais il doit être redémarré après la première installation ou un changement de jeton.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je modifier les réglages en ligne de commande ?</summary>
+        <div class="faq-answer"><p>Oui. La commande <code>mbox-viewer --settings</code> les affiche pendant que l&#39;application est ouverte. Elle n&#39;affiche jamais le jeton MCP. La commande <code>--set-settings</code> change la langue, les options MCP et la proposition du modèle. Elle ne s&#39;exécute que lorsque l&#39;application est fermée, car l&#39;application réécrit <code>settings.json</code> depuis sa mémoire.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a><span>Passez Mbox Viewer en français ou en anglais, affichez ou masquez le volet de lecture et choisissez si les images distantes se chargent dans les e-mails.</span></li>
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a><span>Le serveur MCP local de Mbox Viewer permet à Claude Desktop, Claude Code, Cursor ou un autre agent IA de chercher dans les boîtes mail que vous choisissez.</span></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a><span>Branchez Claude Desktop sur Mbox Viewer en trois étapes. Exportez l'extension .mcpb, installez-la d'un double-clic et collez le jeton d'accès.</span></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a><span>La recherche IA retrouve les messages sur un sujet sans les mots exacts, en français et en anglais, avec un modèle local facultatif de 149 Mo.</span></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a><span>Lisez et modifiez les réglages de Mbox Viewer, partagez des boîtes mail avec les agents IA, affichez la configuration MCP et installez le modèle IA.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-07">7 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/settings/reference.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/settings/reference.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

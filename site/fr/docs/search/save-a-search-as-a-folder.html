@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enregistrer une recherche dans un dossier | Mbox Viewer</title>
+<meta name="description" content="Enregistrez les résultats d'une recherche dans un dossier virtuel. Une recherche ajoute jusqu'à 500 000 messages et le dossier garde sa requête.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/save-a-search-as-a-folder.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/search/save-a-search-as-a-folder.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/search/save-a-search-as-a-folder.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/search/save-a-search-as-a-folder.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Enregistrer une recherche dans un dossier">
+<meta property="og:description" content="Enregistrez les résultats d'une recherche dans un dossier virtuel. Une recherche ajoute jusqu'à 500 000 messages et le dossier garde sa requête.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/search/save-a-search-as-a-folder.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/save-to-folder.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Menu Save to folder de l'interface anglaise, ouvert au-dessus des résultats de from:olivia, avec le dossier existant Trips et l'entrée New folder">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Enregistrer une recherche dans un dossier">
+<meta name="twitter:description" content="Enregistrez les résultats d'une recherche dans un dossier virtuel. Une recherche ajoute jusqu'à 500 000 messages et le dossier garde sa requête.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/save-to-folder.png">
+<meta name="twitter:image:alt" content="Menu Save to folder de l'interface anglaise, ouvert au-dessus des résultats de from:olivia, avec le dossier existant Trips et l'entrée New folder">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Enregistrer une recherche dans un dossier",
+  "description": "Enregistrez les résultats d'une recherche dans un dossier virtuel. Une recherche ajoute jusqu'à 500 000 messages et le dossier garde sa requête.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/search/save-a-search-as-a-folder.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/search/save-a-search-as-a-folder.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/save-to-folder.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Enregistrer une recherche dans un dossier",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/search/save-a-search-as-a-folder.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment enregistrer une recherche dans Mbox Viewer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lancez la recherche, cliquez sur Enregistrer dans un dossier au-dessus de la liste et choisissez un dossier ou Nouveau dossier…. L'application ajoute tous les résultats au dossier. Ceux que la liste n'a pas encore chargés en font partie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le dossier se met-il à jour quand de nouveaux messages correspondent à la requête ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas un dossier statique. Il contient les messages qui correspondaient au moment de l'enregistrement : relancez la recherche et enregistrez-la dans le même dossier pour ajouter les nouveaux résultats. Choisissez plutôt Enregistrer la recherche comme dossier dynamique… si vous voulez que le dossier suive la requête."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de messages une recherche peut-elle ajouter à un dossier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Une recherche peut ajouter jusqu'à 500 000 messages à la fois. Au-delà, l'application affiche « Trop de résultats » avec le nombre exact et n'ajoute rien. Affinez alors la requête et enregistrez-la en plusieurs parties."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi le bouton Enregistrer dans un dossier n'apparaît-il pas ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le bouton n'apparaît que lorsqu'une recherche est active, terminée et qu'elle a renvoyé au moins un résultat. Une barre de recherche vide liste tous les messages et n'affiche pas ce bouton."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on relancer la recherche d'origine d'un dossier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, si le dossier a été créé à partir d'une recherche. Faites un clic droit sur le dossier dans la barre latérale et choisissez Relancer la recherche d'origine. La liste affiche alors les résultats actuels de la requête qui a créé le dossier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Enregistrer une recherche modifie-t-il mon fichier mbox ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. L'application range les dossiers dans annotations/<id de la boîte mail>.json. Ce fichier se trouve dans son propre dossier de données et reste distinct du fichier mbox, qui est ouvert en lecture seule et n'est jamais modifié."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Un message peut-il appartenir à plusieurs dossiers ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Un message peut appartenir à autant de dossiers que vous le souhaitez. Enregistrer une recherche dans un second dossier ne change rien au premier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment afficher les messages d'un dossier enregistré ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cliquez sur le dossier sous Dossiers dans la barre latérale. La barre de recherche affiche alors folder:\"Nom\", et vous pouvez y ajouter d'autres opérateurs. La requête folder:Voyages has:attachment liste les messages de Voyages qui ont des pièces jointes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on enregistrer une recherche qui utilise des tags ou d'autres dossiers ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Une requête avec tag: ou folder: s'enregistre comme les autres. folder:Factures -tag:payée enregistre les factures qui ne portent pas encore le tag « payée »."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/search/save-a-search-as-a-folder.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/search/save-a-search-as-a-folder.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html" aria-current="page">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#search">Recherche</a></li><li aria-current="page">Enregistrer une recherche dans un dossier</li></ol></nav>
+    <article class="doc-article">
+      <h1>Enregistrer une recherche dans un dossier</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-enregistrer-une-recherche-dans-un-nouveau-dossier">Comment enregistrer une recherche dans un nouveau dossier ?</a></li><li><a href="#comment-ajouter-une-recherche-a-un-dossier-existant">Comment ajouter une recherche à un dossier existant ?</a></li><li><a href="#le-dossier-se-met-il-a-jour-tout-seul">Le dossier se met-il à jour tout seul ?</a></li><li><a href="#quelles-sont-les-limites">Quelles sont les limites ?</a></li><li><a href="#comment-ouvrir-un-dossier-enregistre">Comment ouvrir un dossier enregistré ?</a></li><li><a href="#ou-les-dossiers-enregistres-sont-ils-stockes">Où les dossiers enregistrés sont-ils stockés ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Une recherche devient un dossier virtuel en deux clics dans Mbox Viewer. Lancez la recherche,
+cliquez sur <strong>Enregistrer dans un dossier</strong> au-dessus des résultats et choisissez un dossier ou
+<strong>Nouveau dossier…</strong>. L&#39;application ajoute tous les résultats au dossier. Une seule recherche peut
+ajouter jusqu&#39;à 500 000 messages, et le nouveau dossier retient la requête qui l&#39;a créé. Le
+dossier reste une liste fixe de messages : ceux qui correspondront plus tard n&#39;y entrent pas
+d&#39;eux-mêmes. Pour garder la requête elle-même, choisissez <strong>Enregistrer la recherche comme dossier dynamique…</strong>
+dans le même menu.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/save-to-folder.png" width="2560" height="1640" alt="Menu Save to folder de l'interface anglaise, ouvert au-dessus des résultats de from:olivia, avec le dossier existant Trips et l'entrée New folder" loading="lazy" decoding="async">
+  <figcaption>Après une recherche sur from:olivia, le menu propose le dossier Trips et la création d'un nouveau dossier.</figcaption>
+</figure>
+<h2 id="comment-enregistrer-une-recherche-dans-un-nouveau-dossier">Comment enregistrer une recherche dans un nouveau dossier ?</h2>
+<ol>
+<li>Tapez une requête comme <code>from:olivia</code> dans la barre de recherche et attendez les résultats.</li>
+<li>Cliquez sur <strong>Enregistrer dans un dossier</strong>. Ce bouton se trouve en haut de la liste à côté de
+<strong>Trier par</strong> et porte une icône de dossier et une petite flèche.</li>
+<li>Choisissez <strong>Nouveau dossier…</strong> en bas du menu.</li>
+<li>Vérifiez le nom proposé dans le champ <strong>Nom</strong> et cliquez sur <strong>Créer</strong>.</li>
+</ol>
+<p>La fenêtre <strong>Nouveau dossier</strong> indique combien de messages elle va ajouter. Pour deux résultats,
+elle annonce que les 2 résultats de « from:olivia » y seront ajoutés. Une fois le dossier créé,
+l&#39;application affiche « Résultats de la recherche enregistrés dans “from:olivia” ».</p>
+<p>Le nom proposé reprend la requête telle quelle, mais l&#39;application en retire les guillemets. Quand
+la requête se limite à un seul terme <code>label:</code>, <code>tag:</code> ou <code>folder:</code>, l&#39;application propose la
+valeur à la place, si bien que <code>label:&quot;Recruiting&quot;</code> donne « Recruiting ».</p>
+<h2 id="comment-ajouter-une-recherche-a-un-dossier-existant">Comment ajouter une recherche à un dossier existant ?</h2>
+<p>Lancez la recherche, cliquez sur <strong>Enregistrer dans un dossier</strong> et choisissez le dossier par son
+nom dans le menu. Le menu présente tous les dossiers de la boîte mail par ordre alphabétique. Les
+messages déjà présents dans le dossier ne sont pas ajoutés une seconde fois.</p>
+<p>Ajouter une recherche à un dossier existant ne modifie pas la requête enregistrée avec ce dossier.
+Le dossier garde la requête qui a servi à le créer.</p>
+<h2 id="le-dossier-se-met-il-a-jour-tout-seul">Le dossier se met-il à jour tout seul ?</h2>
+<p>Pas un dossier statique. C&#39;est une liste de messages, qui ne se comporte pas comme une requête
+enregistrée. Quand vous ouvrez un export plus récent de la même boîte mail, les nouveaux messages
+qui correspondent à la requête n&#39;y sont pas ajoutés d&#39;eux-mêmes.</p>
+<p>Pour mettre à jour un dossier créé à partir d&#39;une recherche, faites un clic droit dessus dans la
+barre latérale et choisissez <strong>Relancer la recherche d&#39;origine</strong>. Enregistrez ensuite les
+résultats dans le même dossier. La page <a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a>
+décrit les autres façons d&#39;ajouter des messages à un dossier ou de les en retirer.</p>
+<p>Pour obtenir un dossier qui suit la requête, choisissez <strong>Enregistrer la recherche comme dossier dynamique…</strong>
+dans le menu <strong>Enregistrer dans un dossier</strong>. Un
+<a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">dossier dynamique</a> retient la requête et la relance après
+une réindexation de la boîte mail ou une modification des tags ou des dossiers.</p>
+<h2 id="quelles-sont-les-limites">Quelles sont les limites ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Limite">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Messages ajoutés par une recherche</td>
+<td>500 000</td>
+</tr>
+<tr>
+<td>Longueur du nom de dossier</td>
+<td>60 caractères</td>
+</tr>
+<tr>
+<td>Noms de dossier</td>
+<td>uniques dans une boîte mail, majuscules et minuscules confondues</td>
+</tr>
+<tr>
+<td>Caractères refusés dans un nom</td>
+<td>guillemets et caractères de contrôle</td>
+</tr>
+</tbody></table>
+</div>
+<p>Quand une recherche renvoie plus de 500 000 messages, l&#39;application affiche l&#39;erreur
+« Trop de résultats (612 000) pour un dossier (max 500 000) » avec le nombre réel et n&#39;ajoute
+rien. Découpez la requête, par exemple par année avec <code>after:</code> et <code>before:</code>, et enregistrez chaque
+partie dans le même dossier.</p>
+<h2 id="comment-ouvrir-un-dossier-enregistre">Comment ouvrir un dossier enregistré ?</h2>
+<p>Cliquez sur le dossier sous <strong>Dossiers</strong> dans la barre latérale. La barre de recherche affiche
+<code>folder:&quot;Nom&quot;</code> et la liste montre les messages du dossier. Vous pouvez ajouter des opérateurs à la
+suite pour chercher à l&#39;intérieur du dossier.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Requête, Affiche">
+<table>
+<thead>
+<tr>
+<th>Requête</th>
+<th>Affiche</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>folder:Voyages</code></td>
+<td>les messages du dossier Voyages</td>
+</tr>
+<tr>
+<td><code>folder:Voyages has:attachment</code></td>
+<td>les messages de Voyages qui ont des pièces jointes</td>
+</tr>
+<tr>
+<td><code>-folder:Voyages</code></td>
+<td>les messages qui ne sont pas dans Voyages</td>
+</tr>
+<tr>
+<td><code>folder:Voyages tag:&quot;À relire&quot;</code></td>
+<td>les messages de Voyages qui portent le tag À relire</td>
+</tr>
+</tbody></table>
+</div>
+<p>Un nom de dossier qui contient un espace se met entre guillemets. Tapez <code>folder:&quot;Impôts 2025&quot;</code>
+pour un dossier nommé Impôts 2025. Quand vous renommez un dossier, l&#39;application réécrit aussi les
+requêtes de dossier enregistrées qui mentionnent l&#39;ancien nom.</p>
+<h2 id="ou-les-dossiers-enregistres-sont-ils-stockes">Où les dossiers enregistrés sont-ils stockés ?</h2>
+<p>Les dossiers et les tags sont stockés hors du fichier mbox et hors de l&#39;index. Ils se trouvent dans
+le dossier <code>annotations</code> des données de l&#39;application.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Système, Emplacement">
+<table>
+<thead>
+<tr>
+<th>Système</th>
+<th>Emplacement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/com.mboxviewer.viewer/annotations/</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%LOCALAPPDATA%\com.mboxviewer.viewer\annotations\</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Chaque message est identifié par son en-tête Message-ID, ou par une empreinte de son contenu s&#39;il
+n&#39;en a pas, ce qui permet aux dossiers de survivre à une réindexation du fichier. Sauvegardez le
+dossier <code>annotations</code> si vos dossiers comptent pour vous, car l&#39;application ne peut pas les
+reconstruire à partir du fichier mbox.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Comment enregistrer une recherche dans Mbox Viewer ?</summary>
+        <div class="faq-answer"><p>Lancez la recherche, cliquez sur <strong>Enregistrer dans un dossier</strong> au-dessus de la liste et choisissez un dossier ou <strong>Nouveau dossier…</strong>. L&#39;application ajoute tous les résultats au dossier. Ceux que la liste n&#39;a pas encore chargés en font partie.</p></div>
+      </details>
+      <details>
+        <summary>Le dossier se met-il à jour quand de nouveaux messages correspondent à la requête ?</summary>
+        <div class="faq-answer"><p>Pas un dossier statique. Il contient les messages qui correspondaient au moment de l&#39;enregistrement : relancez la recherche et enregistrez-la dans le même dossier pour ajouter les nouveaux résultats. Choisissez plutôt <strong>Enregistrer la recherche comme dossier dynamique…</strong> si vous voulez que le dossier suive la requête.</p></div>
+      </details>
+      <details>
+        <summary>Combien de messages une recherche peut-elle ajouter à un dossier ?</summary>
+        <div class="faq-answer"><p>Une recherche peut ajouter jusqu&#39;à 500 000 messages à la fois. Au-delà, l&#39;application affiche « Trop de résultats » avec le nombre exact et n&#39;ajoute rien. Affinez alors la requête et enregistrez-la en plusieurs parties.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi le bouton Enregistrer dans un dossier n'apparaît-il pas ?</summary>
+        <div class="faq-answer"><p>Le bouton n&#39;apparaît que lorsqu&#39;une recherche est active, terminée et qu&#39;elle a renvoyé au moins un résultat. Une barre de recherche vide liste tous les messages et n&#39;affiche pas ce bouton.</p></div>
+      </details>
+      <details>
+        <summary>Peut-on relancer la recherche d'origine d'un dossier ?</summary>
+        <div class="faq-answer"><p>Oui, si le dossier a été créé à partir d&#39;une recherche. Faites un clic droit sur le dossier dans la barre latérale et choisissez <strong>Relancer la recherche d&#39;origine</strong>. La liste affiche alors les résultats actuels de la requête qui a créé le dossier.</p></div>
+      </details>
+      <details>
+        <summary>Enregistrer une recherche modifie-t-il mon fichier mbox ?</summary>
+        <div class="faq-answer"><p>Non. L&#39;application range les dossiers dans <code>annotations/&lt;id de la boîte mail&gt;.json</code>. Ce fichier se trouve dans son propre dossier de données et reste distinct du fichier mbox, qui est ouvert en lecture seule et n&#39;est jamais modifié.</p></div>
+      </details>
+      <details>
+        <summary>Un message peut-il appartenir à plusieurs dossiers ?</summary>
+        <div class="faq-answer"><p>Oui. Un message peut appartenir à autant de dossiers que vous le souhaitez. Enregistrer une recherche dans un second dossier ne change rien au premier.</p></div>
+      </details>
+      <details>
+        <summary>Comment afficher les messages d'un dossier enregistré ?</summary>
+        <div class="faq-answer"><p>Cliquez sur le dossier sous <strong>Dossiers</strong> dans la barre latérale. La barre de recherche affiche alors <code>folder:&quot;Nom&quot;</code>, et vous pouvez y ajouter d&#39;autres opérateurs. La requête <code>folder:Voyages has:attachment</code> liste les messages de Voyages qui ont des pièces jointes.</p></div>
+      </details>
+      <details>
+        <summary>Peut-on enregistrer une recherche qui utilise des tags ou d'autres dossiers ?</summary>
+        <div class="faq-answer"><p>Oui. Une requête avec <code>tag:</code> ou <code>folder:</code> s&#39;enregistre comme les autres. <code>folder:Factures -tag:payée</code> enregistre les factures qui ne portent pas encore le tag « payée ».</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a><span>Rangez les résultats d'une recherche dans un dossier virtuel de Mbox Viewer et ajoutez ou retirez des messages. Un dossier reçoit jusqu'à 500 000 résultats.</span></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a><span>Un dossier dynamique de Mbox Viewer est une recherche enregistrée. Il suit sa requête et se met à jour après une réindexation ou un changement de ses tags.</span></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a><span>Cette page liste chaque opérateur de recherche de Mbox Viewer avec un exemple et explique comment OR, le signe moins et les parenthèses les associent.</span></li>
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a><span>Tapez des mots dans la barre de recherche pour retrouver un message dans un fichier mbox. Chaque mot doit figurer, et les accents et majuscules sont ignorés.</span></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a><span>Cherchez les libellés Gmail d'un export Google Takeout avec les opérateurs label, is et in, ou filtrez-les depuis la section Libellés de la barre latérale.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-03">3 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/search/save-a-search-as-a-folder.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/search/save-a-search-as-a-folder.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

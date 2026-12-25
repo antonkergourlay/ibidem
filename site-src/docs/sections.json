@@ -1,0 +1,83 @@
+[
+  {
+    "key": "getting-started",
+    "order": 1,
+    "title": { "en": "Getting started", "fr": "Premiers pas" },
+    "description": {
+      "en": "These pages explain how to install the app on macOS, Windows or Linux, export your mail from each mail client and open it. They also cover .eml files, folders, Maildir and the keyboard shortcuts.",
+      "fr": "Ces pages expliquent comment installer l'application sur macOS, Windows ou Linux, exporter votre courrier depuis chaque client de messagerie et l'ouvrir. Elles traitent aussi des fichiers .eml, des dossiers, des Maildir et des raccourcis clavier."
+    }
+  },
+  {
+    "key": "search",
+    "order": 2,
+    "title": { "en": "Search", "fr": "Recherche" },
+    "description": {
+      "en": "These pages describe the query language, the operators, the advanced search form, the statistics and the people directory.",
+      "fr": "Ces pages décrivent le langage de recherche, les opérateurs, le formulaire de recherche avancée, les statistiques et l'annuaire des personnes."
+    }
+  },
+  {
+    "key": "sort-and-classify",
+    "order": 3,
+    "title": { "en": "Sort and classify", "fr": "Trier et classer" },
+    "description": {
+      "en": "These pages show how to tag messages, file them in static or dynamic virtual folders and export them to .mbox or .eml files.",
+      "fr": "Ces pages montrent comment étiqueter les messages, les ranger dans des dossiers virtuels statiques ou dynamiques et les exporter en fichiers .mbox ou .eml."
+    }
+  },
+  {
+    "key": "reading",
+    "order": 4,
+    "title": { "en": "Reading", "fr": "Lecture" },
+    "description": {
+      "en": "These pages cover the reading pane, attachments, threads and links.",
+      "fr": "Ces pages traitent du volet de lecture, des pièces jointes, des fils de discussion et des liens."
+    }
+  },
+  {
+    "key": "mcp",
+    "order": 5,
+    "title": { "en": "AI agents (MCP)", "fr": "Agents IA (MCP)" },
+    "description": {
+      "en": "These pages explain how to let Claude Desktop, Claude Code, Cursor or another MCP client search the mailboxes you choose.",
+      "fr": "Ces pages expliquent comment laisser Claude Desktop, Claude Code, Cursor ou un autre client MCP chercher dans les boîtes mail que vous choisissez."
+    }
+  },
+  {
+    "key": "command-line",
+    "order": 6,
+    "title": { "en": "Command line", "fr": "Ligne de commande" },
+    "description": {
+      "en": "These pages explain how to search, read, index and annotate your mailboxes from a terminal or a script. They also cover private extraction, the settings, the AI model, the Docker image, scheduled jobs and the reference of every command.",
+      "fr": "Ces pages expliquent comment chercher, lire, indexer et annoter vos boîtes mail depuis un terminal ou un script. Elles traitent aussi de l'extraction privée, des réglages, du modèle d'IA, de l'image Docker, des tâches planifiées et de la référence de chaque commande."
+    }
+  },
+  {
+    "key": "settings",
+    "order": 7,
+    "title": { "en": "Settings", "fr": "Paramètres" },
+    "description": {
+      "en": "These pages list every setting and explain how to change the language.",
+      "fr": "Ces pages listent chaque réglage et expliquent comment changer de langue."
+    }
+  },
+  {
+    "key": "troubleshooting",
+    "order": 8,
+    "title": { "en": "Troubleshooting", "fr": "Dépannage" },
+    "description": {
+      "en": "These pages help when the app does not start, indexing fails or an agent cannot connect.",
+      "fr": "Ces pages vous aident quand l'application ne démarre pas, quand l'indexation échoue ou quand un agent ne se connecte pas."
+    }
+  },
+  {
+    "key": "about",
+    "order": 9,
+    "title": { "en": "About", "fr": "À propos" },
+    "description": {
+      "en": "These pages describe privacy, the daily security check, known limits, the changelog and the command line. They also explain how to build the app from source.",
+      "fr": "Ces pages décrivent la confidentialité, la vérification de sécurité quotidienne, les limites connues, le journal des modifications et la ligne de commande. Elles expliquent aussi la compilation depuis les sources."
+    }
+  }
+]

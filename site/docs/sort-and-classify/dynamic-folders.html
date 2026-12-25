@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic folders | Mbox Viewer</title>
+<meta name="description" content="A dynamic folder in Mbox Viewer is a saved search. Its messages follow the query, and the app refreshes it after a reindex or a change of the tags it names.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/dynamic-folders.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/dynamic-folders.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/dynamic-folders.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/dynamic-folders.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Dynamic folders">
+<meta property="og:description" content="A dynamic folder in Mbox Viewer is a saved search. Its messages follow the query, and the app refreshes it after a reindex or a change of the tags it names.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/dynamic-folders.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/edit-query-dialog.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="The dialog titled Edit the query of “Atlas files” holds a query on the Projects/Atlas label and the sender Olivia. Below the field, a line says that 2 messages match now.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dynamic folders">
+<meta name="twitter:description" content="A dynamic folder in Mbox Viewer is a saved search. Its messages follow the query, and the app refreshes it after a reindex or a change of the tags it names.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/edit-query-dialog.png">
+<meta name="twitter:image:alt" content="The dialog titled Edit the query of “Atlas files” holds a query on the Projects/Atlas label and the sender Olivia. Below the field, a line says that 2 messages match now.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Dynamic folders",
+  "description": "A dynamic folder in Mbox Viewer is a saved search. Its messages follow the query, and the app refreshes it after a reindex or a change of the tags it names.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/dynamic-folders.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/dynamic-folders.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/edit-query-dialog.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dynamic folders",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/dynamic-folders.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a dynamic folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A dynamic folder is a virtual folder defined by a search query. Its messages are the results of that query at its last refresh, and the app refreshes it when the results may have changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is a dynamic folder different from a static folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You fill a static folder by hand and it never changes on its own. A dynamic folder takes its messages from its query, so you edit the query instead of adding or removing messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a dynamic folder refresh on a timer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The results of a query change only after a reindex of the mailbox or a change of the tags or folders that the query names, so the app checks for those events instead of searching again every few minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I refresh a dynamic folder by hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click the refresh button on its row in the sidebar, or right-click it and choose Refresh. A manual refresh always runs the query again, even when nothing seems to have changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can I not drop messages on a dynamic folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The query decides which messages a dynamic folder holds, so the app refuses a drop on it. In Add to folder, a dynamic folder appears greyed out with a hint. Edit the query with Edit query… to change its content."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many messages can a dynamic folder hold?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A dynamic folder holds up to 500,000 messages. When its query returns more, the refresh fails with \"Too many results\", and the folder keeps the messages of its last successful refresh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a dynamic folder use another folder in its query?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A query such as folder:Invoices -tag:paid works, and the app refreshes the folders it depends on first. A query cannot name its own folder, and two dynamic folders cannot depend on each other."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a dynamic folder show a warning icon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Its last refresh failed, or its content may be out of date. The tooltip of the icon gives the reason, such as a query that returns too many results, and Refresh tries again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a query with newer_than update itself every day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The app evaluates newer_than: and older_than: at each refresh, and the passing of time does not trigger one. Click the refresh button when you want the folder to follow the date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an AI agent or the command line see dynamic folders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The MCP tool list_tags_and_folders, the resource mbox://<mailbox id>/folders and the command --tags-and-folders all give the kind and the query of each folder. They read the messages stored at the last refresh. The MCP server never refreshes a folder, and the command line refreshes one only when you run --refresh-folders or change a folder with it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I create a dynamic folder from the command line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Run mbox-viewer --create-dynamic-folder \"All mail\" Invoices --query 'subject:invoice'. The command --set-folder-query changes the query, and --refresh-folders brings the out-of-date folders up to date. These commands work while the app is open."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/sort-and-classify/dynamic-folders.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/sort-and-classify/dynamic-folders.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html" aria-current="page">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#sort-and-classify">Sort and classify</a></li><li aria-current="page">Dynamic folders</li></ol></nav>
+    <article class="doc-article">
+      <h1>Dynamic folders</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-is-a-dynamic-folder-different-from-a-static-folder">How is a dynamic folder different from a static folder?</a></li><li><a href="#how-do-i-create-a-dynamic-folder">How do I create a dynamic folder?</a></li><li><a href="#how-do-i-edit-the-query">How do I edit the query?</a></li><li><a href="#when-does-a-dynamic-folder-refresh">When does a dynamic folder refresh?</a></li><li><a href="#why-is-there-no-automatic-refresh-on-a-timer">Why is there no automatic refresh on a timer?</a></li><li><a href="#how-do-i-refresh-a-dynamic-folder-by-hand">How do I refresh a dynamic folder by hand?</a></li><li><a href="#what-does-the-warning-icon-on-a-folder-mean">What does the warning icon on a folder mean?</a></li><li><a href="#what-can-i-do-with-a-dynamic-folder">What can I do with a dynamic folder?</a></li><li><a href="#where-are-dynamic-folders-stored">Where are dynamic folders stored?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>A dynamic folder is a virtual folder whose content comes from a saved search. You give it a name
+and a query, such as <code>from:olivia has:attachment</code>, and the folder holds every message that matches
+that query. The app runs the query again when the results may have changed, that is after a
+reindex of the mailbox or after a change of a tag or folder that the query names. You can also
+refresh it by hand at any time. Dynamic folders need Mbox Viewer 0.7.0 or later.</p>
+<h2 id="how-is-a-dynamic-folder-different-from-a-static-folder">How is a dynamic folder different from a static folder?</h2>
+<p>Every folder of a mailbox has one of two kinds. The folders that existed before version 0.7.0 are
+static folders.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label=", Static folder, Dynamic folder">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Static folder</th>
+<th>Dynamic folder</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What decides its messages</td>
+<td>You, with <strong>Save to folder</strong>, drag and drop or <strong>Add to folder</strong></td>
+<td>Its query</td>
+</tr>
+<tr>
+<td>Changes on its own</td>
+<td>Never</td>
+<td>After a reindex or a change of the tags or folders that its query names</td>
+</tr>
+<tr>
+<td>Add or remove messages by hand</td>
+<td>Yes</td>
+<td>No: edit the query instead</td>
+</tr>
+<tr>
+<td>Icon in the sidebar</td>
+<td>The folder icon</td>
+<td>The dynamic folder icon, with a refresh button on the row</td>
+</tr>
+<tr>
+<td>Works in <code>folder:&quot;Name&quot;</code> searches</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Can be renamed, exported and deleted</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+</div>
+<p>Both kinds are stored the same way. The app saves the messages of a dynamic folder at each
+refresh, so <code>folder:&quot;Name&quot;</code>, the counts in the sidebar, the MCP server and the command line work on
+it exactly as on a static folder. The <a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a>
+page describes static folders.</p>
+<h2 id="how-do-i-create-a-dynamic-folder">How do I create a dynamic folder?</h2>
+<p>You can start from the sidebar, with or without a search:</p>
+<ol>
+<li>Click the <strong>+</strong> button next to <strong>Folders</strong> in the sidebar.</li>
+<li>Type the name of the folder.</li>
+<li>Switch the kind from <strong>Static</strong> to <strong>Dynamic</strong>.</li>
+<li>Type the query. <code>label:Invoices -tag:paid</code> is an example. The dialog counts the matching
+messages while you type.</li>
+<li>Click <strong>Create</strong>.</li>
+</ol>
+<p>You can also start from a search:</p>
+<ol>
+<li>Type a query in the search bar and wait for the results.</li>
+<li>Click <strong>Save to folder</strong> in the header of the message list.</li>
+<li>Choose <strong>Save search as dynamic folder…</strong>.</li>
+<li>Check the proposed name, then click <strong>Create</strong>.</li>
+</ol>
+<p>In both cases, the app creates the folder, runs the query once and fills the folder with its
+results. The mailbox must be ready, which means that its indexing has finished. The folder then
+appears under <strong>Folders</strong> in the sidebar with its count. <strong>Save to folder</strong> › <strong>New folder…</strong> opens
+the same dialog as the <strong>+</strong> button, with the query of the search already filled in.</p>
+<h2 id="how-do-i-edit-the-query">How do I edit the query?</h2>
+<ol>
+<li>Right-click the dynamic folder in the sidebar, or click its <strong>…</strong> button.</li>
+<li>Choose <strong>Edit query…</strong>.</li>
+<li>Change the query. The dialog counts the matching messages while you type.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p>The app refreshes the folder at once with the new query. The query accepts every operator of the
+search bar, and the <a href="../../docs/search/operators.html">operators reference</a> lists them. It follows three rules:</p>
+<ul>
+<li>The query cannot name the folder itself, either as <code>folder:&quot;Its name&quot;</code> or by its id. The app
+refuses it with a message that names the folder.</li>
+<li>A query can name other folders, static or dynamic. When two dynamic folders would depend on each
+other, directly or through a chain, the app refuses the query and names a folder of the loop. A
+rename that would close such a loop is refused in the same way.</li>
+<li>The query cannot be empty, it holds 2,000 characters at most, and it can return 500,000
+messages at most. A query with more results is refused, and the folder is not created or not
+changed.</li>
+</ul>
+<p>When the query names the folder itself, the dialog shows the refusal in place of the count, and
+the <strong>Save</strong> or <strong>Create</strong> button stays disabled.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/edit-query-dialog.png" width="2560" height="1640" alt="The dialog titled Edit the query of “Atlas files” holds a query on the Projects/Atlas label and the sender Olivia. Below the field, a line says that 2 messages match now." loading="lazy" decoding="async">
+  <figcaption>The count under the query follows each change, so you see the size of the folder before you save it.</figcaption>
+</figure>
+<h2 id="when-does-a-dynamic-folder-refresh">When does a dynamic folder refresh?</h2>
+<p>A dynamic folder refreshes only when its results may have changed. At each refresh, the app
+records with the folder the generation of the index, which changes when the mailbox is indexed
+again. It also records which tags and folders the <code>tag:</code> and <code>folder:</code> terms of the query name, and
+the time of the refresh.</p>
+<p>When you select a mailbox, after a reindex and after each change of a tag or a folder, the app
+checks each dynamic folder against what it recorded. A folder whose inputs changed is stale, and
+the app runs its query again. Any other folder keeps its messages, and no search runs. A folder&#39;s
+own refresh never makes it stale again.</p>
+<p>These events make a dynamic folder stale:</p>
+<ul>
+<li>the mailbox is indexed again, for example after <strong>Index needs rebuilding</strong> or after the file
+changed;</li>
+<li>a tag or folder that the query names gains or loses messages, for example when you add the tag
+to a message;</li>
+<li>a <code>tag:</code> or <code>folder:</code> term of the query now names another tag or folder, because one was created,
+renamed or deleted.</li>
+</ul>
+<p>Other changes leave the folder alone. A query such as <code>tag:Work</code> stays fresh when you tag a message
+with another tag or create a folder with another name. A query without <code>tag:</code> and <code>folder:</code> depends
+only on the index. When a dynamic folder names another dynamic folder, the app refreshes that
+folder first, so a chain of dynamic folders is always refreshed in the right order. The app does not
+refresh the folders of a mailbox that is not ready, for example while it is being indexed or when
+its file is missing.</p>
+<h2 id="why-is-there-no-automatic-refresh-on-a-timer">Why is there no automatic refresh on a timer?</h2>
+<p>The <code>.mbox</code> file is read-only, and the index changes only when you reindex the mailbox. Tags and
+folders change only when you or an AI agent change them. Between two of these events, a query
+returns the same messages, so a timer would repeat the same search for nothing. On a mailbox of
+several gigabytes, each needless search would also cost time and battery.</p>
+<p>The one exception is a query that uses the current date, such as <code>newer_than:30d</code> or
+<code>older_than:1y</code>. The app evaluates the date at each refresh, and the clock alone does not start
+one. Refresh such a folder by hand when you want it to follow the date.</p>
+<h2 id="how-do-i-refresh-a-dynamic-folder-by-hand">How do I refresh a dynamic folder by hand?</h2>
+<p>Use one of these two methods:</p>
+<ul>
+<li>Click the refresh button on the row of the folder in the sidebar. The button appears on dynamic
+folders only.</li>
+<li>Right-click the folder and choose <strong>Refresh</strong>.</li>
+</ul>
+<p>A manual refresh always runs the query again, even when the folder is not stale. The count of the
+folder changes when the refresh ends.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/dynamic-folder-row.png" width="464" height="1528" alt="The sidebar of Mbox Viewer lists the dynamic folder Atlas files above the static folder Trips. The pointer rests on the Atlas files row, which shows its refresh button and its menu button." loading="lazy" decoding="async">
+  <figcaption>A dynamic folder has its own icon, and its refresh button appears when the pointer rests on its row.</figcaption>
+</figure>
+<h2 id="what-does-the-warning-icon-on-a-folder-mean">What does the warning icon on a folder mean?</h2>
+<p>A warning icon appears on a dynamic folder in two cases. Hover over it to read the reason.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Case, Tooltip, What to do">
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Tooltip</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The last refresh failed</td>
+<td>The error, such as &quot;Too many results (612,000) for a folder (max 500,000)&quot;</td>
+<td>Narrow the query with <strong>Edit query…</strong>, then save it.</td>
+</tr>
+<tr>
+<td>The folder is stale and has not been refreshed yet</td>
+<td>The content may be out of date</td>
+<td>Click the refresh button.</td>
+</tr>
+</tbody></table>
+</div>
+<p>After a failed refresh, the folder keeps the messages of its last successful refresh. The error
+disappears at the next successful refresh.</p>
+<h2 id="what-can-i-do-with-a-dynamic-folder">What can I do with a dynamic folder?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Item of the context menu, Effect">
+<table>
+<thead>
+<tr>
+<th>Item of the context menu</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Refresh</strong></td>
+<td>Runs the query again and updates the messages of the folder.</td>
+</tr>
+<tr>
+<td><strong>Edit query…</strong></td>
+<td>Opens the query with a live count of the matching messages.</td>
+</tr>
+<tr>
+<td><strong>Rename</strong></td>
+<td>Edits the name in place. Queries of other folders that mention it are rewritten.</td>
+</tr>
+<tr>
+<td><strong>Export as .mbox…</strong></td>
+<td>Writes the messages of the folder into one <code>.mbox</code> file.</td>
+</tr>
+<tr>
+<td><strong>Export as a zip of .eml…</strong></td>
+<td>Writes one <code>.eml</code> file per message into a zip file.</td>
+</tr>
+<tr>
+<td><strong>Delete…</strong></td>
+<td>Deletes the folder after a confirmation. The messages stay in the mailbox.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The app refuses a drop of messages on a dynamic folder with a hint that says to edit the query. In
+<strong>Add to folder</strong> and <strong>Save to folder</strong>, a dynamic folder appears greyed out with the same hint.
+Inside a dynamic folder, the context menu of a message does not offer <strong>Remove from “Name”</strong>.
+<a href="../../docs/sort-and-classify/export-messages.html">Export messages</a> describes the two export formats.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/folder-context-menu.png" width="2560" height="1640" alt="The context menu of the dynamic folder Atlas files is open in the sidebar. It offers Refresh, Edit query… and Rename at the top, the two export entries in the middle and Delete… at the bottom." loading="lazy" decoding="async">
+  <figcaption>A right-click on a dynamic folder opens the menu that the table above describes.</figcaption>
+</figure>
+<h2 id="where-are-dynamic-folders-stored">Where are dynamic folders stored?</h2>
+<p>Dynamic folders live in the same file as static folders and tags. That file is
+<code>annotations/&lt;mailbox id&gt;.json</code> in the app data folder. The file holds the query, the kind, the
+messages of the last refresh and what the app recorded at that refresh. Your <code>.mbox</code> file is never
+modified.</p>
+<p>While a mailbox has a dynamic folder, its file uses format version 2. Versions before 0.7.0 do not
+read that format, so they cannot drop the queries of your dynamic folders by mistake. A Claude
+Desktop extension exported by an earlier version reports the tags and folders of that mailbox as
+unavailable, so export the extension again from Mbox Viewer 0.7.0 or later. The
+<a href="../../docs/about/limits.html">limits page</a> describes what happens if you go back to an earlier version.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> Back up the <code>annotations</code> folder if your folders matter to you. A dynamic folder can be
+refilled from its query, but the query itself exists only in that file.</p>
+</aside>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>What is a dynamic folder?</summary>
+        <div class="faq-answer"><p>A dynamic folder is a virtual folder defined by a search query. Its messages are the results of that query at its last refresh, and the app refreshes it when the results may have changed.</p></div>
+      </details>
+      <details>
+        <summary>How is a dynamic folder different from a static folder?</summary>
+        <div class="faq-answer"><p>You fill a static folder by hand and it never changes on its own. A dynamic folder takes its messages from its query, so you edit the query instead of adding or removing messages.</p></div>
+      </details>
+      <details>
+        <summary>Does a dynamic folder refresh on a timer?</summary>
+        <div class="faq-answer"><p>No. The results of a query change only after a reindex of the mailbox or a change of the tags or folders that the query names, so the app checks for those events instead of searching again every few minutes.</p></div>
+      </details>
+      <details>
+        <summary>How do I refresh a dynamic folder by hand?</summary>
+        <div class="faq-answer"><p>Click the refresh button on its row in the sidebar, or right-click it and choose <strong>Refresh</strong>. A manual refresh always runs the query again, even when nothing seems to have changed.</p></div>
+      </details>
+      <details>
+        <summary>Why can I not drop messages on a dynamic folder?</summary>
+        <div class="faq-answer"><p>The query decides which messages a dynamic folder holds, so the app refuses a drop on it. In <strong>Add to folder</strong>, a dynamic folder appears greyed out with a hint. Edit the query with <strong>Edit query…</strong> to change its content.</p></div>
+      </details>
+      <details>
+        <summary>How many messages can a dynamic folder hold?</summary>
+        <div class="faq-answer"><p>A dynamic folder holds up to 500,000 messages. When its query returns more, the refresh fails with &quot;Too many results&quot;, and the folder keeps the messages of its last successful refresh.</p></div>
+      </details>
+      <details>
+        <summary>Can a dynamic folder use another folder in its query?</summary>
+        <div class="faq-answer"><p>Yes. A query such as <code>folder:Invoices -tag:paid</code> works, and the app refreshes the folders it depends on first. A query cannot name its own folder, and two dynamic folders cannot depend on each other.</p></div>
+      </details>
+      <details>
+        <summary>Why does a dynamic folder show a warning icon?</summary>
+        <div class="faq-answer"><p>Its last refresh failed, or its content may be out of date. The tooltip of the icon gives the reason, such as a query that returns too many results, and <strong>Refresh</strong> tries again.</p></div>
+      </details>
+      <details>
+        <summary>Does a query with newer_than update itself every day?</summary>
+        <div class="faq-answer"><p>No. The app evaluates <code>newer_than:</code> and <code>older_than:</code> at each refresh, and the passing of time does not trigger one. Click the refresh button when you want the folder to follow the date.</p></div>
+      </details>
+      <details>
+        <summary>Can an AI agent or the command line see dynamic folders?</summary>
+        <div class="faq-answer"><p>Yes. The MCP tool <code>list_tags_and_folders</code>, the resource <code>mbox://&lt;mailbox id&gt;/folders</code> and the command <code>--tags-and-folders</code> all give the kind and the query of each folder. They read the messages stored at the last refresh. The MCP server never refreshes a folder, and the command line refreshes one only when you run <code>--refresh-folders</code> or change a folder with it.</p></div>
+      </details>
+      <details>
+        <summary>Can I create a dynamic folder from the command line?</summary>
+        <div class="faq-answer"><p>Yes. Run <code>mbox-viewer --create-dynamic-folder &quot;All mail&quot; Invoices --query &#39;subject:invoice&#39;</code>. The command <code>--set-folder-query</code> changes the query, and <code>--refresh-folders</code> brings the out-of-date folders up to date. These commands work while the app is open.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a><span>Save search results to a virtual folder in Mbox Viewer, add or remove messages by hand and find them with folder:&quot;Name&quot;. Folders hold up to 500,000 results.</span></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a><span>Save the results of a search to a virtual folder with Save to folder. One search adds up to 500,000 messages, and the folder keeps its query.</span></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a><span>Export a folder or selected messages from Mbox Viewer as one .mbox file or as a zip of .eml files. One export holds 10,000 messages and 2 GiB.</span></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a><span>This page lists every search operator of Mbox Viewer with an example and explains how OR, the minus sign and parentheses combine them.</span></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a><span>Create tags and folders, tag and file messages by query or by id and refresh dynamic folders from a terminal, while the app stays open.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-06">6 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/sort-and-classify/dynamic-folders.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/sort-and-classify/dynamic-folders.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

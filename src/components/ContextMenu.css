@@ -1,0 +1,99 @@
+.ctx-root {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 60;
+}
+.ctx-menu {
+  position: fixed;
+  display: grid;
+  min-width: 200px;
+  max-width: 320px;
+  max-height: calc(100vh - 8px);
+  overflow-y: auto;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-pop);
+  outline: none;
+  user-select: none;
+}
+.ctx-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  text-align: left;
+  white-space: nowrap;
+}
+.ctx-item:focus,
+.ctx-item.is-open {
+  background: var(--accent);
+  color: var(--accent-text);
+  outline: none;
+}
+.ctx-item:disabled {
+  color: var(--text-3);
+}
+.ctx-item.is-danger {
+  color: var(--danger);
+}
+.ctx-item.is-danger:focus {
+  background: var(--danger);
+  color: #fff;
+}
+.ctx-check {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 14px;
+}
+.ctx-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12) inset;
+}
+.ctx-item:focus .ctx-swatch {
+  box-shadow: 0 0 0 1.5px var(--accent-text);
+}
+.ctx-icon {
+  display: inline-grid;
+  flex: none;
+  color: var(--text-2);
+}
+.ctx-item:focus .ctx-icon {
+  color: inherit;
+}
+.ctx-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ctx-arrow {
+  flex: none;
+  margin-right: -4px;
+  opacity: 0.7;
+}
+.ctx-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--border);
+}
+
+/* Entry with a secondary line (for example a dynamic folder that cannot be chosen). */
+.ctx-label-hinted {
+  display: flex;
+  flex-direction: column;
+  white-space: normal;
+}
+.ctx-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}

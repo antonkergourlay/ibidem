@@ -1,0 +1,87 @@
+.adv {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: grid;
+  gap: 8px;
+  padding: 14px 18px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-pop);
+}
+
+.adv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+.adv-head h2 {
+  margin: 0;
+  font-size: var(--fs-m);
+  font-weight: 600;
+}
+
+.adv-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.adv-row > label {
+  color: var(--text-2);
+}
+.adv-row input[type="text"],
+.adv-row input[type="number"],
+.adv-row input[type="date"],
+.adv-row select {
+  height: 28px;
+  min-width: 0;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+}
+.adv-row input:focus-visible,
+.adv-row select:focus-visible {
+  outline: none;
+  border-bottom: 2px solid var(--accent);
+}
+.adv-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.adv-inline input[type="number"] {
+  width: 90px;
+}
+.adv-sublabel {
+  color: var(--text-2);
+  margin-left: 8px;
+}
+.adv-check label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adv-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.adv-preview {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: var(--fs-s);
+  color: var(--text-2);
+}

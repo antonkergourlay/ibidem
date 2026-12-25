@@ -1,0 +1,28 @@
+From a@example.com Wed Feb  7 10:00:00 2024
+From: A <a@example.com>
+To: b@example.com
+Subject: CRLF one
+Date: Wed, 07 Feb 2024 10:00:00 +0000
+Message-ID: <crlf-1@example.com>
+
+Body one
+second line
+
+From b@example.com Wed Feb  7 11:00:00 2024
+From: B <b@example.com>
+To: a@example.com
+Subject: CRLF two
+Date: Wed, 07 Feb 2024 11:00:00 +0000
+Message-ID: <crlf-2@example.com>
+
+Body two
+>From escaped in CRLF
+
+From c@example.com Wed Feb  7 12:00:00 2024
+From: C <c@example.com>
+To: a@example.com
+Subject: CRLF three
+Date: Wed, 07 Feb 2024 12:00:00 +0000
+Message-ID: <crlf-3@example.com>
+
+Body three

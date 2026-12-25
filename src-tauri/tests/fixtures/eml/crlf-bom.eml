@@ -1,0 +1,9 @@
+﻿Return-Path: <bounce@lists.example>
+From: Bob Dupont <bob@example.com>
+To: sam.owner@example.net
+Subject: CRLF with a BOM
+Date: Wed, 03 Jan 2024 08:30:00 +0000
+Message-ID: <crlf-bom-1@example.com>
+
+First line of the body.
+Second line of the body.

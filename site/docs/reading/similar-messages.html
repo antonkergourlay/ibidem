@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Similar messages | Mbox Viewer</title>
+<meta name="description" content="The reading pane of Mbox Viewer lists messages similar to the one you read, found from the words of its subject, body and attachments.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/reading/similar-messages.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/reading/similar-messages.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/reading/similar-messages.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/reading/similar-messages.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Similar messages">
+<meta property="og:description" content="The reading pane of Mbox Viewer lists messages similar to the one you read, found from the words of its subject, body and attachments.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/reading/similar-messages.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/similar-messages.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="The reading pane shows the Q3 report that Michael Chen sent. Below its body, the Conversation section lists three messages and the Similar messages section lists five messages from other conversations.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Similar messages">
+<meta name="twitter:description" content="The reading pane of Mbox Viewer lists messages similar to the one you read, found from the words of its subject, body and attachments.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/similar-messages.png">
+<meta name="twitter:image:alt" content="The reading pane shows the Q3 report that Michael Chen sent. Below its body, the Conversation section lists three messages and the Similar messages section lists five messages from other conversations.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Similar messages",
+  "description": "The reading pane of Mbox Viewer lists messages similar to the one you read, found from the words of its subject, body and attachments.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/reading/similar-messages.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/reading/similar-messages.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/similar-messages.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Similar messages",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/reading/similar-messages.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I find messages similar to the one I am reading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the message and scroll to the Similar messages section under its body. The section lists the messages whose words are closest to it, and a click on one opens it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Mbox Viewer decide that two messages are similar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It compares the distinctive words of the subject, the body, the attachment names and the text of the attachments with the rest of the mailbox. Messages that share many of these words come first. When the AI search model is installed, the app also compares the topic of the messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a copy of the message missing from the list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The list leaves out the message itself, the other messages of its conversation and its copies with the same Message-ID, so the results bring something new. The Conversation section already lists the replies of the thread."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many similar messages does the app show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The reading pane shows the five closest messages with the closest first. It keeps one message per conversation. An AI agent can ask for up to 50 with the MCP tool search_similar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is there no Similar messages section under a message?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app hides the section when no other message is close enough. The message is too short or uses words that appear nowhere else in the mailbox. A message with only an image or a one-line reply often has no close match."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the list depend on my current search?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The app compares the message with the whole mailbox, whatever the query in the search bar. Only the mailbox of the open message is searched."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the results sorted by date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The closest match comes first. The date appears on each line so you can see when each message was sent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use similar messages from the command line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. mbox-viewer --similar <mailbox> <id> prints the similar messages of a message, and --json prints them as JSON. The command line reads the index that the app built."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/reading/similar-messages.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/reading/similar-messages.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html" aria-current="page">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#reading">Reading</a></li><li aria-current="page">Similar messages</li></ol></nav>
+    <article class="doc-article">
+      <h1>Similar messages</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-see-similar-messages">How do I see similar messages?</a></li><li><a href="#how-does-the-app-find-them">How does the app find them?</a></li><li><a href="#what-changes-with-the-ai-search-model">What changes with the AI search model?</a></li><li><a href="#why-is-the-section-missing">Why is the section missing?</a></li><li><a href="#can-an-ai-agent-find-similar-messages">Can an AI agent find similar messages?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>The <strong>Similar messages</strong> section of the reading pane lists the messages that resemble the one you
+are reading. It helps you find an older discussion of the same topic, another invoice from the same
+supplier or a message that someone sent again under a new subject. Version 0.6.0 added it. The
+comparison runs in the index on your computer.</p>
+<h2 id="how-do-i-see-similar-messages">How do I see similar messages?</h2>
+<ol>
+<li>Select a message in the list.</li>
+<li>In the reading pane, scroll under the body to the <strong>Similar messages</strong> section.</li>
+<li>The section lists the closest messages with their sender, subject and date. Click one to open it.</li>
+</ol>
+<p>The section shows one message per conversation, the closest one, so that a long thread does not fill
+the list. Open that message to see the rest of its conversation.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/similar-messages.png" width="2560" height="1640" alt="The reading pane shows the Q3 report that Michael Chen sent. Below its body, the Conversation section lists three messages and the Similar messages section lists five messages from other conversations." loading="lazy" decoding="async">
+  <figcaption>The Similar messages section lists one message per conversation with its sender, its subject and its date. A click on one of them opens it.</figcaption>
+</figure>
+<p>The section works like the <strong>Conversation</strong> section described in
+<a href="../../docs/reading/threads.html">Conversations and threads</a>. The message you open from it becomes the
+selected message, and its own similar messages replace the list.</p>
+<h2 id="how-does-the-app-find-them">How does the app find them?</h2>
+<p>The app picks the words that best characterise the message. It takes them from the subject, the
+body, the attachment names and the text of the attachments, and keeps the words that are frequent in this message and rare in
+the rest of the mailbox. It then runs a search with those words and ranks the results by relevance.
+Common words such as &quot;hello&quot; or &quot;thanks&quot; weigh almost nothing. A project name or a reference number
+weighs a lot.</p>
+<p>Three kinds of messages are left out of the results:</p>
+<ul>
+<li>the message itself;</li>
+<li>the other messages of the same conversation, which the <strong>Conversation</strong> section lists in date
+order;</li>
+<li>every message with the same Message-ID, such as a copy filed under another Gmail label.</li>
+</ul>
+<h2 id="what-changes-with-the-ai-search-model">What changes with the AI search model?</h2>
+<p>When the <a href="../../docs/search/ai-search.html">AI search model</a> is installed and the open message is
+prepared, the app builds a second list. That list holds the messages whose topic is closest to
+the open message, even when they share few words with it. The app merges the two lists by
+reciprocal rank fusion, so a message near the top of both lists comes first. The same messages are
+left out, and the model runs on your computer. Without the model, the section works on words only.</p>
+<h2 id="why-is-the-section-missing">Why is the section missing?</h2>
+<p>The app hides the <strong>Similar messages</strong> section when no other message is close enough, which happens
+when the message offers too few distinctive words. This happens with a message that holds only an image, a one-line reply, or a text whose words
+appear nowhere else in the mailbox. Search for a word of the message instead, or use the
+<a href="../../docs/search/statistics-and-filters.html">Filters panel</a> to look at the same sender or month.</p>
+<h2 id="can-an-ai-agent-find-similar-messages">Can an AI agent find similar messages?</h2>
+<p>Yes. The MCP tool <code>search_similar</code> takes a mailbox and a message id and returns the similar
+messages as search results. It returns 10 messages by default and 50 at most. The command line offers the same list with
+<code>mbox-viewer --similar &lt;mailbox&gt; &lt;id&gt;</code>. The <a href="../../docs/mcp/tools.html">Tools reference</a> gives the
+parameters.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>How do I find messages similar to the one I am reading?</summary>
+        <div class="faq-answer"><p>Open the message and scroll to the <strong>Similar messages</strong> section under its body. The section lists the messages whose words are closest to it, and a click on one opens it.</p></div>
+      </details>
+      <details>
+        <summary>How does Mbox Viewer decide that two messages are similar?</summary>
+        <div class="faq-answer"><p>It compares the distinctive words of the subject, the body, the attachment names and the text of the attachments with the rest of the mailbox. Messages that share many of these words come first. When the AI search model is installed, the app also compares the topic of the messages.</p></div>
+      </details>
+      <details>
+        <summary>Why is a copy of the message missing from the list?</summary>
+        <div class="faq-answer"><p>The list leaves out the message itself, the other messages of its conversation and its copies with the same Message-ID, so the results bring something new. The <strong>Conversation</strong> section already lists the replies of the thread.</p></div>
+      </details>
+      <details>
+        <summary>How many similar messages does the app show?</summary>
+        <div class="faq-answer"><p>The reading pane shows the five closest messages with the closest first. It keeps one message per conversation. An AI agent can ask for up to 50 with the MCP tool <code>search_similar</code>.</p></div>
+      </details>
+      <details>
+        <summary>Why is there no Similar messages section under a message?</summary>
+        <div class="faq-answer"><p>The app hides the section when no other message is close enough. The message is too short or uses words that appear nowhere else in the mailbox. A message with only an image or a one-line reply often has no close match.</p></div>
+      </details>
+      <details>
+        <summary>Does the list depend on my current search?</summary>
+        <div class="faq-answer"><p>No. The app compares the message with the whole mailbox, whatever the query in the search bar. Only the mailbox of the open message is searched.</p></div>
+      </details>
+      <details>
+        <summary>Are the results sorted by date?</summary>
+        <div class="faq-answer"><p>No. The closest match comes first. The date appears on each line so you can see when each message was sent.</p></div>
+      </details>
+      <details>
+        <summary>Can I use similar messages from the command line?</summary>
+        <div class="faq-answer"><p>Yes. <code>mbox-viewer --similar &lt;mailbox&gt; &lt;id&gt;</code> prints the similar messages of a message, and <code>--json</code> prints them as JSON. The command line reads the index that the app built.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a><span>The reading pane shows the message you select. You can hide it, move between messages with j and k, block remote images and view the original source.</span></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a><span>Mbox Viewer groups messages into conversations from their headers and lists them under the body. The thread: operator finds every message of one thread.</span></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a><span>Mbox Viewer 0.13.1 indexes the text found in PDF, Office, OpenDocument, RTF, text and HTML attachments, and the attachment operator searches it.</span></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a><span>The Mbox Viewer MCP server provides 19 tools, 3 prompts and resources. This page gives their parameters, answers, limits and error codes.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/reading/similar-messages.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/reading/similar-messages.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

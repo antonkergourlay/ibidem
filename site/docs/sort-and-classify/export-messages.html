@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export messages | Mbox Viewer</title>
+<meta name="description" content="Export a folder or selected messages from Mbox Viewer as one .mbox file or as a zip of .eml files. One export holds 10,000 messages and 2 GiB.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/export-messages.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/export-messages.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/sort-and-classify/export-messages.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/export-messages.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Export messages">
+<meta property="og:description" content="Export a folder or selected messages from Mbox Viewer as one .mbox file or as a zip of .eml files. One export holds 10,000 messages and 2 GiB.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/export-messages.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/folder-context-menu.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="The context menu of the dynamic folder Atlas files is open in the sidebar. It offers Refresh, Edit query… and Rename at the top, the two export entries in the middle and Delete… at the bottom.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Export messages">
+<meta name="twitter:description" content="Export a folder or selected messages from Mbox Viewer as one .mbox file or as a zip of .eml files. One export holds 10,000 messages and 2 GiB.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/folder-context-menu.png">
+<meta name="twitter:image:alt" content="The context menu of the dynamic folder Atlas files is open in the sidebar. It offers Refresh, Edit query… and Rename at the top, the two export entries in the middle and Delete… at the bottom.">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Export messages",
+  "description": "Export a folder or selected messages from Mbox Viewer as one .mbox file or as a zip of .eml files. One export holds 10,000 messages and 2 GiB.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-06",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/export-messages.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/export-messages.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/folder-context-menu.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Export messages",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/sort-and-classify/export-messages.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I export a folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Right-click the folder in the sidebar and choose Export as .mbox… or Export as a zip of .eml…. Pick a name and a place in the save dialog, and the app writes every message of the folder into that file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I export only some messages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Select the messages in the list, right-click the selection and open Export selected messages. Choose one of the two formats, then pick the file in the save dialog."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does exporting change my mailbox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The app only reads the mailbox file and writes a new file in the place you choose. Your .mbox file, its index, its tags and its folders stay as they were."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many messages can one export hold?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One export holds up to 10,000 messages and 2 GiB of messages. A larger export is refused and leaves no file behind, so split the folder or the selection and export each part."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which format should I choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose .mbox to open the messages in another mail app or in Mbox Viewer again. Choose the zip of .eml files to share single messages or to open them one by one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my tags and folders exported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The export holds the messages as they are in the mailbox file. Tags and virtual folders live in a separate file of the app and are not written into the export."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open an exported mbox in Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open the .mbox file like any other mailbox, and the app indexes it as a new mailbox. Unzip a zip of .eml files, then open the folder with Open a folder of .eml files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the app refuse my destination?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file you picked is the file of a mailbox that the app opened, or it lies in a folder of messages opened as a mailbox or in the data folder of the app. The app never writes there, and the message names the mailbox concerned, so choose another name or another folder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export the results of a search without a folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Select the loaded results and use Export selected messages, or save the search as a folder and export the folder. The command line also exports a query with --export --query."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the messages changed during the export?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Each message keeps its original bytes, headers and attachments. The .mbox format adds the From line that separates messages, and the .eml files hold each message without it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export the messages of an archive without adding it to the app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The command mbox-viewer --extract takeout.zip --query 'from:bank' --out ~/Exports indexes the archive in a private temporary folder, writes the export and deletes that folder. It works while the app is open and leaves nothing in the list of mailboxes. Extract the messages that match a search explains the options."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/sort-and-classify/export-messages.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/sort-and-classify/export-messages.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html" aria-current="page">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#sort-and-classify">Sort and classify</a></li><li aria-current="page">Export messages</li></ol></nav>
+    <article class="doc-article">
+      <h1>Export messages</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-export-a-folder">How do I export a folder?</a></li><li><a href="#how-do-i-export-selected-messages">How do I export selected messages?</a></li><li><a href="#which-format-should-i-choose">Which format should I choose?</a></li><li><a href="#what-are-the-limits">What are the limits?</a></li><li><a href="#where-does-the-file-go-and-what-happens-while-it-is-written">Where does the file go, and what happens while it is written?</a></li><li><a href="#does-exporting-change-the-mailbox">Does exporting change the mailbox?</a></li><li><a href="#how-do-i-open-an-exported-file-again">How do I open an exported file again?</a></li><li><a href="#can-i-export-from-the-command-line-or-an-ai-agent">Can I export from the command line or an AI agent?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer can write the messages of a virtual folder into a new file, and it can do the same
+with the messages you select. The file is either one <code>.mbox</code> file or one zip file that holds an <code>.eml</code> file per message.
+You choose its name and its place in the save dialog of your system. The app only reads your
+mailbox, so the export never changes it. Export from the app needs Mbox Viewer 0.7.0 or later.</p>
+<h2 id="how-do-i-export-a-folder">How do I export a folder?</h2>
+<ol>
+<li>Right-click a folder under <strong>Folders</strong> in the sidebar, or click its <strong>…</strong> button.</li>
+<li>Choose <strong>Export as .mbox…</strong> or <strong>Export as a zip of .eml…</strong>.</li>
+<li>In the save dialog, check the file name and pick a folder, then click <strong>Save</strong>.</li>
+</ol>
+<p>The export works on static and dynamic folders alike. A dynamic folder exports the messages of its
+last refresh, so click <strong>Refresh</strong> first if you want the latest results. The
+<a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a> page explains refreshes.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/folder-context-menu.png" width="2560" height="1640" alt="The context menu of the dynamic folder Atlas files is open in the sidebar. It offers Refresh, Edit query… and Rename at the top, the two export entries in the middle and Delete… at the bottom." loading="lazy" decoding="async">
+  <figcaption>The two export entries sit in the middle of the menu that a right-click on a folder opens.</figcaption>
+</figure>
+<h2 id="how-do-i-export-selected-messages">How do I export selected messages?</h2>
+<ol>
+<li>Select the messages in the list. See
+<a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages</a> for <code>⌘</code>+click,
+<code>Shift</code>+click and <code>⌘A</code>.</li>
+<li>Right-click the selection.</li>
+<li>Open <strong>Export selected messages</strong> and choose <strong>As .mbox…</strong> or <strong>As a zip of .eml…</strong>.</li>
+<li>Pick the file in the save dialog.</li>
+</ol>
+<p>The selection holds only the messages loaded in the list. To export every result of a search,
+save the search to a folder with <strong>Save to folder</strong>, then export that folder.</p>
+<figure class="doc-figure">
+  <img src="../../docs/img/export-selection-menu.png" width="2560" height="1640" alt="Two messages are selected in the list, and their context menu is open. The submenu Export selected messages shows the entries As .mbox… and As a zip of .eml… next to the menu." loading="lazy" decoding="async">
+  <figcaption>The header of the list counts the selected messages, and the submenu exports them all into one file.</figcaption>
+</figure>
+<h2 id="which-format-should-i-choose">Which format should I choose?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Format, File, What it holds, Use it to">
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>File</th>
+<th>What it holds</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.mbox</code></td>
+<td>One <code>.mbox</code> file</td>
+<td>Every message with its original bytes, each one after a <code>From </code> separator line (the mboxrd variant)</td>
+<td>Open the messages in Mbox Viewer, Thunderbird, Apple Mail or another app that reads mbox</td>
+</tr>
+<tr>
+<td>Zip of <code>.eml</code></td>
+<td>One <code>.zip</code> file</td>
+<td>One <code>.eml</code> file per message, named <code>&lt;id&gt;-&lt;subject&gt;.eml</code> and dated with the date of its message</td>
+<td>Share single messages, attach them to a ticket or open them one by one</td>
+</tr>
+</tbody></table>
+</div>
+<p>In both formats the messages keep their headers, their body and their attachments. In the <code>.mbox</code>
+format, a line of the body that starts with <code>From </code> gets a <code>&gt;</code> in front of it, which every mbox
+reader removes again. Subjects in <code>.eml</code> names keep their letters, digits and hyphens, and other
+characters become <code>_</code>.</p>
+<h2 id="what-are-the-limits">What are the limits?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Item, Limit">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Messages per export</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td>Size of the messages per export</td>
+<td>2 GiB</td>
+</tr>
+<tr>
+<td>Destination</td>
+<td>Any folder you can write to, except the file of a mailbox that the app opened, a folder of messages opened as a mailbox and the data folder of the app</td>
+</tr>
+</tbody></table>
+</div>
+<p>The app checks the number of messages before it writes, and the size while it writes. Over a
+limit, it shows an error that names the limit, and no file is left behind. An empty folder has
+nothing to export, and the app says so. Split a large folder with a narrower search, for example
+by year with <code>after:</code> and <code>before:</code>, and export each part.</p>
+<h2 id="where-does-the-file-go-and-what-happens-while-it-is-written">Where does the file go, and what happens while it is written?</h2>
+<p>The save dialog opens in your Downloads folder and suggests a name that ends in <code>.mbox</code> or <code>.zip</code>.
+The file goes where you save it. While the app writes it, the app shows that an export is running.
+When the file is complete, a confirmation gives the number of messages and the path of the file.
+Its <strong>Show in folder</strong> button opens the folder that holds the file in the Finder or the Explorer.</p>
+<p>The app first writes a hidden temporary file in the same folder. It gives the file its final name
+only once every message is written, so a file under that name is always complete. When an export
+fails, the app deletes the temporary file and leaves any older file of the same name untouched.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> The app refuses to write over the file of a mailbox it opened, even when the save dialog
+asked to replace it. Your mail can never be lost through an export.</p>
+</aside>
+<p>The refusal names the mailbox whose mail is at stake. A mailbox opened from a folder of messages
+also protects that whole folder and its subfolders. A mailbox opened from several <code>.eml</code> files
+picked at once protects only those files. You can therefore export next to them, for example into
+the Downloads folder that holds one of them.</p>
+<h2 id="does-exporting-change-the-mailbox">Does exporting change the mailbox?</h2>
+<p>No. The app opens your mailbox read-only and reads each message from it. The export does not move,
+delete or mark any message. Your tags, virtual folders and index stay as they were, and the
+exported messages stay in the mailbox.</p>
+<p>Tags and virtual folders are not written into the export, because they live in a separate file of
+the app. To keep them, back up the <code>annotations</code> folder described in
+<a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a>.</p>
+<h2 id="how-do-i-open-an-exported-file-again">How do I open an exported file again?</h2>
+<ul>
+<li>An exported <code>.mbox</code> file opens like any mailbox. Click <strong>Open</strong>, or choose <strong>File › Open…</strong>, and
+select the file. The app indexes it as a new mailbox, with no tags and no folders.</li>
+<li>A zip of <code>.eml</code> files must be unzipped first. Then click <strong>Open a folder of .eml files</strong>, or choose
+<strong>File › Open Folder…</strong>, and select the unzipped folder.
+<a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a> explains the import.</li>
+</ul>
+<p>The export keeps the bytes of each message, so a message keeps its Message-ID header when it has
+one. A tag you put on such a message in the new mailbox stays tied to it even after a reindex.</p>
+<h2 id="can-i-export-from-the-command-line-or-an-ai-agent">Can I export from the command line or an AI agent?</h2>
+<p>Yes. The command line exports a query, a list of ids or a folder with <code>--export</code>, as the
+<a href="../../docs/about/command-line.html">Command line</a> page shows. An AI agent uses the <code>export_messages</code> tool of
+the MCP server, which writes only into the export directory you chose in Settings. The
+<a href="../../docs/mcp/tools.html">Tools reference</a> describes it. Both follow the same limits as the app.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>How do I export a folder?</summary>
+        <div class="faq-answer"><p>Right-click the folder in the sidebar and choose <strong>Export as .mbox…</strong> or <strong>Export as a zip of .eml…</strong>. Pick a name and a place in the save dialog, and the app writes every message of the folder into that file.</p></div>
+      </details>
+      <details>
+        <summary>How do I export only some messages?</summary>
+        <div class="faq-answer"><p>Select the messages in the list, right-click the selection and open <strong>Export selected messages</strong>. Choose one of the two formats, then pick the file in the save dialog.</p></div>
+      </details>
+      <details>
+        <summary>Does exporting change my mailbox?</summary>
+        <div class="faq-answer"><p>No. The app only reads the mailbox file and writes a new file in the place you choose. Your <code>.mbox</code> file, its index, its tags and its folders stay as they were.</p></div>
+      </details>
+      <details>
+        <summary>How many messages can one export hold?</summary>
+        <div class="faq-answer"><p>One export holds up to 10,000 messages and 2 GiB of messages. A larger export is refused and leaves no file behind, so split the folder or the selection and export each part.</p></div>
+      </details>
+      <details>
+        <summary>Which format should I choose?</summary>
+        <div class="faq-answer"><p>Choose <code>.mbox</code> to open the messages in another mail app or in Mbox Viewer again. Choose the zip of <code>.eml</code> files to share single messages or to open them one by one.</p></div>
+      </details>
+      <details>
+        <summary>Are my tags and folders exported?</summary>
+        <div class="faq-answer"><p>No. The export holds the messages as they are in the mailbox file. Tags and virtual folders live in a separate file of the app and are not written into the export.</p></div>
+      </details>
+      <details>
+        <summary>Can I open an exported mbox in Mbox Viewer?</summary>
+        <div class="faq-answer"><p>Yes. Open the <code>.mbox</code> file like any other mailbox, and the app indexes it as a new mailbox. Unzip a zip of <code>.eml</code> files, then open the folder with <strong>Open a folder of .eml files</strong>.</p></div>
+      </details>
+      <details>
+        <summary>Why does the app refuse my destination?</summary>
+        <div class="faq-answer"><p>The file you picked is the file of a mailbox that the app opened, or it lies in a folder of messages opened as a mailbox or in the data folder of the app. The app never writes there, and the message names the mailbox concerned, so choose another name or another folder.</p></div>
+      </details>
+      <details>
+        <summary>Can I export the results of a search without a folder?</summary>
+        <div class="faq-answer"><p>Yes. Select the loaded results and use <strong>Export selected messages</strong>, or save the search as a folder and export the folder. The command line also exports a query with <code>--export --query</code>.</p></div>
+      </details>
+      <details>
+        <summary>Are the messages changed during the export?</summary>
+        <div class="faq-answer"><p>No. Each message keeps its original bytes, headers and attachments. The <code>.mbox</code> format adds the <code>From </code> line that separates messages, and the <code>.eml</code> files hold each message without it.</p></div>
+      </details>
+      <details>
+        <summary>Can I export the messages of an archive without adding it to the app?</summary>
+        <div class="faq-answer"><p>Yes. The command <code>mbox-viewer --extract takeout.zip --query &#39;from:bank&#39; --out ~/Exports</code> indexes the archive in a private temporary folder, writes the export and deletes that folder. It works while the app is open and leaves nothing in the list of mailboxes. <a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a> explains the options.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a><span>Save search results to a virtual folder in Mbox Viewer, add or remove messages by hand and find them with folder:&quot;Name&quot;. Folders hold up to 500,000 results.</span></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a><span>A dynamic folder in Mbox Viewer is a saved search. Its messages follow the query, and the app refreshes it after a reindex or a change of the tags it names.</span></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a><span>Select several messages in Mbox Viewer with Cmd or Ctrl click, Shift click or Cmd+A, then tag them or drag them onto a folder or a tag in the sidebar.</span></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a><span>Open a single .eml or .emlx file, a folder of them or a Maildir folder. Mbox Viewer imports the messages into an mbox copy and indexes it.</span></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a><span>Mbox Viewer has a command line that indexes, searches, tags, exports and extracts mail from scripts. This page links the guide for each task.</span></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a><span>Export the messages that match a query straight from an mbox file or a Google Takeout archive, without adding it to the library and while the app stays open.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-06">6 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/sort-and-classify/export-messages.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/sort-and-classify/export-messages.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

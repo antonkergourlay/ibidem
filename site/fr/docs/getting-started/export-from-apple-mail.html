@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporter depuis Apple Mail | Mbox Viewer</title>
+<meta name="description" content="Exportez une boîte aux lettres d'Apple Mail et ouvrez son fichier mbox, ou ouvrez directement les fichiers .emlx que Mail garde pour chaque message.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-apple-mail.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-apple-mail.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-apple-mail.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-apple-mail.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Exporter depuis Apple Mail">
+<meta property="og:description" content="Exportez une boîte aux lettres d'Apple Mail et ouvrez son fichier mbox, ou ouvrez directement les fichiers .emlx que Mail garde pour chaque message.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-apple-mail.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exporter depuis Apple Mail">
+<meta name="twitter:description" content="Exportez une boîte aux lettres d'Apple Mail et ouvrez son fichier mbox, ou ouvrez directement les fichiers .emlx que Mail garde pour chaque message.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Exporter depuis Apple Mail",
+  "description": "Exportez une boîte aux lettres d'Apple Mail et ouvrez son fichier mbox, ou ouvrez directement les fichiers .emlx que Mail garde pour chaque message.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-apple-mail.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-apple-mail.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Exporter depuis Apple Mail",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-apple-mail.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment exporter une boîte aux lettres depuis Apple Mail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sélectionnez la boîte aux lettres dans la barre latérale de Mail et choisissez Boîte aux lettres › Exporter la boîte aux lettres…. Choisissez un dossier de destination et confirmez. Mail crée un dossier qui porte le nom de la boîte suivi de .mbox."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer peut-il ouvrir directement le dossier Nom.mbox exporté ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Déposez le dossier exporté sur la fenêtre de Mbox Viewer. L'application ouvre le fichier nommé mbox qu'il contient et donne à la boîte mail le nom du dossier. Un dossier nommé Travail.mbox donne une boîte mail nommée Travail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel fichier prendre dans le dossier exporté ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prenez le fichier nommé mbox, qui n'a pas d'extension. Il contient tous les messages de la boîte exportée. Laissez les autres fichiers du dossier à leur place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi faut-il renommer le fichier mbox ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer n'ouvre que les fichiers dont le nom se termine par .mbox ou .mbx. Le nom choisi devant l'extension devient aussi le nom de la boîte mail dans la barre latérale."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les pièces jointes sont-elles incluses dans un export Apple Mail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Chaque message exporté garde ses pièces jointes dans le fichier. Mbox Viewer les liste dans le volet de lecture, où vous pouvez ouvrir ou enregistrer chacune d'elles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je exporter un compte Gmail que j'utilise dans Apple Mail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, mais Mail exporte une boîte aux lettres à la fois. Google Takeout convient mieux pour Gmail, car il exporte tout le compte dans un seul fichier et conserve les libellés, l'état lu et les suivis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L'export retire-t-il les messages d'Apple Mail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. L'export écrit une copie de la boîte aux lettres et laisse les messages dans Mail. Mbox Viewer lit ensuite cette copie sans la modifier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je exporter plusieurs boîtes aux lettres et les ouvrir toutes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Exportez chaque boîte, sortez chaque fichier mbox et donnez à chaque copie un nom distinct. Sélectionnez toutes les copies dans la fenêtre d'ouverture de Mbox Viewer, et Mbox Viewer les indexe deux par deux."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je ouvrir les fichiers .emlx d'Apple Mail sans exporter ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Mbox Viewer ouvre un fichier .emlx isolé et importe tous les fichiers .emlx d'un dossier déposé sur sa fenêtre. Copiez d'abord le dossier de la boîte hors de ~/Library/Mail, car macOS protège ce dossier et Mail le modifie sans cesse."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je compresser le fichier exporté avant de l'ouvrir ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Une copie compressée avec gzip s'ouvre directement quand son nom se termine par .mbox.gz. Mbox Viewer la décompresse dans son dossier de données, et le disque doit donc toujours avoir la place de la taille complète."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi macOS demande-t-il une autorisation quand un agent IA lit le fichier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "macOS protège les dossiers Documents, Bureau et Téléchargements. Quand un client MCP lit une boîte mail rangée dans l'un d'eux, macOS pose la question au nom de ce client, Claude par exemple, et non au nom de Mbox Viewer."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/getting-started/export-from-apple-mail.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/getting-started/export-from-apple-mail.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html" aria-current="page">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#getting-started">Premiers pas</a></li><li aria-current="page">Exporter depuis Apple Mail</li></ol></nav>
+    <article class="doc-article">
+      <h1>Exporter depuis Apple Mail</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-exporter-la-boite-aux-lettres-depuis-mail">Comment exporter la boîte aux lettres depuis Mail ?</a></li><li><a href="#comment-sortir-le-fichier-mbox">Comment sortir le fichier mbox ?</a></li><li><a href="#que-montre-mbox-viewer-d-un-export-apple-mail">Que montre Mbox Viewer d'un export Apple Mail ?</a></li><li><a href="#ou-garder-le-fichier-exporte">Où garder le fichier exporté ?</a></li><li><a href="#puis-je-garder-l-export-compresse">Puis-je garder l'export compressé ?</a></li><li><a href="#puis-je-ouvrir-directement-les-fichiers-emlx-de-mail">Puis-je ouvrir directement les fichiers .emlx de Mail ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Apple Mail exporte une boîte aux lettres sous la forme d&#39;un dossier nommé <code>Nom.mbox</code>, qui contient
+un fichier nommé <code>mbox</code>. Choisissez <strong>Boîte aux lettres › Exporter la boîte aux lettres…</strong> dans
+Mail, puis déposez le dossier exporté sur la fenêtre de Mbox Viewer. Vous pouvez aussi copier le
+fichier <code>mbox</code> hors du dossier exporté, renommer la copie avec l&#39;extension <code>.mbox</code> et l&#39;ouvrir dans
+Mbox Viewer. Vous pouvez aussi vous passer de l&#39;export et
+ouvrir les fichiers <code>.emlx</code> que Mail garde pour chaque message, comme le montre la fin de cette
+page.</p>
+<h2 id="comment-exporter-la-boite-aux-lettres-depuis-mail">Comment exporter la boîte aux lettres depuis Mail ?</h2>
+<ol>
+<li>Dans Apple Mail, sélectionnez la boîte aux lettres dans la barre latérale. L&#39;exemple de cette
+page utilise un dossier nommé Travail.</li>
+<li>Choisissez <strong>Boîte aux lettres › Exporter la boîte aux lettres…</strong>. La même commande se trouve
+aussi dans le menu qui s&#39;ouvre d&#39;un Contrôle-clic sur la boîte.</li>
+<li>Choisissez un dossier de destination, le Bureau par exemple, et confirmez.</li>
+</ol>
+<p>Mail crée un dossier nommé <code>Travail.mbox</code> à l&#39;emplacement choisi. Les messages se trouvent dans le
+fichier nommé <code>mbox</code> à l&#39;intérieur. Apple décrit l&#39;export dans
+<a href="https://support.apple.com/fr-fr/guide/mail/mlhlp1030/mac">Importer ou exporter des boîtes aux lettres dans Mail sur Mac</a>.
+Quand vous exportez de nouveau une boîte, Mail ne remplace pas le paquet précédent. Il ajoute un
+numéro au nom du nouveau, ce qui donne un nom comme <code>Travail 3.mbox</code>.</p>
+<h2 id="comment-sortir-le-fichier-mbox">Comment sortir le fichier mbox ?</h2>
+<p>Déposer le dossier exporté <code>Travail.mbox</code> sur la fenêtre de Mbox Viewer ouvre le fichier <code>mbox</code>
+qu&#39;il contient, et la boîte mail s&#39;appelle Travail. Sortez le fichier quand vous voulez en garder
+une copie ailleurs. La fenêtre d&#39;ouverture liste les fichiers dont le nom se termine par <code>.mbox</code> ou
+<code>.mbx</code> : la copie doit donc porter l&#39;une de ces extensions.</p>
+<ol>
+<li>Ouvrez le dossier exporté <code>Travail.mbox</code> dans le Finder. Si le Finder l&#39;affiche comme un seul
+élément, faites un Contrôle-clic dessus et choisissez <strong>Afficher le contenu du paquet</strong>.</li>
+<li>Copiez le fichier nommé <code>mbox</code> dans un autre dossier. Documents convient bien.</li>
+<li>Renommez la copie en <code>Travail.mbox</code>. Le Finder vous demande si vous voulez ajouter l&#39;extension,
+et vous confirmez.</li>
+<li>Ouvrez la copie dans Mbox Viewer en suivant la page
+<a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a>.</li>
+</ol>
+<p>Une seule commande dans le Terminal fait les étapes 1 à 3 :</p>
+<pre tabindex="0"><code class="language-sh">cp ~/Desktop/Travail.mbox/mbox ~/Documents/Travail.mbox
+</code></pre>
+<p>Dans le Terminal, le Bureau s&#39;appelle <code>~/Desktop</code>, même quand macOS est en français.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Remarque :</strong> Le nom de la copie devient le nom de la boîte mail dans la barre latérale de Mbox
+Viewer. Si vous avez plusieurs exports, donnez à chaque copie un nom distinct, comme
+<code>Travail 2025.mbox</code> et <code>Personnel.mbox</code>.</p>
+</aside>
+<h2 id="que-montre-mbox-viewer-d-un-export-apple-mail">Que montre Mbox Viewer d&#39;un export Apple Mail ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Dans Mbox Viewer">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Dans Mbox Viewer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>En-têtes, texte et corps HTML</td>
+<td>Le volet de lecture les affiche et bloque par défaut les images distantes.</td>
+</tr>
+<tr>
+<td>Pièces jointes</td>
+<td>Le volet de lecture les liste avec <strong>Ouvrir</strong> et <strong>Enregistrer…</strong>.</td>
+</tr>
+<tr>
+<td>Photos insérées dans le texte d&#39;un message</td>
+<td>Elles apparaissent comme pièces jointes et peuvent être enregistrées.</td>
+</tr>
+<tr>
+<td>Structure des boîtes aux lettres</td>
+<td>Chaque boîte exportée donne un fichier mbox.</td>
+</tr>
+<tr>
+<td>Drapeaux et couleurs posés dans Mail</td>
+<td>Mbox Viewer ne les lit pas. Utilisez plutôt les tags de Mbox Viewer.</td>
+</tr>
+</tbody></table>
+</div>
+<p>L&#39;export ne contient aucun libellé Gmail, et <code>label:</code> n&#39;y trouve donc rien. Classez les messages
+avec des <a href="../../../fr/docs/sort-and-classify/tags.html">tags</a> et des
+<a href="../../../fr/docs/sort-and-classify/virtual-folders.html">dossiers virtuels</a>.</p>
+<h2 id="ou-garder-le-fichier-exporte">Où garder le fichier exporté ?</h2>
+<p>Gardez la copie à un emplacement stable. Mbox Viewer mémorise chaque boîte mail par son emplacement
+et affiche <strong>Fichier introuvable</strong> si le fichier est déplacé. Rouvrir le fichier à son nouvel
+emplacement ramène ses tags et ses dossiers.</p>
+<p>Si vous comptez laisser un agent IA lire la boîte mail, évitez <code>~/Documents</code>, <code>~/Desktop</code> et
+<code>~/Downloads</code>. Vous pouvez aussi autoriser le client dans <strong>Réglages Système › Confidentialité et
+sécurité › Fichiers et dossiers</strong> quand macOS le demande. La page
+<a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop</a> explique la mise en place.</p>
+<h2 id="puis-je-garder-l-export-compresse">Puis-je garder l&#39;export compressé ?</h2>
+<p>Oui. Une copie du fichier <code>mbox</code> compressée avec gzip s&#39;ouvre directement quand son nom se termine
+par <code>.mbox.gz</code> ou <code>.mbx.gz</code>. Cette commande du Terminal compresse la copie et garde l&#39;original :</p>
+<pre tabindex="0"><code class="language-sh">gzip -k ~/Documents/Travail.mbox
+</code></pre>
+<p>Ouvrez <code>Travail.mbox.gz</code> dans Mbox Viewer. L&#39;application le décompresse dans son dossier <code>imports</code>
+avant de l&#39;indexer. Le disque du dossier de données doit donc avoir la place de la taille
+décompressée. Comme pour un fichier mbox, la boîte mail affiche <strong>Fichier modifié</strong> quand le
+fichier compressé change.</p>
+<h2 id="puis-je-ouvrir-directement-les-fichiers-emlx-de-mail">Puis-je ouvrir directement les fichiers .emlx de Mail ?</h2>
+<p>Oui. Apple Mail range chaque message dans un fichier <code>.emlx</code> sous <code>~/Library/Mail/</code>, à l&#39;intérieur
+d&#39;un dossier dont le nom commence par <code>V</code> suivi d&#39;un numéro qui dépend de la version de macOS.
+Chaque boîte aux lettres y est un dossier qui porte son nom suivi de <code>.mbox</code>. Ses fichiers <code>.emlx</code>
+se trouvent dans des sous-dossiers <code>Messages</code> placés plus bas dans l&#39;arborescence. Mbox Viewer ouvre ces fichiers
+sans passer par un export :</p>
+<ol>
+<li>Dans le Finder, choisissez <strong>Aller › Aller au dossier…</strong> et saisissez <code>~/Library/Mail</code>.</li>
+<li>Repérez le dossier de la boîte, par exemple <code>Travail.mbox</code>, et copiez-le dans Documents.</li>
+<li>Déposez la copie sur la fenêtre de Mbox Viewer.</li>
+</ol>
+<p>Mbox Viewer importe tous les fichiers <code>.emlx</code> de la copie, sous-dossiers compris, dans un fichier
+mbox qui lui appartient, puis l&#39;indexe. Un fichier <code>.emlx</code> isolé s&#39;ouvre de la même façon. Les
+règles de l&#39;import sont décrites dans
+<a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a>.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Remarque :</strong> travaillez sur une copie. macOS protège <code>~/Library/Mail</code>, et l&#39;application risque de
+ne pas avoir le droit de le lire. Mail modifie en outre ses fichiers en permanence, ce qui
+marquerait la boîte <strong>Fichier modifié</strong> à répétition.</p>
+</aside>
+<p>Un fichier <code>.emlx</code> se termine par une liste de propriétés qui contient entre autres les drapeaux
+posés dans Mail.
+Mbox Viewer ignore cette liste et ne lit que le message. Mail range parfois à part les pièces
+jointes d&#39;un message et nomme alors le fichier du message <code>.partial.emlx</code>. Un tel message est
+importé sans les pièces jointes rangées à part.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Comment exporter une boîte aux lettres depuis Apple Mail ?</summary>
+        <div class="faq-answer"><p>Sélectionnez la boîte aux lettres dans la barre latérale de Mail et choisissez <strong>Boîte aux lettres › Exporter la boîte aux lettres…</strong>. Choisissez un dossier de destination et confirmez. Mail crée un dossier qui porte le nom de la boîte suivi de <code>.mbox</code>.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer peut-il ouvrir directement le dossier Nom.mbox exporté ?</summary>
+        <div class="faq-answer"><p>Oui. Déposez le dossier exporté sur la fenêtre de Mbox Viewer. L&#39;application ouvre le fichier nommé <code>mbox</code> qu&#39;il contient et donne à la boîte mail le nom du dossier. Un dossier nommé <code>Travail.mbox</code> donne une boîte mail nommée Travail.</p></div>
+      </details>
+      <details>
+        <summary>Quel fichier prendre dans le dossier exporté ?</summary>
+        <div class="faq-answer"><p>Prenez le fichier nommé <code>mbox</code>, qui n&#39;a pas d&#39;extension. Il contient tous les messages de la boîte exportée. Laissez les autres fichiers du dossier à leur place.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi faut-il renommer le fichier mbox ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer n&#39;ouvre que les fichiers dont le nom se termine par <code>.mbox</code> ou <code>.mbx</code>. Le nom choisi devant l&#39;extension devient aussi le nom de la boîte mail dans la barre latérale.</p></div>
+      </details>
+      <details>
+        <summary>Les pièces jointes sont-elles incluses dans un export Apple Mail ?</summary>
+        <div class="faq-answer"><p>Oui. Chaque message exporté garde ses pièces jointes dans le fichier. Mbox Viewer les liste dans le volet de lecture, où vous pouvez ouvrir ou enregistrer chacune d&#39;elles.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je exporter un compte Gmail que j'utilise dans Apple Mail ?</summary>
+        <div class="faq-answer"><p>Oui, mais Mail exporte une boîte aux lettres à la fois. Google Takeout convient mieux pour Gmail, car il exporte tout le compte dans un seul fichier et conserve les libellés, l&#39;état lu et les suivis.</p></div>
+      </details>
+      <details>
+        <summary>L'export retire-t-il les messages d'Apple Mail ?</summary>
+        <div class="faq-answer"><p>Non. L&#39;export écrit une copie de la boîte aux lettres et laisse les messages dans Mail. Mbox Viewer lit ensuite cette copie sans la modifier.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je exporter plusieurs boîtes aux lettres et les ouvrir toutes ?</summary>
+        <div class="faq-answer"><p>Oui. Exportez chaque boîte, sortez chaque fichier <code>mbox</code> et donnez à chaque copie un nom distinct. Sélectionnez toutes les copies dans la fenêtre d&#39;ouverture de Mbox Viewer, et Mbox Viewer les indexe deux par deux.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je ouvrir les fichiers .emlx d'Apple Mail sans exporter ?</summary>
+        <div class="faq-answer"><p>Oui. Mbox Viewer ouvre un fichier <code>.emlx</code> isolé et importe tous les fichiers <code>.emlx</code> d&#39;un dossier déposé sur sa fenêtre. Copiez d&#39;abord le dossier de la boîte hors de <code>~/Library/Mail</code>, car macOS protège ce dossier et Mail le modifie sans cesse.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je compresser le fichier exporté avant de l'ouvrir ?</summary>
+        <div class="faq-answer"><p>Oui. Une copie compressée avec gzip s&#39;ouvre directement quand son nom se termine par <code>.mbox.gz</code>. Mbox Viewer la décompresse dans son dossier de données, et le disque doit donc toujours avoir la place de la taille complète.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi macOS demande-t-il une autorisation quand un agent IA lit le fichier ?</summary>
+        <div class="faq-answer"><p>macOS protège les dossiers Documents, Bureau et Téléchargements. Quand un client MCP lit une boîte mail rangée dans l&#39;un d&#39;eux, macOS pose la question au nom de ce client, Claude par exemple, et non au nom de Mbox Viewer.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a><span>Un seul tableau indique, pour chaque client et service de messagerie, la méthode d'export à suivre, les fichiers obtenus et la façon dont Mbox Viewer les ouvre.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a><span>Exportez votre courrier iCloud avec Apple Mail sur un Mac ou avec Thunderbird en IMAP, puis ouvrez les fichiers mbox dans Mbox Viewer.</span></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a><span>Ouvrez un fichier .mbox, .mbox.gz ou un zip Takeout dans Mbox Viewer, suivez l'indexation unique et découvrez ce que montre la barre latérale.</span></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a><span>Ouvrez un fichier .eml ou .emlx, tout un dossier ou un dossier Maildir. Mbox Viewer importe les messages dans une copie mbox et l'indexe.</span></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a><span>Exportez Gmail avec Google Takeout et ouvrez le .zip tel quel dans Mbox Viewer, parties d'un export scindé comprises, avec libellés, état lu et fils.</span></li>
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a><span>Installez Mbox Viewer sur macOS 10.15 ou plus récent depuis le .dmg, puis levez l'alerte de Gatekeeper au premier lancement avec une commande.</span></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a><span>Branchez Claude Desktop sur Mbox Viewer en trois étapes. Exportez l'extension .mcpb, installez-la d'un double-clic et collez le jeton d'accès.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-03">3 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/getting-started/export-from-apple-mail.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/getting-started/export-from-apple-mail.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "results": [
+    {
+      "source": { "path": "/github/workspace/src-tauri/Cargo.lock", "type": "lockfile" },
+      "packages": [
+        {
+          "package": { "name": "rustls", "version": "0.23.17", "ecosystem": "crates.io" },
+          "vulnerabilities": [
+            {
+              "id": "RUSTSEC-2024-0399",
+              "aliases": ["GHSA-qg5g-gv98-5ffh"],
+              "summary": "rustls network-reachable panic in `Acceptor::accept`",
+              "affected": [
+                {
+                  "package": { "name": "rustls", "ecosystem": "crates.io" },
+                  "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "0.21.0" }, { "fixed": "0.21.12" }, { "introduced": "0.22.0" }, { "fixed": "0.22.5" }, { "introduced": "0.23.13" }, { "fixed": "0.23.18" }] }]
+                }
+              ]
+            },
+            {
+              "id": "GHSA-qg5g-gv98-5ffh",
+              "aliases": ["RUSTSEC-2024-0399"],
+              "summary": "rustls network-reachable panic in Acceptor::accept",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H" }],
+              "database_specific": { "severity": "HIGH" },
+              "affected": [
+                {
+                  "package": { "name": "rustls", "ecosystem": "crates.io" },
+                  "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "0.23.13" }, { "fixed": "0.23.18" }] }]
+                }
+              ]
+            }
+          ],
+          "groups": [{ "ids": ["GHSA-qg5g-gv98-5ffh", "RUSTSEC-2024-0399"], "aliases": ["GHSA-qg5g-gv98-5ffh", "RUSTSEC-2024-0399"], "max_severity": "7.5" }]
+        }
+      ]
+    },
+    {
+      "source": { "path": "/github/workspace/package-lock.json", "type": "lockfile" },
+      "packages": [
+        {
+          "package": { "name": "vite", "version": "6.0.7", "ecosystem": "npm" },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-vg6x-rcgg-rjx6",
+              "aliases": ["CVE-2025-24010"],
+              "summary": "Websites were able to send any requests to the development server and read the response in vite",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N" }],
+              "database_specific": { "severity": "MODERATE" },
+              "affected": [
+                {
+                  "package": { "name": "vite", "ecosystem": "npm" },
+                  "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "6.0.0" }, { "fixed": "6.0.9" }] }]
+                }
+              ]
+            }
+          ],
+          "groups": [{ "ids": ["GHSA-vg6x-rcgg-rjx6"], "aliases": ["CVE-2025-24010", "GHSA-vg6x-rcgg-rjx6"], "max_severity": "6.5" }]
+        }
+      ]
+    }
+  ]
+}

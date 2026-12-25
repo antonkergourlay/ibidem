@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Langue et préférences | Mbox Viewer</title>
+<meta name="description" content="Passez Mbox Viewer en français ou en anglais, affichez ou masquez le volet de lecture et choisissez si les images distantes se chargent dans les e-mails.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/settings/language.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/settings/language.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/settings/language.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/settings/language.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Langue et préférences">
+<meta property="og:description" content="Passez Mbox Viewer en français ou en anglais, affichez ou masquez le volet de lecture et choisissez si les images distantes se chargent dans les e-mails.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/settings/language.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/docs/img/settings-language-fr.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Fenêtre Paramètres de Mbox Viewer avec les choix de langue Langue du système, English et Français, suivis des options de la section Lecture">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Langue et préférences">
+<meta name="twitter:description" content="Passez Mbox Viewer en français ou en anglais, affichez ou masquez le volet de lecture et choisissez si les images distantes se chargent dans les e-mails.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/docs/img/settings-language-fr.png">
+<meta name="twitter:image:alt" content="Fenêtre Paramètres de Mbox Viewer avec les choix de langue Langue du système, English et Français, suivis des options de la section Lecture">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Langue et préférences",
+  "description": "Passez Mbox Viewer en français ou en anglais, affichez ou masquez le volet de lecture et choisissez si les images distantes se chargent dans les e-mails.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/settings/language.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/settings/language.html",
+  "image": "https://baptgb.github.io/mbox-viewer/docs/img/settings-language-fr.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Langue et préférences",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/settings/language.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Dans quelles langues Mbox Viewer est-il disponible ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer existe en français et en anglais. La section Langue des Paramètres propose trois choix, Langue du système, English et Français."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment Langue du système choisit-elle la langue ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elle prend le français quand la langue de votre système commence par fr, et l'anglais dans tous les autres cas. Un système réglé en allemand ou en espagnol affiche donc l'application en anglais."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il redémarrer l'application après un changement de langue ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. La nouvelle langue s'applique dès que vous cliquez sur l'option. L'interface, les menus natifs et les boîtes de dialogue du système changent tous en même temps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le réglage de langue traduit-il mes e-mails ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Il change l'interface de l'application et le format des dates et des nombres. L'objet, le corps et les pièces jointes de chaque message restent tels qu'ils ont été écrits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où le choix de langue est-il enregistré ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il est enregistré dans settings.json, dans le dossier de données de l'application. Sur macOS, ce dossier est ~/Library/Application Support/com.mboxviewer.viewer/, et sur Windows il s'agit de %LOCALAPPDATA%\\com.mboxviewer.viewer\\."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les opérateurs de recherche changent-ils quand l'interface est en français ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Les opérateurs comme from:, subject: ou has:attachment gardent le même nom dans les deux langues. Les libellés système acceptent aussi les noms anglais et français, si bien que in:sent trouve également les messages rangés dans Envoyés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi les images de mes e-mails ne s'affichent-elles pas ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer bloque par défaut les images chargées depuis Internet pour protéger votre vie privée. Cliquez sur Afficher les images au-dessus d'un message pour les charger dans ce message, ou cochez Toujours afficher les images distantes dans les Paramètres pour lever le blocage partout."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment retrouver le volet de lecture après l'avoir masqué ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cochez Afficher le volet de lecture dans la section Lecture des Paramètres. Le bouton Afficher le volet de lecture de la barre du haut produit le même effet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Existe-t-il un mode sombre ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Mbox Viewer suit l'apparence claire ou sombre de votre système d'exploitation. L'application n'a pas de réglage de thème à part, et c'est dans les réglages du système que vous changez l'apparence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les options de lecture sont-elles aussi dans settings.json ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Afficher le volet de lecture et Toujours afficher les images distantes sont conservées dans le stockage local de la fenêtre de l'application. Seuls la langue et les options du serveur MCP vont dans settings.json."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/settings/language.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/settings/language.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html" aria-current="page">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#settings">Paramètres</a></li><li aria-current="page">Langue et préférences</li></ol></nav>
+    <article class="doc-article">
+      <h1>Langue et préférences</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#comment-ouvrir-les-parametres">Comment ouvrir les Paramètres ?</a></li><li><a href="#comment-changer-de-langue">Comment changer de langue ?</a></li><li><a href="#que-change-le-reglage-de-langue">Que change le réglage de langue ?</a></li><li><a href="#comment-langue-du-systeme-choisit-elle">Comment Langue du système choisit-elle ?</a></li><li><a href="#comment-afficher-ou-masquer-le-volet-de-lecture">Comment afficher ou masquer le volet de lecture ?</a></li><li><a href="#faut-il-autoriser-les-images-distantes">Faut-il autoriser les images distantes ?</a></li><li><a href="#ou-ces-preferences-sont-elles-enregistrees">Où ces préférences sont-elles enregistrées ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer affiche son interface en français ou en anglais. Il suit par défaut la langue de
+votre système d&#39;exploitation, et la section <strong>Langue</strong> des <strong>Paramètres</strong> permet d&#39;imposer l&#39;une
+des deux. La même fenêtre regroupe deux préférences de lecture. La première affiche ou masque le
+volet de lecture, et la seconde décide si les images distantes se chargent dans les e-mails HTML.</p>
+<h2 id="comment-ouvrir-les-parametres">Comment ouvrir les Paramètres ?</h2>
+<p>Trois chemins mènent à la fenêtre <strong>Paramètres</strong>.</p>
+<ul>
+<li>Cliquez sur le bouton en forme d&#39;engrenage, tout à droite de la barre du haut.</li>
+<li>Sur macOS, choisissez <strong>Mbox Viewer › Préférences…</strong> ou appuyez sur <code>⌘,</code>.</li>
+<li>Sur Windows, choisissez <strong>Fichier › Paramètres…</strong> ou appuyez sur <code>Ctrl+,</code>.</li>
+</ul>
+<p>Pour refermer la fenêtre, appuyez sur <code>Échap</code> ou cliquez sur le bouton <strong>Fermer</strong> en haut à
+droite. Chaque option est enregistrée dès que vous la modifiez, et la fenêtre n&#39;a donc pas de
+bouton Enregistrer.</p>
+<figure class="doc-figure">
+  <img src="../../../docs/img/settings-language-fr.png" width="2560" height="1640" alt="Fenêtre Paramètres de Mbox Viewer avec les choix de langue Langue du système, English et Français, suivis des options de la section Lecture" loading="lazy" decoding="async">
+  <figcaption>Les sections Langue et Lecture occupent le haut de la fenêtre Paramètres.</figcaption>
+</figure>
+<h2 id="comment-changer-de-langue">Comment changer de langue ?</h2>
+<ol>
+<li>Ouvrez les <strong>Paramètres</strong>.</li>
+<li>Dans la section <strong>Langue</strong>, cliquez sur <strong>English</strong> ou sur <strong>Français</strong>.</li>
+<li>Toute l&#39;application change de langue aussitôt, et vous n&#39;avez rien à redémarrer.</li>
+</ol>
+<p>Pour revenir à la détection automatique, cliquez sur <strong>Langue du système</strong>. Entre parenthèses,
+l&#39;option indique la langue que le système donne en ce moment. Sur un Mac réglé en français, elle
+affiche <strong>Langue du système (Français)</strong>.</p>
+<p>D&#39;après le texte placé sous les options, le choix s&#39;applique immédiatement à toute
+l&#39;application et à ses menus. Il est enregistré dans <code>settings.json</code> et vous le retrouvez à la
+prochaine ouverture de l&#39;application.</p>
+<h2 id="que-change-le-reglage-de-langue">Que change le réglage de langue ?</h2>
+<p>Il change tous les textes que l&#39;application écrit elle-même.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Partie de l'application, Ce qui change">
+<table>
+<thead>
+<tr>
+<th>Partie de l&#39;application</th>
+<th>Ce qui change</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Interface</td>
+<td>Les boutons, les menus de la fenêtre, les boîtes de dialogue, l&#39;aide et les messages d&#39;erreur passent dans la langue choisie.</td>
+</tr>
+<tr>
+<td>Menus natifs</td>
+<td>La barre des menus est reconstruite dans la nouvelle langue. Sur macOS, <strong>Preferences…</strong> devient <strong>Préférences…</strong>, et sur Windows <strong>Settings…</strong> devient <strong>Paramètres…</strong>.</td>
+</tr>
+<tr>
+<td>Boîtes de dialogue natives</td>
+<td>La fenêtre qui ouvre les fichiers mbox affiche son titre dans la langue choisie.</td>
+</tr>
+<tr>
+<td>Dates et nombres</td>
+<td>Les dates, les heures et les nombres suivent les conventions de la langue choisie.</td>
+</tr>
+</tbody></table>
+</div>
+<p>D&#39;autres éléments ne dépendent jamais de la langue de l&#39;interface. Le contenu de vos messages
+reste tel qu&#39;il a été écrit. Les libellés Gmail gardent le nom qu&#39;ils avaient dans l&#39;export. Les
+opérateurs de recherche comme <code>from:</code> et <code>label:</code> portent le même nom en français et en anglais.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Remarque :</strong> Les libellés système comprennent les deux langues, quelle que soit celle de l&#39;interface.
+La requête <code>in:sent</code> trouve les messages rangés dans Sent, Envoyés ou Messages envoyés, et
+<code>in:trash</code> trouve Trash et Corbeille.</p>
+</aside>
+<h2 id="comment-langue-du-systeme-choisit-elle">Comment Langue du système choisit-elle ?</h2>
+<p><strong>Langue du système</strong> lit la langue préférée de votre système d&#39;exploitation. Quand cette langue
+commence par <code>fr</code> (par exemple <code>fr-FR</code> ou <code>fr-CA</code>), l&#39;application passe en français. Dans tous
+les autres cas, elle reste en anglais. Les menus natifs suivent la même règle que la fenêtre.</p>
+<p>Si votre système est en français et que vous préférez l&#39;application en anglais, choisissez
+<strong>English</strong> dans les Paramètres. Un choix explicite l&#39;emporte toujours sur la langue du système.</p>
+<h2 id="comment-afficher-ou-masquer-le-volet-de-lecture">Comment afficher ou masquer le volet de lecture ?</h2>
+<p>La section <strong>Lecture</strong> des Paramètres contient la case <strong>Afficher le volet de lecture</strong>. Cette
+case est cochée par défaut.</p>
+<ul>
+<li>Quand la case est cochée, la liste des messages et le volet de lecture se partagent la
+fenêtre. Le message que vous sélectionnez s&#39;ouvre à droite.</li>
+<li>Quand elle est décochée, la liste occupe toute la largeur. Ouvrir un message remplace la
+liste, et <code>Échap</code> la fait revenir.</li>
+</ul>
+<p>Le bouton placé à côté de <strong>Ouvrir</strong> dans la barre du haut bascule la même préférence. Son
+infobulle indique <strong>Masquer le volet de lecture</strong> ou <strong>Afficher le volet de lecture</strong>.
+La page <a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a> décrit ce que le volet affiche.</p>
+<h2 id="faut-il-autoriser-les-images-distantes">Faut-il autoriser les images distantes ?</h2>
+<p>Laissez les images distantes bloquées tant que vous n&#39;en avez pas besoin. Les e-mails HTML
+chargent souvent des images depuis Internet, et l&#39;expéditeur peut s&#39;en servir pour savoir que
+vous avez ouvert le message.</p>
+<p>Par défaut, le volet de lecture bloque ces images et affiche un avertissement avec deux boutons.</p>
+<ul>
+<li><strong>Afficher les images</strong> charge les images du message affiché et de lui seul.</li>
+<li><strong>Toujours afficher les images</strong> désactive le blocage pour tous les messages. Le bouton coche
+<strong>Toujours afficher les images distantes</strong> dans les Paramètres.</li>
+</ul>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Attention :</strong> Quand <strong>Toujours afficher les images distantes</strong> est coché, ouvrir une vieille
+newsletter ou un e-mail publicitaire peut encore contacter le serveur de suivi de l&#39;expéditeur.
+Décochez l&#39;option dans les Paramètres pour bloquer de nouveau les images distantes.</p>
+</aside>
+<p>Les images jointes au message lui-même ne sont pas distantes. Elles s&#39;affichent toujours, car
+elles proviennent du fichier mbox et ne demandent aucune connexion réseau.</p>
+<h2 id="ou-ces-preferences-sont-elles-enregistrees">Où ces préférences sont-elles enregistrées ?</h2>
+<p>La langue est enregistrée dans <code>settings.json</code> avec les options du serveur MCP. Ce fichier se
+trouve dans le dossier de données de l&#39;application. Les deux préférences de lecture vivent dans le stockage local de la
+fenêtre de l&#39;application et n&#39;apparaissent donc pas dans <code>settings.json</code>. La page
+<a href="../../../fr/docs/settings/reference.html#ou-sont-enregistres-les-parametres">Référence des paramètres</a> liste
+chaque emplacement et chaque champ.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Dans quelles langues Mbox Viewer est-il disponible ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer existe en français et en anglais. La section <strong>Langue</strong> des Paramètres propose trois choix, <strong>Langue du système</strong>, <strong>English</strong> et <strong>Français</strong>.</p></div>
+      </details>
+      <details>
+        <summary>Comment Langue du système choisit-elle la langue ?</summary>
+        <div class="faq-answer"><p>Elle prend le français quand la langue de votre système commence par <code>fr</code>, et l&#39;anglais dans tous les autres cas. Un système réglé en allemand ou en espagnol affiche donc l&#39;application en anglais.</p></div>
+      </details>
+      <details>
+        <summary>Faut-il redémarrer l'application après un changement de langue ?</summary>
+        <div class="faq-answer"><p>Non. La nouvelle langue s&#39;applique dès que vous cliquez sur l&#39;option. L&#39;interface, les menus natifs et les boîtes de dialogue du système changent tous en même temps.</p></div>
+      </details>
+      <details>
+        <summary>Le réglage de langue traduit-il mes e-mails ?</summary>
+        <div class="faq-answer"><p>Non. Il change l&#39;interface de l&#39;application et le format des dates et des nombres. L&#39;objet, le corps et les pièces jointes de chaque message restent tels qu&#39;ils ont été écrits.</p></div>
+      </details>
+      <details>
+        <summary>Où le choix de langue est-il enregistré ?</summary>
+        <div class="faq-answer"><p>Il est enregistré dans <code>settings.json</code>, dans le dossier de données de l&#39;application. Sur macOS, ce dossier est <code>~/Library/Application Support/com.mboxviewer.viewer/</code>, et sur Windows il s&#39;agit de <code>%LOCALAPPDATA%\com.mboxviewer.viewer\</code>.</p></div>
+      </details>
+      <details>
+        <summary>Les opérateurs de recherche changent-ils quand l'interface est en français ?</summary>
+        <div class="faq-answer"><p>Non. Les opérateurs comme <code>from:</code>, <code>subject:</code> ou <code>has:attachment</code> gardent le même nom dans les deux langues. Les libellés système acceptent aussi les noms anglais et français, si bien que <code>in:sent</code> trouve également les messages rangés dans Envoyés.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi les images de mes e-mails ne s'affichent-elles pas ?</summary>
+        <div class="faq-answer"><p>Mbox Viewer bloque par défaut les images chargées depuis Internet pour protéger votre vie privée. Cliquez sur <strong>Afficher les images</strong> au-dessus d&#39;un message pour les charger dans ce message, ou cochez <strong>Toujours afficher les images distantes</strong> dans les Paramètres pour lever le blocage partout.</p></div>
+      </details>
+      <details>
+        <summary>Comment retrouver le volet de lecture après l'avoir masqué ?</summary>
+        <div class="faq-answer"><p>Cochez <strong>Afficher le volet de lecture</strong> dans la section <strong>Lecture</strong> des Paramètres. Le bouton <strong>Afficher le volet de lecture</strong> de la barre du haut produit le même effet.</p></div>
+      </details>
+      <details>
+        <summary>Existe-t-il un mode sombre ?</summary>
+        <div class="faq-answer"><p>Oui. Mbox Viewer suit l&#39;apparence claire ou sombre de votre système d&#39;exploitation. L&#39;application n&#39;a pas de réglage de thème à part, et c&#39;est dans les réglages du système que vous changez l&#39;apparence.</p></div>
+      </details>
+      <details>
+        <summary>Les options de lecture sont-elles aussi dans settings.json ?</summary>
+        <div class="faq-answer"><p>Non. <strong>Afficher le volet de lecture</strong> et <strong>Toujours afficher les images distantes</strong> sont conservées dans le stockage local de la fenêtre de l&#39;application. Seuls la langue et les options du serveur MCP vont dans <code>settings.json</code>.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a><span>Cette page liste toutes les options de la fenêtre Paramètres avec leur valeur par défaut, les champs de settings.json et leur emplacement.</span></li>
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a><span>Le volet de lecture affiche le message choisi. Cette page explique comment le masquer, passer au suivant, bloquer les images distantes ou voir la source.</span></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a><span>Branchez Claude Desktop sur Mbox Viewer en trois étapes. Exportez l'extension .mcpb, installez-la d'un double-clic et collez le jeton d'accès.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-02">2 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/settings/language.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/settings/language.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

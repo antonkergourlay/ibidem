@@ -1,0 +1,70 @@
+From alice@example.com Mon Jul  1 10:00:00 2024
+From: Alice <alice@example.com>
+To: bob@example.com
+Subject: Resume and cover letter
+Date: Mon, 01 Jul 2024 10:00:00 +0000
+Message-ID: <att-1@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+
+Please find my resume attached.
+
+--b1
+Content-Type: application/pdf
+Content-Disposition: attachment;
+ filename*=UTF-8''r%C3%A9sum%C3%A9%20final%202024.pdf
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbXS9Db3VudCAwPj5lbmRvYmoKdHJhaWxlcjw8L1Jvb3QgMSAw
+IFI+PgolJUVPRgo=
+--b1
+Content-Type: text/plain; charset=utf-8; name="notes.txt"
+Content-Disposition: attachment; filename="notes.txt"
+
+Some plain text notes, as an attachment.
+
+--b1
+Content-Type: application/octet-stream
+Content-Disposition: attachment;
+ filename*0*=UTF-8''cover%20letter%20;
+ filename*1*=for%20the%20caf%C3%A9.docx
+Content-Transfer-Encoding: base64
+
+UEsgZmFrZSBkb2N4IGNvbnRlbnQ=
+--b1--
+
+From newsletter@example.com Mon Jul  1 11:00:00 2024
+From: Newsletter <newsletter@example.com>
+To: bob@example.com
+Subject: Invoice and inline logo
+Date: Mon, 01 Jul 2024 11:00:00 +0000
+Message-ID: <att-2@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="r1"
+
+--r1
+Content-Type: text/html; charset=utf-8
+
+<html><body><img src="cid:logo@example.com"><p>Your monthly invoice is available.</p></body></html>
+
+--r1
+Content-Type: image/png; name="logo.png"
+Content-Transfer-Encoding: base64
+Content-ID: <logo@example.com>
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9
+awAAAABJRU5ErkJggg==
+--r1
+Content-Type: application/pdf; name="invoice.pdf"
+Content-Disposition: inline; filename="invoice.pdf"
+Content-ID: <invoice@example.com>
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbXS9Db3VudCAwPj5lbmRvYmoKdHJhaWxlcjw8L1Jvb3QgMSAw
+IFI+PgolJUVPRgo=
+--r1--

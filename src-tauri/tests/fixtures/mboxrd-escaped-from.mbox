@@ -1,0 +1,22 @@
+From alice@example.com Mon Jan  1 10:00:00 2024
+From: Alice <alice@example.com>
+To: bob@example.com
+Subject: mboxrd quoting
+Date: Mon, 01 Jan 2024 10:00:00 +0000
+Message-ID: <mboxrd-1@example.com>
+
+Here is a quote:
+>From the beginning, it was escaped once.
+>>From here, escaped twice.
+>>>From three levels.
+Not escaped: a line with >From in the middle.
+
+From bob@example.com Mon Jan  1 11:00:00 2024
+From: Bob <bob@example.com>
+To: alice@example.com
+Subject: Re: mboxrd quoting
+Date: Mon, 01 Jan 2024 11:00:00 +0000
+Message-ID: <mboxrd-2@example.com>
+In-Reply-To: <mboxrd-1@example.com>
+
+Got it, thanks.

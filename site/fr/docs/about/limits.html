@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limites et problèmes connus | Mbox Viewer</title>
+<meta name="description" content="Cette page réunit les limites de taille de Mbox Viewer 0.13.1 et les problèmes connus sur macOS, sur Windows et avec les agents IA.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/fr/docs/about/limits.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/about/limits.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/about/limits.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/about/limits.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Limites et problèmes connus">
+<meta property="og:description" content="Cette page réunit les limites de taille de Mbox Viewer 0.13.1 et les problèmes connus sur macOS, sur Windows et avec les agents IA.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/fr/docs/about/limits.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Limites et problèmes connus">
+<meta name="twitter:description" content="Cette page réunit les limites de taille de Mbox Viewer 0.13.1 et les problèmes connus sur macOS, sur Windows et avec les agents IA.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer affichant une boîte de réception avec un message ouvert">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Limites et problèmes connus",
+  "description": "Cette page réunit les limites de taille de Mbox Viewer 0.13.1 et les problèmes connus sur macOS, sur Windows et avec les agents IA.",
+  "inLanguage": "fr",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/fr/docs/about/limits.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/fr/docs/about/limits.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Limites et problèmes connus",
+      "item": "https://baptgb.github.io/mbox-viewer/fr/docs/about/limits.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Existe-t-il une taille maximale pour un fichier mbox ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non, le fichier n'a pas de taille maximale. L'application le lit en flux, et des exports Gmail Takeout de plusieurs gigaoctets s'indexent normalement. Les limites portent sur les messages pris un par un et sur certaines actions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Existe-t-il une taille maximale pour un fichier zip ou .gz ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non, aucune taille maximale fixe ne s'applique, et les archives zip64 de plus de 4 Go s'ouvrent aussi. La limite vient de l'espace libre du disque qui contient le dossier de données, qui doit accueillir le fichier mbox décompressé plus 5 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que se passe-t-il quand le disque se remplit pendant une extraction ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L'extraction s'arrête, la copie partielle est supprimée et la boîte mail affiche une erreur dans la langue de l'application. L'archive elle-même n'est jamais modifiée. Quand l'archive sous-estime sa taille, l'extraction s'arrête avant qu'il reste moins de 1 Gio libre sur le disque."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que devient un message de plus de 64 Mio ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seuls ses 64 premiers Mio sont analysés et indexés, et son corps est coupé à 8 Mio avec la marque [… content truncated …]. Jusqu'à 256 Mio, toutes les pièces jointes du message sont listées. Au-delà, seules celles des 64 premiers Mio le sont."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de boîtes mail peuvent être indexées en même temps ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Deux boîtes mail s'indexent en même temps. Les suivantes attendent avec l'état En attente et démarrent dans l'ordre où vous les avez ouvertes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de messages un dossier virtuel peut-il recevoir d'un coup ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enregistrer dans un dossier ajoute jusqu'à 500 000 messages en une action, et un dossier dynamique contient au plus 500 000 messages. Un résultat plus grand est refusé avec le message « Trop de résultats (…) pour un dossier ». Resserrez la recherche, puis enregistrez-la de nouveau."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle longueur peut avoir le nom d'un tag ou d'un dossier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un nom peut compter jusqu'à 60 caractères. Il doit être unique dans la boîte mail, sans tenir compte de la casse, et il ne peut pas contenir de guillemets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer fonctionne-t-il sous Linux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Depuis la version 0.5.1, chaque version publiée propose une AppImage et un paquet .deb pour x86_64. Il n'existe pas de version ARM pour Linux, et les fichiers Linux ne sont pas signés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mbox Viewer peut-il envoyer des e-mails ou y répondre ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Mbox Viewer ouvre, cherche et classe des fichiers mbox. Il n'envoie pas de courrier, ne se connecte à aucun serveur de messagerie et ne synchronise aucun compte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les tags sont-ils partagés entre deux boîtes mail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Chaque boîte mail a ses propres tags et ses propres dossiers virtuels. Un export de messages ne les emporte pas : sauvegardez le dossier annotations pour les conserver."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelles pièces jointes la recherche lit-elle ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La recherche lit le texte des pièces jointes PDF, Word, PowerPoint, Excel, OpenDocument, texte brut, CSV, Markdown, HTML, RTF et .eml de 20 Mio au plus. Elle indexe les 2 premiers Mio de texte de chacune et ne lit aucun texte dans les images."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle place et quelle mémoire demande la recherche IA ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le modèle facultatif occupe 149 Mo sur le disque et environ 200 Mo de mémoire quand il est chargé. Les données préparées occupent environ 28 Mo pour 100 000 messages, et l'application décharge le modèle après 5 minutes d'inactivité."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi l'application n'est-elle pas signée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les versions publiées n'ont ni Developer ID d'Apple ni certificat Authenticode de Windows, et les fichiers Linux ne portent aucune signature GPG. macOS et Windows affichent donc un avertissement au premier lancement, et les pages d'installation expliquent comment autoriser l'application une fois."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/fr/about/limits.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fr/" aria-label="Accueil Mbox Viewer">
+      <img src="../../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="../../../fr/#features">Fonctionnalités</a>
+      <a class="hide-sm" href="../../../fr/#agent">Agents IA</a>
+      <a class="hide-sm" href="../../../fr/#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../../fr/#install">Installation</a>
+      <a class="hide-sm hide-md" href="../../../fr/#faq">FAQ</a>
+      <a class="is-current" href="../../../fr/docs/">Documentation</a>
+      <a href="../../../docs/about/limits.html" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Passer au thème sombre" data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Menu de la documentation</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../../fr/docs/">Accueil de la documentation</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Premiers pas</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../../fr/docs/getting-started/install-macos.html">Installer Mbox Viewer sur macOS</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-windows.html">Installer Mbox Viewer sur Windows</a></li>
+        <li><a href="../../../fr/docs/getting-started/install-linux.html">Installer Mbox Viewer sur Linux</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a></li>
+        <li><a href="../../../fr/docs/getting-started/choose-your-export-path.html">Choisir votre méthode d'export</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-gmail.html">Exporter vos e-mails Gmail avec Google Takeout</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-thunderbird.html">Exporter depuis Thunderbird</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-apple-mail.html">Exporter depuis Apple Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook.html">Exporter depuis Outlook pour Windows et Mac</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-outlook-com.html">Exporter depuis Outlook.com</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-icloud-mail.html">Exporter depuis Mail iCloud</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-proton-mail.html">Exporter depuis Proton Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-fastmail.html">Exporter depuis Fastmail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-yahoo-mail.html">Exporter depuis Yahoo Mail</a></li>
+        <li><a href="../../../fr/docs/getting-started/export-from-exchange-or-zimbra.html">Exporter depuis Microsoft 365, Exchange ou Zimbra</a></li>
+        <li><a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a></li>
+        <li><a href="../../../fr/docs/getting-started/where-your-data-lives.html">Où sont stockées vos données</a></li>
+        <li><a href="../../../fr/docs/getting-started/keyboard-shortcuts.html">Raccourcis clavier</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Recherche</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../../fr/docs/search/search-basics.html">Les bases de la recherche</a></li>
+        <li><a href="../../../fr/docs/search/operators.html">Référence des opérateurs</a></li>
+        <li><a href="../../../fr/docs/search/dates-sizes-attachments.html">Dates, tailles et pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/labels.html">Libellés Gmail et libellés système</a></li>
+        <li><a href="../../../fr/docs/search/save-a-search-as-a-folder.html">Enregistrer une recherche dans un dossier</a></li>
+        <li><a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a></li>
+        <li><a href="../../../fr/docs/search/statistics-and-filters.html">Statistiques et filtres</a></li>
+        <li><a href="../../../fr/docs/search/people-directory.html">Annuaire des personnes</a></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Trier et classer</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../../fr/docs/sort-and-classify/tags.html">Classer les messages avec des tags</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a></li>
+        <li><a href="../../../fr/docs/sort-and-classify/multiple-selection.html">Sélectionner plusieurs messages et glisser-déposer</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Lecture</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../../fr/docs/reading/reading-pane.html">Le volet de lecture</a></li>
+        <li><a href="../../../fr/docs/reading/attachments.html">Pièces jointes</a></li>
+        <li><a href="../../../fr/docs/reading/threads.html">Conversations et fils de discussion</a></li>
+        <li><a href="../../../fr/docs/reading/addresses-and-links.html">Copier les adresses et ouvrir les liens</a></li>
+        <li><a href="../../../fr/docs/reading/similar-messages.html">Messages similaires</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">Agents IA (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../../fr/docs/mcp/overview.html">À quoi sert le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-desktop.html">Configurer Claude Desktop avec Mbox Viewer</a></li>
+        <li><a href="../../../fr/docs/mcp/claude-code.html">Configurer Claude Code</a></li>
+        <li><a href="../../../fr/docs/mcp/other-clients.html">Configurer Cursor et les autres clients</a></li>
+        <li><a href="../../../fr/docs/mcp/permissions.html">Autorisations et modèle de sécurité</a></li>
+        <li><a href="../../../fr/docs/mcp/tools.html">Référence des outils</a></li>
+        <li><a href="../../../fr/docs/mcp/audit-log.html">Journal d'audit</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Ligne de commande</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../../fr/docs/command-line/overview.html">Utiliser Mbox Viewer depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/search-and-read.html">Chercher et lire vos messages en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/index-mailboxes.html">Indexer des boîtes mail en ligne de commande</a></li>
+        <li><a href="../../../fr/docs/command-line/extract-from-an-archive.html">Extraire les messages qui correspondent à une recherche</a></li>
+        <li><a href="../../../fr/docs/command-line/tags-and-folders.html">Étiqueter et classer des messages par script</a></li>
+        <li><a href="../../../fr/docs/command-line/settings-and-ai-model.html">Gérer les réglages et le modèle IA depuis un terminal</a></li>
+        <li><a href="../../../fr/docs/command-line/docker.html">Utiliser Mbox Viewer dans Docker</a></li>
+        <li><a href="../../../fr/docs/command-line/automation.html">Automatiser Mbox Viewer avec des tâches planifiées</a></li>
+        <li><a href="../../../fr/docs/command-line/reference.html">Référence de la ligne de commande</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Paramètres</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../../fr/docs/settings/language.html">Langue et préférences</a></li>
+        <li><a href="../../../fr/docs/settings/reference.html">Référence des paramètres</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Dépannage</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../../fr/docs/troubleshooting/app-does-not-open.html">L'application ne s'ouvre pas</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a></li>
+        <li><a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">À propos</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../../fr/docs/about/privacy.html">Confidentialité</a></li>
+        <li><a href="../../../fr/docs/about/limits.html" aria-current="page">Limites et problèmes connus</a></li>
+        <li><a href="../../../fr/docs/about/security.html">Vérification de sécurité</a></li>
+        <li><a href="../../../fr/docs/about/changelog.html">Journal des modifications et versions</a></li>
+        <li><a href="../../../fr/docs/about/build-from-source.html">Compiler depuis les sources</a></li>
+        <li><a href="../../../fr/docs/about/command-line.html">Ligne de commande</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Fil d'Ariane"><ol><li><a href="../../../fr/">Accueil</a></li><li><a href="../../../fr/docs/">Documentation</a></li><li><a href="../../../fr/docs/#about">À propos</a></li><li aria-current="page">Limites et problèmes connus</li></ol></nav>
+    <article class="doc-article">
+      <h1>Limites et problèmes connus</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">Sur cette page</p>
+        <ol><li><a href="#que-fait-mbox-viewer-et-qu-est-ce-qui-sort-de-son-perimetre">Que fait Mbox Viewer, et qu'est-ce qui sort de son périmètre ?</a></li><li><a href="#quelles-limites-s-appliquent-aux-fichiers-et-aux-messages">Quelles limites s'appliquent aux fichiers et aux messages ?</a></li><li><a href="#quelles-limites-s-appliquent-a-la-recherche-aux-tags-et-aux-dossiers">Quelles limites s'appliquent à la recherche, aux tags et aux dossiers ?</a></li><li><a href="#quelles-limites-s-appliquent-a-la-recherche-ia">Quelles limites s'appliquent à la recherche IA ?</a></li><li><a href="#quelles-limites-s-appliquent-aux-agents-ia">Quelles limites s'appliquent aux agents IA ?</a></li><li><a href="#quels-sont-les-problemes-connus">Quels sont les problèmes connus ?</a></li><li><a href="#ou-suivre-les-evolutions">Où suivre les évolutions ?</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="#related">Pages liées</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer 0.13.1 ouvre des fichiers mbox de toute taille, mais il borne les messages pris un par
+un, certaines actions groupées et les réponses qu&#39;il donne aux agents IA. Ces bornes gardent
+l&#39;application réactive et limitent la mémoire utilisée. Les tableaux ci-dessous donnent chaque
+limite avec sa valeur tirée du code source. Les dernières sections listent les problèmes connus et
+la façon de les contourner.</p>
+<h2 id="que-fait-mbox-viewer-et-qu-est-ce-qui-sort-de-son-perimetre">Que fait Mbox Viewer, et qu&#39;est-ce qui sort de son périmètre ?</h2>
+<p>L&#39;application ouvre, cherche et classe les fichiers <code>.mbox</code> et <code>.mbx</code>. Elle copie aussi dans un
+fichier mbox qui lui appartient les fichiers <code>.mbox.gz</code> et <code>.mbx.gz</code>, les archives <code>.zip</code> qui
+contiennent des fichiers mbox, les fichiers <code>.eml</code> et <code>.emlx</code>, les dossiers qui en contiennent et
+les dossiers Maildir. Les pages <a href="../../../fr/docs/getting-started/open-your-first-mbox.html">Ouvrir votre premier fichier mbox</a>
+et <a href="../../../fr/docs/getting-started/open-eml-files-and-folders.html">Ouvrir des fichiers .eml, des dossiers et des Maildir</a>
+l&#39;expliquent. Elle fonctionne sur
+macOS 10.15 Catalina ou plus récent, sur Windows 10 et 11 en version x64 et sur Linux x86_64 avec
+WebKitGTK 4.1. L&#39;interface existe en
+anglais et en français. L&#39;<a href="../../../fr/docs/command-line/docker.html">image Docker</a> n&#39;a pas de fenêtre : la
+lecture dans la fenêtre demande l&#39;application de bureau.</p>
+<p>Ces fonctions sont volontairement exclues :</p>
+<ul>
+<li>L&#39;application n&#39;envoie pas de courrier et ne permet ni de répondre ni de transférer.</li>
+<li>L&#39;application ne se connecte à aucun serveur de messagerie, compte IMAP ou service en ligne.</li>
+<li>L&#39;application ne modifie pas le fichier <code>.mbox</code>, qu&#39;elle ouvre en lecture seule.</li>
+<li>L&#39;application ne lit pas les fichiers <code>.pst</code>, <code>.ost</code>, <code>.olm</code> ou <code>.msg</code> d&#39;Outlook.</li>
+<li>L&#39;application n&#39;ouvre pas les archives <code>.tgz</code> ou <code>.tar.gz</code>, qu&#39;il faut décompresser avant.</li>
+<li>L&#39;application ne lit pas les indicateurs des noms de fichiers Maildir, comme lu ou répondu.</li>
+<li>L&#39;application ne met pas un index à jour par petites touches. Un fichier modifié est réindexé
+en entier.</li>
+</ul>
+<h2 id="quelles-limites-s-appliquent-aux-fichiers-et-aux-messages">Quelles limites s&#39;appliquent aux fichiers et aux messages ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Limite, Au-delà">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Limite</th>
+<th>Au-delà</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Taille d&#39;un fichier <code>.mbox</code></td>
+<td>Aucune limite fixe</td>
+<td>Le fichier est lu en flux.</td>
+</tr>
+<tr>
+<td>Fichiers de messages dans un dossier importé ou un Maildir</td>
+<td>500 000</td>
+<td>Le dossier est refusé et rien n&#39;est importé.</td>
+</tr>
+<tr>
+<td>Espace disque libre pour un import</td>
+<td>Environ la taille de la source, et le double pendant une réindexation</td>
+<td>L&#39;import s&#39;arrête sur une erreur de disque, et une réindexation garde la copie précédente.</td>
+</tr>
+<tr>
+<td>Taille d&#39;une archive <code>.zip</code></td>
+<td>Aucune limite fixe, zip64 compris</td>
+<td>L&#39;entrée est extraite en flux continu.</td>
+</tr>
+<tr>
+<td>Espace disque libre pour extraire un fichier <code>.zip</code> ou <code>.gz</code></td>
+<td>La taille décompressée plus 5 %</td>
+<td>L&#39;import est refusé avant de commencer, avec l&#39;espace nécessaire et l&#39;espace disponible.</td>
+</tr>
+<tr>
+<td>Taille décompressée enregistrée dans un fichier <code>.gz</code></td>
+<td>Exacte jusqu&#39;à 4 Gio</td>
+<td>Au-delà, l&#39;application vérifie l&#39;espace libre pendant l&#39;écriture et s&#39;arrête avant qu&#39;il reste moins de 1 Gio libre.</td>
+</tr>
+<tr>
+<td>Boîtes contenues dans des archives <code>.zip</code></td>
+<td>500 par archive, et 500 boîtes par ouverture de plusieurs archives</td>
+<td>L&#39;ouverture est refusée et rien n&#39;est extrait.</td>
+</tr>
+<tr>
+<td>Parties d&#39;un export Takeout scindé</td>
+<td>À ouvrir ensemble, dans une même sélection</td>
+<td>Une partie ouverte seule devient sa propre boîte mail et affiche un avertissement.</td>
+</tr>
+<tr>
+<td>Boîtes mail indexées en même temps</td>
+<td>2</td>
+<td>Les autres attendent avec l&#39;état <strong>En attente</strong>.</td>
+</tr>
+<tr>
+<td>Partie analysée d&#39;un message</td>
+<td>64 Mio</td>
+<td>Seul le début est indexé et affiché.</td>
+</tr>
+<tr>
+<td>Corps affiché dans le volet de lecture</td>
+<td>8 Mio</td>
+<td>Le corps se termine par <code>[… content truncated …]</code>.</td>
+</tr>
+<tr>
+<td>Pièces jointes d&#39;un très gros message</td>
+<td>256 Mio</td>
+<td>Jusqu&#39;à 256 Mio, toutes les pièces jointes du message sont listées. Au-delà, seules celles des 64 premiers Mio le sont.</td>
+</tr>
+<tr>
+<td>Corps HTML affiché automatiquement</td>
+<td>5 242 880 caractères</td>
+<td>La version texte s&#39;affiche avec un bouton <strong>Afficher le HTML (peut être lent)</strong>.</td>
+</tr>
+<tr>
+<td>Images intégrées d&#39;un message</td>
+<td>200 images de 2 Mio au plus, et 20 Mio en tout</td>
+<td>Les images suivantes ne sont pas intégrées.</td>
+</tr>
+<tr>
+<td>Messages d&#39;une conversation dans le volet de lecture</td>
+<td>200</td>
+<td>Les messages suivants du fil ne sont pas listés.</td>
+</tr>
+<tr>
+<td>Adresse e-mail copiée</td>
+<td>2 048 octets</td>
+<td>Une adresse plus longue n&#39;est pas copiée.</td>
+</tr>
+<tr>
+<td>Pièce jointe lue pour son texte</td>
+<td>20 Mio</td>
+<td>Le contenu d&#39;un fichier PDF, Office ou OpenDocument n&#39;est pas indexé, et le nom reste cherchable. Un fichier texte, CSV, Markdown, HTML ou RTF est lu sur ses 20 premiers Mio.</td>
+</tr>
+<tr>
+<td>Texte indexé par pièce jointe</td>
+<td>2 Mio</td>
+<td>La suite du texte est ignorée.</td>
+</tr>
+<tr>
+<td>Texte de pièce jointe gardé pour les extraits</td>
+<td>64 Kio par message, pour toutes ses pièces jointes ensemble</td>
+<td>Une correspondance plus loin trouve le message, et la ligne montre le début du corps au lieu d&#39;un extrait.</td>
+</tr>
+</tbody></table>
+</div>
+<p>La source brute, affichée avec <strong>Afficher la source</strong>, et les pièces jointes enregistrées lisent
+toujours le message entier dans le fichier.</p>
+<h2 id="quelles-limites-s-appliquent-a-la-recherche-aux-tags-et-aux-dossiers">Quelles limites s&#39;appliquent à la recherche, aux tags et aux dossiers ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Limite">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Résultats chargés dans la liste</td>
+<td>50 par page, et la liste charge la suite pendant le défilement</td>
+</tr>
+<tr>
+<td>Suggestions d&#39;expéditeurs</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Messages par export, depuis l&#39;application, <code>--export</code> ou <code>export_messages</code></td>
+<td>10 000, et 2 Gio au total</td>
+</tr>
+<tr>
+<td>Recherches récentes mémorisées</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Messages ajoutés par <strong>Enregistrer dans un dossier</strong></td>
+<td>500 000 par action</td>
+</tr>
+<tr>
+<td>Messages d&#39;un dossier dynamique</td>
+<td>500 000. Au-delà, l&#39;actualisation échoue et le dossier garde ses messages précédents.</td>
+</tr>
+<tr>
+<td>Requête d&#39;un dossier dynamique</td>
+<td>2 000 caractères</td>
+</tr>
+<tr>
+<td>Noms de tags et de dossiers</td>
+<td>60 caractères au plus. Un nom est unique dans la boîte mail et ne contient pas de guillemets. Un nom comme <code>f_3a9c01</code>, qui a la forme de l&#39;identifiant d&#39;un tag ou d&#39;un dossier, est refusé.</td>
+</tr>
+<tr>
+<td>Couleurs de tag</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Fichiers listés sous <strong>Ouverts récemment</strong> sur l&#39;écran d&#39;accueil</td>
+<td>8</td>
+</tr>
+</tbody></table>
+</div>
+<p>La recherche ne ramène pas les mots à leur racine. Elle lit le texte des pièces jointes PDF,
+Office, OpenDocument, RTF, texte, HTML et <code>.eml</code>, mais pas le texte des images ou des pages scannées,
+comme l&#39;explique la page <a href="../../../fr/docs/search/attachments-content.html">Chercher dans les pièces jointes</a>. Un
+mot de plus de 64 octets est coupé à ses 64 premiers octets dans l&#39;index. Le surlignage d&#39;une
+recherche par préfixe comme <code>factur*</code> se limite aux correspondances les plus fréquentes, mais les
+résultats eux-mêmes sont complets. La page
+<a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a> explique l&#39;effet de ces
+règles sur une requête.</p>
+<h2 id="quelles-limites-s-appliquent-a-la-recherche-ia">Quelles limites s&#39;appliquent à la recherche IA ?</h2>
+<p>La <a href="../../../fr/docs/search/ai-search.html">recherche IA</a> demande un modèle facultatif que vous
+téléchargez une seule fois. Ces limites ne s&#39;appliquent que s&#39;il est installé.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Élément, Limite">
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Téléchargement du modèle</td>
+<td>Le modèle se télécharge une seule fois et pèse 149 Mo. Si la copie habituelle a disparu, le téléchargement du modèle d&#39;origine pèse 531 Mo et demande votre accord.</td>
+</tr>
+<tr>
+<td>Espace disque libre pour l&#39;installation</td>
+<td>La taille du téléchargement plus 5 %</td>
+</tr>
+<tr>
+<td>Mémoire quand le modèle est chargé</td>
+<td>Environ 200 Mo. L&#39;application décharge le modèle après 5 minutes sans recherche IA ni préparation.</td>
+</tr>
+<tr>
+<td>Données préparées</td>
+<td>Environ 28 Mo pour 100 000 messages, rangés avec l&#39;index de chaque boîte</td>
+</tr>
+<tr>
+<td>Texte comparé par message</td>
+<td>L&#39;objet et les 2 000 premiers caractères du corps. Les lignes citées, la signature et le texte des pièces jointes sont laissés de côté.</td>
+</tr>
+<tr>
+<td>Texte comparé par requête ou par message</td>
+<td>512 unités de texte, soit environ 3 500 caractères</td>
+</tr>
+<tr>
+<td>Résultats trouvés par le sens</td>
+<td>1 000 par recherche au plus. Les messages trop éloignés de la requête sont écartés.</td>
+</tr>
+<tr>
+<td>Boîtes préparées en même temps</td>
+<td>1, après les indexations en cours</td>
+</tr>
+</tbody></table>
+</div>
+<p>Le modèle ignore l&#39;ordre des mots et la négation. Il peut aussi manquer une reformulation qui ne
+partage aucune notion avec la requête. Les correspondances par mots-clés restent toujours dans les
+résultats du bouton <strong>Recherche IA</strong>.</p>
+<h2 id="quelles-limites-s-appliquent-aux-agents-ia">Quelles limites s&#39;appliquent aux agents IA ?</h2>
+<p>Le serveur MCP borne ses réponses pour garder petit le contexte de l&#39;agent.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Outil, Limite">
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>search_messages</code></td>
+<td>20 résultats par page par défaut et 50 au plus. Le décalage s&#39;arrête à 10 000 et la requête à 2 000 caractères. Les extraits font 200 caractères au plus.</td>
+</tr>
+<tr>
+<td><code>get_message</code></td>
+<td>Le texte est coupé à 20 000 caractères et signalé comme tronqué.</td>
+</tr>
+<tr>
+<td><code>get_thread</code></td>
+<td>L&#39;outil donne 10 messages par défaut et 50 au plus. Chaque message est limité à 2 000 caractères et la réponse entière à 40 000.</td>
+</tr>
+<tr>
+<td><code>suggest_senders</code></td>
+<td>L&#39;outil donne 10 adresses au plus.</td>
+</tr>
+<tr>
+<td><code>get_attachment_text</code></td>
+<td>L&#39;outil renvoie 20 000 caractères par défaut et 200 000 au plus.</td>
+</tr>
+<tr>
+<td><code>get_statistics</code></td>
+<td>L&#39;outil renvoie 20 groupes par défaut et 100 au plus.</td>
+</tr>
+<tr>
+<td><code>search_similar</code></td>
+<td>L&#39;outil renvoie 50 messages au plus.</td>
+</tr>
+<tr>
+<td><code>search_all_mailboxes</code></td>
+<td>L&#39;outil renvoie 20 résultats par page par défaut et 50 au plus. Il ne parcourt que les boîtes partagées.</td>
+</tr>
+<tr>
+<td><code>export_messages</code></td>
+<td>Un appel écrit 10 000 messages et 2 Gio au plus. Le fichier va seulement dans le dossier d&#39;export.</td>
+</tr>
+<tr>
+<td><code>set_message_tags</code>, <code>add_to_folder</code>, <code>remove_from_folder</code></td>
+<td>Chaque appel traite 200 messages au plus.</td>
+</tr>
+<tr>
+<td>Tous les outils</td>
+<td>Une réponse compte 120 000 caractères au plus, ou 200 000 caractères de texte pour <code>get_attachment_text</code>, et ne contient jamais de HTML brut ni les octets d&#39;une pièce jointe.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Le serveur traite 2 appels en même temps. La <a href="../../../fr/docs/mcp/tools.html">Référence des outils</a> donne la
+plage de chaque paramètre.</p>
+<h2 id="quels-sont-les-problemes-connus">Quels sont les problèmes connus ?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Problème, Contournement">
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Contournement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS dit que l&#39;application « est endommagée » au premier lancement.</td>
+<td>Lancez <code>xattr -cr &quot;/Applications/Mbox Viewer.app&quot;</code> dans le Terminal.</td>
+</tr>
+<tr>
+<td>SmartScreen bloque l&#39;installateur sur Windows.</td>
+<td>Cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</td>
+</tr>
+<tr>
+<td>L&#39;AppImage Linux ne démarre pas, ou réclame <code>libfuse.so.2</code>.</td>
+<td>Lancez <code>chmod +x</code> sur le fichier et installez la bibliothèque FUSE 2, comme le montre <a href="../../../fr/docs/getting-started/install-linux.html">Installer sur Linux</a>.</td>
+</tr>
+<tr>
+<td>Sous Linux, une AppImage tourne depuis un point de montage temporaire.</td>
+<td>Gardez le fichier <code>.AppImage</code> à un emplacement fixe. Les agents IA lancent ce fichier.</td>
+</tr>
+<tr>
+<td>Sur macOS, une application lancée depuis l&#39;image disque ou depuis Téléchargements tourne depuis un chemin temporaire.</td>
+<td>Déplacez-la dans Applications avant de configurer un agent IA.</td>
+</tr>
+<tr>
+<td>Sur Windows, un chemin qui contient <code>&quot;</code>, <code>%</code>, <code>$</code> ou un accent grave ne peut pas être écrit dans une ligne de commande.</td>
+<td>Utilisez <strong>Exporter l&#39;extension Claude Desktop</strong> ou <strong>Copier pour Claude Desktop</strong>, ou installez l&#39;application dans un autre dossier.</td>
+</tr>
+<tr>
+<td>Dans PowerShell, le script <code>claude.ps1</code> installé par npm pour Claude Code peut avaler le <code>--</code>.</td>
+<td>Lancez la commande copiée depuis <code>cmd.exe</code>.</td>
+</tr>
+<tr>
+<td>macOS demande au client IA, par exemple Claude, l&#39;accès à <code>~/Documents</code>, <code>~/Desktop</code> ou <code>~/Downloads</code>.</td>
+<td>Autorisez le client dans <strong>Réglages Système › Confidentialité et sécurité › Fichiers et dossiers</strong>.</td>
+</tr>
+<tr>
+<td>Une boîte mail nouvellement partagée n&#39;apparaît pas dans les ressources du client.</td>
+<td>Redémarrez le client. Les outils voient la boîte mail tout de suite.</td>
+</tr>
+<tr>
+<td>Claude Desktop redemande le jeton après une mise à jour de l&#39;extension.</td>
+<td>Cliquez sur <strong>Copier le jeton</strong> et collez le même jeton.</td>
+</tr>
+<tr>
+<td>Des messages qui partagent un Message-ID partagent aussi leurs tags et leurs dossiers.</td>
+<td>Aucun contournement n&#39;existe, car c&#39;est le Message-ID qui identifie le message.</td>
+</tr>
+<tr>
+<td>Pendant la première indexation, on peut créer des tags et des dossiers, mais pas encore les appliquer.</td>
+<td>Attendez la fin de l&#39;indexation.</td>
+</tr>
+<tr>
+<td>Un dossier dynamique dont la requête utilise <code>newer_than:</code> ou <code>older_than:</code> ne suit pas l&#39;horloge.</td>
+<td>Cliquez sur le bouton d&#39;actualisation du dossier dans la barre latérale.</td>
+</tr>
+<tr>
+<td>La recherche IA confond « le paiement est arrivé » et « le paiement n&#39;est jamais arrivé ».</td>
+<td>Cherchez un mot-clé que contient le message, ou désactivez <strong>Recherche IA</strong>.</td>
+</tr>
+<tr>
+<td>Le téléchargement du modèle de recherche IA échoue derrière un proxy ou un pare-feu qui bloque <code>huggingface.co</code> ou <code>*.hf.co</code>.</td>
+<td>Autorisez ces hôtes pour l&#39;ordinateur, puis cliquez de nouveau sur <strong>Installer</strong>. Le téléchargement reprend là où il s&#39;était arrêté.</td>
+</tr>
+<tr>
+<td>Une version antérieure à 0.7.0 ne lit pas les tags et les dossiers d&#39;une boîte mail qui a un dossier dynamique. Son serveur MCP les indique comme indisponibles, tout comme une extension Claude Desktop exportée par cette version. L&#39;application de cette version renomme le fichier en <code>&lt;id de la boîte&gt;.json.bak-&lt;date&gt;</code> dans le dossier <code>annotations</code> et démarre sans tags ni dossiers.</td>
+<td>Exportez de nouveau l&#39;extension Claude Desktop après chaque mise à jour. Si vous revenez à une version antérieure puis refaites la mise à jour, quittez l&#39;application et redonnez au fichier <code>.bak-</code> le plus récent le nom <code>&lt;id de la boîte&gt;.json</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="ou-suivre-les-evolutions">Où suivre les évolutions ?</h2>
+<p>Le journal des modifications du dépôt liste chaque version, et la
+<a href="https://github.com/baptgb/mbox-viewer/releases">page des versions</a> propose les installateurs. Si
+une limite bloque votre travail, décrivez votre cas dans une discussion. La page
+<a href="../../../fr/docs/troubleshooting/report-a-problem.html">Signaler un problème</a> indique où la publier.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Questions fréquentes</h2>
+      <div class="faq">
+      <details open>
+        <summary>Existe-t-il une taille maximale pour un fichier mbox ?</summary>
+        <div class="faq-answer"><p>Non, le fichier n&#39;a pas de taille maximale. L&#39;application le lit en flux, et des exports Gmail Takeout de plusieurs gigaoctets s&#39;indexent normalement. Les limites portent sur les messages pris un par un et sur certaines actions.</p></div>
+      </details>
+      <details>
+        <summary>Existe-t-il une taille maximale pour un fichier zip ou .gz ?</summary>
+        <div class="faq-answer"><p>Non, aucune taille maximale fixe ne s&#39;applique, et les archives zip64 de plus de 4 Go s&#39;ouvrent aussi. La limite vient de l&#39;espace libre du disque qui contient le dossier de données, qui doit accueillir le fichier mbox décompressé plus 5 %.</p></div>
+      </details>
+      <details>
+        <summary>Que se passe-t-il quand le disque se remplit pendant une extraction ?</summary>
+        <div class="faq-answer"><p>L&#39;extraction s&#39;arrête, la copie partielle est supprimée et la boîte mail affiche une erreur dans la langue de l&#39;application. L&#39;archive elle-même n&#39;est jamais modifiée. Quand l&#39;archive sous-estime sa taille, l&#39;extraction s&#39;arrête avant qu&#39;il reste moins de 1 Gio libre sur le disque.</p></div>
+      </details>
+      <details>
+        <summary>Que devient un message de plus de 64 Mio ?</summary>
+        <div class="faq-answer"><p>Seuls ses 64 premiers Mio sont analysés et indexés, et son corps est coupé à 8 Mio avec la marque <code>[… content truncated …]</code>. Jusqu&#39;à 256 Mio, toutes les pièces jointes du message sont listées. Au-delà, seules celles des 64 premiers Mio le sont.</p></div>
+      </details>
+      <details>
+        <summary>Combien de boîtes mail peuvent être indexées en même temps ?</summary>
+        <div class="faq-answer"><p>Deux boîtes mail s&#39;indexent en même temps. Les suivantes attendent avec l&#39;état <strong>En attente</strong> et démarrent dans l&#39;ordre où vous les avez ouvertes.</p></div>
+      </details>
+      <details>
+        <summary>Combien de messages un dossier virtuel peut-il recevoir d'un coup ?</summary>
+        <div class="faq-answer"><p><strong>Enregistrer dans un dossier</strong> ajoute jusqu&#39;à 500 000 messages en une action, et un dossier dynamique contient au plus 500 000 messages. Un résultat plus grand est refusé avec le message « Trop de résultats (…) pour un dossier ». Resserrez la recherche, puis enregistrez-la de nouveau.</p></div>
+      </details>
+      <details>
+        <summary>Quelle longueur peut avoir le nom d'un tag ou d'un dossier ?</summary>
+        <div class="faq-answer"><p>Un nom peut compter jusqu&#39;à 60 caractères. Il doit être unique dans la boîte mail, sans tenir compte de la casse, et il ne peut pas contenir de guillemets.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer fonctionne-t-il sous Linux ?</summary>
+        <div class="faq-answer"><p>Oui. Depuis la version 0.5.1, chaque version publiée propose une AppImage et un paquet <code>.deb</code> pour x86_64. Il n&#39;existe pas de version ARM pour Linux, et les fichiers Linux ne sont pas signés.</p></div>
+      </details>
+      <details>
+        <summary>Mbox Viewer peut-il envoyer des e-mails ou y répondre ?</summary>
+        <div class="faq-answer"><p>Non. Mbox Viewer ouvre, cherche et classe des fichiers mbox. Il n&#39;envoie pas de courrier, ne se connecte à aucun serveur de messagerie et ne synchronise aucun compte.</p></div>
+      </details>
+      <details>
+        <summary>Les tags sont-ils partagés entre deux boîtes mail ?</summary>
+        <div class="faq-answer"><p>Non. Chaque boîte mail a ses propres tags et ses propres dossiers virtuels. Un export de messages ne les emporte pas : sauvegardez le dossier <code>annotations</code> pour les conserver.</p></div>
+      </details>
+      <details>
+        <summary>Quelles pièces jointes la recherche lit-elle ?</summary>
+        <div class="faq-answer"><p>La recherche lit le texte des pièces jointes PDF, Word, PowerPoint, Excel, OpenDocument, texte brut, CSV, Markdown, HTML, RTF et <code>.eml</code> de 20 Mio au plus. Elle indexe les 2 premiers Mio de texte de chacune et ne lit aucun texte dans les images.</p></div>
+      </details>
+      <details>
+        <summary>Quelle place et quelle mémoire demande la recherche IA ?</summary>
+        <div class="faq-answer"><p>Le modèle facultatif occupe 149 Mo sur le disque et environ 200 Mo de mémoire quand il est chargé. Les données préparées occupent environ 28 Mo pour 100 000 messages, et l&#39;application décharge le modèle après 5 minutes d&#39;inactivité.</p></div>
+      </details>
+      <details>
+        <summary>Pourquoi l'application n'est-elle pas signée ?</summary>
+        <div class="faq-answer"><p>Les versions publiées n&#39;ont ni Developer ID d&#39;Apple ni certificat Authenticode de Windows, et les fichiers Linux ne portent aucune signature GPG. macOS et Windows affichent donc un avertissement au premier lancement, et les pages d&#39;installation expliquent comment autoriser l&#39;application une fois.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Pages liées</h2>
+      <ul>
+        <li><a href="../../../fr/docs/sort-and-classify/dynamic-folders.html">Dossiers dynamiques</a><span>Un dossier dynamique de Mbox Viewer est une recherche enregistrée. Il suit sa requête et se met à jour après une réindexation ou un changement de ses tags.</span></li>
+        <li><a href="../../../fr/docs/sort-and-classify/export-messages.html">Exporter des messages</a><span>Exportez un dossier ou des messages sélectionnés de Mbox Viewer en fichier .mbox ou en zip de fichiers .eml. Un export contient 10 000 messages et 2 Gio.</span></li>
+        <li><a href="../../../fr/docs/troubleshooting/indexing.html">Problèmes d'indexation</a><span>Débloquez une boîte mail restée En attente, marquée Fichier modifié, Fichier introuvable ou Index à reconstruire, ou indexée avec trop peu de messages.</span></li>
+        <li><a href="../../../fr/docs/troubleshooting/search-finds-nothing.html">La recherche ne trouve rien</a><span>Comprenez pourquoi une recherche dans Mbox Viewer ne renvoie rien ou trop peu, et corrigez la requête, les dates, les formes des mots ou la boîte mail choisie.</span></li>
+        <li><a href="../../../fr/docs/troubleshooting/mcp.html">Problèmes avec le serveur MCP</a><span>Réparez un agent IA qui n'atteint pas Mbox Viewer. Chaque code d'erreur du serveur MCP est listé avec sa cause, sa correction et le journal à lire.</span></li>
+        <li><a href="../../../fr/docs/sort-and-classify/virtual-folders.html">Dossiers virtuels</a><span>Rangez les résultats d'une recherche dans un dossier virtuel de Mbox Viewer et ajoutez ou retirez des messages. Un dossier reçoit jusqu'à 500 000 résultats.</span></li>
+        <li><a href="../../../fr/docs/search/ai-search.html">Recherche IA</a><span>La recherche IA retrouve les messages sur un sujet sans les mots exacts, en français et en anglais, avec un modèle local facultatif de 149 Mo.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Dernière mise à jour : <time datetime="2026-12-07">7 décembre 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/fr/about/limits.md">Modifier cette page sur GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Versions</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Journal des modifications</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">Licence MIT</a></li>
+      <li><a href="../../../docs/about/limits.html" hreflang="en" lang="en">English version</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> est gratuit et open source.</p>
+  </div>
+</footer>
+<script src="../../../theme.js" defer></script>
+<script src="../../../docs/docs.js" defer></script>
+</body>
+</html>

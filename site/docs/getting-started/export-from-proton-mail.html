@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export from Proton Mail | Mbox Viewer</title>
+<meta name="description" content="Export Proton Mail with the official Proton Mail Export Tool, which writes .eml files that Mbox Viewer opens as a folder, or through Bridge and Thunderbird.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-proton-mail.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-proton-mail.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/export-from-proton-mail.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-proton-mail.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Export from Proton Mail">
+<meta property="og:description" content="Export Proton Mail with the official Proton Mail Export Tool, which writes .eml files that Mbox Viewer opens as a folder, or through Bridge and Thunderbird.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-proton-mail.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Export from Proton Mail">
+<meta name="twitter:description" content="Export Proton Mail with the official Proton Mail Export Tool, which writes .eml files that Mbox Viewer opens as a folder, or through Bridge and Thunderbird.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Export from Proton Mail",
+  "description": "Export Proton Mail with the official Proton Mail Export Tool, which writes .eml files that Mbox Viewer opens as a folder, or through Bridge and Thunderbird.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-proton-mail.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-proton-mail.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Export from Proton Mail",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/getting-started/export-from-proton-mail.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Proton Mail export to a format Mbox Viewer can read?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Proton Mail Export Tool saves every email as an .eml file with a .json file of metadata next to it. Mbox Viewer opens the folder and imports every .eml file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can every Proton user run the Export Tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Proton says the tool is available for everyone, and its page does not mention a plan or a price. It runs on Windows, macOS and Linux."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to the .json files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer skips them. It imports only the files whose name ends in .eml or .emlx, so the metadata files stay on disk and do not appear as messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my Proton labels and folders kept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The .eml files hold the messages themselves, and Mbox Viewer does not read the .json metadata files next to them. Every message of the export lands in one mailbox, where you can classify the messages again with tags and folders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Proton Mail Bridge instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you have a paid plan. Bridge lets Thunderbird read the account over IMAP on your computer, and Thunderbird then exports the folders as mbox files. Proton says Bridge is available only with a paid plan that includes Proton Mail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the exported messages encrypted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The export holds your messages in clear text on your disk. Keep the folder in a place that is not synced to a shared folder, and delete it once you no longer need it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pause an export?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Proton notes that an export cannot be paused and resumed. Start it when the computer can stay on until the tool shows that the export is finished."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I export again later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A new export writes a new folder. Open it as a new mailbox, or replace the old folder at the same path and choose Reindex. Tags stay on the messages that are still there, because they are tied to the Message-ID."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer connect to Proton?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The app never connects to a mail server. The Export Tool or Bridge does the download, and Mbox Viewer reads the files on your disk."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/getting-started/export-from-proton-mail.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/getting-started/export-from-proton-mail.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html" aria-current="page">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#getting-started">Getting started</a></li><li aria-current="page">Export from Proton Mail</li></ol></nav>
+    <article class="doc-article">
+      <h1>Export from Proton Mail</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#how-do-i-export-with-the-proton-mail-export-tool">How do I export with the Proton Mail Export Tool?</a></li><li><a href="#how-do-i-open-the-export-in-mbox-viewer">How do I open the export in Mbox Viewer?</a></li><li><a href="#how-do-i-export-through-proton-mail-bridge-and-thunderbird">How do I export through Proton Mail Bridge and Thunderbird?</a></li><li><a href="#what-do-i-get-in-mbox-viewer">What do I get in Mbox Viewer?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Proton Mail offers an official export tool that saves every email as an <code>.eml</code> file, and Mbox
+Viewer opens that folder directly. Run the Proton Mail Export Tool, choose the backup, wait for the
+export to finish, then drop the folder it wrote onto the Mbox Viewer window. On a paid plan,
+Proton Mail Bridge with Thunderbird is a second route that gives mbox files. This guide describes Mbox Viewer 0.13.1.</p>
+<h2 id="how-do-i-export-with-the-proton-mail-export-tool">How do I export with the Proton Mail Export Tool?</h2>
+<p>Proton describes the tool on its
+<a href="https://proton.me/support/proton-mail-export-tool">Proton Mail Export Tool support page</a>. The tool
+runs in a terminal window:</p>
+<ol>
+<li>Download the tool for your system from that page and extract the archive.</li>
+<li>Launch the <code>proton-mail-export-cli</code> file.</li>
+<li>Sign in with your user name, your password and your two-factor code or mailbox password if you
+use one.</li>
+<li>Choose the backup, then keep the default location or enter another path.</li>
+<li>Wait for the message that the export is finished.</li>
+</ol>
+<p>By default, the tool creates a folder named after your Proton Mail user name in the folder where
+you downloaded it. The folder holds the <code>.eml</code> files and their <code>.json</code> metadata files.</p>
+<h2 id="how-do-i-open-the-export-in-mbox-viewer">How do I open the export in Mbox Viewer?</h2>
+<ol>
+<li>Drop the export folder onto the Mbox Viewer window, or choose <strong>File › Open Folder…</strong>
+(<code>⌘⇧O</code> on macOS, <code>Ctrl+Shift+O</code> on Windows).</li>
+<li>Wait for the import and the indexing to finish.</li>
+</ol>
+<p>Mbox Viewer walks through the folder and its subfolders. It imports every <code>.eml</code> file and skips the
+<code>.json</code> files. The mailbox is named after the folder. The rules of the import, including the limit
+of 500,000 mail files per folder, are in
+<a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a>.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> The export holds your mail unencrypted. Keep it out of shared or synced folders, and
+delete it when you no longer need it. The imported copy that Mbox Viewer keeps sits in the
+<a href="../../docs/getting-started/where-your-data-lives.html">app data folder</a>.</p>
+</aside>
+<h2 id="how-do-i-export-through-proton-mail-bridge-and-thunderbird">How do I export through Proton Mail Bridge and Thunderbird?</h2>
+<p><a href="https://proton.me/mail/bridge">Proton Mail Bridge</a> runs on your computer and lets a mail client
+such as Thunderbird read your Proton account over IMAP. Proton says it is available only with a
+paid plan that includes Proton Mail.</p>
+<ol>
+<li>Install Bridge and sign in to your Proton account in it.</li>
+<li>Add the account to Thunderbird with the password shown in the <strong>Mailbox details</strong> of Bridge.
+Do not use your Proton password there. Proton gives the steps in its
+<a href="https://proton.me/support/protonmail-bridge-clients-windows-thunderbird">Bridge Thunderbird setup guide</a>,
+including the certificate exception that Thunderbird asks you to confirm.</li>
+<li>Turn on <strong>Keep messages for this account on this computer</strong> in the <strong>Synchronization &amp;
+Storage</strong> settings of the account, and wait until the folders are downloaded.</li>
+<li>Export each folder with the <a href="https://github.com/thunderbird/import-export-tools-ng">ImportExportTools NG</a>
+add-on. Right-click the folder, open <strong>ImportExportTools NG</strong>, then choose
+<strong>Folder Export (mbox)</strong> and <strong>As mbox File</strong>.</li>
+<li>Open the mbox file in Mbox Viewer. If its name has no extension, add <code>.mbox</code> first.</li>
+</ol>
+<p>This route gives one mailbox per exported folder.</p>
+<h2 id="what-do-i-get-in-mbox-viewer">What do I get in Mbox Viewer?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Element, Export Tool, Bridge and Thunderbird">
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Export Tool</th>
+<th>Bridge and Thunderbird</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Messages and attachments</td>
+<td>Every message, with its attachments</td>
+<td>Every downloaded message, with its attachments</td>
+</tr>
+<tr>
+<td>Mailboxes</td>
+<td>One mailbox for the whole export</td>
+<td>One mailbox per exported folder</td>
+</tr>
+<tr>
+<td>Proton folders</td>
+<td>Not read</td>
+<td>Kept as separate mailboxes</td>
+</tr>
+<tr>
+<td>Read state and stars</td>
+<td>Not read</td>
+<td>Not read</td>
+</tr>
+</tbody></table>
+</div>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Does Proton Mail export to a format Mbox Viewer can read?</summary>
+        <div class="faq-answer"><p>Yes. The Proton Mail Export Tool saves every email as an <code>.eml</code> file with a <code>.json</code> file of metadata next to it. Mbox Viewer opens the folder and imports every <code>.eml</code> file.</p></div>
+      </details>
+      <details>
+        <summary>Can every Proton user run the Export Tool?</summary>
+        <div class="faq-answer"><p>Yes. Proton says the tool is available for everyone, and its page does not mention a plan or a price. It runs on Windows, macOS and Linux.</p></div>
+      </details>
+      <details>
+        <summary>What happens to the .json files?</summary>
+        <div class="faq-answer"><p>Mbox Viewer skips them. It imports only the files whose name ends in <code>.eml</code> or <code>.emlx</code>, so the metadata files stay on disk and do not appear as messages.</p></div>
+      </details>
+      <details>
+        <summary>Are my Proton labels and folders kept?</summary>
+        <div class="faq-answer"><p>No. The <code>.eml</code> files hold the messages themselves, and Mbox Viewer does not read the <code>.json</code> metadata files next to them. Every message of the export lands in one mailbox, where you can classify the messages again with tags and folders.</p></div>
+      </details>
+      <details>
+        <summary>Can I use Proton Mail Bridge instead?</summary>
+        <div class="faq-answer"><p>Yes, if you have a paid plan. Bridge lets Thunderbird read the account over IMAP on your computer, and Thunderbird then exports the folders as mbox files. Proton says Bridge is available only with a paid plan that includes Proton Mail.</p></div>
+      </details>
+      <details>
+        <summary>Are the exported messages encrypted?</summary>
+        <div class="faq-answer"><p>No. The export holds your messages in clear text on your disk. Keep the folder in a place that is not synced to a shared folder, and delete it once you no longer need it.</p></div>
+      </details>
+      <details>
+        <summary>Can I pause an export?</summary>
+        <div class="faq-answer"><p>No. Proton notes that an export cannot be paused and resumed. Start it when the computer can stay on until the tool shows that the export is finished.</p></div>
+      </details>
+      <details>
+        <summary>What happens when I export again later?</summary>
+        <div class="faq-answer"><p>A new export writes a new folder. Open it as a new mailbox, or replace the old folder at the same path and choose <strong>Reindex</strong>. Tags stay on the messages that are still there, because they are tied to the Message-ID.</p></div>
+      </details>
+      <details>
+        <summary>Does Mbox Viewer connect to Proton?</summary>
+        <div class="faq-answer"><p>No. The app never connects to a mail server. The Export Tool or Bridge does the download, and Mbox Viewer reads the files on your disk.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a><span>One table lists, for each mail client and service, the export route to take, the files you get and how Mbox Viewer opens them.</span></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a><span>Open a single .eml or .emlx file, a folder of them or a Maildir folder. Mbox Viewer imports the messages into an mbox copy and indexes it.</span></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a><span>Copy a Thunderbird folder file and add .mbox, export it with ImportExportTools NG, or open a maildir folder directly in Mbox Viewer.</span></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a><span>Mbox Viewer writes its indexes, imports, tags and logs to two folders. This page gives their paths on macOS, Windows and Linux and says what to back up.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/getting-started/export-from-proton-mail.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/getting-started/export-from-proton-mail.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

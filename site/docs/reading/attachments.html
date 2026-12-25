@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open and save attachments | Mbox Viewer</title>
+<meta name="description" content="Open or save the attachments of a message in Mbox Viewer, find messages by file name, and learn which file types the app refuses to open.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/reading/attachments.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/reading/attachments.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/reading/attachments.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/reading/attachments.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Open and save attachments">
+<meta property="og:description" content="Open or save the attachments of a message in Mbox Viewer, find messages by file name, and learn which file types the app refuses to open.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/reading/attachments.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Open and save attachments">
+<meta name="twitter:description" content="Open or save the attachments of a message in Mbox Viewer, find messages by file name, and learn which file types the app refuses to open.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Open and save attachments",
+  "description": "Open or save the attachments of a message in Mbox Viewer, find messages by file name, and learn which file types the app refuses to open.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/reading/attachments.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/reading/attachments.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Open and save attachments",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/reading/attachments.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I save an attachment from an mbox file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the message and click Save… next to the file in the attachment list. A save dialog opens in your Downloads folder with the file name already filled in. Mbox Viewer confirms with a notification such as \"invoice.pdf saved\"."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find every message that has an attachment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Search for has:attachment. You can combine it with other operators, for example has:attachment from:sophie, or tick Has attachment in the advanced search form."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find a PDF or a file with a given name?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the filename: operator. filename:pdf finds the extension and filename:invoice finds a word in the name. Plain search words also match attachment names."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer search inside the attachments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Since version 0.6.0, Mbox Viewer indexes the text of PDF, Office, OpenDocument, RTF, text, HTML and .eml attachments, and attachment: searches that text only. Images and scanned pages add no text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Mbox Viewer refuse to open an attachment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer refuses to open executable files, scripts, installers and disk images directly, because opening them could run code. Click Save… to write the file to disk, then decide what to do with it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Mbox Viewer ask before opening a zip file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Archives, Office documents with macros and HTML files can contain active content, so Mbox Viewer asks for confirmation first. The dialog \"Open attachment?\" lets you click Open or Cancel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does Mbox Viewer put the attachments I open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer writes them to a mbox-viewer-attachments folder in the system temporary folder. On Windows that is %TEMP%\\mbox-viewer-attachments\\. On Linux the app uses $XDG_RUNTIME_DIR/com.mboxviewer.viewer/attachments/, which only your account can read. The app deletes this folder the next time it starts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is an image in the body missing from the attachment list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An image that the HTML body displays through a cid: reference is shown in the body and left out of the list. Any other part stays in the list. A PDF that the sender marked as inline is listed too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an AI agent save attachments through the MCP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you allow it. The save_attachment tool writes into the Export directory for attachments that you choose in Settings, and only there. Without that directory, the tool answers export_dir_not_set."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/reading/attachments.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/reading/attachments.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html" aria-current="page">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#reading">Reading</a></li><li aria-current="page">Open and save attachments</li></ol></nav>
+    <article class="doc-article">
+      <h1>Open and save attachments</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#where-are-the-attachments-of-a-message">Where are the attachments of a message?</a></li><li><a href="#how-do-i-open-an-attachment">How do I open an attachment?</a></li><li><a href="#which-attachments-does-mbox-viewer-refuse-to-open">Which attachments does Mbox Viewer refuse to open?</a></li><li><a href="#how-do-i-save-an-attachment">How do I save an attachment?</a></li><li><a href="#how-do-i-find-messages-with-attachments">How do I find messages with attachments?</a></li><li><a href="#what-about-very-large-messages">What about very large messages?</a></li><li><a href="#can-an-ai-agent-read-or-save-attachments">Can an AI agent read or save attachments?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer lists the attachments of a message in the reading pane, between the header and the
+body. Each file has an <strong>Open</strong> button and a <strong>Save…</strong> button. Opening writes a temporary copy and
+hands it to the default application of your system, while saving writes the file where you choose.
+The <code>.mbox</code> file is never modified in either case.</p>
+<h2 id="where-are-the-attachments-of-a-message">Where are the attachments of a message?</h2>
+<p>In the message list, a paperclip icon marks every message with at least one attachment. Hover over
+it to read the number of attachments.</p>
+<p>In the reading pane, the attachment list sits under the header fields with a title such as
+&quot;2 attachments&quot;. Each line shows an icon for an image or another file, the file name and its size.
+A file without a name appears as &quot;Attachment 1&quot;, &quot;Attachment 2&quot; and so on.</p>
+<p>An image that the HTML body displays through a <code>cid:</code> reference is shown in place in the body and
+left out of the list. Every other part stays in the list so that nothing is hidden. That includes
+a PDF that Apple Mail marked as inline.</p>
+<h2 id="how-do-i-open-an-attachment">How do I open an attachment?</h2>
+<p>Click the <strong>Open</strong> button (the arrow icon) next to the file. Mbox Viewer then works through these
+steps:</p>
+<ol>
+<li>It decodes the file from the mbox and writes a copy to the temporary folder.</li>
+<li>It marks the copy as downloaded from the Internet, like a mail client does. macOS gets the
+quarantine attribute and Windows gets the Mark-of-the-Web.</li>
+<li>It opens the copy with the default application for that file type.</li>
+</ol>
+<p>If you open the same attachment again, Mbox Viewer reuses the copy it already wrote.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="System, Temporary folder">
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Temporary folder</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td><code>mbox-viewer-attachments</code> in the system temporary folder</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%TEMP%\mbox-viewer-attachments\</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>$XDG_RUNTIME_DIR/com.mboxviewer.viewer/attachments/</code>, a folder that only your account can read</td>
+</tr>
+</tbody></table>
+</div>
+<p>Mbox Viewer deletes this folder each time it starts, so do not keep files there. Use <strong>Save…</strong> for
+a file you want to keep.</p>
+<h2 id="which-attachments-does-mbox-viewer-refuse-to-open">Which attachments does Mbox Viewer refuse to open?</h2>
+<p>Mbox Viewer checks the final extension of each file before it opens the file.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Risk, Examples of extensions, What happens on Open">
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Examples of extensions</th>
+<th>What happens on <strong>Open</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Blocked</td>
+<td><code>exe</code>, <code>msi</code>, <code>bat</code>, <code>cmd</code>, <code>ps1</code>, <code>vbs</code>, <code>js</code>, <code>jar</code>, <code>lnk</code>, <code>scr</code>, <code>sh</code>, <code>command</code>, <code>app</code>, <code>pkg</code>, <code>dmg</code>, <code>iso</code>, <code>py</code></td>
+<td>The app refuses with the message &quot;For security reasons, … cannot be opened directly: save it first.&quot;</td>
+</tr>
+<tr>
+<td>Confirm</td>
+<td><code>zip</code>, <code>7z</code>, <code>rar</code>, <code>cab</code>, <code>docm</code>, <code>xlsm</code>, <code>pptm</code>, <code>html</code>, <code>htm</code>, <code>svg</code>, <code>mht</code>, <code>cer</code>, <code>crt</code>, <code>one</code></td>
+<td>A dialog titled &quot;Open attachment?&quot; warns that the file may contain macros, scripts or executable files. Click <strong>Open</strong> or <strong>Cancel</strong>.</td>
+</tr>
+<tr>
+<td>Safe</td>
+<td>Every other extension (<code>pdf</code>, <code>jpg</code>, <code>png</code>, <code>docx</code>, <code>xlsx</code>, <code>txt</code> and so on)</td>
+<td>The file opens at once.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The blocked list holds 118 extensions. It covers executables, scripts, shortcuts, installers,
+Office add-ins and mountable disk images. Disk images are blocked because they are a classic way
+to bypass the quarantine. The full lists are in <code>src-tauri/src/state.rs</code> in the source code.</p>
+<aside class="doc-callout doc-callout-warning" role="note">
+<p><strong>Warning:</strong> An attachment can be malicious even when its extension looks harmless. Open files only
+from senders you trust, and keep the quarantine or Mark-of-the-Web protection in place.</p>
+</aside>
+<h2 id="how-do-i-save-an-attachment">How do I save an attachment?</h2>
+<ol>
+<li>Click <strong>Save…</strong> (the download icon) next to the file.</li>
+<li>The &quot;Save attachment&quot; dialog opens in your Downloads folder with the file name filled in.</li>
+<li>Pick a folder and click Save. A notification shows the name of the saved file.</li>
+</ol>
+<p>Saving works for every file type. The types that <strong>Open</strong> refuses can be saved too. The saved file
+is also marked as downloaded. Mbox Viewer cleans the proposed name so that an email cannot steer the
+dialog:</p>
+<ul>
+<li>path parts such as <code>../</code> are removed;</li>
+<li>the characters <code>&lt; &gt; : &quot; / \ | ? *</code> and control characters are replaced with <code>_</code>;</li>
+<li>the name is limited to 200 bytes and keeps its extension;</li>
+<li>Windows reserved names such as <code>CON</code> or <code>COM1</code> get a <code>_</code> prefix;</li>
+<li>a part without a name gets a name like <code>attachment-1.pdf</code>, and the extension matches its type.</li>
+</ul>
+<h2 id="how-do-i-find-messages-with-attachments">How do I find messages with attachments?</h2>
+<p>The search language has three operators for attachments.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Query, What it finds">
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>What it finds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>has:attachment</code></td>
+<td>Every message with at least one attachment</td>
+</tr>
+<tr>
+<td><code>filename:pdf</code></td>
+<td>Messages with an attachment whose extension or name includes the word <code>pdf</code></td>
+</tr>
+<tr>
+<td><code>filename:invoice</code></td>
+<td>Messages with an attachment whose name contains the word <code>invoice</code></td>
+</tr>
+<tr>
+<td><code>attachment:&quot;purchase order&quot;</code></td>
+<td>Messages with an attachment whose text contains that phrase</td>
+</tr>
+<tr>
+<td><code>has:attachment larger:5M</code></td>
+<td>Messages that have an attachment and weigh more than 5 MiB in total (headers, body and encoded attachments)</td>
+</tr>
+</tbody></table>
+</div>
+<p>In the advanced search form, opened with the chevron of the search bar, the <strong>Has attachment</strong>
+checkbox adds <code>has:attachment</code> for you. Plain search words also match attachment names and the text
+of PDF, Office, OpenDocument, RTF, text and HTML attachments.
+<a href="../../docs/search/attachments-content.html">Search inside attachments</a> lists the formats and the limits.</p>
+<h2 id="what-about-very-large-messages">What about very large messages?</h2>
+<p>Mbox Viewer parses the first 64 MiB of a message to show it. Attachments are listed over the whole
+message when it is 256 MiB or smaller, and from its first 64 MiB when it is larger. For a message
+over 64 MiB, the reading pane shows a banner that warns that the body may be incomplete.</p>
+<h2 id="can-an-ai-agent-read-or-save-attachments">Can an AI agent read or save attachments?</h2>
+<p>An agent connected through the MCP server sees the list of attachments of a message with their
+names and sizes. It never receives their content in an answer. The <code>save_attachment</code> tool can
+write one attachment into the <strong>Export directory for attachments</strong> that you choose in Settings. The tool answers
+<code>export_dir_not_set</code> when no directory is set. See
+<a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a> to connect an agent.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>How do I save an attachment from an mbox file?</summary>
+        <div class="faq-answer"><p>Open the message and click <strong>Save…</strong> next to the file in the attachment list. A save dialog opens in your Downloads folder with the file name already filled in. Mbox Viewer confirms with a notification such as &quot;invoice.pdf saved&quot;.</p></div>
+      </details>
+      <details>
+        <summary>How do I find every message that has an attachment?</summary>
+        <div class="faq-answer"><p>Search for <code>has:attachment</code>. You can combine it with other operators, for example <code>has:attachment from:sophie</code>, or tick <strong>Has attachment</strong> in the advanced search form.</p></div>
+      </details>
+      <details>
+        <summary>How do I find a PDF or a file with a given name?</summary>
+        <div class="faq-answer"><p>Use the <code>filename:</code> operator. <code>filename:pdf</code> finds the extension and <code>filename:invoice</code> finds a word in the name. Plain search words also match attachment names.</p></div>
+      </details>
+      <details>
+        <summary>Does Mbox Viewer search inside the attachments?</summary>
+        <div class="faq-answer"><p>Yes. Since version 0.6.0, Mbox Viewer indexes the text of PDF, Office, OpenDocument, RTF, text, HTML and <code>.eml</code> attachments, and <code>attachment:</code> searches that text only. Images and scanned pages add no text.</p></div>
+      </details>
+      <details>
+        <summary>Why does Mbox Viewer refuse to open an attachment?</summary>
+        <div class="faq-answer"><p>Mbox Viewer refuses to open executable files, scripts, installers and disk images directly, because opening them could run code. Click <strong>Save…</strong> to write the file to disk, then decide what to do with it.</p></div>
+      </details>
+      <details>
+        <summary>Why does Mbox Viewer ask before opening a zip file?</summary>
+        <div class="faq-answer"><p>Archives, Office documents with macros and HTML files can contain active content, so Mbox Viewer asks for confirmation first. The dialog &quot;Open attachment?&quot; lets you click <strong>Open</strong> or <strong>Cancel</strong>.</p></div>
+      </details>
+      <details>
+        <summary>Where does Mbox Viewer put the attachments I open?</summary>
+        <div class="faq-answer"><p>Mbox Viewer writes them to a <code>mbox-viewer-attachments</code> folder in the system temporary folder. On Windows that is <code>%TEMP%\mbox-viewer-attachments\</code>. On Linux the app uses <code>$XDG_RUNTIME_DIR/com.mboxviewer.viewer/attachments/</code>, which only your account can read. The app deletes this folder the next time it starts.</p></div>
+      </details>
+      <details>
+        <summary>Why is an image in the body missing from the attachment list?</summary>
+        <div class="faq-answer"><p>An image that the HTML body displays through a <code>cid:</code> reference is shown in the body and left out of the list. Any other part stays in the list. A PDF that the sender marked as inline is listed too.</p></div>
+      </details>
+      <details>
+        <summary>Can an AI agent save attachments through the MCP server?</summary>
+        <div class="faq-answer"><p>Yes, if you allow it. The <code>save_attachment</code> tool writes into the <strong>Export directory for attachments</strong> that you choose in Settings, and only there. Without that directory, the tool answers <code>export_dir_not_set</code>.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a><span>The reading pane shows the message you select. You can hide it, move between messages with j and k, block remote images and view the original source.</span></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a><span>Connect Claude Desktop to Mbox Viewer in three steps. Export the .mcpb extension from Settings, install it with a double-click and paste the token.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/reading/attachments.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/reading/attachments.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

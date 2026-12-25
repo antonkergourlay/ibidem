@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open .eml files, folders and Maildir | Mbox Viewer</title>
+<meta name="description" content="Open a single .eml or .emlx file, a folder of them or a Maildir folder. Mbox Viewer imports the messages into an mbox copy and indexes it.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/open-eml-files-and-folders.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/open-eml-files-and-folders.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/getting-started/open-eml-files-and-folders.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/getting-started/open-eml-files-and-folders.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Open .eml files, folders and Maildir">
+<meta property="og:description" content="Open a single .eml or .emlx file, a folder of them or a Maildir folder. Mbox Viewer imports the messages into an mbox copy and indexes it.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/getting-started/open-eml-files-and-folders.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Open .eml files, folders and Maildir">
+<meta name="twitter:description" content="Open a single .eml or .emlx file, a folder of them or a Maildir folder. Mbox Viewer imports the messages into an mbox copy and indexes it.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Open .eml files, folders and Maildir",
+  "description": "Open a single .eml or .emlx file, a folder of them or a Maildir folder. Mbox Viewer imports the messages into an mbox copy and indexes it.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-03",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/getting-started/open-eml-files-and-folders.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/getting-started/open-eml-files-and-folders.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Open .eml files, folders and Maildir",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/getting-started/open-eml-files-and-folders.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which files can Mbox Viewer open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mbox Viewer opens .mbox and .mbx files, .mbox.gz and .mbx.gz files, .zip archives that hold mbox files, single .eml and .emlx files, folders that contain .eml or .emlx files and Maildir folders. Every source other than a plain mbox file is first copied into an mbox file, then indexed like any mbox file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Mbox Viewer modify my .eml files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The app only reads the .eml and .emlx files and the folders that hold them. It writes the imported copy to the imports folder of its app data folder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does an imported folder use disk space in the app data folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The import is a full copy of the messages in mbox format. The app stores it as imports/<mailbox id>.mbox. It takes about as much space as the mail files themselves, and the search index comes on top of it. A reindex writes the new copy next to the old one, so it needs about twice the size of the source until it ends."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which files inside a folder are imported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every file whose name ends in .eml or .emlx is imported, in the folder and in all its subfolders. Hidden files and folders are skipped, and so are files with any other extension. The messages are added in the order of their paths."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my folder refused?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The folder contains no .eml or .emlx file, or it contains more than 500,000 of them. In both cases nothing is imported, and the app shows an error that names the reason."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I add messages to the folder later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The mailbox shows File changed once the app has checked the folder again. Mbox Viewer compares the number of mail files, their total size and the newest modification date. Choose Reindex to import the folder again and search the new messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are symbolic links followed during an import?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not when they lead out of the folder. A symbolic link that points outside the folder you opened is not followed, so the import never reads files from elsewhere on the disk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my tags survive a new import?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. As in an mbox file, tags and virtual folders are tied to the Message-ID of each message. A message keeps its tags when the folder is imported again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which date does a message without a Date header get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It gets the modification date of its file. The import writes that date in the envelope line of the message, and the index uses it for sorting and for before: and after:."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an AI agent search an imported folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. An imported source is a regular mailbox, so you can share it with the MCP server like any other. The agent sees it under the name shown in the sidebar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Mbox Viewer recognise a Maildir folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A folder with a cur or new subfolder at its root is a Maildir. Every file in cur and new is imported as one message, and the tmp subfolder is ignored."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Maildir subfolders become labels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A message from .Sent gets the label Sent, one from .Archive.2020 gets Archive/2020, and the messages at the top of the Maildir get Inbox. Search them with label: or click the label in the sidebar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the Maildir flags such as seen or replied kept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Mbox Viewer ignores the flags written after :2, in the file names. A message marked as trashed in its file name is imported like any other."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Remove from list delete my .eml files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Remove from list deletes the index and the imported copy in imports. The .eml and .emlx files and their folder stay where they are."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/getting-started/open-eml-files-and-folders.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/getting-started/open-eml-files-and-folders.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html" aria-current="page">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#getting-started">Getting started</a></li><li aria-current="page">Open .eml files, folders and Maildir</li></ol></nav>
+    <article class="doc-article">
+      <h1>Open .eml files, folders and Maildir</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#which-sources-can-i-open">Which sources can I open?</a></li><li><a href="#how-do-i-open-an-eml-file-or-a-folder">How do I open an .eml file or a folder?</a></li><li><a href="#which-files-does-a-folder-import-include">Which files does a folder import include?</a></li><li><a href="#how-do-i-open-a-maildir-folder">How do I open a Maildir folder?</a></li><li><a href="#which-labels-do-maildir-messages-get">Which labels do Maildir messages get?</a></li><li><a href="#how-is-the-imported-copy-built">How is the imported copy built?</a></li><li><a href="#how-does-mbox-viewer-notice-that-the-source-changed">How does Mbox Viewer notice that the source changed?</a></li><li><a href="#what-happens-when-i-remove-the-mailbox">What happens when I remove the mailbox?</a></li><li><a href="#what-are-the-limits">What are the limits?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer opens single <code>.eml</code> files, Apple Mail <code>.emlx</code> files, whole folders of them and Maildir
+folders, as well as <code>.mbox</code> files. It imports the messages into an mbox file of its own, then indexes that copy
+like any mbox file. Search, tags, virtual folders and the MCP server then work on the imported
+mailbox exactly as on an mbox file. Maildir folders, <code>.zip</code> archives and <code>.mbox.gz</code> files need Mbox
+Viewer 0.8.0 or later, and this page describes version 0.13.1.</p>
+<h2 id="which-sources-can-i-open">Which sources can I open?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Source, What Mbox Viewer reads, Mailbox name">
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What Mbox Viewer reads</th>
+<th>Mailbox name</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>One <code>.eml</code> file</td>
+<td>One message in the standard format of an email, without an mbox envelope</td>
+<td>The file name without its extension</td>
+</tr>
+<tr>
+<td>One <code>.emlx</code> file</td>
+<td>One message saved by Apple Mail. The app reads the byte count on the first line and the message that follows. It ignores the property list at the end.</td>
+<td>The file name without its extension</td>
+</tr>
+<tr>
+<td>Several <code>.eml</code> files at once</td>
+<td>Every selected file, in one mailbox</td>
+<td>The name of the folder that contains them</td>
+</tr>
+<tr>
+<td>A folder</td>
+<td>Every <code>.eml</code> and <code>.emlx</code> file in the folder and its subfolders</td>
+<td>The folder name</td>
+</tr>
+<tr>
+<td>A Maildir folder</td>
+<td>Every file in its <code>cur</code> and <code>new</code> subfolders, and in those of its Maildir subfolders</td>
+<td>The folder name</td>
+</tr>
+</tbody></table>
+</div>
+<p>Most mail clients save a message as an <code>.eml</code> file when you drag it to the desktop or choose
+<strong>Save As</strong>. Apple Mail keeps each message of its own storage as an <code>.emlx</code> file.</p>
+<h2 id="how-do-i-open-an-eml-file-or-a-folder">How do I open an .eml file or a folder?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="What to open, How">
+<table>
+<thead>
+<tr>
+<th>What to open</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>One <code>.eml</code> or <code>.emlx</code> file</td>
+<td>Click <strong>Open</strong> and select the file, or drop it onto the window</td>
+</tr>
+<tr>
+<td>Several <code>.eml</code> files</td>
+<td>Select them together in the open dialog, or drop them together onto the window</td>
+</tr>
+<tr>
+<td>A folder</td>
+<td>Click <strong>Open a folder of .eml files</strong> on the welcome screen or in the menu of the arrow next to <strong>Open</strong>, choose <strong>File › Open Folder…</strong> (<code>⌘⇧O</code> on macOS, <code>Ctrl+Shift+O</code> on Windows), or drop the folder onto the window</td>
+</tr>
+</tbody></table>
+</div>
+<p>Mbox Viewer imports the messages first. The import writes them to an mbox file in the app data
+folder, then indexing starts as described in
+<a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a>. The progress bar and the
+<strong>Indexing… N%</strong> status work the same way.</p>
+<p>When you select or drop several <code>.eml</code> files at once, they become one mailbox. The mailbox is named
+after the folder that contains them. For files from different folders, it is the deepest folder
+that contains all of them.</p>
+<h2 id="which-files-does-a-folder-import-include">Which files does a folder import include?</h2>
+<p>Mbox Viewer walks through the folder and all its subfolders:</p>
+<ul>
+<li>It imports every file whose name ends in <code>.eml</code> or <code>.emlx</code>.</li>
+<li>It skips hidden files, such as <code>.DS_Store</code>, and every file with another extension.</li>
+<li>It skips hidden folders. On a Mac this includes <code>~/Library</code>, so opening your home folder does not
+import the messages that Apple Mail keeps there.</li>
+<li>It counts a subfolder it cannot read as an error. The mailbox then shows its number of errors.</li>
+<li>It adds the messages in the alphabetical order of their paths.</li>
+<li>It does not follow a symbolic link that leads out of the folder.</li>
+<li>It reads the files one by one, so a large folder does not fill the memory.</li>
+</ul>
+<p>A folder with no <code>.eml</code> or <code>.emlx</code> file is refused with an error, and so is a folder with more than
+500,000 of them. Split a larger folder into several folders and open each one.</p>
+<h2 id="how-do-i-open-a-maildir-folder">How do I open a Maildir folder?</h2>
+<p>Maildir stores each message in its own file. A Maildir folder holds a <code>cur</code> subfolder for the
+messages already seen by a mail client, a <code>new</code> subfolder for new messages and a <code>tmp</code> subfolder
+for deliveries in progress. Mail servers such as Dovecot and Courier, sync tools such as mbsync and
+OfflineIMAP, and Thunderbird with its maildir storage write this layout.</p>
+<p>Open a Maildir folder like any folder. Drop it onto the window or choose <strong>File › Open Folder…</strong>
+(<code>⌘⇧O</code> on macOS, <code>Ctrl+Shift+O</code> on Windows). Mbox Viewer treats a folder as a Maildir when it has a
+<code>cur</code> or a <code>new</code> subfolder at its root:</p>
+<ul>
+<li>It imports every file in <code>cur</code> and <code>new</code> as one message. The name of the file does not matter.</li>
+<li>It ignores <code>tmp</code>, which holds messages that were not fully delivered.</li>
+<li>It ignores hidden files, files whose name starts with a dot and loose files next to <code>cur</code> and
+<code>new</code>. It never follows a symbolic link.</li>
+<li>It includes the Maildir++ subfolders. These are folders whose name starts with a dot, such as
+<code>.Sent</code> or <code>.Archive.2020</code>, and that hold their own <code>cur</code> or <code>new</code>.</li>
+<li>It includes plain nested folders that hold their own <code>cur</code> or <code>new</code>. In <code>Archive/2020/cur</code>, the
+folder <code>Archive/2020</code> is one of them. Dovecot calls this the FS layout.</li>
+</ul>
+<p>A folder with no <code>cur</code> or <code>new</code> at its root is imported as a folder of <code>.eml</code> files, even when some
+of its subfolders are Maildirs. The message files of those subfolders have no <code>.eml</code> extension, so
+the import skips them. To read such a Maildir, open the subfolder that holds <code>cur</code> and <code>new</code>.</p>
+<h2 id="which-labels-do-maildir-messages-get">Which labels do Maildir messages get?</h2>
+<p>Each message gets one label that names the folder it came from. Mbox Viewer lists these labels
+under <strong>Labels</strong> in the sidebar, and <code>label:</code> searches them as it searches the labels of a Gmail
+export.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Where the message file is, Label">
+<table>
+<thead>
+<tr>
+<th>Where the message file is</th>
+<th>Label</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cur</code> or <code>new</code> at the root of the Maildir</td>
+<td>Inbox</td>
+</tr>
+<tr>
+<td><code>.Sent/cur</code></td>
+<td>Sent</td>
+</tr>
+<tr>
+<td><code>.Archive.2020/new</code></td>
+<td>Archive/2020</td>
+</tr>
+<tr>
+<td><code>Archive/2020/cur</code></td>
+<td>Archive/2020</td>
+</tr>
+</tbody></table>
+</div>
+<p>The leading dot of a Maildir++ folder is removed, and each dot inside its name becomes a <code>/</code>. A
+folder name encoded the IMAP way, such as <code>&amp;AOk-</code> for é, is decoded. A
+search such as <code>label:Archive/2020</code> then finds the messages of that folder. The import writes the
+label into an <code>X-Mbox-Viewer-Labels</code> header, the first header of each message of the copy, and the
+reading pane does not list that header among the headers of the message. The app reads the label
+only from that first header, as it was written, so a header of the same name inside a message does
+not add labels. A plain mbox file whose messages start with that header gets these labels too, as
+it would with the <code>X-Gmail-Labels</code> header of a Gmail export.</p>
+<p>The file name of a Maildir message can end with flags after <code>:2,</code>, such as <code>S</code> for seen, <code>R</code> for
+replied, <code>F</code> for flagged or <code>T</code> for trashed. Mbox Viewer ignores these flags. A message marked as
+trashed is imported like the others, and <code>is:unread</code> or <code>is:starred</code> find nothing in a Maildir.</p>
+<h2 id="how-is-the-imported-copy-built">How is the imported copy built?</h2>
+<p>The import writes each message into <code>imports/&lt;mailbox id&gt;.mbox</code> in the
+<a href="../../docs/getting-started/where-your-data-lives.html">app data folder</a>. Each message starts with a standard
+<code>From </code> envelope line:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Part of the envelope, Value">
+<table>
+<thead>
+<tr>
+<th>Part of the envelope</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sender</td>
+<td>The address of the sender, or <code>MAILER-DAEMON</code> when the message has none</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>The <code>Date</code> header of the message, or the modification date of the file when the header is missing</td>
+</tr>
+</tbody></table>
+</div>
+<p>The import follows the mboxrd convention: it adds a <code>&gt;</code> in front of each body line that starts with <code>From </code>.
+The app removes that <code>&gt;</code> again when it shows the message, so the text you read is the original
+one. The copy belongs to the app, and you never need to open or edit it.</p>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> Your <code>.eml</code> and <code>.emlx</code> files are never modified. The import only reads them.</p>
+</aside>
+<h2 id="how-does-mbox-viewer-notice-that-the-source-changed">How does Mbox Viewer notice that the source changed?</h2>
+<p>The app records a signature of the source when it imports it. It compares the signature of a
+<code>.eml</code> or <code>.emlx</code> file at every start, at every opening and each time you read a message. It checks
+a folder in the background after each start and each opening. A search checks the folder again at
+most once a minute.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Source, Signature">
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.eml</code> or <code>.emlx</code> file</td>
+<td>The size and the modification date of the file</td>
+</tr>
+<tr>
+<td>Folder</td>
+<td>The number of <code>.eml</code> and <code>.emlx</code> files, their total size and the newest modification date among them</td>
+</tr>
+<tr>
+<td>Maildir folder</td>
+<td>The number of message files, their total size, the newest modification date among them and the number of messages in each subfolder</td>
+</tr>
+</tbody></table>
+</div>
+<p>A message moved to another Maildir folder therefore changes the signature, and its label is updated
+at the next import. A flag change renames the file inside the same folder and does not count as a
+change. When the signature differs, the mailbox shows <strong>File changed</strong>. Opening the folder again imports it
+again at once. Otherwise, choose <strong>Reindex</strong> in the mailbox menu to import the source again and
+rebuild the index. A folder that no longer holds any mail file shows an error instead. Your tags and virtual folders stay on their
+messages, because they are tied to the Message-ID. When the file or folder is gone, the mailbox
+shows <strong>File not found</strong>.</p>
+<h2 id="what-happens-when-i-remove-the-mailbox">What happens when I remove the mailbox?</h2>
+<p><strong>Remove from list</strong> deletes the index and the imported copy in <code>imports</code>. Your <code>.eml</code> and <code>.emlx</code>
+files and their folder stay on disk. Opening the same source again imports it again.</p>
+<h2 id="what-are-the-limits">What are the limits?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Item, Limit">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mail files in one folder, subfolders included</td>
+<td>500,000</td>
+</tr>
+<tr>
+<td>Extensions read inside a folder</td>
+<td><code>.eml</code> and <code>.emlx</code></td>
+</tr>
+<tr>
+<td>Files read inside a Maildir</td>
+<td>Every file of <code>cur</code> and <code>new</code>, whatever its extension</td>
+</tr>
+<tr>
+<td>Maildir flags in file names</td>
+<td>Ignored</td>
+</tr>
+<tr>
+<td>Symbolic links leading out of the folder</td>
+<td>Not followed</td>
+</tr>
+<tr>
+<td>Disk space of the imported copy</td>
+<td>About the total size of the mail files</td>
+</tr>
+<tr>
+<td>Flags and colors set in Apple Mail</td>
+<td>Not read</td>
+</tr>
+</tbody></table>
+</div>
+<p>The other limits of a mailbox, such as the 64 MiB parsed per message, are listed in
+<a href="../../docs/about/limits.html">Limits and known issues</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>Which files can Mbox Viewer open?</summary>
+        <div class="faq-answer"><p>Mbox Viewer opens <code>.mbox</code> and <code>.mbx</code> files, <code>.mbox.gz</code> and <code>.mbx.gz</code> files, <code>.zip</code> archives that hold mbox files, single <code>.eml</code> and <code>.emlx</code> files, folders that contain <code>.eml</code> or <code>.emlx</code> files and Maildir folders. Every source other than a plain mbox file is first copied into an mbox file, then indexed like any mbox file.</p></div>
+      </details>
+      <details>
+        <summary>Does Mbox Viewer modify my .eml files?</summary>
+        <div class="faq-answer"><p>No. The app only reads the <code>.eml</code> and <code>.emlx</code> files and the folders that hold them. It writes the imported copy to the <code>imports</code> folder of its app data folder.</p></div>
+      </details>
+      <details>
+        <summary>Why does an imported folder use disk space in the app data folder?</summary>
+        <div class="faq-answer"><p>The import is a full copy of the messages in mbox format. The app stores it as <code>imports/&lt;mailbox id&gt;.mbox</code>. It takes about as much space as the mail files themselves, and the search index comes on top of it. A reindex writes the new copy next to the old one, so it needs about twice the size of the source until it ends.</p></div>
+      </details>
+      <details>
+        <summary>Which files inside a folder are imported?</summary>
+        <div class="faq-answer"><p>Every file whose name ends in <code>.eml</code> or <code>.emlx</code> is imported, in the folder and in all its subfolders. Hidden files and folders are skipped, and so are files with any other extension. The messages are added in the order of their paths.</p></div>
+      </details>
+      <details>
+        <summary>Why is my folder refused?</summary>
+        <div class="faq-answer"><p>The folder contains no <code>.eml</code> or <code>.emlx</code> file, or it contains more than 500,000 of them. In both cases nothing is imported, and the app shows an error that names the reason.</p></div>
+      </details>
+      <details>
+        <summary>What happens when I add messages to the folder later?</summary>
+        <div class="faq-answer"><p>The mailbox shows <strong>File changed</strong> once the app has checked the folder again. Mbox Viewer compares the number of mail files, their total size and the newest modification date. Choose <strong>Reindex</strong> to import the folder again and search the new messages.</p></div>
+      </details>
+      <details>
+        <summary>Are symbolic links followed during an import?</summary>
+        <div class="faq-answer"><p>Not when they lead out of the folder. A symbolic link that points outside the folder you opened is not followed, so the import never reads files from elsewhere on the disk.</p></div>
+      </details>
+      <details>
+        <summary>Do my tags survive a new import?</summary>
+        <div class="faq-answer"><p>Yes. As in an mbox file, tags and virtual folders are tied to the Message-ID of each message. A message keeps its tags when the folder is imported again.</p></div>
+      </details>
+      <details>
+        <summary>Which date does a message without a Date header get?</summary>
+        <div class="faq-answer"><p>It gets the modification date of its file. The import writes that date in the envelope line of the message, and the index uses it for sorting and for <code>before:</code> and <code>after:</code>.</p></div>
+      </details>
+      <details>
+        <summary>Can an AI agent search an imported folder?</summary>
+        <div class="faq-answer"><p>Yes. An imported source is a regular mailbox, so you can share it with the MCP server like any other. The agent sees it under the name shown in the sidebar.</p></div>
+      </details>
+      <details>
+        <summary>How does Mbox Viewer recognise a Maildir folder?</summary>
+        <div class="faq-answer"><p>A folder with a <code>cur</code> or <code>new</code> subfolder at its root is a Maildir. Every file in <code>cur</code> and <code>new</code> is imported as one message, and the <code>tmp</code> subfolder is ignored.</p></div>
+      </details>
+      <details>
+        <summary>Do Maildir subfolders become labels?</summary>
+        <div class="faq-answer"><p>Yes. A message from <code>.Sent</code> gets the label Sent, one from <code>.Archive.2020</code> gets Archive/2020, and the messages at the top of the Maildir get Inbox. Search them with <code>label:</code> or click the label in the sidebar.</p></div>
+      </details>
+      <details>
+        <summary>Are the Maildir flags such as seen or replied kept?</summary>
+        <div class="faq-answer"><p>No. Mbox Viewer ignores the flags written after <code>:2,</code> in the file names. A message marked as trashed in its file name is imported like any other.</p></div>
+      </details>
+      <details>
+        <summary>Does Remove from list delete my .eml files?</summary>
+        <div class="faq-answer"><p>No. <strong>Remove from list</strong> deletes the index and the imported copy in <code>imports</code>. The <code>.eml</code> and <code>.emlx</code> files and their folder stay where they are.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a><span>One table lists, for each mail client and service, the export route to take, the files you get and how Mbox Viewer opens them.</span></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a><span>Open an .mbox, .mbox.gz or Takeout .zip file in Mbox Viewer, follow the one-time indexing and see what the sidebar shows once it is ready.</span></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a><span>Export a mailbox from Apple Mail and open its mbox file in Mbox Viewer, or open the .emlx files that Mail keeps for each message directly.</span></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a><span>Copy a Thunderbird folder file and add .mbox, export it with ImportExportTools NG, or open a maildir folder directly in Mbox Viewer.</span></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a><span>Mbox Viewer writes its indexes, imports, tags and logs to two folders. This page gives their paths on macOS, Windows and Linux and says what to back up.</span></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a><span>Fix a mailbox stuck in Queued, marked File changed, File not found or Index needs rebuilding, or indexed with fewer messages than expected.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/getting-started/open-eml-files-and-folders.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/getting-started/open-eml-files-and-folders.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build from source | Mbox Viewer</title>
+<meta name="description" content="Build Mbox Viewer from its source code with Node 22, Rust and Tauri 2, run the tests, and produce the macOS, Windows and Linux installers.">
+<link rel="canonical" href="https://baptgb.github.io/mbox-viewer/docs/about/build-from-source.html">
+<link rel="alternate" hreflang="en" href="https://baptgb.github.io/mbox-viewer/docs/about/build-from-source.html">
+<link rel="alternate" hreflang="fr" href="https://baptgb.github.io/mbox-viewer/fr/docs/about/build-from-source.html">
+<link rel="alternate" hreflang="x-default" href="https://baptgb.github.io/mbox-viewer/docs/about/build-from-source.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mbox Viewer">
+<meta property="og:title" content="Build from source">
+<meta property="og:description" content="Build Mbox Viewer from its source code with Node 22, Rust and Tauri 2, run the tests, and produce the macOS, Windows and Linux installers.">
+<meta property="og:url" content="https://baptgb.github.io/mbox-viewer/docs/about/build-from-source.html">
+<meta property="og:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1640">
+<meta property="og:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build from source">
+<meta name="twitter:description" content="Build Mbox Viewer from its source code with Node 22, Rust and Tauri 2, run the tests, and produce the macOS, Windows and Linux installers.">
+<meta name="twitter:image" content="https://baptgb.github.io/mbox-viewer/screenshots/main.png">
+<meta name="twitter:image:alt" content="Mbox Viewer showing an inbox with a message open">
+<meta name="theme-color" content="#efebec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1520" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme before the first paint: the stored choice (see theme.js), else the system one. */
+(function (d) {
+  var t;
+  try { t = localStorage.getItem("mbox-viewer-theme"); } catch (e) {}
+  try {
+    if (t === "light" || t === "dark") {
+      var m = d.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].content = t === "dark" ? "#1d1520" : "#efebec";
+    } else t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document);
+</script>
+<link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Build from source",
+  "description": "Build Mbox Viewer from its source code with Node 22, Rust and Tauri 2, run the tests, and produce the macOS, Windows and Linux installers.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "url": "https://baptgb.github.io/mbox-viewer/docs/about/build-from-source.html",
+  "mainEntityOfPage": "https://baptgb.github.io/mbox-viewer/docs/about/build-from-source.html",
+  "image": "https://baptgb.github.io/mbox-viewer/screenshots/main.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Mbox Viewer",
+    "url": "https://baptgb.github.io/mbox-viewer/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Mbox Viewer",
+    "operatingSystem": "macOS, Windows",
+    "applicationCategory": "UtilitiesApplication"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baptgb.github.io/mbox-viewer/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentation",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Build from source",
+      "item": "https://baptgb.github.io/mbox-viewer/docs/about/build-from-source.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What do I need to build Mbox Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You need Node 22, a stable Rust toolchain installed through rustup and the system prerequisites of Tauri 2. The Rust crate requires Rust 1.94 or later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which technologies does Mbox Viewer use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The desktop shell is Tauri 2 with a Rust backend that parses the mbox files and builds a tantivy index. The interface uses React 19, TypeScript and Vite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I try the interface without building the Rust part?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Run npm run dev and open http://localhost:1420 in a browser. The interface then runs on mock data, so it opens no real file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I run the tests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run cargo test in src-tauri/ for the Rust tests and npx vitest run for the interface tests. npm run e2e runs the Playwright tests against the mock interface."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I build the Windows installer on a Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The project builds the Windows installer on macOS through cross-compilation with cargo-xwin, NSIS and LLVM. The Windows .mcpb bundle is skipped in that case, because the Windows executable cannot run on macOS to export it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which packages do I need to build on Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Debian and Ubuntu you need libwebkit2gtk-4.1-dev, build-essential, libssl-dev, libxdo-dev, librsvg2-dev and libayatana-appindicator3-dev. The AppImage bundler also needs patchelf, file and xdg-utils."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a build from source signed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A local build is not signed with an Apple Developer ID or an Authenticode certificate, like the official releases. macOS and Windows warn on its first launch, and a Linux build carries no signature either."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Under which license is the source code published?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The source code is published under the MIT license. You can read it, change it and redistribute it under the terms of that license."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are the design documents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The docs/ folder of the repository holds the design specifications, the interface contracts in docs/contracts.md and the backend messages in docs/messages.md."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I rebuild this documentation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run npm run docs:build from the repository root. The command checks the Markdown pages under site-src/docs/ against the writing rules and writes the HTML into site/."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="docs">
+<!-- Generated by scripts/build-docs.cjs from site-src/docs/en/about/build-from-source.md. Edit the source, then run npm run docs:build. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Mbox Viewer home">
+      <img src="../../favicon.png" width="32" height="32" alt="">
+      <span>Mbox Viewer</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="../../#features">Features</a>
+      <a class="hide-sm" href="../../#agent">AI agents</a>
+      <a class="hide-sm" href="../../#cli">CLI</a>
+      <a class="hide-sm hide-md" href="../../#install">Install</a>
+      <a class="hide-sm hide-md" href="../../#faq">FAQ</a>
+      <a class="is-current" href="../../docs/">Docs</a>
+      <a href="../../fr/docs/about/build-from-source.html" hreflang="fr" lang="fr">Français</a>
+      <a href="https://github.com/baptgb/mbox-viewer">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+  <button type="button" class="doc-menu-btn" aria-expanded="false" aria-controls="doc-sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <span>Documentation menu</span>
+  </button>
+  <nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+    <p class="doc-nav-home"><a href="../../docs/">Documentation home</a></p>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-getting-started">Getting started</p>
+      <ul aria-labelledby="nav-getting-started">
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a></li>
+        <li><a href="../../docs/getting-started/open-your-first-mbox.html">Open your first mbox</a></li>
+        <li><a href="../../docs/getting-started/choose-your-export-path.html">Choose your export path</a></li>
+        <li><a href="../../docs/getting-started/export-from-gmail.html">Export your mail from Gmail with Takeout</a></li>
+        <li><a href="../../docs/getting-started/export-from-thunderbird.html">Export from Thunderbird</a></li>
+        <li><a href="../../docs/getting-started/export-from-apple-mail.html">Export from Apple Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook.html">Export from Outlook for Windows and Mac</a></li>
+        <li><a href="../../docs/getting-started/export-from-outlook-com.html">Export from Outlook.com</a></li>
+        <li><a href="../../docs/getting-started/export-from-icloud-mail.html">Export from iCloud Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-proton-mail.html">Export from Proton Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-fastmail.html">Export from Fastmail</a></li>
+        <li><a href="../../docs/getting-started/export-from-yahoo-mail.html">Export from Yahoo Mail</a></li>
+        <li><a href="../../docs/getting-started/export-from-exchange-or-zimbra.html">Export from Microsoft 365, Exchange or Zimbra</a></li>
+        <li><a href="../../docs/getting-started/open-eml-files-and-folders.html">Open .eml files, folders and Maildir</a></li>
+        <li><a href="../../docs/getting-started/where-your-data-lives.html">Where your data lives</a></li>
+        <li><a href="../../docs/getting-started/keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-search">Search</p>
+      <ul aria-labelledby="nav-search">
+        <li><a href="../../docs/search/search-basics.html">Search basics</a></li>
+        <li><a href="../../docs/search/operators.html">Operators reference</a></li>
+        <li><a href="../../docs/search/dates-sizes-attachments.html">Dates, sizes and attachments</a></li>
+        <li><a href="../../docs/search/labels.html">Gmail labels and system labels</a></li>
+        <li><a href="../../docs/search/save-a-search-as-a-folder.html">Save a search as a folder</a></li>
+        <li><a href="../../docs/search/attachments-content.html">Search inside attachments</a></li>
+        <li><a href="../../docs/search/statistics-and-filters.html">Statistics and filters</a></li>
+        <li><a href="../../docs/search/people-directory.html">People directory</a></li>
+        <li><a href="../../docs/search/ai-search.html">AI search</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-sort-and-classify">Sort and classify</p>
+      <ul aria-labelledby="nav-sort-and-classify">
+        <li><a href="../../docs/sort-and-classify/tags.html">Tag messages</a></li>
+        <li><a href="../../docs/sort-and-classify/virtual-folders.html">Virtual folders</a></li>
+        <li><a href="../../docs/sort-and-classify/dynamic-folders.html">Dynamic folders</a></li>
+        <li><a href="../../docs/sort-and-classify/export-messages.html">Export messages</a></li>
+        <li><a href="../../docs/sort-and-classify/multiple-selection.html">Select several messages and drag and drop</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-reading">Reading</p>
+      <ul aria-labelledby="nav-reading">
+        <li><a href="../../docs/reading/reading-pane.html">The reading pane</a></li>
+        <li><a href="../../docs/reading/attachments.html">Open and save attachments</a></li>
+        <li><a href="../../docs/reading/threads.html">Conversations and threads</a></li>
+        <li><a href="../../docs/reading/addresses-and-links.html">Copy addresses and open links</a></li>
+        <li><a href="../../docs/reading/similar-messages.html">Similar messages</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-mcp">AI agents (MCP)</p>
+      <ul aria-labelledby="nav-mcp">
+        <li><a href="../../docs/mcp/overview.html">What the MCP server does</a></li>
+        <li><a href="../../docs/mcp/claude-desktop.html">Set up Claude Desktop</a></li>
+        <li><a href="../../docs/mcp/claude-code.html">Set up Claude Code</a></li>
+        <li><a href="../../docs/mcp/other-clients.html">Set up Cursor and other clients</a></li>
+        <li><a href="../../docs/mcp/permissions.html">Permissions and the security model</a></li>
+        <li><a href="../../docs/mcp/tools.html">Tools reference</a></li>
+        <li><a href="../../docs/mcp/audit-log.html">Audit log</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-command-line">Command line</p>
+      <ul aria-labelledby="nav-command-line">
+        <li><a href="../../docs/command-line/overview.html">Use Mbox Viewer from a terminal</a></li>
+        <li><a href="../../docs/command-line/search-and-read.html">Search and read mail from a terminal</a></li>
+        <li><a href="../../docs/command-line/index-mailboxes.html">Index and update mailboxes from a terminal</a></li>
+        <li><a href="../../docs/command-line/extract-from-an-archive.html">Extract the messages that match a search</a></li>
+        <li><a href="../../docs/command-line/tags-and-folders.html">Tag and file messages from a script</a></li>
+        <li><a href="../../docs/command-line/settings-and-ai-model.html">Change settings and the AI model from a terminal</a></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a></li>
+        <li><a href="../../docs/command-line/automation.html">Automate Mbox Viewer with scheduled jobs</a></li>
+        <li><a href="../../docs/command-line/reference.html">Command line reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-settings">Settings</p>
+      <ul aria-labelledby="nav-settings">
+        <li><a href="../../docs/settings/language.html">Language and preferences</a></li>
+        <li><a href="../../docs/settings/reference.html">Settings reference</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-troubleshooting">Troubleshooting</p>
+      <ul aria-labelledby="nav-troubleshooting">
+        <li><a href="../../docs/troubleshooting/app-does-not-open.html">The app does not open</a></li>
+        <li><a href="../../docs/troubleshooting/indexing.html">Indexing problems</a></li>
+        <li><a href="../../docs/troubleshooting/search-finds-nothing.html">Search finds nothing</a></li>
+        <li><a href="../../docs/troubleshooting/mcp.html">MCP problems</a></li>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a></li>
+      </ul>
+    </div>
+    <div class="doc-nav-section">
+      <p class="doc-nav-title" id="nav-about">About</p>
+      <ul aria-labelledby="nav-about">
+        <li><a href="../../docs/about/privacy.html">Privacy and offline use</a></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a></li>
+        <li><a href="../../docs/about/security.html">Security check</a></li>
+        <li><a href="../../docs/about/changelog.html">Changelog and releases</a></li>
+        <li><a href="../../docs/about/build-from-source.html" aria-current="page">Build from source</a></li>
+        <li><a href="../../docs/about/command-line.html">Command line</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main id="main" class="doc-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../docs/">Documentation</a></li><li><a href="../../docs/#about">About</a></li><li aria-current="page">Build from source</li></ol></nav>
+    <article class="doc-article">
+      <h1>Build from source</h1>
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <p class="doc-toc-title" id="toc-title">On this page</p>
+        <ol><li><a href="#what-is-the-stack">What is the stack?</a></li><li><a href="#what-do-i-install-first">What do I install first?</a></li><li><a href="#what-do-i-install-on-linux">What do I install on Linux?</a></li><li><a href="#which-commands-do-i-run">Which commands do I run?</a></li><li><a href="#how-do-i-build-the-installers">How do I build the installers?</a></li><li><a href="#how-do-i-build-the-version-without-a-window">How do I build the version without a window?</a></li><li><a href="#how-are-the-official-releases-built">How are the official releases built?</a></li><li><a href="#where-do-i-start-reading-the-code">Where do I start reading the code?</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#related">Related pages</a></li></ol>
+      </nav>
+      <div class="doc-content">
+<p>Mbox Viewer is open source under the MIT license, and you can build it on macOS, Windows or Linux. You need
+Node 22, Rust through <code>rustup</code> and the system prerequisites of Tauri 2. Clone the repository, run
+<code>npm install</code>, then start the app with <code>npm run tauri dev</code>. The commands below also run the tests
+and produce the same installers as the official releases.</p>
+<h2 id="what-is-the-stack">What is the stack?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Part, Technology, Folder">
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Technology</th>
+<th>Folder</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Desktop shell, menus and native dialogs</td>
+<td><a href="https://tauri.app">Tauri 2</a></td>
+<td><code>src-tauri/</code></td>
+</tr>
+<tr>
+<td>Backend for mbox parsing, the query language and the index</td>
+<td>Rust with <a href="https://github.com/quickwit-oss/tantivy">tantivy</a></td>
+<td><code>src-tauri/src/</code></td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>React 19, TypeScript and Vite</td>
+<td><code>src/</code></td>
+</tr>
+<tr>
+<td>Website and documentation</td>
+<td>Static HTML generated from Markdown</td>
+<td><code>site-src/</code> and <code>site/</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>The Rust crate uses the 2024 edition and requires Rust 1.94 or later.</p>
+<h2 id="what-do-i-install-first">What do I install first?</h2>
+<ol>
+<li>Install Node 22.</li>
+<li>Install Rust stable through <a href="https://rustup.rs">rustup</a>.</li>
+<li>Install the <a href="https://tauri.app/start/prerequisites/">Tauri 2 system prerequisites</a> for your
+system. On macOS they include the Xcode command line tools, and on Windows they include the
+Microsoft C++ build tools and WebView2. On Linux they include WebKitGTK 4.1 and its development
+files, as the next section shows.</li>
+<li>Clone the repository and install the JavaScript dependencies:</li>
+</ol>
+<pre tabindex="0"><code class="language-sh">git clone https://github.com/baptgb/mbox-viewer.git
+cd mbox-viewer
+npm install
+</code></pre>
+<h2 id="what-do-i-install-on-linux">What do I install on Linux?</h2>
+<p>On Debian, Ubuntu 22.04 or later and their derivatives, install these packages, which the release
+workflow also installs:</p>
+<pre tabindex="0"><code class="language-sh">sudo apt update
+sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev \
+  libayatana-appindicator3-dev librsvg2-dev patchelf xdg-utils
+</code></pre>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Package, Why the build needs it">
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Why the build needs it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>libwebkit2gtk-4.1-dev</code></td>
+<td>It provides WebKitGTK 4.1 and GTK 3. They draw the interface.</td>
+</tr>
+<tr>
+<td><code>build-essential</code>, <code>libssl-dev</code>, <code>libxdo-dev</code></td>
+<td>They compile and link the Rust crates.</td>
+</tr>
+<tr>
+<td><code>librsvg2-dev</code>, <code>libayatana-appindicator3-dev</code></td>
+<td>Tauri links them for icons and the tray.</td>
+</tr>
+<tr>
+<td><code>patchelf</code>, <code>file</code></td>
+<td>The AppImage bundler uses them to adjust the bundled libraries.</td>
+</tr>
+<tr>
+<td><code>xdg-utils</code></td>
+<td>The AppImage bundles <code>xdg-open</code>, which opens links and attachments.</td>
+</tr>
+</tbody></table>
+</div>
+<p>On Fedora, install <code>webkit2gtk4.1-devel</code>, <code>openssl-devel</code>, <code>libxdo-devel</code>, <code>librsvg2-devel</code> and
+<code>libappindicator-gtk3-devel</code> with the C development tools. On Arch Linux, install <code>webkit2gtk-4.1</code>,
+<code>base-devel</code>, <code>openssl</code>, <code>xdotool</code>, <code>librsvg</code> and <code>libappindicator-gtk3</code>. The
+<a href="https://tauri.app/start/prerequisites/">Tauri 2 prerequisites</a> list the packages for other
+distributions.</p>
+<h2 id="which-commands-do-i-run">Which commands do I run?</h2>
+<p>Run every command from the repository root.</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Task, Command">
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start the app in development mode</td>
+<td><code>npm run tauri dev</code></td>
+</tr>
+<tr>
+<td>Start the interface alone in a browser, with mock data</td>
+<td><code>npm run dev</code>, then open <code>http://localhost:1420</code></td>
+</tr>
+<tr>
+<td>Run the Rust tests</td>
+<td><code>cd src-tauri &amp;&amp; cargo test</code></td>
+</tr>
+<tr>
+<td>Lint the Rust code</td>
+<td><code>cd src-tauri &amp;&amp; cargo clippy --all-targets -- -D warnings</code></td>
+</tr>
+<tr>
+<td>Run the interface tests</td>
+<td><code>npx vitest run</code></td>
+</tr>
+<tr>
+<td>Check the TypeScript types</td>
+<td><code>npx tsc --noEmit</code></td>
+</tr>
+<tr>
+<td>Run the end-to-end tests with Playwright on mock data</td>
+<td><code>npm run e2e</code></td>
+</tr>
+<tr>
+<td>Build the documentation pages</td>
+<td><code>npm run docs:build</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>The development server uses port 1420 and fails if that port is busy. Stop the other process, then
+run the command again.</p>
+<h2 id="how-do-i-build-the-installers">How do I build the installers?</h2>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Installer, Command">
+<table>
+<thead>
+<tr>
+<th>Installer</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS universal app for Intel and Apple Silicon</td>
+<td><code>npm run tauri build -- --target universal-apple-darwin</code></td>
+</tr>
+<tr>
+<td>Windows NSIS installer, built on Windows</td>
+<td><code>npm run tauri build</code></td>
+</tr>
+<tr>
+<td>Windows NSIS installer, cross-compiled from macOS</td>
+<td><code>npm run tauri build -- --runner cargo-xwin --target x86_64-pc-windows-msvc --bundles nsis</code></td>
+</tr>
+<tr>
+<td>Linux AppImage and <code>.deb</code> package, built on Linux</td>
+<td><code>npm run tauri build -- --bundles appimage,deb</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>On Linux, the build writes the AppImage to <code>src-tauri/target/release/bundle/appimage/</code> and the
+<code>.deb</code> package to <code>src-tauri/target/release/bundle/deb/</code>. The Linux packages cannot be built on a Mac, and
+<code>scripts/package.sh linux</code> only prints a reminder to use the release workflow.</p>
+<p>On a Mac, <code>scripts/package.sh [mac|win|all]</code> builds the installers, copies them to <code>release/</code> and
+writes a <code>SHA256SUMS.txt</code> file for the local files. Each target works as follows:</p>
+<ul>
+<li>The <code>mac</code> target builds the universal <code>.app</code> and then a <code>.dmg</code> with <code>hdiutil</code>. It also exports the
+Claude Desktop bundle <code>Mbox Viewer_&lt;version&gt;_macos.mcpb</code> with the <code>--export-mcpb</code> option. It needs
+<code>rustup target add aarch64-apple-darwin x86_64-apple-darwin</code>.</li>
+<li>The <code>win</code> target cross-compiles the NSIS <code>.exe</code> installer. It needs
+<code>rustup target add x86_64-pc-windows-msvc</code>, <code>cargo install cargo-xwin</code> and
+<code>brew install nsis llvm</code>. The folder <code>/opt/homebrew/opt/llvm/bin</code> must be on the <code>PATH</code>. The Windows bundle is
+skipped, because the Windows executable cannot run on macOS to export it.</li>
+</ul>
+<aside class="doc-callout doc-callout-note" role="note">
+<p><strong>Note:</strong> A local build is not signed. macOS and Windows show the same first-launch warnings as for
+the official releases, and <a href="../../docs/getting-started/install-macos.html">Install on macOS</a> explains how to
+allow the app once.</p>
+</aside>
+<h2 id="how-do-i-build-the-version-without-a-window">How do I build the version without a window?</h2>
+<p>The desktop app is a Cargo feature named <code>gui</code>, which is on by default. Turn it off to build the same
+<code>mbox-viewer</code> executable with the command line and the MCP server only:</p>
+<pre tabindex="0"><code class="language-sh">cd src-tauri
+cargo build --release --no-default-features
+./target/release/mbox-viewer --version
+</code></pre>
+<p>The last command prints the version followed by <code>(headless)</code>. This build needs Rust and a C
+compiler. It needs no GTK or WebKit package and no build of the interface, so Node is not
+required. <code>cargo test --no-default-features</code> runs the tests of that build.</p>
+<p>To build the Docker image instead, run this command from the repository root:</p>
+<pre tabindex="0"><code class="language-sh">docker build -t mbox-viewer .
+</code></pre>
+<p>The <code>Dockerfile</code> compiles the headless build inside Docker, so the computer needs neither Rust nor
+Node. <a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a> explains how to use the image.</p>
+<h2 id="how-are-the-official-releases-built">How are the official releases built?</h2>
+<p>Two GitHub Actions workflows build the project:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Workflow, Trigger, What it does">
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Trigger</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ci.yml</code></td>
+<td>Every push to <code>main</code> and every pull request</td>
+<td>It builds the interface and runs <code>cargo test</code>, <code>cargo clippy</code>, <code>tsc</code> and <code>vitest</code> on macOS. A second job runs the Rust tests and <code>cargo clippy</code> on Ubuntu 22.04. A third job tests the build without a window, checks that it links no GTK or WebKit library, then builds the Docker image and runs a smoke test on it.</td>
+</tr>
+<tr>
+<td><code>release.yml</code></td>
+<td>A <code>vX.Y.Z</code> tag</td>
+<td>It builds the <code>.dmg</code>, the <code>.exe</code>, the AppImage and the <code>.deb</code> package on native runners and attaches them to the GitHub release with the three <code>.mcpb</code> bundles. A last job then writes <code>SHA256SUMS.txt</code> over every file of the release and attaches it too. Two other jobs build the Docker image on amd64 and arm64 runners, test it and publish it as <code>ghcr.io/baptgb/mbox-viewer</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The Linux packages are built on Ubuntu 22.04, the oldest supported runner, so they need glibc 2.35
+or later and run on distributions from that generation onward. Each release also carries a <code>SHA256SUMS.txt</code> file, so you can compare your download with the
+published checksums.</p>
+<h2 id="where-do-i-start-reading-the-code">Where do I start reading the code?</h2>
+<p>The design notes live in the <code>docs/</code> folder of the repository:</p>
+<div class="table-scroll doc-table" tabindex="0" role="region" aria-label="Document, Content">
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>docs/superpowers/specs/2026-12-01-mbox-viewer-design.md</code></td>
+<td>Architecture, index schema and query language</td>
+</tr>
+<tr>
+<td><code>docs/superpowers/specs/2026-12-01-annotations-design.md</code></td>
+<td>Design of tags and virtual folders</td>
+</tr>
+<tr>
+<td><code>docs/superpowers/specs/2026-12-02-mcp-server-design.md</code></td>
+<td>Design of the MCP server</td>
+</tr>
+<tr>
+<td><code>docs/contracts.md</code></td>
+<td>Rust and TypeScript types, Tauri commands and events</td>
+</tr>
+<tr>
+<td><code>docs/messages.md</code></td>
+<td>Backend messages and their stable codes</td>
+</tr>
+</tbody></table>
+</div>
+<p>The English and French interface strings live in <code>src/i18n.ts</code>. To propose a change, open an
+issue or a discussion first. To choose between the two, read
+<a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a>.</p>
+      </div>
+    <section class="doc-faq" aria-labelledby="faq">
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq">
+      <details open>
+        <summary>What do I need to build Mbox Viewer?</summary>
+        <div class="faq-answer"><p>You need Node 22, a stable Rust toolchain installed through <code>rustup</code> and the system prerequisites of Tauri 2. The Rust crate requires Rust 1.94 or later.</p></div>
+      </details>
+      <details>
+        <summary>Which technologies does Mbox Viewer use?</summary>
+        <div class="faq-answer"><p>The desktop shell is Tauri 2 with a Rust backend that parses the mbox files and builds a tantivy index. The interface uses React 19, TypeScript and Vite.</p></div>
+      </details>
+      <details>
+        <summary>Can I try the interface without building the Rust part?</summary>
+        <div class="faq-answer"><p>Yes. Run <code>npm run dev</code> and open <code>http://localhost:1420</code> in a browser. The interface then runs on mock data, so it opens no real file.</p></div>
+      </details>
+      <details>
+        <summary>How do I run the tests?</summary>
+        <div class="faq-answer"><p>Run <code>cargo test</code> in <code>src-tauri/</code> for the Rust tests and <code>npx vitest run</code> for the interface tests. <code>npm run e2e</code> runs the Playwright tests against the mock interface.</p></div>
+      </details>
+      <details>
+        <summary>Can I build the Windows installer on a Mac?</summary>
+        <div class="faq-answer"><p>Yes. The project builds the Windows installer on macOS through cross-compilation with <code>cargo-xwin</code>, NSIS and LLVM. The Windows <code>.mcpb</code> bundle is skipped in that case, because the Windows executable cannot run on macOS to export it.</p></div>
+      </details>
+      <details>
+        <summary>Which packages do I need to build on Linux?</summary>
+        <div class="faq-answer"><p>On Debian and Ubuntu you need <code>libwebkit2gtk-4.1-dev</code>, <code>build-essential</code>, <code>libssl-dev</code>, <code>libxdo-dev</code>, <code>librsvg2-dev</code> and <code>libayatana-appindicator3-dev</code>. The AppImage bundler also needs <code>patchelf</code>, <code>file</code> and <code>xdg-utils</code>.</p></div>
+      </details>
+      <details>
+        <summary>Is a build from source signed?</summary>
+        <div class="faq-answer"><p>No. A local build is not signed with an Apple Developer ID or an Authenticode certificate, like the official releases. macOS and Windows warn on its first launch, and a Linux build carries no signature either.</p></div>
+      </details>
+      <details>
+        <summary>Under which license is the source code published?</summary>
+        <div class="faq-answer"><p>The source code is published under the MIT license. You can read it, change it and redistribute it under the terms of that license.</p></div>
+      </details>
+      <details>
+        <summary>Where are the design documents?</summary>
+        <div class="faq-answer"><p>The <code>docs/</code> folder of the repository holds the design specifications, the interface contracts in <code>docs/contracts.md</code> and the backend messages in <code>docs/messages.md</code>.</p></div>
+      </details>
+      <details>
+        <summary>How do I rebuild this documentation?</summary>
+        <div class="faq-answer"><p>Run <code>npm run docs:build</code> from the repository root. The command checks the Markdown pages under <code>site-src/docs/</code> against the writing rules and writes the HTML into <code>site/</code>.</p></div>
+      </details>
+      </div>
+    </section>
+    <section class="doc-related" aria-labelledby="related">
+      <h2 id="related">Related pages</h2>
+      <ul>
+        <li><a href="../../docs/troubleshooting/report-a-problem.html">Report a problem</a><span>Report a bug in Mbox Viewer on GitHub with the version, the system, the steps and the right log lines. Ask questions in GitHub Discussions.</span></li>
+        <li><a href="../../docs/about/limits.html">Limits and known issues</a><span>Mbox Viewer 0.13.1 parses the first 64 MiB of a message and reads attachments up to 20 MiB. This page lists every limit and the known issues.</span></li>
+        <li><a href="../../docs/getting-started/install-macos.html">Install Mbox Viewer on macOS</a><span>Install Mbox Viewer on macOS 10.15 or later from the .dmg, then clear the Gatekeeper warning on first launch with one Terminal command.</span></li>
+        <li><a href="../../docs/getting-started/install-windows.html">Install Mbox Viewer on Windows</a><span>Install Mbox Viewer on Windows 10 or 11 (x64) without administrator rights, and get past the SmartScreen warning that the unsigned installer triggers.</span></li>
+        <li><a href="../../docs/getting-started/install-linux.html">Install Mbox Viewer on Linux</a><span>Install Mbox Viewer on Linux (x86_64) from the AppImage or the .deb package, make the AppImage executable and find where the app keeps its data.</span></li>
+        <li><a href="../../docs/command-line/docker.html">Run Mbox Viewer in Docker</a><span>Run the Mbox Viewer command line and MCP server in Docker. This page covers the image tags, the /state volume, indexing, search, the AI model and backups.</span></li>
+      </ul>
+    </section>
+    <footer class="doc-meta">
+      <p>Last updated: <time datetime="2026-12-07">7 December 2026</time></p>
+      <p><a href="https://github.com/baptgb/mbox-viewer/blob/main/site-src/docs/en/about/build-from-source.md">Edit this page on GitHub</a></p>
+    </footer>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/baptgb/mbox-viewer">GitHub</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/releases">Releases</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/baptgb/mbox-viewer/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="../../fr/docs/about/build-from-source.html" hreflang="fr" lang="fr">Version française</a></li>
+    </ul>
+    <p>Mbox Viewer <span data-version>0.13.1</span> is free and open source.</p>
+  </div>
+</footer>
+<script src="../../theme.js" defer></script>
+<script src="../../docs/docs.js" defer></script>
+</body>
+</html>

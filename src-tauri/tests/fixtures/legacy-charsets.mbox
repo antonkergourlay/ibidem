@@ -1,0 +1,23 @@
+From papa@example.fr Sat Jun  1 08:00:00 2024
+From: Papa <papa@example.fr>
+To: me@example.net
+Subject: News from home
+Date: Sat, 01 Jun 2024 08:00:00 +0200
+Message-ID: <latin1-1@example.fr>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 8bit
+
+Voilà le résumé : l'été est arrivé, à bientôt.
+
+From shop@example.com Sat Jun  1 09:00:00 2024
+From: Shop <shop@example.com>
+To: me@example.net
+Subject: Your invoice
+Date: Sat, 01 Jun 2024 09:00:00 +0200
+Message-ID: <cp1252-1@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: 8bit
+
+Coût : 50 € — l’œuvre complète.

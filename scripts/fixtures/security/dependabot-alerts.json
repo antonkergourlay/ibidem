@@ -1,0 +1,41 @@
+[
+  {
+    "number": 12,
+    "state": "open",
+    "html_url": "https://github.com/baptgb/mbox-viewer/security/dependabot/12",
+    "dependency": { "package": { "ecosystem": "rust", "name": "rustls" }, "manifest_path": "src-tauri/Cargo.lock", "scope": "runtime" },
+    "security_advisory": {
+      "ghsa_id": "GHSA-qg5g-gv98-5ffh",
+      "cve_id": null,
+      "severity": "high",
+      "summary": "rustls network-reachable panic in Acceptor::accept"
+    },
+    "security_vulnerability": { "vulnerable_version_range": ">= 0.23.13, < 0.23.18", "first_patched_version": { "identifier": "0.23.18" } }
+  },
+  {
+    "number": 11,
+    "state": "open",
+    "html_url": "https://github.com/baptgb/mbox-viewer/security/dependabot/11",
+    "dependency": { "package": { "ecosystem": "npm", "name": "vite" }, "manifest_path": "package-lock.json", "scope": "development" },
+    "security_advisory": {
+      "ghsa_id": "GHSA-vg6x-rcgg-rjx6",
+      "cve_id": "CVE-2025-24010",
+      "severity": "medium",
+      "summary": "Websites were able to send any requests to the development server and read the response in vite"
+    },
+    "security_vulnerability": { "vulnerable_version_range": ">= 6.0.0, <= 6.0.8", "first_patched_version": { "identifier": "6.0.9" } }
+  },
+  {
+    "number": 9,
+    "state": "fixed",
+    "html_url": "https://github.com/baptgb/mbox-viewer/security/dependabot/9",
+    "dependency": { "package": { "ecosystem": "npm", "name": "esbuild" }, "manifest_path": "package-lock.json", "scope": "development" },
+    "security_advisory": {
+      "ghsa_id": "GHSA-67mh-4wv8-2f99",
+      "cve_id": null,
+      "severity": "medium",
+      "summary": "esbuild enables any website to send any requests to the development server and read the response"
+    },
+    "security_vulnerability": { "vulnerable_version_range": "<= 0.24.2", "first_patched_version": { "identifier": "0.25.0" } }
+  }
+]
