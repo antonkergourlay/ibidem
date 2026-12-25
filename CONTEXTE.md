@@ -1,0 +1,61 @@
+# Contexte du projet
+
+Pour reprendre le développement de Mbox Chat. Les règles de code sont dans `CLAUDE.md`, le mode d'emploi dans `README.md`.
+
+## But
+
+Relire, chercher et interroger un export de boîte mail (zip Google Takeout, `.mbox`, `.eml`) avec une IA qui tourne sur l'ordinateur. L'outil vise les gens qui n'ont pas d'abonnement à une IA et ne veulent pas envoyer leurs mails sur un serveur. Il doit rester gratuit, en lecture seule et open source.
+
+## Choix faits
+
+- Base : baptgb/mbox-viewer (Baptiste Gouby, MIT). Son nom et `LICENSE` restent dans le dépôt. Un autre projet proche, silvionit/mbox-viewer, a été écarté : il n'a pas de licence.
+- IA : Ollama avec Qwen 3.5. La taille dépend de la mémoire détectée : 9B dès 16 Go, 4B dès 8 Go, 2B en dessous.
+- L'appli ne parle qu'à `127.0.0.1`. Les modèles `:cloud` sont refusés. Le modèle dispose de 4 outils de lecture : chercher, lire, compter, trouver un contact.
+- Installation : `installer-mac.sh` construit l'appli sur le Mac. Il ne supprime aucun fichier, et ça doit rester ainsi.
+
+## Versions
+
+| Étiquette | Contenu |
+|---|---|
+| v1 | Panneau de discussion avec un modèle local |
+| v2 | Réunion de plusieurs archives zip en une seule boîte, sans doublons |
+| v3 | Zoom sur le mail, colonnes à glisser, réunion des `.mbox`, propriétaire de la boîte exclu des classements |
+
+Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle version : un commit sur `main`, une étiquette `vN`, une ligne dans ce tableau.
+
+## Ce qui a été vérifié
+
+- v3 : tests de l'interface et du moteur, plus des essais à la souris dans l'appli sous Linux (zoom Ctrl et Alt + molette, clavier, colonnes, double-clic, lien, sélection et copie, réunion de trois `.mbox`).
+- Lancés en administrateur, deux tests Rust échouent : `a_failed_refresh_write_leaves_the_store_unchanged` et `failed_index_swap_keeps_the_previous_index_in_service`. Ils passent avec un compte normal.
+- `cargo fmt --check` signale des fichiers du projet d'origine (`cli/render.rs`, `export.rs`, `index/mod.rs`, `mbox/extract/zipped.rs`, `mcp/bundle.rs`). Ne pas les reformater.
+
+## Pas encore vérifié
+
+- Le pincement sur le trackpad et Cmd + molette sur un vrai Mac.
+- Windows : les gestes sont dans le code, rien n'a été construit ni essayé.
+- Le classement « qui m'a le plus écrit » avec le vrai Qwen : il n'est couvert que par un test.
+
+## Pièges connus
+
+- Sous WebKit (Mac), aucun écouteur ne tourne dans le cadre isolé qui affiche le mail. La page autour s'occupe donc des liens, de la sélection et du zoom : `src/lib/framePointer.ts`.
+- Les fichiers de `.github` du projet d'origine sont retirés : ils publiaient ses installeurs, son image Docker et son site.
+- La page « Mises à jour » est cachée, car elle proposerait les versions du projet d'origine.
+- `site/`, `site-src/` et une partie de `docs/` décrivent encore le projet d'origine.
+
+## Idées pour la suite
+
+- Garder les conversations après la fermeture (aujourd'hui elles disparaissent).
+- Un installeur Windows, puis une appli Mac déjà construite pour ne plus passer par le Terminal.
+- Une icône et une identité propres au projet.
+
+## Travailler dessus
+
+```sh
+source scripts/dev-env.sh        # Node et Rust téléchargés par installer-mac.sh
+npm ci
+npm run tauri dev                # l'appli en développement
+npx tsc --noEmit && npx vitest run
+cd src-tauri && cargo test
+```
+
+`scripts/fake-ollama.py` imite Ollama pour essayer le chat sans modèle : `python3 scripts/fake-ollama.py 11999`, puis lancer l'appli avec `MBOX_CHAT_OLLAMA_PORT=11999`.

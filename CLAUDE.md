@@ -29,15 +29,25 @@ Fork of baptgb/mbox-viewer (MIT, keep `LICENSE`). Product name "Mbox Chat", iden
 - Rules: the mail only goes to `127.0.0.1` (`net::LoopbackClient`), never to a `:cloud` model;
   the tools never write; the text of the model is never rendered as HTML, links or images.
 - Install on a Mac: `bash installer-mac.sh`.
+- Read `CONTEXTE.md` first: goal, decisions, versions, what is untested, known traps, next ideas.
+- `.github` and the release checklist below belong to the original project. A version here is a
+  commit on `main` and a tag `vN`, with its line in `CONTEXTE.md`.
+- `README.md`, `CONTEXTE.md`, `installer-mac.sh` and the commit messages of versions are in French.
+- Never put real mail, names or addresses in the repository (tests included): it is public.
 
 ## Environment (required in every shell)
 
-Rust is installed through Homebrew (`rustup`, keg-only); it is NOT on the default PATH.
-Start every shell command that touches cargo/rustc/tauri/npm/playwright with:
+Node and Rust may only exist in the `.outils` folder that `installer-mac.sh` made, here or in a
+neighbouring `mbox-chat*` folder; they are NOT on the default PATH. Start every shell command that
+touches cargo/rustc/tauri/npm/playwright with:
 
 ```sh
-export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:/opt/homebrew/opt/llvm/bin:$PATH"
+source scripts/dev-env.sh
 ```
+
+That Rust has the minimal profile: `rustup component add clippy rustfmt` before linting. The list
+below comes from the original project; check what is really installed.
+
 
 - Rust 1.100 stable, installed targets: `aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-pc-windows-msvc`.
 - Node 22 / npm 11. Dependencies already installed (`npm install` done).
