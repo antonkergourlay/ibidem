@@ -17,6 +17,7 @@ Windows compte autant que Mac. Une nouveauté n'est finie que si elle marche sur
 - Installation : on télécharge `Ibidem-Windows.exe` ou `Ibidem-Mac.dmg` sur la page des versions, sans Terminal. GitHub les construit (`.github/workflows/installeurs.yml`). Leurs noms ne changent jamais, pour que les liens du README donnent toujours la dernière version.
 - Pas de signature payante : Windows et macOS affichent un avertissement à la première ouverture. Le README explique quoi faire.
 - `installer-mac.sh` reste disponible pour construire l'appli soi-même sur un Mac. Il ne supprime aucun fichier, et ça doit rester ainsi.
+- Logo : le « i » d'Ibidem, avec une enveloppe pour point, placée en haut à droite comme un appel de note. Sources : `assets/icon.svg` (appli, Windows, Linux) et `assets/icon-mac.svg` (même dessin avec la marge de macOS). Les fichiers de `src-tauri/icons/` en sont tirés avec `npx tauri icon` ; `icon.icns` vient de la version Mac.
 
 ## Versions
 
@@ -26,7 +27,7 @@ Windows compte autant que Mac. Une nouveauté n'est finie que si elle marche sur
 | v2 | Réunion de plusieurs archives zip en une seule boîte, sans doublons |
 | v3 | Zoom sur le mail, colonnes à glisser, réunion des `.mbox`, propriétaire de la boîte exclu des classements |
 | v4 | Nouveau nom : Ibidem |
-| v5 | Installeurs Windows et Mac construits par GitHub, README pour débutants, correction d'une petite boîte bloquée à l'indexation |
+| v5 | Installeurs Windows et Mac construits par GitHub, README pour débutants, nouveau logo, zoom à la molette sur les mails larges, correction d'une petite boîte bloquée à l'indexation |
 
 Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle version : un commit sur `main`, une étiquette `vN`, une ligne dans ce tableau. Pousser l'étiquette suffit : GitHub construit les deux installeurs, les installe et les ouvre une fois, puis publie la version. L'installeur de `vN` porte le numéro `N.0.0` ; le `0.13.1` des fichiers du projet est celui du projet d'origine.
 
@@ -54,7 +55,6 @@ Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle versi
 ## Idées pour la suite
 
 - Garder les conversations après la fermeture (aujourd'hui elles disparaissent).
-- Une icône et une identité propres au projet (l'icône est encore celle de Mbox Viewer). Piste : un petit chiffre en exposant, comme un appel de note.
 
 ## Travailler dessus
 

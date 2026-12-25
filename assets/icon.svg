@@ -1,31 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="92 92 840 840">
+  <!-- Ibidem icon, tight margin: window, Windows and Linux. The macOS one is icon-mac.svg. -->
   <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f7f2f6"/>
-      <stop offset="1" stop-color="#e4d8e1"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17624f"/>
+      <stop offset="1" stop-color="#0e4639"/>
     </linearGradient>
-    <filter id="lift" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#4b1d43" flood-opacity="0.30"/>
-    </filter>
-    <filter id="edge" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#4b1d43" flood-opacity="0.35"/>
-    </filter>
-    <clipPath id="front"><rect x="196" y="236" width="632" height="410" rx="46"/></clipPath>
   </defs>
-  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#body)" filter="url(#lift)"/>
-  <rect x="104" y="104" width="816" height="816" rx="181" fill="none" stroke="#6b2a5e" stroke-opacity="0.14" stroke-width="8"/>
-  <!-- the years, older and paler toward the bottom (as in the site's hero) -->
-  <g filter="url(#edge)">
-    <rect x="232" y="410" width="560" height="380" rx="42" fill="#d4b4cc" transform="rotate(-2.4 512 790)"/>
-    <rect x="218" y="362" width="588" height="380" rx="42" fill="#b07ea6" transform="rotate(2 512 742)"/>
-    <rect x="206" y="314" width="612" height="380" rx="44" fill="#8c4f81" transform="rotate(-1.3 512 694)"/>
-  </g>
-  <!-- the newest envelope -->
-  <g filter="url(#edge)">
-    <rect x="196" y="236" width="632" height="410" rx="46" fill="#6b2a5e"/>
-    <path d="M180 220 L216 252 L512 430 L808 252 L844 220 Z" fill="#4b1d43" stroke="#4b1d43" stroke-width="40" stroke-linejoin="round" clip-path="url(#front)"/>
-  </g>
-  <!-- address: a line of ink, then the found word -->
-  <rect x="300" y="480" width="180" height="32" rx="16" fill="#e3a8d6"/>
-  <rect x="288" y="544" width="448" height="96" rx="48" fill="#ffd54a"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)"/>
+  <!-- the "i" of ibidem -->
+  <path fill="#ffffff" d="M306 450h190a26 26 0 0 1 26 26v234h74a26 26 0 0 1 26 26v60a26 26 0 0 1-26 26H288a26 26 0 0 1-26-26v-60a26 26 0 0 1 26-26h100V562h-82a26 26 0 0 1-26-26v-60a26 26 0 0 1 26-26z"/>
+  <!-- its dot: an envelope, raised like the number of a footnote -->
+  <rect x="430" y="202" width="318" height="212" rx="36" fill="#ffd255"/>
+  <path d="M480 256L589 334L698 256" fill="none" stroke="#0e4639" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
