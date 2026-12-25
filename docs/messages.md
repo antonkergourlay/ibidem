@@ -186,6 +186,18 @@ the log; the UI shows its own sentence and never the reason.
 |---|---|---|---|
 | network failure, HTTP status other than 200, redirect outside the allowlist, body over 64 KiB, invalid `latest.json`, or a release `url` outside the repository | `update_check_failed` | `reason` | `The update check failed: {reason}` |
 
+## Chat, `AppError::Coded` of kind `other`
+
+Chat with a local model (`src-tauri/src/chat/`). `reason` is the English text of Ollama.
+
+| Situation | code | params | Message |
+|---|---|---|---|
+| nothing answers on the local port of Ollama | `ollama_unreachable` |  | `Ollama does not answer: start it and try again` |
+| question to a model that is not installed, or that Ollama would run on its servers | `chat_model_missing` | `model` | `The model {model} is not installed on this computer` |
+| the model does not support tools | `chat_model_no_tools` | `model` | `The model {model} cannot search the mail: choose another one` |
+| second question, or second download, before the end of the first | `chat_busy` |  | `An answer or a download is already in progress` |
+| any other failure of Ollama or of the model | `chat_failed` | `reason` | `The model could not answer: {reason}` |
+
 ## Native menus
 
 Localised at runtime through `locale::current` (`src-tauri/src/locale.rs`, single resolution

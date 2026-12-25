@@ -69,10 +69,16 @@ pub enum ErrorCode {
     ModelUnreadable,
     /// Update check: `latest.json` could not be read (any cause, in `reason`).
     UpdateCheckFailed,
+    /// Chat: nothing answers on the port of Ollama.
+    OllamaUnreachable,
+    ChatModelMissing,
+    ChatModelNoTools,
+    ChatBusy,
+    ChatFailed,
 }
 
 impl ErrorCode {
-    pub const ALL: [ErrorCode; 45] = [
+    pub const ALL: [ErrorCode; 50] = [
         ErrorCode::NameEmpty,
         ErrorCode::NameTooLong,
         ErrorCode::NameControlChars,
@@ -118,6 +124,11 @@ impl ErrorCode {
         ErrorCode::ModelNotEnoughDiskSpace,
         ErrorCode::ModelUnreadable,
         ErrorCode::UpdateCheckFailed,
+        ErrorCode::OllamaUnreachable,
+        ErrorCode::ChatModelMissing,
+        ErrorCode::ChatModelNoTools,
+        ErrorCode::ChatBusy,
+        ErrorCode::ChatFailed,
     ];
 
     /// `(code, English template)`: the tables of `docs/messages.md`, sections "Annotations",
@@ -285,6 +296,23 @@ impl ErrorCode {
             ErrorCode::UpdateCheckFailed => {
                 ("update_check_failed", "The update check failed: {reason}")
             }
+            ErrorCode::OllamaUnreachable => (
+                "ollama_unreachable",
+                "Ollama does not answer: start it and try again",
+            ),
+            ErrorCode::ChatModelMissing => (
+                "chat_model_missing",
+                "The model {model} is not installed on this computer",
+            ),
+            ErrorCode::ChatModelNoTools => (
+                "chat_model_no_tools",
+                "The model {model} cannot search the mail: choose another one",
+            ),
+            ErrorCode::ChatBusy => (
+                "chat_busy",
+                "An answer or a download is already in progress",
+            ),
+            ErrorCode::ChatFailed => ("chat_failed", "The model could not answer: {reason}"),
         }
     }
 
@@ -711,6 +739,7 @@ mod tests {
             "done",
             "total",
             "reason",
+            "model",
         ];
         for template in ErrorCode::ALL
             .iter()

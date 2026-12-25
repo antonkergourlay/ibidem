@@ -15,6 +15,10 @@ import {
   EVENTS,
   type AnnotationsView,
   type ArchiveListing,
+  type ChatAnswer,
+  type ChatProgress,
+  type ChatPull,
+  type ChatStatus,
   type ExportResult,
   type FolderInfo,
   type McpConfigSnippets,
@@ -143,4 +147,14 @@ export const tauriApi: Api = {
   // dialog and reveal run on the Rust side (no `dialog:allow-save` nor opener reveal permission)
   pickExportPath: (defaultName, format) => invoke<string | null>("pick_export_path", { defaultName, format }),
   revealExportedFile: (path) => invoke<void>("reveal_exported_file", { path }),
+
+  chatStatus: () => invoke<ChatStatus>("chat_status"),
+  chatAsk: (q) => invoke<ChatAnswer>("chat_ask", { ...q }),
+  chatStop: (session) => invoke<void>("chat_stop", { session }),
+  chatReset: (session) => invoke<void>("chat_reset", { session }),
+  chatPull: (model) => invoke<boolean>("chat_pull", { model }),
+  chatCancelPull: () => invoke<void>("chat_cancel_pull"),
+  chatOpenOllama: () => invoke<void>("chat_open_ollama"),
+  onChatProgress: (cb) => listen<ChatProgress>(EVENTS.chatProgress, (e) => cb(e.payload)),
+  onChatPull: (cb) => listen<ChatPull>(EVENTS.chatPull, (e) => cb(e.payload)),
 };

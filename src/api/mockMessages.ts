@@ -85,9 +85,18 @@ export const UPDATE_ERRORS = {
   update_check_failed: "The update check failed: {reason}",
 } as const;
 
-export type ErrorCode = keyof typeof ERRORS | keyof typeof MODEL_ERRORS | keyof typeof UPDATE_ERRORS;
+/** English templates of the chat errors (docs/messages.md, section "Chat"). */
+export const CHAT_ERRORS = {
+  ollama_unreachable: "Ollama does not answer: start it and try again",
+  chat_model_missing: "The model {model} is not installed on this computer",
+  chat_model_no_tools: "The model {model} cannot search the mail: choose another one",
+  chat_busy: "An answer or a download is already in progress",
+  chat_failed: "The model could not answer: {reason}",
+} as const;
 
-const ALL_ERRORS: Readonly<Record<ErrorCode, string>> = { ...ERRORS, ...MODEL_ERRORS, ...UPDATE_ERRORS };
+export type ErrorCode = keyof typeof ERRORS | keyof typeof MODEL_ERRORS | keyof typeof UPDATE_ERRORS | keyof typeof CHAT_ERRORS;
+
+const ALL_ERRORS: Readonly<Record<ErrorCode, string>> = { ...ERRORS, ...MODEL_ERRORS, ...UPDATE_ERRORS, ...CHAT_ERRORS };
 
 /** English templates per warning code (docs/messages.md, checked by mockMessages.test.ts). */
 export const WARNINGS = {

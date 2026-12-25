@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { DragGhost } from "./components/AnnotationBits";
 import { AnnotationDialogs } from "./components/AnnotationDialogs";
+import { ChatButton, ChatPanel } from "./components/ChatPanel";
 import { HelpDialog } from "./components/HelpDialog";
 import { GearIcon, PaneIcon } from "./components/Icons";
 import appIcon from "../assets/icon.svg";
@@ -17,6 +18,7 @@ import { TagPicker } from "./components/TagPicker";
 import { Toasts } from "./components/Toasts";
 import { UpdatePrompt } from "./components/UpdatePrompt";
 import { Welcome } from "./components/Welcome";
+import { connectChatEvents, useChat } from "./chatStore";
 import { t } from "./i18n";
 import { focusSearchInput, isEditableTarget } from "./lib/focus";
 import { connectBackendEvents, useLang, useStore, type AppState } from "./store";
@@ -112,9 +114,28 @@ function useShortcuts() {
   }, []);
 }
 
+/** Below this width, the chat leaves no room for the list and the reading pane side by side. */
+const NARROW = "(max-width: 1240px)";
+
+function useNarrow(): boolean {
+  const query = () => (typeof window.matchMedia === "function" ? window.matchMedia(NARROW) : null);
+  const [narrow, setNarrow] = useState(() => query()?.matches ?? false);
+  useEffect(() => {
+    const media = query();
+    if (!media) return;
+    const onChange = () => setNarrow(media.matches);
+    onChange();
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+  return narrow;
+}
+
 function MainPane() {
   const mailbox = useStore((s) => s.mailboxes.find((m) => m.id === s.activeMailboxId) ?? null);
-  const readerVisible = useStore((s) => s.readerVisible);
+  const narrow = useNarrow();
+  const chatOpen = useChat((s) => s.open);
+  const readerVisible = useStore((s) => s.readerVisible) && !(chatOpen && narrow);
   const openId = useStore((s) => s.openId);
   const peopleOpen = useStore((s) => s.peopleOpen);
 
@@ -153,6 +174,7 @@ export default function App() {
   const hasMailboxes = useStore((s) => s.mailboxes.length > 0);
   const readerVisible = useStore((s) => s.readerVisible);
   const toggleReader = useStore((s) => s.toggleReader);
+  const chatOpen = useChat((s) => s.open);
   const setSettingsOpen = useStore((s) => s.setSettingsOpen);
 
   // Subscribes the whole tree to the interface language: a change re-renders every component,
@@ -165,7 +187,11 @@ export default function App() {
     let disposed = false;
     void (async () => {
       try {
-        const unsubscribe = await connectBackendEvents();
+        const [offMail, offChat] = await Promise.all([connectBackendEvents(), connectChatEvents()]);
+        const unsubscribe = () => {
+          offMail();
+          offChat();
+        };
         if (disposed) unsubscribe();
         else off = unsubscribe;
       } catch (e) {
@@ -188,6 +214,7 @@ export default function App() {
         </div>
         <div>{hasMailboxes && <SearchBar />}</div>
         <div className="toolbar-actions">
+          {hasMailboxes && <ChatButton />}
           {hasMailboxes && (
             <button
               type="button"
@@ -218,11 +245,12 @@ export default function App() {
       {!initialized ? (
         <div className="boot" aria-busy="true" />
       ) : hasMailboxes ? (
-        <div className="workspace">
+        <div className={chatOpen ? "workspace with-chat" : "workspace"}>
           <Sidebar />
           <div className="main-wrap">
             <MainPane />
           </div>
+          {chatOpen && <ChatPanel />}
         </div>
       ) : (
         <Welcome />

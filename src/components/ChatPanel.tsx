@@ -1,0 +1,513 @@
+// Chat about the active mailbox with a model that runs on this computer (Ollama). The panel first
+// makes sure that Ollama runs and that a model is installed, then shows the conversation; every
+// answer lists the emails it comes from, which open in the reading pane.
+
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import type { ChatSource, ChatStep } from "../api";
+import { getApi } from "../api";
+import { activeModel, useChat, type ChatMessage } from "../chatStore";
+import { getLocale, t, tn } from "../i18n";
+import { modelLabel, parseAnswer, type Inline } from "../lib/chatText";
+import { formatDate, formatDecimalSize } from "../lib/format";
+import { useStore } from "../store";
+import { ArrowUpIcon, ChatIcon, CloseIcon, NewChatIcon, StopIcon } from "./Icons";
+import "./ChatPanel.css";
+
+const OLLAMA_DOWNLOAD = "https://ollama.com/download";
+/** While Ollama is closed or missing, the panel looks for it again. */
+const RECHECK_MS = 3000;
+const GIB = 1024 ** 3;
+
+export function ChatPanel() {
+  const status = useChat((s) => s.status);
+  const picking = useChat((s) => s.picking);
+  const model = useChat(activeModel);
+  const refresh = useChat((s) => s.refresh);
+  const followMailbox = useChat((s) => s.followMailbox);
+  const mailboxId = useStore((s) => s.activeMailboxId);
+  const running = status?.running ?? false;
+
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+  useEffect(() => {
+    if (running) return;
+    const timer = window.setInterval(() => void refresh(), RECHECK_MS);
+    return () => window.clearInterval(timer);
+  }, [running, refresh]);
+  useEffect(() => followMailbox(mailboxId), [followMailbox, mailboxId]);
+
+  let content: ReactNode;
+  if (!status) content = <p className="chat-note">{t("chat.checking")}</p>;
+  else if (!running) content = <Setup installed={status.installed} />;
+  else if (picking || !model) content = <ModelPicker />;
+  else content = <Conversation />;
+
+  return (
+    <aside className="chat" aria-label={t("chat.title")} data-testid="chat-panel">
+      <Header ready={running && model !== null && !picking} model={model} />
+      {content}
+    </aside>
+  );
+}
+
+function Header({ ready, model }: { ready: boolean; model: string | null }) {
+  const status = useChat((s) => s.status);
+  const busy = useChat((s) => s.busy);
+  const empty = useChat((s) => s.messages.length === 0);
+  const { setOpen, setPicking, chooseModel, newConversation } = useChat.getState();
+  return (
+    <header className="chat-head">
+      <h2 className="chat-title">{t("chat.title")}</h2>
+      <div className="chat-head-actions">
+        {ready && (
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={newConversation}
+            disabled={empty}
+            aria-label={t("chat.new")}
+            title={t("chat.new")}
+            data-testid="chat-new"
+          >
+            <NewChatIcon />
+          </button>
+        )}
+        <button type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label={t("chat.close")} title={t("chat.close")}>
+          <CloseIcon />
+        </button>
+      </div>
+      {ready && model && (
+        <select
+          className="chat-model"
+          aria-label={t("chat.model")}
+          value={model}
+          disabled={busy}
+          onChange={(e) => (e.target.value === "" ? setPicking(true) : chooseModel(e.target.value))}
+          data-testid="chat-model"
+        >
+          {status?.models.map((m) => (
+            <option key={m.name} value={m.name}>
+              {modelLabel(m.name)}
+            </option>
+          ))}
+          <option value="">{t("chat.moreModels")}</option>
+        </select>
+      )}
+    </header>
+  );
+}
+
+function ErrorLine() {
+  const error = useChat((s) => s.error);
+  return error ? (
+    <p className="chat-error" role="alert">
+      {error}
+    </p>
+  ) : null;
+}
+
+function Setup({ installed }: { installed: boolean }) {
+  const { openOllama, refresh } = useChat.getState();
+  return (
+    <div className="chat-setup" data-testid="chat-setup">
+      <h3>{installed ? t("chat.setup.closed") : t("chat.setup.missing")}</h3>
+      <p>{installed ? t("chat.setup.closedText") : t("chat.setup.missingText")}</p>
+      <div className="chat-setup-actions">
+        {installed ? (
+          <button type="button" className="btn btn-primary" onClick={() => void openOllama()} data-testid="chat-start-ollama">
+            {t("chat.setup.start")}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => void getApi().then((api) => api.openExternal(OLLAMA_DOWNLOAD))}
+            data-testid="chat-get-ollama"
+          >
+            {t("chat.setup.download")}
+          </button>
+        )}
+        <button type="button" className="btn" onClick={() => void refresh()}>
+          {t("chat.setup.recheck")}
+        </button>
+      </div>
+      <ErrorLine />
+      <p className="chat-note">{t("chat.private")}</p>
+    </div>
+  );
+}
+
+function ModelPicker() {
+  const status = useChat((s) => s.status);
+  const current = useChat(activeModel);
+  const pull = useChat((s) => s.pull);
+  const { downloadModel, cancelDownload, chooseModel, setPicking } = useChat.getState();
+  if (!status) return null;
+  const ram = Math.round(status.ram_bytes / GIB);
+  const installed = new Set(status.models.map((m) => m.name));
+  const known = new Set(status.proposals.map((p) => p.name));
+  const locale = getLocale();
+  const rows = [
+    ...status.proposals,
+    ...status.models.filter((m) => !known.has(m.name)).map((m) => ({ ...m, min_ram_gib: 0 })),
+  ].sort((a, b) => Number(b.name === status.recommended) - Number(a.name === status.recommended));
+  return (
+    <div className="chat-setup" data-testid="chat-picker">
+      <h3>{t("chat.pick.title")}</h3>
+      {ram > 0 && (
+        <p>
+          {t("chat.pick.ram", { ram })} {status.low_memory && t("chat.pick.low")}
+        </p>
+      )}
+      <ErrorLine />
+      <ul className="chat-models">
+        {rows.map((m) => {
+          const loading = pull?.model === m.name;
+          const heavy = ram > 0 && m.min_ram_gib > ram;
+          const recommended = m.name === status.recommended;
+          return (
+            <li key={m.name} className={recommended ? "recommended" : undefined}>
+              <div className="chat-model-name">
+                <strong>{modelLabel(m.name)}</strong>
+                <span>
+                  {[
+                    formatDecimalSize(m.size, locale),
+                    recommended && t("chat.pick.recommended"),
+                    installed.has(m.name) && t("chat.pick.installed"),
+                    heavy && t("chat.pick.heavy", { ram: m.min_ram_gib }),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
+              </div>
+              {loading ? (
+                <button type="button" className="btn" onClick={() => void cancelDownload()}>
+                  {t("chat.pick.cancel")}
+                </button>
+              ) : installed.has(m.name) ? (
+                <button type="button" className="btn" onClick={() => chooseModel(m.name)}>
+                  {t("chat.pick.use")}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className={recommended ? "btn btn-primary" : "btn"}
+                  disabled={pull !== null}
+                  onClick={() => void downloadModel(m.name)}
+                >
+                  {t("chat.pick.install")}
+                </button>
+              )}
+              {loading && (
+                <div className="chat-pull">
+                  <progress aria-label={t("chat.pick.progress")} value={pull.total > 0 ? pull.done / pull.total : undefined} max={1} />
+                  {pull.total > 0 && (
+                    <span>
+                      {formatDecimalSize(pull.done, locale)} / {formatDecimalSize(pull.total, locale)}
+                    </span>
+                  )}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {current && !pull && (
+        <button type="button" className="btn btn-quiet" onClick={() => setPicking(false)}>
+          {t("chat.pick.back")}
+        </button>
+      )}
+      <p className="chat-note">{t("chat.private")}</p>
+    </div>
+  );
+}
+
+function Conversation() {
+  const messages = useChat((s) => s.messages);
+  const log = useRef<HTMLDivElement>(null);
+  /** The view follows the answer unless the user scrolled up. */
+  const follow = useRef(true);
+  useEffect(() => {
+    const el = log.current;
+    if (el && follow.current) el.scrollTop = el.scrollHeight;
+  }, [messages]);
+  return (
+    <>
+      <div
+        ref={log}
+        className="chat-log"
+        role="log"
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+        }}
+      >
+        {messages.length === 0 ? (
+          <Examples />
+        ) : (
+          messages.map((m, i) =>
+            m.role === "user" ? (
+              <p key={m.id} className="chat-question" data-testid="chat-question">
+                {m.text}
+              </p>
+            ) : (
+              <AnswerView key={m.id} message={m} last={i === messages.length - 1} />
+            ),
+          )
+        )}
+      </div>
+      <Composer onSend={() => (follow.current = true)} />
+    </>
+  );
+}
+
+function Examples() {
+  const ask = useChat((s) => s.ask);
+  const mailOpen = useStore((s) => s.openId !== null && s.detailStatus === "ready");
+  const examples = [
+    ...(mailOpen ? [t("chat.example.open")] : []),
+    t("chat.example.invoice"),
+    t("chat.example.sender"),
+    ...(mailOpen ? [] : [t("chat.example.meeting")]),
+  ];
+  return (
+    <div className="chat-empty">
+      <p>{t("chat.empty")}</p>
+      {examples.map((text) => (
+        <button key={text} type="button" className="chat-example" onClick={() => void ask(text)}>
+          {text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** `facture · from:free · has:attachment` in words. */
+function filterText(detail: string): string {
+  return detail
+    .split(" · ")
+    .map((part) => {
+      const [, name, value = ""] = /^(from|to|after|before|has):(.*)$/.exec(part) ?? [];
+      switch (name) {
+        case "from":
+          return t("chat.filter.from", { value });
+        case "to":
+          return t("chat.filter.to", { value });
+        case "after":
+          return t("chat.filter.after", { value });
+        case "before":
+          return t("chat.filter.before", { value });
+        case "has":
+          return t("chat.filter.attachment");
+        default:
+          return part;
+      }
+    })
+    .join(", ");
+}
+
+function stepText(step: ChatStep): string {
+  const detail = step.tool === "search_mail" || step.tool === "count_mail" ? filterText(step.detail) : step.detail;
+  switch (step.tool) {
+    case "read_mail":
+      return t("chat.step.read_mail", { detail });
+    case "find_contact":
+      return t("chat.step.find_contact", { detail });
+    case "count_mail":
+      return detail ? t("chat.step.count_mail", { detail }) : t("chat.step.count_all");
+    default:
+      return detail ? t("chat.step.search_mail", { detail }) : t("chat.step.search_all");
+  }
+}
+
+function openSource(id: number) {
+  const s = useStore.getState();
+  if (s.peopleOpen) s.closePeople();
+  void s.openMessage(id);
+}
+
+function AnswerView({ message: m, last }: { message: ChatMessage; last: boolean }) {
+  const retry = useChat((s) => s.retry);
+  const working = m.state === "working";
+  const numbers = new Map(m.sources.map((s, i) => [s.reference, { n: i + 1, source: s }]));
+  const cited = m.sources.some((s) => s.cited);
+  return (
+    <div className="chat-answer" data-testid="chat-answer" aria-busy={working}>
+      {m.steps.length > 0 && (
+        <ul className="chat-steps">
+          {m.steps.map((s, i) => (
+            <li key={i}>
+              {stepText(s)}
+              {s.count !== null && s.tool !== "read_mail" && (
+                <span> · {tn(s.tool === "find_contact" ? "chat.people" : "chat.found", s.count)}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {m.text !== "" && <AnswerText text={m.text} numbers={numbers} working={working} />}
+      {working && m.text === "" && <p className="chat-working">{t("chat.working")}</p>}
+      {m.state === "stopped" && <p className="chat-note">{t("chat.stopped")}</p>}
+      {m.cut && <p className="chat-note">{t("chat.cut")}</p>}
+      {m.state === "error" && (
+        <div className="chat-error" role="alert">
+          <p>{m.error}</p>
+          {last && (
+            <button type="button" className="btn" onClick={() => void retry()}>
+              {t("chat.retry")}
+            </button>
+          )}
+        </div>
+      )}
+      {m.sources.length > 0 && (
+        <section className="chat-sources" aria-label={cited ? t("chat.sources") : t("chat.sourcesRead")}>
+          <h3>{cited ? t("chat.sources") : t("chat.sourcesRead")}</h3>
+          <ol>
+            {m.sources.map((s) => (
+              <li key={s.id}>
+                <button type="button" onClick={() => openSource(s.id)} data-testid="chat-source">
+                  <span className="chat-source-subject">{s.subject || t("list.noSubject")}</span>
+                  <span className="chat-source-meta">{[s.from, formatDate(s.date, getLocale())].filter(Boolean).join(" · ")}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </div>
+  );
+}
+
+type Numbers = Map<string, { n: number; source: ChatSource }>;
+
+function AnswerText({ text, numbers, working }: { text: string; numbers: Numbers; working: boolean }) {
+  const inline = (list: Inline[]): ReactNode =>
+    list.map((x, i) => {
+      switch (x.kind) {
+        case "text":
+          return <Fragment key={i}>{x.text}</Fragment>;
+        case "bold":
+          return <strong key={i}>{inline(x.children)}</strong>;
+        case "code":
+          return <code key={i}>{x.text}</code>;
+        case "refs":
+          // the sources arrive with the end of the answer; an unknown reference is not shown
+          return x.refs.map((ref) => {
+            const known = numbers.get(ref);
+            if (!known) return working ? <span key={ref} className="chat-ref pending" aria-hidden="true" /> : null;
+            const label = t("chat.source", { n: known.n, subject: known.source.subject });
+            return (
+              <button
+                key={ref}
+                type="button"
+                className="chat-ref"
+                onClick={() => openSource(known.source.id)}
+                aria-label={label}
+                title={known.source.subject}
+                data-testid="chat-ref"
+              >
+                {known.n}
+              </button>
+            );
+          });
+      }
+    });
+  return (
+    <div className="chat-text">
+      {parseAnswer(text).map((b, i) => {
+        switch (b.kind) {
+          case "p":
+            return <p key={i}>{inline(b.content)}</p>;
+          case "h":
+            return <h4 key={i}>{inline(b.content)}</h4>;
+          case "ul":
+          case "ol": {
+            const List = b.kind;
+            return (
+              <List key={i}>
+                {b.items.map((item, n) => (
+                  <li key={n}>{inline(item)}</li>
+                ))}
+              </List>
+            );
+          }
+        }
+      })}
+    </div>
+  );
+}
+
+function Composer({ onSend }: { onSend(): void }) {
+  const [draft, setDraft] = useState("");
+  const busy = useChat((s) => s.busy);
+  const { ask, stop } = useChat.getState();
+  const ready = useStore((s) => s.mailboxes.find((m) => m.id === s.activeMailboxId)?.status === "ready");
+  const input = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => input.current?.focus(), []);
+  useEffect(() => {
+    const el = input.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 140)}px`;
+  }, [draft]);
+
+  const send = () => {
+    if (busy || !ready || draft.trim() === "") return;
+    onSend();
+    void ask(draft);
+    setDraft("");
+  };
+  return (
+    <form
+      className="chat-composer"
+      onSubmit={(e) => {
+        e.preventDefault();
+        send();
+      }}
+    >
+      <div className="chat-field">
+        <textarea
+          ref={input}
+          rows={1}
+          value={draft}
+          placeholder={ready ? t("chat.placeholder") : t("chat.notReady")}
+          aria-label={t("chat.input")}
+          disabled={!ready}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            // Enter that validates an accent or a suggestion of the keyboard does not send
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              send();
+            }
+          }}
+          data-testid="chat-input"
+        />
+        {busy ? (
+          <button type="button" className="chat-send" onClick={() => void stop()} aria-label={t("chat.stop")} title={t("chat.stop")} data-testid="chat-stop">
+            <StopIcon />
+          </button>
+        ) : (
+          <button type="submit" className="chat-send" disabled={!ready || draft.trim() === ""} aria-label={t("chat.send")} title={t("chat.send")} data-testid="chat-send">
+            <ArrowUpIcon />
+          </button>
+        )}
+      </div>
+      <p className="chat-note">{t("chat.private")}</p>
+    </form>
+  );
+}
+
+/** Toolbar button that shows and hides the panel. */
+export function ChatButton() {
+  const open = useChat((s) => s.open);
+  const setOpen = useChat((s) => s.setOpen);
+  return (
+    <button type="button" className="btn chat-toggle" aria-pressed={open} onClick={() => setOpen(!open)} data-testid="chat-toggle">
+      <ChatIcon />
+      {t("chat.open")}
+    </button>
+  );
+}

@@ -78,6 +78,11 @@ impl<R: Runtime> crate::state::SemanticEmitter for AppHandle<R> {
     }
 }
 
+/// `chat-progress` event (payload [`ChatProgressEvent`]).
+pub const EVENT_CHAT_PROGRESS: &str = "chat-progress";
+/// `chat-pull` event (payload `PullProgress`): download of a chat model.
+pub const EVENT_CHAT_PULL: &str = "chat-pull";
+
 /// Files to open received from the system (argv, second instance, `RunEvent::Opened`) before
 /// the frontend listens to `open-files`. The frontend sets up its listeners then calls
 /// `list_mailboxes`: that call marks the frontend ready and triggers the emission of the
@@ -865,6 +870,119 @@ pub async fn cancel_embedding(state: State<'_, AppState>, mailbox_id: String) ->
 
 // ---------------------------------------------------------------------------------------------
 // Settings (interface language): contract in docs/contracts.md, "i18n layer (v0.3)".
+
+// ------------------------------------------------------------------ chat with a local model
+
+/// Payload of `chat-progress`: the conversation, then the fields of [`crate::chat::engine::Progress`].
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct ChatProgressEvent {
+    pub session: String,
+    #[serde(flatten)]
+    pub progress: crate::chat::engine::Progress,
+}
+
+fn emit_chat<P: serde::Serialize + Clone>(app: &AppHandle, event: &str, payload: P) {
+    if let Err(e) = tauri::Emitter::emit(app, event, payload) {
+        log::warn!("cannot emit {event}: {e}");
+    }
+}
+
+/// Ollama, its models, and the model that suits this computer.
+#[tauri::command]
+pub async fn chat_status(
+    chat: State<'_, Arc<crate::chat::Chat>>,
+) -> Result<crate::chat::ChatStatus> {
+    let chat = Arc::clone(&chat);
+    blocking(move || Ok(chat.status())).await
+}
+
+/// Asks a question about a mailbox; the answer comes piece by piece through `chat-progress`, then
+/// whole as the result.
+#[tauri::command]
+#[allow(clippy::too_many_arguments)]
+pub async fn chat_ask(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    chat: State<'_, Arc<crate::chat::Chat>>,
+    session: String,
+    mailbox_id: String,
+    model: String,
+    text: String,
+    open_mail: Option<u64>,
+    french: bool,
+) -> Result<crate::chat::engine::Answer> {
+    let state = state.inner().clone();
+    let chat = Arc::clone(&chat);
+    blocking(move || {
+        let question = crate::chat::Question {
+            session: &session,
+            mailbox: &mailbox_id,
+            model: &model,
+            text: &text,
+            open_mail,
+            french,
+        };
+        chat.ask(&state, &question, &mut |progress| {
+            let session = session.clone();
+            emit_chat(
+                &app,
+                EVENT_CHAT_PROGRESS,
+                ChatProgressEvent { session, progress },
+            );
+        })
+    })
+    .await
+}
+
+/// Stops the answer in progress; what was written is kept.
+#[tauri::command]
+pub async fn chat_stop(chat: State<'_, Arc<crate::chat::Chat>>, session: String) -> Result<()> {
+    chat.stop(&session);
+    Ok(())
+}
+
+/// Forgets a conversation.
+#[tauri::command]
+pub async fn chat_reset(chat: State<'_, Arc<crate::chat::Chat>>, session: String) -> Result<()> {
+    chat.reset(&session);
+    Ok(())
+}
+
+/// Downloads a model into Ollama (`chat-pull` events); `false` when cancelled.
+#[tauri::command]
+pub async fn chat_pull(
+    app: AppHandle,
+    chat: State<'_, Arc<crate::chat::Chat>>,
+    model: String,
+) -> Result<bool> {
+    let chat = Arc::clone(&chat);
+    blocking(move || {
+        let mut last = std::time::Instant::now();
+        let mut first = true;
+        chat.pull(&model, |progress| {
+            let now = std::time::Instant::now();
+            // a few events per second are enough for a progress bar
+            if first || progress.done == progress.total || (now - last).as_millis() >= 200 {
+                first = false;
+                last = now;
+                emit_chat(&app, EVENT_CHAT_PULL, progress);
+            }
+        })
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn chat_cancel_pull(chat: State<'_, Arc<crate::chat::Chat>>) -> Result<()> {
+    chat.cancel_pull();
+    Ok(())
+}
+
+/// Starts the Ollama application (macOS).
+#[tauri::command]
+pub async fn chat_open_ollama() -> Result<()> {
+    blocking(crate::chat::open_ollama).await
+}
 
 #[tauri::command]
 pub async fn get_settings(state: State<'_, AppState>) -> Result<Settings> {

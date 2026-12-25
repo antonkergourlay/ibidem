@@ -506,6 +506,10 @@ export const EVENTS = {
   embeddingProgress: "embedding-progress", // payload: EmbeddingProgress
   /** Computation of the people directory of a mailbox (v0.13), every 1 000 documents and at the end. */
   peopleProgress: "people-progress", // payload: PeopleProgress
+  /** Chat: a piece of the answer or a search of the model. */
+  chatProgress: "chat-progress", // payload: ChatProgress
+  /** Chat: download of a model into Ollama (a few per second). */
+  chatPull: "chat-pull", // payload: ChatPull
 } as const;
 
 // --- Annotations layer (virtual folders, tags) -------------------------------------------------
@@ -600,3 +604,82 @@ export const TAG_COLORS: ReadonlyArray<{ key: string; bg: string; fg: string }> 
   { key: "pink", bg: "#ec4899", fg: "#ffffff" },
   { key: "rose", bg: "#f43f5e", fg: "#ffffff" },
 ];
+
+// --- Chat with a local model (Ollama), mirrors src-tauri/src/chat/ ------------------------------
+
+export interface ChatModel {
+  name: string;
+  /** Bytes on the disk. */
+  size: number;
+}
+
+/** A model proposed for download. */
+export interface ChatProposal {
+  name: string;
+  size: number;
+  /** Memory the computer should have, in GiB. */
+  min_ram_gib: number;
+}
+
+export interface ChatStatus {
+  /** Ollama answers on this computer. */
+  running: boolean;
+  /** Ollama is on the computer but may be closed (only known on macOS). */
+  installed: boolean;
+  version: string | null;
+  ram_bytes: number;
+  /** Name of the model that suits the memory of this computer. */
+  recommended: string;
+  low_memory: boolean;
+  models: ChatModel[];
+  proposals: ChatProposal[];
+}
+
+export interface ChatStep {
+  /** `search_mail`, `read_mail`, `count_mail` or `find_contact`. */
+  tool: string;
+  detail: string;
+  count: number | null;
+}
+
+export type ChatProgress = { session: string } & (
+  | { kind: "delta"; text: string }
+  /** The text so far was not the answer: drop it. */
+  | { kind: "reset" }
+  | ({ kind: "step" } & ChatStep)
+);
+
+export interface ChatSource {
+  /** `M3`, as written in the answer. */
+  reference: string;
+  id: number;
+  subject: string;
+  from: string;
+  date: number | null;
+  /** Cited in the answer; otherwise read for it. */
+  cited: boolean;
+}
+
+export interface ChatAnswer {
+  text: string;
+  sources: ChatSource[];
+  stopped: boolean;
+  cut: boolean;
+}
+
+export interface ChatQuestion {
+  session: string;
+  mailboxId: string;
+  model: string;
+  text: string;
+  /** Email open on the screen. */
+  openMail: number | null;
+  /** Language of the interface, for the answers when the question does not tell. */
+  french: boolean;
+}
+
+export interface ChatPull {
+  model: string;
+  done: number;
+  total: number;
+}

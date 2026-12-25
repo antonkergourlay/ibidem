@@ -1,0 +1,126 @@
+// Mock of the chat (browser, vitest, Playwright): no model, scripted answers over the mock search.
+// `?chat=off` (Ollama missing), `?chat=closed` (installed, not running), `?chat=nomodel`.
+
+import type { Api, Unsubscribe } from "./index";
+import { codedError } from "./mockMessages";
+import type { ChatModel, ChatProgress, ChatProposal, ChatPull, ChatSource, SearchResponse } from "./types";
+
+type Preset = "ready" | "off" | "closed" | "nomodel";
+
+type ChatApi = Pick<
+  Api,
+  "chatStatus" | "chatAsk" | "chatStop" | "chatReset" | "chatPull" | "chatCancelPull" | "chatOpenOllama" | "onChatProgress" | "onChatPull"
+>;
+
+const PROPOSALS: ChatProposal[] = [
+  { name: "qwen3.5:9b", size: 6.6e9, min_ram_gib: 16 },
+  { name: "qwen3.5:4b", size: 3.4e9, min_ram_gib: 8 },
+  { name: "qwen3.5:2b", size: 2.7e9, min_ram_gib: 0 },
+  { name: "ministral-3:8b", size: 6e9, min_ram_gib: 16 },
+  { name: "ministral-3:3b", size: 3e9, min_ram_gib: 8 },
+];
+
+const progress = new Set<(p: ChatProgress) => void>();
+const pulls = new Set<(p: ChatPull) => void>();
+let running = true;
+let installed = true;
+let models: ChatModel[] = [];
+let stopped = new Set<string>();
+let pullCancelled = false;
+let delay = 0;
+
+function presetFromUrl(): Preset {
+  const v = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("chat");
+  return v === "off" || v === "closed" || v === "nomodel" ? v : "ready";
+}
+
+export function resetMockChat(preset: Preset = presetFromUrl(), stepDelay = 0) {
+  running = preset === "ready" || preset === "nomodel";
+  installed = preset !== "off";
+  models = preset === "ready" ? [{ name: "qwen3.5:9b", size: 6.6e9 }] : [];
+  stopped = new Set();
+  pullCancelled = false;
+  delay = stepDelay;
+}
+resetMockChat();
+
+const wait = () => new Promise<void>((r) => setTimeout(r, delay));
+
+function subscribe<T>(set: Set<(p: T) => void>, cb: (p: T) => void): Promise<Unsubscribe> {
+  set.add(cb);
+  return Promise.resolve(() => void set.delete(cb));
+}
+
+export function mockChatApi(search: (mailboxId: string, query: string, limit: number) => Promise<SearchResponse>): ChatApi {
+  return {
+    async chatStatus() {
+      return {
+        running,
+        installed,
+        version: running ? "0.0.0-mock" : null,
+        ram_bytes: 16 * 1024 ** 3,
+        recommended: "qwen3.5:9b",
+        low_memory: false,
+        models: running ? structuredClone(models) : [],
+        proposals: structuredClone(PROPOSALS),
+      };
+    },
+    async chatAsk(q) {
+      if (!running) throw codedError("other", "ollama_unreachable", {});
+      if (!models.some((m) => m.name === q.model)) throw codedError("other", "chat_model_missing", { model: q.model });
+      if (/fail/i.test(q.text)) throw codedError("other", "chat_failed", { reason: "mock" });
+      stopped.delete(q.session);
+      const send = (p: ChatProgress) => progress.forEach((cb) => cb(p));
+      const session = q.session;
+      const words = /invoice|facture/i.test(q.text) ? "invoice" : "";
+      const found = await search(q.mailboxId, words, 3);
+      send({ session, kind: "delta", text: "Let me look." });
+      await wait();
+      send({ session, kind: "reset" });
+      send({ session, kind: "step", tool: "search_mail", detail: words, count: found.total });
+      await wait();
+      const sources: ChatSource[] = found.items.slice(0, 2).map((m, i) => ({
+        reference: `M${i + 1}`,
+        id: m.id,
+        subject: m.subject,
+        from: m.from[0]?.name ?? m.from[0]?.address ?? "",
+        date: m.date,
+        cited: true,
+      }));
+      const text = sources.length > 0 ? `Here is what I found:\n${sources.map((s) => `- **${s.subject}** [${s.reference}]`).join("\n")}` : "I found nothing.";
+      let said = "";
+      for (const piece of text.match(/\S+\s*/g) ?? []) {
+        if (stopped.has(session)) return { text: said, sources: [], stopped: true, cut: false };
+        said += piece;
+        send({ session, kind: "delta", text: piece });
+        await wait();
+      }
+      return { text, sources, stopped: false, cut: false };
+    },
+    async chatStop(session) {
+      stopped.add(session);
+    },
+    async chatReset(session) {
+      stopped.add(session);
+    },
+    async chatPull(model) {
+      const total = PROPOSALS.find((p) => p.name === model)?.size ?? 1e9;
+      pullCancelled = false;
+      for (let i = 1; i <= 10; i++) {
+        if (pullCancelled) return false;
+        pulls.forEach((cb) => cb({ model, done: (total / 10) * i, total }));
+        await wait();
+      }
+      models = [...models.filter((m) => m.name !== model), { name: model, size: total }];
+      return true;
+    },
+    async chatCancelPull() {
+      pullCancelled = true;
+    },
+    async chatOpenOllama() {
+      running = true;
+    },
+    onChatProgress: (cb) => subscribe(progress, cb),
+    onChatPull: (cb) => subscribe(pulls, cb),
+  };
+}

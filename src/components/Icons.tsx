@@ -262,3 +262,27 @@ export const ArrowLeftIcon = (p: IconProps) => (
     <path d="M13 8H3M7 4 3 8l4 4" />
   </Svg>
 );
+/** Chat: a speech bubble. */
+export const ChatIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M2.5 4.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7.5l-3 3v-3a2 2 0 0 1-2-2z" />
+  </Svg>
+);
+/** Chat: send. */
+export const ArrowUpIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M8 13V3M3.75 7.25 8 3l4.25 4.25" />
+  </Svg>
+);
+/** Chat: stop. */
+export const StopIcon = (p: IconProps) => (
+  <Svg {...p} fill="currentColor">
+    <rect x="4.5" y="4.5" width="7" height="7" rx="1" />
+  </Svg>
+);
+/** Chat: new conversation. */
+export const NewChatIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M8.5 3H4.5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5v-4M7 9l.5-2 5-5 1.5 1.5-5 5z" />
+  </Svg>
+);

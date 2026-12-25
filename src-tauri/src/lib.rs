@@ -6,6 +6,8 @@
 pub mod annotations;
 #[cfg(feature = "gui")]
 pub mod busy;
+#[cfg(feature = "gui")]
+pub mod chat;
 pub mod cli;
 #[cfg(feature = "gui")]
 pub mod commands;

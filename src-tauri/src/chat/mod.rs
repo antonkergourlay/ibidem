@@ -1,0 +1,483 @@
+//! Chat about a mailbox with a model that runs on this computer, through Ollama.
+//!
+//! - [`ollama`]: the client (this computer only, never a cloud model).
+//! - [`tools`]: what the model can do: search, read, count, find a contact. Read-only.
+//! - [`engine`]: one question, from the first search to the answer and its sources.
+//!
+//! Conversations live in memory: nothing is written to disk, and they end with the app.
+
+use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+
+use serde::Serialize;
+
+use crate::error::{AppError, Result};
+use crate::messages::ErrorCode;
+use crate::state::AppState;
+
+pub mod engine;
+pub mod ollama;
+pub mod tools;
+
+use engine::{Answer, Limits, Progress, Session, Turn, TurnError};
+use ollama::{InstalledModel, OllamaError, Transport};
+
+const GIB: u64 = 1024 * 1024 * 1024;
+
+/// A model proposed by the app.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct Proposal {
+    pub name: &'static str,
+    /// Size of the download, in bytes (ollama.com, December 2026).
+    pub size: u64,
+    /// Memory of the computer it needs to stay comfortable, in GiB.
+    pub min_ram_gib: u64,
+}
+
+const fn proposal(name: &'static str, tenths_of_gb: u64, min_ram_gib: u64) -> Proposal {
+    Proposal {
+        name,
+        size: tenths_of_gb * 100_000_000,
+        min_ram_gib,
+    }
+}
+
+/// Models proposed, all able to use tools and to speak French.
+pub const PROPOSALS: [Proposal; 5] = [
+    proposal("qwen3.5:9b", 66, 16),
+    proposal("qwen3.5:4b", 34, 8),
+    proposal("qwen3.5:2b", 27, 0),
+    proposal("ministral-3:8b", 60, 16),
+    proposal("ministral-3:3b", 30, 8),
+];
+
+/// `ram` in GiB, rounded: a computer sold with 16 GB may report a little less.
+fn gib(ram: u64) -> u64 {
+    (ram + GIB / 2) / GIB
+}
+
+/// The model for a computer with `ram` bytes of memory. Unknown memory (0): the middle one.
+pub fn recommended(ram: u64) -> &'static str {
+    match gib(ram) {
+        0 => "qwen3.5:4b",
+        1..=7 => "qwen3.5:2b",
+        8..=15 => "qwen3.5:4b",
+        _ => "qwen3.5:9b",
+    }
+}
+
+pub fn limits(ram: u64) -> Limits {
+    if gib(ram) >= 16 {
+        Limits {
+            num_ctx: 16384,
+            body_chars: 6000,
+        }
+    } else {
+        Limits {
+            num_ctx: 8192,
+            body_chars: 3500,
+        }
+    }
+}
+
+/// Memory of the computer in bytes (0 when unknown).
+pub fn total_memory() -> u64 {
+    match sysinfo::System::new() {
+        Ok(mut system) => {
+            system.refresh_memory();
+            system.total_memory()
+        }
+        Err(e) => {
+            log::warn!("chat: memory of the computer unknown: {e}");
+            0
+        }
+    }
+}
+
+/// What the panel needs to know before a conversation.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct ChatStatus {
+    /// Ollama answers.
+    pub running: bool,
+    /// Ollama is on the computer (always `true` when it runs; only looked for on macOS).
+    pub installed: bool,
+    pub version: Option<String>,
+    pub ram_bytes: u64,
+    pub recommended: &'static str,
+    /// The computer has less memory than the proposed models like: short or clumsy answers.
+    pub low_memory: bool,
+    pub models: Vec<InstalledModel>,
+    pub proposals: Vec<Proposal>,
+}
+
+/// Progress of the download of a model.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct PullProgress {
+    pub model: String,
+    pub done: u64,
+    pub total: u64,
+}
+
+/// State of the chat, managed by Tauri next to [`AppState`].
+pub struct Chat {
+    transport: Arc<dyn Transport>,
+    ram: u64,
+    sessions: Mutex<HashMap<String, Session>>,
+    /// Flags of the turns and the download in progress.
+    running: Mutex<HashMap<String, Arc<AtomicBool>>>,
+}
+
+const PULL: &str = "pull";
+
+/// Conversations kept; the panel uses one per mailbox.
+const MAX_SESSIONS: usize = 50;
+
+fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+/// Removes the flag of a job when it ends, however it ends.
+struct Running<'a>(&'a Chat, String);
+
+impl Drop for Running<'_> {
+    fn drop(&mut self) {
+        lock(&self.0.running).remove(&self.1);
+    }
+}
+
+/// The question and what surrounds it.
+pub struct Question<'a> {
+    pub session: &'a str,
+    pub mailbox: &'a str,
+    pub model: &'a str,
+    pub text: &'a str,
+    /// Email open on the screen.
+    pub open_mail: Option<u64>,
+    pub french: bool,
+}
+
+impl Default for Chat {
+    fn default() -> Self {
+        Self::new(ollama::local_transport(), total_memory())
+    }
+}
+
+impl Chat {
+    pub fn new(transport: Arc<dyn Transport>, ram: u64) -> Self {
+        Chat {
+            transport,
+            ram,
+            sessions: Mutex::default(),
+            running: Mutex::default(),
+        }
+    }
+
+    pub fn status(&self) -> ChatStatus {
+        let version = ollama::version(self.transport.as_ref()).ok();
+        let models = match version {
+            Some(_) => ollama::models(self.transport.as_ref()).unwrap_or_default(),
+            None => Vec::new(),
+        };
+        ChatStatus {
+            running: version.is_some(),
+            installed: version.is_some() || ollama_app_present(),
+            version,
+            ram_bytes: self.ram,
+            recommended: recommended(self.ram),
+            low_memory: (1..8).contains(&gib(self.ram)),
+            models,
+            proposals: PROPOSALS.to_vec(),
+        }
+    }
+
+    fn start(&self, key: &str) -> Result<(Running<'_>, Arc<AtomicBool>)> {
+        let mut running = lock(&self.running);
+        if running.contains_key(key) {
+            return Err(AppError::coded(ErrorCode::ChatBusy, []));
+        }
+        let flag = Arc::new(AtomicBool::new(false));
+        running.insert(key.to_string(), Arc::clone(&flag));
+        Ok((Running(self, key.to_string()), flag))
+    }
+
+    fn cancel(&self, key: &str) {
+        if let Some(flag) = lock(&self.running).get(key) {
+            flag.store(true, Ordering::SeqCst);
+        }
+    }
+
+    pub fn stop(&self, session: &str) {
+        self.cancel(session);
+    }
+
+    /// Forgets a conversation.
+    pub fn reset(&self, session: &str) {
+        self.cancel(session);
+        lock(&self.sessions).remove(session);
+    }
+
+    /// Answers a question. One question at a time per conversation.
+    pub fn ask(
+        &self,
+        state: &AppState,
+        q: &Question<'_>,
+        on: &mut dyn FnMut(Progress),
+    ) -> Result<Answer> {
+        let (_running, cancel) = self.start(q.session)?;
+        // Checked at each question: a model name may come to mean a remote model.
+        let known = ollama::models(self.transport.as_ref()).map_err(|e| failure(e, q.model))?;
+        if !known.iter().any(|m| m.name == q.model) {
+            return Err(missing(q.model));
+        }
+        // A mailbox being indexed gives its usual error.
+        state.get_index(q.mailbox)?;
+        let info = state
+            .list()
+            .into_iter()
+            .find(|m| m.id == q.mailbox)
+            .ok_or_else(|| AppError::MailboxNotFound(q.mailbox.to_string()))?;
+        let mut session = lock(&self.sessions)
+            .get(q.session)
+            .filter(|s| s.mailbox == q.mailbox)
+            .cloned()
+            .unwrap_or_else(|| Session::new(q.mailbox));
+        let turn = Turn {
+            state,
+            transport: Arc::clone(&self.transport),
+            info,
+            model: q.model.to_string(),
+            limits: limits(self.ram),
+            french: q.french,
+            cancel: &cancel,
+        };
+        let text: String = q
+            .text
+            .trim()
+            .chars()
+            .take(engine::MAX_QUESTION_CHARS)
+            .collect();
+        let answer = turn
+            .run(&mut session, &text, q.open_mail, on)
+            .map_err(|e| match e {
+                TurnError::Unreachable => AppError::coded(ErrorCode::OllamaUnreachable, []),
+                TurnError::NoTools => AppError::coded(
+                    ErrorCode::ChatModelNoTools,
+                    [("model", q.model.to_string())],
+                ),
+                TurnError::Failed(reason) => failed(reason),
+            })?;
+        let mut sessions = lock(&self.sessions);
+        if sessions.len() >= MAX_SESSIONS && !sessions.contains_key(q.session) {
+            sessions.clear();
+        }
+        sessions.insert(q.session.to_string(), session);
+        Ok(answer)
+    }
+
+    /// Downloads a model into Ollama; `Ok(false)` when it was cancelled.
+    pub fn pull(&self, model: &str, mut on: impl FnMut(PullProgress)) -> Result<bool> {
+        if !ollama::usable_name(model) {
+            return Err(missing(model));
+        }
+        let (_running, cancel) = self.start(PULL)?;
+        let r = ollama::pull(&self.transport, model, &cancel, |done, total| {
+            on(PullProgress {
+                model: model.to_string(),
+                done,
+                total,
+            })
+        });
+        match r {
+            Ok(()) => Ok(true),
+            Err(OllamaError::Cancelled) => Ok(false),
+            Err(e) => Err(failure(e, model)),
+        }
+    }
+
+    pub fn cancel_pull(&self) {
+        self.cancel(PULL);
+    }
+}
+
+fn missing(model: &str) -> AppError {
+    AppError::coded(ErrorCode::ChatModelMissing, [("model", model.to_string())])
+}
+
+fn failed(reason: String) -> AppError {
+    AppError::coded(ErrorCode::ChatFailed, [("reason", reason)])
+}
+
+fn failure(e: OllamaError, model: &str) -> AppError {
+    match e {
+        OllamaError::Unreachable(_) => AppError::coded(ErrorCode::OllamaUnreachable, []),
+        OllamaError::Refused(404, _) => missing(model),
+        OllamaError::Refused(_, why) | OllamaError::Broken(why) => failed(why),
+        OllamaError::Cancelled => failed("cancelled".into()),
+    }
+}
+
+/// The Ollama application is in one of the Applications folders (macOS only).
+fn ollama_app_present() -> bool {
+    cfg!(target_os = "macos")
+        && [
+            Some(std::path::PathBuf::from("/Applications")),
+            dirs::home_dir().map(|h| h.join("Applications")),
+        ]
+        .into_iter()
+        .flatten()
+        .any(|dir| dir.join("Ollama.app").is_dir())
+}
+
+/// Starts the Ollama application (macOS only; elsewhere the user starts it).
+pub fn open_ollama() -> Result<()> {
+    if !cfg!(target_os = "macos") {
+        return Err(AppError::coded(ErrorCode::OllamaUnreachable, []));
+    }
+    // `-g`: in the background, the app keeps the focus.
+    let status = std::process::Command::new("/usr/bin/open")
+        .args(["-g", "-a", "Ollama"])
+        .status()?;
+    if status.success() {
+        Ok(())
+    } else {
+        Err(AppError::coded(ErrorCode::OllamaUnreachable, []))
+    }
+}
+
+/// A small indexed mailbox for the tests of the chat.
+#[cfg(test)]
+pub(crate) mod testing {
+    use super::*;
+    use crate::index::indexer::IndexingProgress;
+    use crate::state::{Emitter, MailboxInfo, MailboxStatus, PeopleProgress};
+
+    pub(crate) const MBOX: &str = "From a@b Mon Oct  5 00:00:00 2026\n\
+From: Free <facture@free.example>\n\
+To: anton@example.com\n\
+Date: Mon, 5 Oct 2026 09:00:00 +0000\n\
+Subject: Votre facture Free d'octobre\n\
+Message-ID: <1@x>\n\
+\n\
+Bonjour, votre facture de 19,99 euros est disponible.\n\
+\n\
+From a@b Thu Nov  5 00:00:00 2026\n\
+From: Free <facture@free.example>\n\
+To: anton@example.com\n\
+Date: Thu, 5 Nov 2026 09:00:00 +0000\n\
+Subject: Votre facture Free de novembre\n\
+Message-ID: <2@x>\n\
+\n\
+Bonjour, votre facture de 29,99 euros est disponible.\n\
+\n\
+From a@b Fri Nov  6 00:00:00 2026\n\
+From: Lucie Martin <lucie@mem.example>\n\
+To: anton@example.com\n\
+Date: Fri, 6 Nov 2026 10:00:00 +0000\n\
+Subject: Votre candidature de stage\n\
+Message-ID: <3@x>\n\
+\n\
+Bonjour Anton, pouvez-vous venir pour un entretien jeudi ?\n\
+\n\
+From a@b Sat Nov  7 00:00:00 2026\n\
+From: Anton <anton@example.com>\n\
+To: Lucie Martin <lucie@mem.example>\n\
+Date: Sat, 7 Nov 2026 10:00:00 +0000\n\
+Subject: Re: Votre candidature de stage\n\
+Message-ID: <4@x>\n\
+\n\
+Bonjour, oui, jeudi me convient.\n\
+\n";
+
+    struct Quiet;
+    impl Emitter for Quiet {
+        fn emit_progress(&self, _: &IndexingProgress) {}
+        fn emit_mailbox(&self, _: &MailboxInfo) {}
+        fn emit_people_progress(&self, _: &PeopleProgress) {}
+    }
+
+    /// `mbox` opened and indexed: the state, the id of the mailbox, its folder.
+    pub(crate) fn open(mbox: &str) -> (AppState, String, tempfile::TempDir) {
+        let tmp = tempfile::tempdir().expect("tmp");
+        let path = tmp.path().join("Mails.mbox");
+        std::fs::write(&path, mbox).expect("write");
+        let state = AppState::new(tmp.path().join("data"));
+        let id = state.open_mailbox(&path, Arc::new(Quiet)).expect("open").id;
+        for _ in 0..600 {
+            let ready = state
+                .list()
+                .iter()
+                .any(|m| m.id == id && m.status == MailboxStatus::Ready);
+            if ready {
+                return (state, id, tmp);
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        panic!("not indexed");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ollama::fake::Fake;
+    use super::*;
+
+    #[test]
+    fn the_model_follows_the_memory() {
+        assert_eq!(recommended(16 * GIB), "qwen3.5:9b");
+        assert_eq!(recommended(16 * GIB - GIB / 3), "qwen3.5:9b");
+        assert_eq!(recommended(8 * GIB), "qwen3.5:4b");
+        assert_eq!(recommended(12 * GIB), "qwen3.5:4b");
+        assert_eq!(recommended(4 * GIB), "qwen3.5:2b");
+        assert_eq!(recommended(0), "qwen3.5:4b");
+        for ram in [0, 4, 8, 16, 64] {
+            let name = recommended(ram * GIB);
+            assert!(PROPOSALS.iter().any(|p| p.name == name));
+        }
+        assert!(total_memory() > GIB / 2);
+    }
+
+    fn question<'a>(mailbox: &'a str, model: &'a str) -> Question<'a> {
+        Question {
+            session: "s",
+            mailbox,
+            model,
+            text: "Bonjour",
+            open_mail: None,
+            french: true,
+        }
+    }
+
+    #[test]
+    fn only_a_model_of_this_computer_receives_the_mail() {
+        let (state, id, _tmp) = testing::open(testing::MBOX);
+        let fake = Fake::new(Vec::new());
+        let chat = Chat::new(fake.clone(), 16 * GIB);
+        for model in ["gemma4:cloud", "sneaky:latest", "qwen3.5:4b"] {
+            let e = chat
+                .ask(&state, &question(&id, model), &mut |_| {})
+                .expect_err("refused");
+            assert_eq!(e.code(), Some(ErrorCode::ChatModelMissing), "{model}");
+        }
+        assert!(fake.sent.lock().expect("lock").is_empty());
+        assert!(chat.pull("gemma4:cloud", |_| {}).is_err());
+        assert!(chat.pull("qwen3.5:4b", |_| {}).expect("pull"));
+    }
+
+    #[test]
+    fn without_ollama_the_panel_knows_it() {
+        let (state, id, _tmp) = testing::open(testing::MBOX);
+        let mut fake = Arc::into_inner(Fake::new(Vec::new())).expect("alone");
+        fake.down = true;
+        let chat = Chat::new(Arc::new(fake), 8 * GIB);
+        let status = chat.status();
+        assert!(!status.running);
+        assert_eq!(status.recommended, "qwen3.5:4b");
+        let e = chat
+            .ask(&state, &question(&id, "qwen3.5:9b"), &mut |_| {})
+            .expect_err("down");
+        assert_eq!(e.code(), Some(ErrorCode::OllamaUnreachable));
+        // the failed question does not block the next one
+        assert!(lock(&chat.running).is_empty());
+    }
+}

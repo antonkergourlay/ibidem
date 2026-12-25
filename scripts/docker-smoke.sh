@@ -7,7 +7,7 @@ set -euo pipefail
 
 IMAGE="${1:?usage: scripts/docker-smoke.sh <image> <version>}"
 VERSION="${2:?usage: scripts/docker-smoke.sh <image> <version>}"
-DATA="/state/com.mboxviewer.viewer"
+DATA="/state/com.mboxchat.app"
 FIXTURES="$(pwd)/src-tauri/tests/fixtures"
 VOLUME="mbox-viewer-smoke-$$"
 

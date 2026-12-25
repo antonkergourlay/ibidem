@@ -38,6 +38,7 @@ import {
   buildMaildirMessages,
   type MockMessage,
 } from "./mockData";
+import { mockChatApi, resetMockChat } from "./mockChat";
 import { codedError, plainError, sourceWarning } from "./mockMessages";
 import { MockModel, type MockModelPreset } from "./mockModel";
 import { mockSearch, mockSearchIds, mockSimilar, mockStatistics } from "./mockSearch";
@@ -581,6 +582,7 @@ export function resetMock(options: { empty?: boolean; model?: MockModelPreset } 
   mailboxes.clear();
   mockModel.reset(options.model);
   mockUpdate.reset();
+  resetMockChat();
   if (!options.empty) addMailbox(MAIN_MAILBOX_PATH, buildMainMessages(Date.now()), true);
 }
 
@@ -676,6 +678,7 @@ function openJoinedParts(base: string, parts: readonly { zip: string; entry: Arc
 }
 
 export const mockApi: Api = {
+  ...mockChatApi((id, query, limit) => mockApi.search(id, query, 0, limit)),
   async openMailbox(path, entry) {
     if (/missing/i.test(path)) throw plainError("io", `file not found: ${path}`);
     const kind = sourceKind(path);

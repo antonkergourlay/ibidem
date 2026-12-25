@@ -849,6 +849,34 @@ pub static GUI_COVERAGE: &[(&str, Coverage)] = &[
              job of the app cannot be cancelled from outside",
         ),
     ),
+    (
+        "chat_status",
+        Coverage::Excluded("chat panel: a conversation with a model of Ollama, only in the window"),
+    ),
+    (
+        "chat_ask",
+        Coverage::Excluded("chat panel: a conversation with a model of Ollama, only in the window"),
+    ),
+    (
+        "chat_stop",
+        Coverage::Excluded("chat panel: a conversation with a model of Ollama, only in the window"),
+    ),
+    (
+        "chat_reset",
+        Coverage::Excluded("chat panel: a conversation with a model of Ollama, only in the window"),
+    ),
+    (
+        "chat_pull",
+        Coverage::Excluded("chat panel: a conversation with a model of Ollama, only in the window"),
+    ),
+    (
+        "chat_cancel_pull",
+        Coverage::Excluded("chat panel: a conversation with a model of Ollama, only in the window"),
+    ),
+    (
+        "chat_open_ollama",
+        Coverage::Excluded("chat panel: a conversation with a model of Ollama, only in the window"),
+    ),
 ];
 
 /// Flags that `main` handles before the command line (`--mcp`, `--export-mcpb`).

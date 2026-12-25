@@ -1,9 +1,11 @@
 //! The HTTP client of the app. **The only file that names the HTTP client (`ureq`)**: a test
 //! fails the build if any other module does. Used by the one-time model download
-//! (`model::install`) and by the optional update check (`update`).
+//! (`model::install`), by the optional update check (`update`) and, for this computer only, by the
+//! chat ([`LoopbackClient`]).
 //!
 //! - HTTPS only, at most [`MAX_REDIRECTS`] redirects, each checked against [`allowed_url`]
 //!   (Hugging Face for the model, GitHub's release hosts for the update check).
+//!   The chat client is the exception: plain HTTP to `127.0.0.1` only.
 //! - Redirects are followed by hand (the agent follows none), so every hop is checked.
 //! - Proxy from the standard environment variables; the caller gives the `User-Agent`, the
 //!   timeouts and an optional total budget for the whole request (every hop and the body
@@ -231,6 +233,59 @@ impl Fetcher for HttpsFetcher {
                 body: Box::new(response.into_body().into_with_config().reader()),
             })
         })
+    }
+}
+
+/// Client of the Ollama server of THIS computer (chat). The host is not a parameter: every
+/// request goes to `127.0.0.1` over plain HTTP, through no proxy and following no redirect, so
+/// the mail given to the chat model cannot be sent to another machine by a setting.
+#[cfg(feature = "gui")]
+pub struct LoopbackClient {
+    agent: ureq::Agent,
+    port: u16,
+}
+
+#[cfg(feature = "gui")]
+impl LoopbackClient {
+    /// `connect`: connect timeout. `first`: longest wait for the first byte of an answer (the
+    /// model may have to be loaded and to read a long prompt first) and between two reads.
+    pub fn new(port: u16, connect: Duration, first: Duration) -> Self {
+        let config = ureq::Agent::config_builder()
+            .https_only(false)
+            .max_redirects(0)
+            .http_status_as_error(false)
+            .proxy(None)
+            .timeout_connect(Some(connect))
+            .timeout_recv_response(Some(first))
+            .timeout_per_read(Some(first))
+            .user_agent("mbox-chat")
+            .build();
+        LoopbackClient {
+            agent: config.into(),
+            port,
+        }
+    }
+
+    /// GET (`body` = `None`) or JSON POST of `path`; the status and the body, whatever the status.
+    pub fn send(
+        &self,
+        path: &str,
+        body: Option<&[u8]>,
+    ) -> std::result::Result<(u16, Box<dyn Read + Send>), FetchError> {
+        let url = format!("http://127.0.0.1:{}{path}", self.port);
+        let response = match body {
+            None => self.agent.get(&url).call(),
+            Some(bytes) => self
+                .agent
+                .post(&url)
+                .header("Content-Type", "application/json")
+                .send(bytes),
+        }
+        .map_err(|e| FetchError::Network(e.to_string()))?;
+        Ok((
+            response.status().as_u16(),
+            Box::new(response.into_body().into_with_config().reader()),
+        ))
     }
 }
 

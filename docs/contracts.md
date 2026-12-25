@@ -1204,6 +1204,25 @@ when the mailbox is removed or rebuilt (the staging directory replaces the old o
   `total` is 0: `No person matches the query.` if `--query` has at least one word, else
   `No person in this mailbox.` (the JSON output is the same in both cases).
 
+## Chat
+
+Chat about one mailbox with a model run by Ollama on this computer. `src-tauri/src/chat/`,
+mirrored in `src/api/types.ts` (`Chat*`).
+
+| Command | Parameters | Result |
+|---|---|---|
+| `chat_status` | | `ChatStatus` (never an error when Ollama is off: `running: false`) |
+| `chat_ask` | `session`, `mailboxId`, `model`, `text`, `openMail`, `french` | `ChatAnswer`; errors `ollama_unreachable`, `chat_model_missing`, `chat_model_no_tools`, `chat_busy`, `chat_failed`, `mailbox_not_ready` |
+| `chat_stop`, `chat_reset` | `session` | nothing |
+| `chat_pull` | `model` | `true`, or `false` when cancelled |
+| `chat_cancel_pull`, `chat_open_ollama` | | nothing |
+
+Events: `chat-progress` (`{ session, kind: "delta", text }`, `{ session, kind: "reset" }`,
+`{ session, kind: "step", tool, detail, count }`) and `chat-pull` (`{ model, done, total }`).
+
+A session lives in memory and belongs to one mailbox. A failed question leaves it unchanged. The
+emails have short references (`M1`, `M2`) that stay the same for the whole session.
+
 ## Dynamic folders and export (v0.7)
 
 Backend: `src-tauri/src/annotations.rs` (kinds, refresh bookkeeping, revision counter),
@@ -2116,6 +2135,7 @@ names a flag that is neither a command of the table nor an early flag (`--mcp`, 
 | `pick_export_path`, `reveal_exported_file` | excluded (window only): `--out` and `--file-name` choose the file, and the path is printed |
 | `reveal_mcp_audit_log` | excluded (window only): `--paths` prints the audit log path |
 | `get_app_version` | `--version` |
+| `chat_status`, `chat_ask`, `chat_stop`, `chat_reset`, `chat_pull`, `chat_cancel_pull`, `chat_open_ollama` | excluded: a conversation with a model of Ollama, only in the window |
 | `check_for_update`, `startup_update_check`, `get_update_status` | excluded (window only, v0.12): the command line and the Docker image never check for updates; compare `--version` with the releases page |
 
 ### Progress (`--progress`)

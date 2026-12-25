@@ -771,9 +771,9 @@ pub(crate) fn search_view(
 }
 
 /// Body text of a parsed message for the agent: sanitised, at most `max_chars`.
-struct BodyText {
-    text: String,
-    truncated: bool,
+pub(crate) struct BodyText {
+    pub(crate) text: String,
+    pub(crate) truncated: bool,
     source: Option<&'static str>,
     hidden_html: bool,
     /// The plain alternative says something else than the HTML the user reads: the text given
@@ -797,7 +797,7 @@ impl BodyText {
 /// Text of a message for the agent. The app shows the HTML part of a message that has both, so
 /// a plain alternative that diverges from it (text the user never sees, a classic hiding place
 /// for instructions) is replaced with the text converted from the HTML.
-fn body_text(h: &mut Hygiene, parsed: &ParsedMessage, max_chars: usize) -> BodyText {
+pub(crate) fn body_text(h: &mut Hygiene, parsed: &ParsedMessage, max_chars: usize) -> BodyText {
     let plain = parsed.text_body.as_deref().unwrap_or_default();
     let mut from_html = parsed.text_from_html;
     let mut alternative_mismatch = false;
@@ -3425,7 +3425,10 @@ mod tests {
         assert_eq!(zipped["messages"], 2);
         let archive = zip::ZipArchive::new(std::fs::File::open(dir.join("q.zip")).expect("zip"))
             .expect("archive");
-        let mut names: Vec<String> = archive.file_names().map(|n| n.expect("entry name").into_owned()).collect();
+        let mut names: Vec<String> = archive
+            .file_names()
+            .map(|n| n.expect("entry name").into_owned())
+            .collect();
         names.sort();
         assert_eq!(names, ["1-m1.eml", "2-m2.eml"]);
         let default_name = mb.ok(EXPORT_MESSAGES, json!({ "query": "" }));

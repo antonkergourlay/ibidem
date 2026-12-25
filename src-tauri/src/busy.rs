@@ -143,7 +143,7 @@ mod tests {
     use crate::state::instance::OwnerKind;
 
     fn data_dir() -> PathBuf {
-        PathBuf::from("/data/com.mboxviewer.viewer")
+        PathBuf::from("/data/com.mboxchat.app")
     }
 
     fn command_owner(command: Option<&str>, started_at: i64) -> LockOwner {
@@ -387,7 +387,7 @@ mod tests {
 
     #[test]
     fn a_windows_path_keeps_its_drive_colon() {
-        let path = PathBuf::from(r"C:\Users\me\AppData\Local\com.mboxviewer.viewer");
+        let path = PathBuf::from(r"C:\Users\me\AppData\Local\com.mboxchat.app");
         let (_, body) = busy_text(Lang::Fr, &path, None);
         assert!(body.contains(&path.display().to_string()), "{body}");
         assert_french_typography(&body);

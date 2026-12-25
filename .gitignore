@@ -31,3 +31,6 @@ src-tauri/gen/schemas/
 .playwright-mcp/
 e2e/generated/
 notes/
+
+# installer-mac.sh
+.outils/

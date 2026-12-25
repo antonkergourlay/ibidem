@@ -7,14 +7,14 @@
 //!
 //! `dirs` uses the Known Folder API on Windows (never `%LOCALAPPDATA%` or `$HOME` directly) and
 //! the XDG data directory on Linux (`$XDG_DATA_HOME` when it is absolute, else
-//! `~/.local/share`), so the Linux data lives in `~/.local/share/com.mboxviewer.viewer` and its
+//! `~/.local/share`), so the Linux data lives in `~/.local/share/com.mboxchat.app` and its
 //! logs in the `logs` folder inside it.
 
 use std::path::{Path, PathBuf};
 
 /// Bundle identifier of the app (`tauri.conf.json`, `identifier`): a test checks that both stay
 /// equal, so that the app and the MCP server always share the same data directory.
-pub const IDENTIFIER: &str = "com.mboxviewer.viewer";
+pub const IDENTIFIER: &str = "com.mboxchat.app";
 
 /// Bundle identifier of the versions before the rename: its data folder is migrated once into the
 /// current one ([`legacy_data_dirs`], `state::migrate_data_dir`).
@@ -196,12 +196,12 @@ mod tests {
         let data = data_dir_in(Some(xdg.clone())).expect("data");
         assert_eq!(
             data,
-            PathBuf::from("/home/ana/.local/share/com.mboxviewer.viewer")
+            PathBuf::from("/home/ana/.local/share/com.mboxchat.app")
         );
         assert_eq!(
             logs_dir_in(HostOs::Linux, Some(home.clone()), Some(xdg.clone())),
             Some(PathBuf::from(
-                "/home/ana/.local/share/com.mboxviewer.viewer/logs"
+                "/home/ana/.local/share/com.mboxchat.app/logs"
             ))
         );
         // A custom XDG_DATA_HOME moves both, the home directory plays no part.
@@ -216,9 +216,7 @@ mod tests {
                 Some(PathBuf::from("/Users/ana")),
                 Some(xdg.clone())
             ),
-            Some(PathBuf::from(
-                "/Users/ana/Library/Logs/com.mboxviewer.viewer"
-            ))
+            Some(PathBuf::from("/Users/ana/Library/Logs/com.mboxchat.app"))
         );
         let local = PathBuf::from(r"C:\Users\ana\AppData\Local");
         assert_eq!(

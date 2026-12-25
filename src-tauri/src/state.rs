@@ -89,7 +89,7 @@ const OLD_SUFFIX: &str = ".old";
 const TEMP_SUBDIR: &str = "mbox-viewer-attachments";
 /// Folder of the application under the per-user Linux roots (the Tauri identifier).
 #[cfg(any(target_os = "linux", test))]
-const APP_DIR_NAME: &str = "com.mboxviewer.viewer";
+const APP_DIR_NAME: &str = "com.mboxchat.app";
 /// Attempts at a free temporary name in [`write_atomic_with`] (a leftover of a crashed process
 /// or a planted entry is skipped).
 const TMP_ATTEMPTS: u64 = 16;
@@ -2355,7 +2355,7 @@ impl AppState {
     }
 
     /// Like [`AppState::raw_bytes`], limited to the first `cap` bytes of the message.
-    fn raw_bytes_capped(&self, mailbox_id: &str, id: u64, cap: u64) -> Result<Vec<u8>> {
+    pub(crate) fn raw_bytes_capped(&self, mailbox_id: &str, id: u64, cap: u64) -> Result<Vec<u8>> {
         let ready = self.ready_mailbox(mailbox_id)?;
         let (index, path) = (ready.index, ready.data_path);
         let (offset, length) = index.location(id)?.ok_or(AppError::MessageNotFound(id))?;

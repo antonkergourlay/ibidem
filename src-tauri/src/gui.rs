@@ -89,6 +89,7 @@ pub fn run() {
                 log::warn!("cannot check the folder sources: {e}");
             }
             app.manage(state.clone());
+            app.manage(std::sync::Arc::new(crate::chat::Chat::default()));
             log::info!(
                 "settings: language {:?}, interface {:?}",
                 state.settings().language,
@@ -164,6 +165,13 @@ pub fn run() {
             commands::uninstall_model,
             commands::set_model_prompt,
             commands::cancel_embedding,
+            commands::chat_status,
+            commands::chat_ask,
+            commands::chat_stop,
+            commands::chat_reset,
+            commands::chat_pull,
+            commands::chat_cancel_pull,
+            commands::chat_open_ollama,
         ]);
 
     match builder.build(tauri::generate_context!()) {

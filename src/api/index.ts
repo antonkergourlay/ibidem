@@ -4,6 +4,11 @@
 import type {
   AnnotationsView,
   ArchiveListing,
+  ChatAnswer,
+  ChatProgress,
+  ChatPull,
+  ChatQuestion,
+  ChatStatus,
   ExportFormat,
   ExportResult,
   ExportSelection,
@@ -195,6 +200,23 @@ export interface Api {
   pickExportPath(defaultName: string, format: ExportFormat): Promise<string | null>;
   /** Shows in Finder / Explorer a file written by `exportMessagesToFile` during this session. */
   revealExportedFile(path: string): Promise<void>;
+
+  // --- Chat with a local model (Ollama) ---
+  /** Ollama, its models, and the model that suits this computer. */
+  chatStatus(): Promise<ChatStatus>;
+  /** Asks a question; the answer also comes piece by piece through `onChatProgress`. */
+  chatAsk(question: ChatQuestion): Promise<ChatAnswer>;
+  /** Stops the answer in progress; `chatAsk` then resolves with what was written. */
+  chatStop(session: string): Promise<void>;
+  /** Forgets a conversation. */
+  chatReset(session: string): Promise<void>;
+  /** Downloads a model into Ollama; false when cancelled. */
+  chatPull(model: string): Promise<boolean>;
+  chatCancelPull(): Promise<void>;
+  /** Starts the Ollama application (macOS). */
+  chatOpenOllama(): Promise<void>;
+  onChatProgress(cb: (p: ChatProgress) => void): Promise<Unsubscribe>;
+  onChatPull(cb: (p: ChatPull) => void): Promise<Unsubscribe>;
 }
 
 export function isTauri(): boolean {

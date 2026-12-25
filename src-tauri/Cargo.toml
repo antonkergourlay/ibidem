@@ -28,6 +28,7 @@ gui = [
     "dep:tauri-plugin-clipboard-manager",
     "dep:tauri-plugin-single-instance",
     "dep:sys-locale",
+    "dep:sysinfo",
 ]
 
 [build-dependencies]
@@ -81,6 +82,8 @@ tantivy-fst = "=0.5.0"
 spm_precompiled = "=0.1.4"
 unicode-segmentation = "1.13"
 sha2 = "0.11"
+# Memory of the computer: which chat model to propose (chat).
+sysinfo = { version = "0.40", default-features = false, features = ["system"], optional = true }
 ureq = { version = "=3.6.0", default-features = false, features = ["rustls"] }
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]

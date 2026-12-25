@@ -1009,6 +1009,12 @@ impl AppState {
         self.indexing_queue.wake();
     }
 
+    /// The model of the search by meaning is installed (`semantic` and `hybrid` searches work).
+    #[cfg(feature = "gui")]
+    pub(crate) fn meaning_ready(&self) -> bool {
+        self.semantic.host.is_installed()
+    }
+
     /// Search in a mode (`search` command): `keyword` is [`AppState::search`]; `semantic` and
     /// `hybrid` need the model (`model_not_installed`), fall back to keywords with the warning
     /// `semantic_query_empty` when the query has no free text, and move the mailbox to the

@@ -14,6 +14,19 @@ User-facing backend strings (English, shared by backend, frontend and mock): `do
 **The contracts are authoritative.** If a contract must change, update the contract file AND
 every usage, and say so explicitly in your final report.
 
+## This fork: Mbox Chat
+
+Fork of baptgb/mbox-viewer (MIT, keep `LICENSE`). Product name "Mbox Chat", identifier
+`com.mboxchat.app` (own data folder). It adds a chat with a local model through Ollama:
+
+- `src-tauri/src/chat/`: `ollama.rs` (client), `tools.rs` (4 read-only tools), `engine.rs` (one
+  turn, tested with a scripted model), `mod.rs` (sessions, model for the memory of the computer).
+  Contract: `docs/contracts.md`, "Chat".
+- `src/chatStore.ts`, `src/components/ChatPanel.tsx`, `src/lib/chatText.ts`, `src/api/mockChat.ts`.
+- Rules: the mail only goes to `127.0.0.1` (`net::LoopbackClient`), never to a `:cloud` model;
+  the tools never write; the text of the model is never rendered as HTML, links or images.
+- Install on a Mac: `bash installer-mac.sh`.
+
 ## Environment (required in every shell)
 
 Rust is installed through Homebrew (`rustup`, keg-only); it is NOT on the default PATH.
