@@ -62,6 +62,15 @@ pub fn open_indexed(state: &AppState, path: &Path) -> String {
     info.id
 }
 
+/// Canonical form of an existing path as the app gives it: without the `\\?\` prefix of Windows.
+pub fn canonical(path: &Path) -> PathBuf {
+    let canonical = std::fs::canonicalize(path).expect("canonical");
+    match canonical.to_str().and_then(|p| p.strip_prefix(r"\\?\")) {
+        Some(simple) => PathBuf::from(simple),
+        None => canonical,
+    }
+}
+
 pub fn env() -> Env {
     let tmp = tempfile::tempdir().expect("tmp");
     let data = tmp.path().join("data");

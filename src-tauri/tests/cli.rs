@@ -8,7 +8,8 @@ mod common;
 use std::path::Path;
 
 use common::{
-    env, generated_mbox, hold_lock, open_indexed, snapshot, spawn, wait_for_progress_event,
+    canonical, env, generated_mbox, hold_lock, open_indexed, snapshot, spawn,
+    wait_for_progress_event,
 };
 use mbox_viewer_lib::state::AppState;
 use mbox_viewer_lib::state::instance::{OWNER_FILE, OwnerKind, read_owner};
@@ -50,7 +51,7 @@ fn every_subcommand_in_text_and_json_without_side_effects() {
     let row = lines.iter().find(|l| l.starts_with(&env.id)).expect("row");
     assert!(row.contains("gmail-takeout-sample ") && row.contains("ready") && row.contains("30"));
     assert!(row.contains("2024-01-08") && row.contains("2024-09-15"));
-    assert!(row.ends_with(&env.mbox.display().to_string()));
+    assert!(row.ends_with(&canonical(&env.mbox).display().to_string()));
 
     // --search, by id and by exact name; JSON mirrors search_messages.
     let all = env.json(&["--search", &env.id, ""]);

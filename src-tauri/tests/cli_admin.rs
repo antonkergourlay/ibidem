@@ -7,7 +7,7 @@ mod common;
 
 use std::path::Path;
 
-use common::{command, env, hold_lock, snapshot};
+use common::{canonical, command, env, hold_lock, snapshot};
 use mbox_viewer_lib::state::instance::{OWNER_FILE, OwnerKind};
 use serde_json::Value;
 
@@ -184,7 +184,7 @@ fn set_settings_changes_and_validates() {
     assert_eq!(changed["mcp"]["allow_writes"], true);
     assert_eq!(changed["mcp"]["enabled"], false);
     assert_eq!(changed["mcp"]["token_set"], false);
-    let canonical = std::fs::canonicalize(&exports).expect("canonical");
+    let canonical = canonical(&exports);
     assert_eq!(
         changed["mcp"]["export_dir"],
         canonical.display().to_string()

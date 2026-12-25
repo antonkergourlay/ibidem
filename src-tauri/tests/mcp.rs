@@ -18,6 +18,15 @@ use rmcp::service::{RoleClient, RunningService};
 use rmcp::transport::{ConfigureCommandExt, TokioChildProcess};
 use serde_json::{Value, json};
 
+/// Canonical form of an existing path as the app gives it: without the `\\?\` prefix of Windows.
+fn canonical(path: &Path) -> PathBuf {
+    let canonical = std::fs::canonicalize(path).expect("canonical");
+    match canonical.to_str().and_then(|p| p.strip_prefix(r"\\?\")) {
+        Some(simple) => PathBuf::from(simple),
+        None => canonical,
+    }
+}
+
 const TOKEN: &str = "5f1d3c2b4a69788796a5b4c3d2e1f0a1b2c3d4e5f60718293a4b5c6d7e8f9012";
 
 #[derive(Default)]
@@ -402,14 +411,7 @@ async fn server_serves_the_fixture_and_follows_the_policy_between_calls() {
     .await;
     assert_eq!(saved["file_name"], "report-q3.pdf");
     let written = PathBuf::from(saved["path"].as_str().expect("path"));
-    assert_eq!(
-        written.parent(),
-        Some(
-            std::fs::canonicalize(&env.exports)
-                .expect("canonical")
-                .as_path()
-        )
-    );
+    assert_eq!(written.parent(), Some(canonical(&env.exports).as_path()));
     assert!(written.is_file());
     err(
         &client,
@@ -644,14 +646,7 @@ async fn v06_tools_prompts_and_resources_over_stdio() {
     .await;
     assert_eq!(exported["file_name"], "kickoff.mbox");
     let written = PathBuf::from(exported["path"].as_str().expect("path"));
-    assert_eq!(
-        written.parent(),
-        Some(
-            std::fs::canonicalize(&exports)
-                .expect("canonical")
-                .as_path()
-        )
-    );
+    assert_eq!(written.parent(), Some(canonical(&exports).as_path()));
     let bytes = std::fs::read(&written).expect("export");
     assert_eq!(exported["size"], bytes.len());
     assert_eq!(

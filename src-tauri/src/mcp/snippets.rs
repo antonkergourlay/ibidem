@@ -246,6 +246,8 @@ mod tests {
 
     /// Inside an AppImage the executable runs from a mount point that changes on every launch:
     /// clients must run the AppImage file itself, which passes `--mcp` to the executable.
+    /// Not on Windows: AppImage files are for Linux, and these paths are not absolute there.
+    #[cfg(unix)]
     #[test]
     fn an_appimage_is_run_through_its_file() {
         let mount = "/tmp/.mount_MboxViXy12Ab";

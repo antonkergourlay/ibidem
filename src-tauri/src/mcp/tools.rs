@@ -2265,7 +2265,7 @@ mod tests {
             pub fn export_dir(&self) -> PathBuf {
                 let dir = self._tmp.path().join("exports");
                 std::fs::create_dir_all(&dir).expect("mkdir");
-                let canonical = std::fs::canonicalize(&dir).expect("canonical");
+                let canonical = crate::state::canonical_path(&dir).expect("canonical");
                 let stored = canonical.to_string_lossy().into_owned();
                 self.policy(|s| s.mcp.export_dir = Some(stored));
                 canonical

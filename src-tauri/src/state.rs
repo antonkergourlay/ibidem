@@ -8823,10 +8823,19 @@ mod tests {
         let env = env();
         let path = copy_fixture(&env, "dates.mbox");
         let (ready, _) = open_ready(&env, &path);
-        let new_dir = env.work.join("local");
-        migrate_data_dir(&[env.work.join("absent"), env.data.clone()], &new_dir);
+        // The app migrates at startup, before it opens any index: Windows refuses to move the
+        // folder of an open one.
+        let Env {
+            _tmp,
+            data,
+            work,
+            state,
+        } = env;
+        drop(state);
+        let new_dir = work.join("local");
+        migrate_data_dir(&[work.join("absent"), data.clone()], &new_dir);
         assert!(new_dir.join(REGISTRY_FILE).is_file());
-        assert!(!env.data.join(REGISTRY_FILE).exists());
+        assert!(!data.join(REGISTRY_FILE).exists());
         let migrated = AppState::load(new_dir.clone());
         let info = migrated.list().pop().expect("mailbox");
         assert_eq!(
@@ -8834,9 +8843,9 @@ mod tests {
             (ready.id.as_str(), MailboxStatus::Ready)
         );
         // Already migrated: no effect.
-        std::fs::write(env.data.join(REGISTRY_FILE), b"[]").expect("write");
-        migrate_data_dir(std::slice::from_ref(&env.data), &new_dir);
-        assert!(env.data.join(REGISTRY_FILE).is_file());
+        std::fs::write(data.join(REGISTRY_FILE), b"[]").expect("write");
+        migrate_data_dir(std::slice::from_ref(&data), &new_dir);
+        assert!(data.join(REGISTRY_FILE).is_file());
         assert_eq!(AppState::load(new_dir).list().len(), 1);
     }
 

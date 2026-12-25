@@ -618,7 +618,10 @@ mod tests {
         std::fs::write(tmp.path().join("file.txt"), b"x").expect("write");
         let rules = ExportDirRules::for_data_dir(&data);
         let ok = validate_export_dir(&exports.to_string_lossy(), &rules).expect("valid");
-        assert_eq!(ok, std::fs::canonicalize(&exports).expect("canonical"));
+        assert_eq!(
+            ok,
+            crate::state::canonical_path(&exports).expect("canonical")
+        );
         let refused = [
             "relative/dir".to_string(),
             tmp.path().join("absent").to_string_lossy().into_owned(),
