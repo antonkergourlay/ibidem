@@ -1,3 +1,5 @@
+<img src="assets/icon-1024.png" alt="Logo d'Ibidem : deux guillemets blancs sur fond noir" width="120">
+
 # Ibidem
 
 Ibidem ouvre une sauvegarde de votre boîte mail (Gmail ou autre) pour la relire, y faire des recherches et lui poser des questions en français. L'IA qui répond tourne sur votre ordinateur : vos mails ne sont envoyés nulle part.
