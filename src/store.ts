@@ -293,7 +293,7 @@ export interface AppState {
   removeMailbox(id: string): Promise<void>;
   /** Mailbox being made out of the zip archives, and those it replaces once it is ready. */
   join: { id: string; replaces: string[] } | null;
-  /** Makes one mailbox out of every ready mailbox that comes from a zip archive. */
+  /** Makes one mailbox out of every ready mailbox that comes from a zip archive or an mbox file. */
   joinArchives(): Promise<void>;
   reindexMailbox(id: string): Promise<void>;
   cancelIndexing(id: string): Promise<void>;
@@ -1862,9 +1862,9 @@ export async function connectBackendEvents(): Promise<() => void> {
   };
 }
 
-/** The mailboxes that `joinArchives` puts together: ready, from a zip archive. */
+/** The mailboxes that `joinArchives` puts together: ready, from a zip archive or an mbox file. */
 export function joinableArchives(mailboxes: readonly MailboxInfo[]): MailboxInfo[] {
-  return mailboxes.filter((m) => m.kind === "archive_zip" && m.status === "ready");
+  return mailboxes.filter((m) => (m.kind === "archive_zip" || m.kind === "mbox") && m.status === "ready");
 }
 
 /** The joined mailbox is ready: the separate ones, whose messages it all has, leave the list. */

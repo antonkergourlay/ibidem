@@ -1,7 +1,7 @@
 /* Chat panel, right of the mail. Same tokens as the rest of the app (App.css). */
 
 .workspace.with-chat {
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) 360px;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) min(var(--chat-w, 360px), 45vw);
 }
 
 .toolbar-actions .chat-toggle {
@@ -34,15 +34,17 @@
 }
 
 .chat-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 4px 8px;
   padding: 8px 10px 8px 16px;
   border-bottom: 1px solid var(--border);
 }
 .chat-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: var(--fs-l);
   font-weight: 600;
 }
@@ -50,6 +52,7 @@
   display: flex;
 }
 .chat-model {
+  justify-self: start;
   max-width: 100%;
   height: 24px;
   margin-left: -4px;
@@ -293,6 +296,11 @@
   resize: none;
   background: transparent;
   line-height: 18px;
+}
+.chat-field textarea::placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .chat-send {
   display: grid;

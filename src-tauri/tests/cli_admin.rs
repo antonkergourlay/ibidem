@@ -362,7 +362,7 @@ fn while_the_app_runs_exclusive_commands_exit_5_and_read_ones_work() {
     for args in exclusive {
         let (code, out, err) = run(data, args);
         assert_eq!((code, out.as_str()), (5, ""), "{args:?}: {err}");
-        assert!(err.contains("Mbox Viewer"), "{args:?}: {err}");
+        assert!(err.contains("Mbox Chat"), "{args:?}: {err}");
         assert_eq!(snapshot(data), before, "{args:?} changed the data");
     }
     for args in [

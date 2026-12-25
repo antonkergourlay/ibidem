@@ -303,7 +303,60 @@ kbd {
   border-left: 1px solid var(--border);
 }
 .main.split {
-  grid-template-columns: minmax(280px, 2fr) minmax(320px, 3fr);
+  grid-template-columns: minmax(200px, var(--list-w, 40%)) minmax(280px, 1fr);
+}
+.main.split > .reader {
+  grid-area: 1 / 2;
+}
+
+/* Lines between the columns (ColumnHandle): on the border of the column that follows them, wide
+   enough to be caught with the mouse, visible under it. */
+.col-handle {
+  position: relative;
+  z-index: 5;
+  grid-row: 1;
+  justify-self: start;
+  width: 9px;
+  height: 100%;
+  margin-left: -5px;
+  cursor: col-resize;
+  touch-action: none;
+}
+.col-handle::after {
+  content: "";
+  position: absolute;
+  inset: 0 3px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.col-handle:hover::after,
+.col-handle:active::after,
+.col-handle:focus-visible::after {
+  opacity: 1;
+}
+.col-handle:focus-visible {
+  outline: none;
+}
+.col-handle-sidebar,
+.col-handle-list {
+  grid-column: 2;
+}
+.col-handle-chat {
+  grid-column: 3;
+}
+.workspace > .main-wrap {
+  grid-area: 1 / 2;
+}
+.workspace > .chat {
+  grid-area: 1 / 3;
+}
+.resizing-columns,
+.resizing-columns * {
+  cursor: col-resize !important;
+}
+.resizing-columns iframe {
+  pointer-events: none !important;
 }
 .main.split > :first-child {
   border-right: 1px solid var(--border);

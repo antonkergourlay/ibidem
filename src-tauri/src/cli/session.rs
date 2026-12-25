@@ -574,13 +574,13 @@ fn busy(
     }
 }
 
-/// Who holds the data folder, for the messages: `Mbox Viewer (process 4242)`, `the command
-/// "mbox-viewer --index" (process 5151, started at 14:02)` or `another Mbox Viewer process`.
+/// Who holds the data folder, for the messages: `Mbox Chat (process 4242)`, `the command
+/// "mbox-viewer --index" (process 5151, started at 14:02)` or `another Mbox Chat process`.
 pub(crate) fn holder_text(owner: Option<&LockOwner>) -> String {
     match owner {
-        None => "another Mbox Viewer process".to_string(),
+        None => "another Mbox Chat process".to_string(),
         Some(owner) if owner.kind == OwnerKind::App => {
-            format!("Mbox Viewer (process {})", owner.pid)
+            format!("Mbox Chat (process {})", owner.pid)
         }
         Some(owner) => {
             let command = match owner.command.as_deref() {
@@ -615,7 +615,7 @@ pub(crate) fn busy_text(
         Some(owner) if owner.kind == OwnerKind::App => {
             let mut text = format!(
                 "the data folder {path} is in use by {}. {command} {}, so it runs only while the \
-                 app is closed. Quit Mbox Viewer and run the command again, or add --wait \
+                 app is closed. Quit Mbox Chat and run the command again, or add --wait \
                  <duration> to start as soon as it quits.",
                 holder_text(Some(owner)),
                 what_changes(command)
@@ -631,7 +631,7 @@ pub(crate) fn busy_text(
             holder_text(Some(owner))
         ),
         None => format!(
-            "the data folder {path} is in use by another Mbox Viewer process, probably the app. \
+            "the data folder {path} is in use by another Mbox Chat process, probably the app. \
              Quit it and run the command again, or add --wait <duration>."
         ),
     }
@@ -883,9 +883,9 @@ mod tests {
         assert_eq!(
             error.text(),
             format!(
-                "the data folder {} is in use by Mbox Viewer (process {}). --index changes the \
+                "the data folder {} is in use by Mbox Chat (process {}). --index changes the \
                  mailbox list and the indexes, so it runs only while the app is closed. Quit \
-                 Mbox Viewer and run the command again, or add --wait <duration> to start as \
+                 Mbox Chat and run the command again, or add --wait <duration> to start as \
                  soon as it quits.\nTo open the file in the running app instead, run: \
                  mbox-viewer \"/m/Takeout.mbox\"",
                 data.display(),
@@ -940,7 +940,7 @@ mod tests {
         assert_eq!(
             error.text(),
             format!(
-                "the data folder {} is in use by another Mbox Viewer process, probably the app. \
+                "the data folder {} is in use by another Mbox Chat process, probably the app. \
                  Quit it and run the command again, or add --wait <duration>.",
                 data.display()
             )
@@ -1068,7 +1068,7 @@ mod tests {
             now.format("%Y-%m-%d %H:%M").to_string()
         );
         assert_eq!(clock_time(0, now).len(), "1970-01-01 00:00".len());
-        assert_eq!(holder_text(None), "another Mbox Viewer process");
+        assert_eq!(holder_text(None), "another Mbox Chat process");
     }
 
     #[cfg(unix)]

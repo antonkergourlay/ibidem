@@ -81,7 +81,7 @@ pub struct ArchiveListing {
 pub struct ArchivePart {
     /// Path of the `.zip` file.
     pub path: String,
-    /// Name of the entry inside it.
+    /// Name of the entry inside it; empty when `path` is itself an mbox file (`join_archives`).
     pub entry: String,
 }
 
@@ -375,6 +375,11 @@ pub fn check_parts(parts: &[ArchivePart]) -> Result<u64> {
     let mut current: Option<(PathBuf, Zip)> = None;
     for part in parts {
         let path = PathBuf::from(&part.path);
+        if part.entry.is_empty() {
+            let meta = std::fs::metadata(&path).map_err(|e| io_error(&path, e))?;
+            total = total.saturating_add(meta.len());
+            continue;
+        }
         if current.as_ref().is_none_or(|(p, _)| *p != path) {
             current = Some((path.clone(), open_zip(&path)?));
         }
@@ -689,6 +694,11 @@ pub fn extract_parts(
             let separate = previous.is_some_and(|p| !continues(p, part));
             previous = Some(part);
             let path = Path::new(&part.path);
+            if part.entry.is_empty() {
+                let file = File::open(path).map_err(|e| io_error(path, e))?;
+                extractor.copy(&part.path, file, separate)?;
+                continue;
+            }
             let mut zip = open_zip(path)?;
             let label = format!("{}: {}", path.display(), part.entry);
             let file = zip.by_name(&part.entry).map_err(|e| match e {

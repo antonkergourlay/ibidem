@@ -286,3 +286,22 @@ export const NewChatIcon = (p: IconProps) => (
     <path d="M8.5 3H4.5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5v-4M7 9l.5-2 5-5 1.5 1.5-5 5z" />
   </Svg>
 );
+/** Zoom of the open message. */
+export const ZoomOutIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="7" cy="7" r="4.5" />
+    <path d="M10.5 10.5 14 14M5.25 7h3.5" />
+  </Svg>
+);
+export const ZoomInIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="7" cy="7" r="4.5" />
+    <path d="M10.5 10.5 14 14M5.25 7h3.5M7 5.25v3.5" />
+  </Svg>
+);
+/** Two arrows between two edges: fit to the width. */
+export const ZoomFitIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M2 3v10M14 3v10M4.5 8h7M6.25 6.25 4.5 8l1.75 1.75M9.75 6.25 11.5 8 9.75 9.75" />
+  </Svg>
+);

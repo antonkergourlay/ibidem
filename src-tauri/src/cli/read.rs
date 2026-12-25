@@ -236,7 +236,7 @@ fn save_attachment(
     if length > crate::state::MAX_ATTACHMENT_SCAN_BYTES {
         return Err(CliError::Refused(format!(
             "message {id} is larger than {} MiB, too large to read its attachments here. Open it \
-             in Mbox Viewer.",
+             in Mbox Chat.",
             crate::state::MAX_ATTACHMENT_SCAN_BYTES / (1024 * 1024)
         )));
     }
@@ -246,7 +246,7 @@ fn save_attachment(
         std::panic::catch_unwind(|| crate::mbox::attachment_bytes(&raw, index)).map_err(|_| {
             CliError::Refused(format!(
                 "message {id} cannot be decoded, so its attachments cannot be read here. Open it \
-                 in Mbox Viewer."
+                 in Mbox Chat."
             ))
         })?;
     let (attachment, bytes) = decoded.map_err(|_| CliError::AttachmentNotFound(index))?;

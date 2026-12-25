@@ -1,4 +1,4 @@
-//! Command line of Mbox Viewer (spec `docs/superpowers/specs/2026-12-06-cli-complete-design.md`;
+//! Command line of Mbox Chat (spec `docs/superpowers/specs/2026-12-06-cli-complete-design.md`;
 //! contract `docs/contracts.md`, "Command line (v0.5.1)", "Surfaces (v0.6)" and "Command line,
 //! complete (v0.10)"). `main` dispatches here before anything of Tauri, like `--mcp`. The command
 //! table of [`spec`] drives the parser ([`args`]) and the help.
@@ -146,7 +146,7 @@ pub fn version_text() -> String {
 }
 
 /// Usage error of a headless build started without a command ([`ProcessArgs::App`]).
-pub const NO_WINDOW: &str = "this build of Mbox Viewer has no window (headless): give it a \
+pub const NO_WINDOW: &str = "this build of Mbox Chat has no window (headless): give it a \
      command, for example --index <path> or --search <mailbox> <query>";
 
 /// Error of a command, written to stderr as `mbox-viewer: <text>`. Two errors are equal when
@@ -288,7 +288,7 @@ impl CliError {
                 let params =
                     crate::messages::params([("name", name.clone()), ("status", status.clone())]);
                 format!(
-                    "{}: {}\nOpen Mbox Viewer so that it can index the mailbox again.",
+                    "{}: {}\nOpen Mbox Chat so that it can index the mailbox again.",
                     ErrorCode::MailboxNotReady.as_str(),
                     ErrorCode::MailboxNotReady.render(&params)
                 )
@@ -304,7 +304,7 @@ impl CliError {
             ),
             CliError::Unreadable(name) => format!(
                 "the index of mailbox \"{name}\" cannot be read right now. Retry in a moment, or \
-                 open Mbox Viewer so that it can index the mailbox again."
+                 open Mbox Chat so that it can index the mailbox again."
             ),
             CliError::SourceUnreadable { name, path, error } => format!(
                 "mailbox \"{name}\" is ready, but its mail file {path} cannot be read: {error}. \
@@ -312,7 +312,7 @@ impl CliError {
             ),
             CliError::AnnotationsUnreadable(name) => format!(
                 "the tags and folders of mailbox \"{name}\" cannot be read. Open the mailbox in \
-                 Mbox Viewer to repair them."
+                 Mbox Chat to repair them."
             ),
             CliError::AttachmentNotFound(index) => format!(
                 "{}\nRun \"{PROGRAM} --message\" for the attachments of the message and their \
@@ -506,7 +506,7 @@ pub(crate) fn load(invocation: &Invocation) -> Result<(Ctx, Registry), CliError>
             CliError::DataDir(format!("the data directory cannot be read: {e}"))
         }
         RegistryError::Corrupt { .. } => CliError::DataDir(format!(
-            "the list of mailboxes cannot be read: {e}. Open Mbox Viewer to rebuild it."
+            "the list of mailboxes cannot be read: {e}. Open Mbox Chat to rebuild it."
         )),
     })?;
     Ok((
@@ -954,7 +954,7 @@ fn attachment_error(
         },
         Code::InvalidArgument => CliError::Refused(format!(
             "message {id} is larger than {} MiB, too large to read its attachments here. Open it \
-             in Mbox Viewer.",
+             in Mbox Chat.",
             crate::state::MAX_ATTACHMENT_SCAN_BYTES / (1024 * 1024)
         )),
         _ => from_tool(ctx, mailbox, error, Some(id)),
@@ -983,7 +983,7 @@ pub(crate) fn outside_app_folders(
     match app_folder_of(ctx, dir) {
         None => Ok(()),
         Some(folder) => Err(CliError::Usage(format!(
-            "{option} cannot be inside the {folder} folder of Mbox Viewer (got {})",
+            "{option} cannot be inside the {folder} folder of Mbox Chat (got {})",
             clean(&given.to_string_lossy())
         ))),
     }
@@ -1021,7 +1021,7 @@ pub(crate) fn refuse_mailbox_source(
         None => Ok(()),
         Some((crate::export::DestinationConflict::SourceFile, source)) => {
             Err(CliError::Refused(format!(
-                "{} is the mail of a mailbox that Mbox Viewer opened (\"{}\"), and {writer} \
+                "{} is the mail of a mailbox that Mbox Chat opened (\"{}\"), and {writer} \
                  never replaces mail, even with --overwrite: choose another {choose}",
                 clean(&dest.to_string_lossy()),
                 clean(&source.name)
@@ -1029,7 +1029,7 @@ pub(crate) fn refuse_mailbox_source(
         }
         Some((crate::export::DestinationConflict::InsideSourceFolder, source)) => {
             Err(CliError::Refused(format!(
-                "--out is inside a folder of messages that Mbox Viewer opened (\"{}\"), and \
+                "--out is inside a folder of messages that Mbox Chat opened (\"{}\"), and \
                  {writer} never writes into the mail: choose another folder for --out",
                 clean(&source.name)
             )))
@@ -1367,14 +1367,14 @@ mod tests {
         assert_eq!(
             refused(&logs.join("sub")),
             format!(
-                "--out cannot be inside the logs folder of Mbox Viewer (got {})",
+                "--out cannot be inside the logs folder of Mbox Chat (got {})",
                 logs.join("sub").display()
             )
         );
         assert_eq!(
             refused(&data),
             format!(
-                "--out cannot be inside the data folder of Mbox Viewer (got {})",
+                "--out cannot be inside the data folder of Mbox Chat (got {})",
                 data.display()
             )
         );
@@ -1405,7 +1405,7 @@ mod tests {
         .expect_err("refused");
         assert!(
             error.text().starts_with(
-                "--work-dir cannot be inside the logs folder of Mbox Viewer (got given)"
+                "--work-dir cannot be inside the logs folder of Mbox Chat (got given)"
             ),
             "{}",
             error.text()
@@ -1517,7 +1517,7 @@ mod tests {
         let text = String::from_utf8(err).expect("utf-8");
         assert_eq!(
             text,
-            "mbox-viewer: this build of Mbox Viewer has no window (headless): give it a command, \
+            "mbox-viewer: this build of Mbox Chat has no window (headless): give it a command, \
              for example --index <path> or --search <mailbox> <query>\n\
              Run \"mbox-viewer --help\" for the usage.\n"
         );
@@ -1716,7 +1716,7 @@ mod tests {
         assert_eq!(report_to(&busy, &mut err), EXIT_BUSY);
         let text = String::from_utf8(err).expect("utf-8");
         assert!(text.starts_with(&format!(
-            "mbox-viewer: the data folder {} is in use by Mbox Viewer (process {}). --embed \
+            "mbox-viewer: the data folder {} is in use by Mbox Chat (process {}). --embed \
              changes the AI search data of the mailboxes",
             data.display(),
             std::process::id()

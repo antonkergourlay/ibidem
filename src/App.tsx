@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { DragGhost } from "./components/AnnotationBits";
 import { AnnotationDialogs } from "./components/AnnotationDialogs";
 import { ChatButton, ChatPanel } from "./components/ChatPanel";
+import { ColumnHandle } from "./components/ColumnHandle";
 import { HelpDialog } from "./components/HelpDialog";
 import { GearIcon, PaneIcon } from "./components/Icons";
 import appIcon from "../assets/icon.svg";
@@ -19,6 +20,7 @@ import { Toasts } from "./components/Toasts";
 import { UpdatePrompt } from "./components/UpdatePrompt";
 import { Welcome } from "./components/Welcome";
 import { connectChatEvents, useChat } from "./chatStore";
+import { splitFits, useColumns } from "./columns";
 import { t } from "./i18n";
 import { focusSearchInput, isEditableTarget } from "./lib/focus";
 import { connectBackendEvents, useLang, useStore, type AppState } from "./store";
@@ -114,28 +116,22 @@ function useShortcuts() {
   }, []);
 }
 
-/** Below this width, the chat leaves no room for the list and the reading pane side by side. */
-const NARROW = "(max-width: 1240px)";
-
-function useNarrow(): boolean {
-  const query = () => (typeof window.matchMedia === "function" ? window.matchMedia(NARROW) : null);
-  const [narrow, setNarrow] = useState(() => query()?.matches ?? false);
+/** With the chat open, the list and the reading pane may not fit side by side. */
+function useSplitFits(): boolean {
+  const [width, setWidth] = useState(() => window.innerWidth);
   useEffect(() => {
-    const media = query();
-    if (!media) return;
-    const onChange = () => setNarrow(media.matches);
-    onChange();
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
+    const onResize = () => setWidth(window.innerWidth);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
-  return narrow;
+  useChat((s) => s.open);
+  return useColumns(() => splitFits(width));
 }
 
 function MainPane() {
   const mailbox = useStore((s) => s.mailboxes.find((m) => m.id === s.activeMailboxId) ?? null);
-  const narrow = useNarrow();
-  const chatOpen = useChat((s) => s.open);
-  const readerVisible = useStore((s) => s.readerVisible) && !(chatOpen && narrow);
+  const fits = useSplitFits();
+  const readerVisible = useStore((s) => s.readerVisible) && fits;
   const openId = useStore((s) => s.openId);
   const peopleOpen = useStore((s) => s.peopleOpen);
 
@@ -162,6 +158,7 @@ function MainPane() {
     return (
       <section className="main split">
         <MessageList />
+        <ColumnHandle column="list" />
         <MessageView />
       </section>
     );
@@ -247,10 +244,16 @@ export default function App() {
       ) : hasMailboxes ? (
         <div className={chatOpen ? "workspace with-chat" : "workspace"}>
           <Sidebar />
+          <ColumnHandle column="sidebar" />
           <div className="main-wrap">
             <MainPane />
           </div>
-          {chatOpen && <ChatPanel />}
+          {chatOpen && (
+            <>
+              <ColumnHandle column="chat" />
+              <ChatPanel />
+            </>
+          )}
         </div>
       ) : (
         <Welcome />

@@ -99,7 +99,7 @@ const TMP_ATTEMPTS: u64 = 16;
 const TEMP_SLOTS: usize = 32;
 /// Application written into the macOS quarantine attribute.
 #[cfg(target_os = "macos")]
-const QUARANTINE_AGENT: &str = "Mbox Viewer";
+const QUARANTINE_AGENT: &str = "Mbox Chat";
 
 static TMP_COUNTER: AtomicU64 = AtomicU64::new(0);
 /// Age below which a leftover temporary annotations file is kept at startup (it may be an
@@ -1319,8 +1319,8 @@ impl AppState {
         }
     }
 
-    /// Opens ONE mailbox named `name` with every message of the `archive_zip` mailboxes `ids`, read
-    /// again from their archives (a message found several times is kept once). The mailboxes
+    /// Opens ONE mailbox named `name` with every message of the `mbox` and `archive_zip` mailboxes
+    /// `ids`, read again from their files (a message found several times is kept once). The mailboxes
     /// themselves are left as they are: the caller removes them once the new one is ready. The
     /// same mailboxes always give the same new one (no double indexing).
     pub fn join_archives(
@@ -1336,13 +1336,19 @@ impl AppState {
                 .iter()
                 .find(|m| m.id == *id)
                 .ok_or_else(|| AppError::MailboxNotFound(id.clone()))?;
-            if info.archive_parts.is_empty() {
-                return Err(AppError::Other(format!(
-                    "\"{}\" does not come from a zip archive and cannot be joined",
-                    info.name
-                )));
+            match info.kind {
+                MailboxKind::Mbox => parts.push(ArchivePart {
+                    path: info.path.clone(),
+                    entry: String::new(),
+                }),
+                MailboxKind::ArchiveZip => parts.extend(info.archive_parts.iter().cloned()),
+                _ => {
+                    return Err(AppError::Other(format!(
+                        "\"{}\" is neither an mbox file nor a zip archive and cannot be joined",
+                        info.name
+                    )));
+                }
             }
-            parts.extend(info.archive_parts.iter().cloned());
         }
         let source = crate::import::archive::join_sources(name.trim(), &parts);
         self.open_archive_source(source, emitter)
@@ -8082,7 +8088,7 @@ mod tests {
             {
                 let q = quarantine_of(file).unwrap_or_default();
                 assert!(q.starts_with("0081;"), "{}: {q:?}", file.display());
-                assert!(q.contains(";Mbox Viewer;"), "{q:?}");
+                assert!(q.contains(";Mbox Chat;"), "{q:?}");
             }
             #[cfg(windows)]
             {

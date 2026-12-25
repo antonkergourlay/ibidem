@@ -1,4 +1,4 @@
-//! Library of Mbox Viewer: the engine (mbox, index, state, annotations, model), the command line
+//! Library of Mbox Chat: the engine (mbox, index, state, annotations, model), the command line
 //! (`cli`) and the MCP server (`mcp`). With the default Cargo feature `gui`, also the Tauri app
 //! (`gui`, `commands`, `links`, `busy`); without it (`--no-default-features`) the same executable
 //! has no window (spec `docs/superpowers/specs/2026-12-07-headless-build-and-docker-design.md`).

@@ -1,6 +1,6 @@
 > **Mbox Chat** is a modified version of [Mbox Viewer](https://github.com/baptgb/mbox-viewer) by
 > Baptiste Gouby (MIT licence). It adds a chat about your mail with a model that runs on your
-> computer through [Ollama](https://ollama.com). In French: [LISEZMOI.md](LISEZMOI.md). The rest of
+> computer through [Ollama](https://ollama.com). In French: [README.md](README.md). The rest of
 > this file is the original documentation.
 
 # Mbox Viewer

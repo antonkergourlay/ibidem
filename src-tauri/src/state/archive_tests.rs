@@ -716,16 +716,36 @@ fn joined_split_parts_stay_in_order_and_other_sources_are_refused() {
         ]
     );
     assert_eq!(settle(&env.state, &events, info).message_count, 4);
+    // An mbox file joins too; a folder of messages does not.
     let mbox = env.data.with_file_name("plain.mbox");
     std::fs::write(
         &mbox,
-        "From a@b Mon Jan  1 00:00:00 2024\nSubject: x\n\ny\n",
+        "From a@b Mon Jan  1 00:00:00 2024\nSubject: Plain\n\ny\n",
     )
     .expect("write");
     let plain = env.state.open_mailbox(&mbox, events.clone()).expect("open");
+    let plain = settle(&env.state, &events, plain);
+    ids.push(plain.id);
+    let info = env
+        .state
+        .join_archives(&ids, "All", events.clone())
+        .expect("join");
+    let all = settle(&env.state, &events, info);
+    assert_eq!(all.message_count, 5);
+    assert_eq!(subjects(&env.state, &all.id, "plain"), ["Plain"]);
+    let back = AppState::load(env.data.clone())
+        .list()
+        .into_iter()
+        .find(|m| m.id == all.id)
+        .expect("restored");
+    assert_eq!(back.status, MailboxStatus::Ready);
+    let maildir = env
+        .state
+        .open_mailbox(&fixture("maildir"), events.clone())
+        .expect("open");
     assert!(
         env.state
-            .join_archives(&[plain.id], "All", events.clone())
+            .join_archives(&[maildir.id], "All", events.clone())
             .is_err()
     );
 }

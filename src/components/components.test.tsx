@@ -816,7 +816,7 @@ describe("update prompt", () => {
     useStore.setState({ updatePrompt: PROMPT });
     render(<UpdatePrompt />);
     const dialog = screen.getByTestId("update-prompt");
-    expect(within(dialog).getByText("Mbox Viewer 0.0.1 is out")).toBeTruthy();
+    expect(within(dialog).getByText("Mbox Chat 0.0.1 is out")).toBeTruthy();
     expect(dialog.textContent).toContain(
       "You have 0.0.0-mock. Download it from the release page, then install it as you did the first time; your mailboxes, tags and folders stay.",
     );
@@ -845,7 +845,7 @@ describe("update prompt", () => {
     const open = vi.spyOn(mockApi, "openExternal").mockResolvedValue();
     useStore.setState({ updatePrompt: PROMPT });
     render(<UpdatePrompt />);
-    expect(screen.getByText("Mbox Viewer 0.0.1 est disponible")).toBeTruthy();
+    expect(screen.getByText("Mbox Chat 0.0.1 est disponible")).toBeTruthy();
     fireEvent.click(screen.getByTestId("update-later"));
     await waitFor(async () => expect((await mockApi.getSettings()).updates.skipped).toBe("0.0.1"));
     expect(open).not.toHaveBeenCalled();

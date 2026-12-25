@@ -301,7 +301,7 @@ Spec: `docs/superpowers/specs/2026-12-02-mcp-server-design.md`. Backend: `src-ta
   - `executable_warning: "translocated" | "removable_volume" | "dev_build" | "unquotable_path" |
     null`: path under `/AppTranslocation/` (changes after a reboot), under `/Volumes/` (disk image
     or external disk, gone on eject) or, on Linux, under `/media/` or `/run/media/` (removable media), development build, or the Windows quoting case above. The UI shows a warning
-    above the copy buttons (for example "Move Mbox Viewer to the Applications folder, open it from
+    above the copy buttons (for example "Move Mbox Chat to the Applications folder, open it from
     there, then copy the configuration."). `translocated` and `removable_volume` also disable the
     extension export (v0.4.1, the backend refuses it with `bundle_temporary_location`);
     `dev_build` and `unquotable_path` do not (the bundle carries its own copy of the executable).
@@ -499,7 +499,7 @@ straightforward way to install a local MCP server in Claude Desktop (double-clic
 the token declared as a sensitive `user_config` field). The token is never embedded in a bundle.
 
 - Command `export_mcp_bundle()` → `string | null`: native "Save as" dialog on the Rust side
-  (default `~/Downloads/Mbox Viewer.mcpb`), writes the bundle for the current platform (a copy of
+  (default `~/Downloads/Mbox Chat.mcpb`), writes the bundle for the current platform (a copy of
   the running executable under `server/`, `manifest.json`, `icon.png`), returns the written path or
   `null` when cancelled. Requires `Settings.mcp.enabled` (error code `mcp_disabled` otherwise).
   Refused before the dialog, error code `bundle_temporary_location`, when the app runs translocated or
@@ -521,15 +521,15 @@ the token declared as a sensitive `user_config` field). The token is never embed
 - `McpConfigSnippets` gains `bundle_hint: "download" | "export"` (always `"export"` from the app).
 - `Api.exportMcpBundle(): Promise<string | null>`; mock returns a fixed path. `Api.copyText` is used
   for a new "Copy token" button (the token is copied alone).
-- Manifest (manifest_version 0.3): name `mbox-viewer`, display_name `Mbox Viewer`, version = app
+- Manifest (manifest_version 0.3): name `mbox-viewer`, display_name `Mbox Chat`, version = app
   version, server.type `binary`, entry_point `server/mbox-viewer` (`.exe` on Windows),
   mcp_config.command `${__dirname}/server/mbox-viewer` with a `win32` platform override, args
   `["--mcp"]`, env `MBOX_VIEWER_MCP_TOKEN` = `${user_config.token}`, user_config.token (string,
   sensitive, required), compatibility.platforms `["darwin"]`, `["win32"]` or `["linux"]` (v0.5.1,
   `BundlePlatform::Linux`, same entry point and command as macOS), tools list, license MIT,
   homepage and documentation URLs, icon `icon.png`.
-- Release assets: `Mbox Viewer_<version>_macos.mcpb`, `Mbox Viewer_<version>_windows.mcpb` and
-  `Mbox Viewer_<version>_linux.mcpb` (v0.5.1, exported on ubuntu-22.04 from the plain release
+- Release assets: `Mbox Chat_<version>_macos.mcpb`, `Mbox Chat_<version>_windows.mcpb` and
+  `Mbox Chat_<version>_linux.mcpb` (v0.5.1, exported on ubuntu-22.04 from the plain release
   executable, which needs the WebKitGTK 4.1 runtime libraries where it runs),
   built by `release.yml` with `--export-mcpb` and attached next to the installers.
 
@@ -714,7 +714,7 @@ a closed pipe).
   `docs/messages.md` are used where they exist: `mailbox not found: <arg>`,
   `message not found: <id>` and `mailbox_not_ready: mailbox "<name>" is not ready (<status>)`,
   with the status of `list_mailboxes`. An unreadable annotations file gives `the tags and folders
-  of mailbox "<name>" cannot be read. Open the mailbox in Mbox Viewer to repair them.` Arguments
+  of mailbox "<name>" cannot be read. Open the mailbox in Mbox Chat to repair them.` Arguments
   echoed in a usage error are cut at 60 characters, with control characters and invisible format
   characters (bidi overrides and isolates, zero-width characters: `sanitize::is_smuggling_char`)
   replaced by `?`.
@@ -1226,7 +1226,8 @@ emails have short references (`M1`, `M2`) that stay the same for the whole sessi
 ## Joined archives
 
 `join_archives(mailboxIds, name)` → `MailboxInfo`: one `archive_zip` mailbox with every entry of the
-given `archive_zip` mailboxes, extracted again from the archives. The parts of a split export stay
+given `archive_zip` mailboxes and every message of the given `mbox` ones (an `ArchivePart` with an
+empty `entry`), read again from their files. The parts of a split export stay
 in order; a blank line separates the other files. A message with the same content (envelope line
 aside) is indexed once in any mailbox made of two parts or more. The given mailboxes are not
 removed: the frontend does it when the new one is `ready`, so a failure loses nothing.
@@ -1903,7 +1904,7 @@ An exclusive session (`cli::session::Session::exclusive`):
 5. Reads the registry with `cli::load` (`Registry::try_load`). A `mailboxes.json` that cannot be
    parsed or read ends the session with exit 3 before any state exists: the guard is dropped (the
    note is removed, the lock released) and nothing is written. Stderr: `the list of mailboxes
-   cannot be read: <parse error>. Open Mbox Viewer to rebuild it.` (corrupt) or `the data
+   cannot be read: <parse error>. Open Mbox Chat to rebuild it.` (corrupt) or `the data
    directory cannot be read: <io error>` (unreadable). A missing file is an empty list. Without
    this check the state would take the file for an empty list, write that list over it at the
    first change, and the next session would delete the other mailboxes' indexes as orphans.
@@ -1942,13 +1943,13 @@ versions before 0.10, so an older app and a command line of 0.10 exclude each ot
   shows a native message (`busy::show_and_exit`, non-blocking `dialog().message(..).show(..)`;
   the callback exits with code 1). The text is in English or French (`locale::resolve` on the
   stored language setting), in Rust and not in `docs/messages.md`, because no frontend ever
-  renders it. The title is "Data folder in use". With a command line owner it reads "Mbox Viewer
+  renders it. The title is "Data folder in use". With a command line owner it reads "Mbox Chat
   cannot open its data folder because the command “mbox-viewer --index” (process 5151, started
-  at 14:02) is using it. Wait for it to finish or stop it, then open Mbox Viewer again." (curly
+  at 14:02) is using it. Wait for it to finish or stop it, then open Mbox Chat again." (curly
   quotes, like the other native dialogs, where the spec has backticks; « » in French); a command
   started on another day reads `started on YYYY-MM-DD at HH:MM`, and a time that cannot be shown
-  is left out. With an app owner or no note: "Another Mbox Viewer process is using the data
-  folder <path>. Close it, then open Mbox Viewer again."
+  is left out. With an app owner or no note: "Another Mbox Chat process is using the data
+  folder <path>. Close it, then open Mbox Chat again."
 - Quitting (`RunEvent::Exit`): the app calls `cancel_all()` and `wait_idle` with a deadline of
   5 s (`EXIT_JOBS_DEADLINE`, `stop_work_before_exit`): indexing jobs, source checks, embedding
   jobs and the model install are cancelled and waited for. Then it drops the guard (removes the
@@ -2397,8 +2398,8 @@ Exit 6 is the only exception to "stdout stays empty on error" (`Reply::failed`).
 errors print `<code>: <message>` with the text of `docs/messages.md` (`CliError::App`). Texts
 after `mbox-viewer: ` on stderr:
 
-- App busy: `the data folder <path> is in use by Mbox Viewer (process 4242). --reindex changes
-  the mailbox list and the indexes, so it runs only while the app is closed. Quit Mbox Viewer and
+- App busy: `the data folder <path> is in use by Mbox Chat (process 4242). --reindex changes
+  the mailbox list and the indexes, so it runs only while the app is closed. Quit Mbox Chat and
   run the command again, or add --wait <duration> to start as soon as it quits.` What the command
   changes is `the mailbox list and the indexes` (`--index`, `--update`, `--reindex`, `--remove`),
   `the AI search data of the mailboxes` (`--embed`), `the settings` (`--set-settings`, `--share`,
@@ -2408,7 +2409,7 @@ after `mbox-viewer: ` on stderr:
 - Command busy: `the data folder <path> is in use by the command "mbox-viewer --index" (process
   5151, started at 14:02). Wait for it to end, or add --wait <duration>.` The time is `HH:MM`
   local time today, `YYYY-MM-DD HH:MM` on another day.
-- Unknown holder (no note): `the data folder <path> is in use by another Mbox Viewer process,
+- Unknown holder (no note): `the data folder <path> is in use by another Mbox Chat process,
   probably the app. Quit it and run the command again, or add --wait <duration>.`
 - Wait expired: `the data folder is still in use after waiting 6h, so nothing was changed.` (the
   duration in its largest exact unit: `2d`, `6h`, `90m`, `45s`).
@@ -2615,7 +2616,7 @@ and `cargo clippy --no-default-features --all-targets -- -D warnings` pass.
 pub const HEADLESS: bool = cfg!(not(feature = "gui"));
 pub const HEADLESS_SUFFIX: &str = " (headless)";
 pub fn version_text() -> String;            // "mbox-viewer <version>\n", + " (headless)" when HEADLESS
-pub const NO_WINDOW: &str = "this build of Mbox Viewer has no window (headless): give it a \
+pub const NO_WINDOW: &str = "this build of Mbox Chat has no window (headless): give it a \
      command, for example --index <path> or --search <mailbox> <query>";
 pub fn no_window() -> i32;                  // NO_WINDOW as CliError::Usage on stderr, returns 2
 pub fn no_window_to(err: &mut dyn Write) -> i32;   // same, into `err` (tests)
@@ -2624,14 +2625,14 @@ pub fn no_window_to(err: &mut dyn Write) -> i32;   // same, into `err` (tests)
 | Situation | Build | stdout | stderr | Exit |
 |---|---|---|---|---|
 | `mbox-viewer` (no argument), `mbox-viewer Inbox.mbox`, a non-Unicode first argument | default | (window) | (window) | unchanged |
-| same | headless | empty | `mbox-viewer: this build of Mbox Viewer has no window (headless): give it a command, for example --index <path> or --search <mailbox> <query>` then `Run "mbox-viewer --help" for the usage.` | 2 |
+| same | headless | empty | `mbox-viewer: this build of Mbox Chat has no window (headless): give it a command, for example --index <path> or --search <mailbox> <query>` then `Run "mbox-viewer --help" for the usage.` | 2 |
 | `mbox-viewer --version` | default | `mbox-viewer <version>` | empty | 0 |
 | `mbox-viewer --version` | headless | `mbox-viewer <version> (headless)` | empty | 0 |
 | `mbox-viewer --version --json` | both | empty | unchanged usage error (`--json` is not accepted) | 2 |
 | every other command, `--mcp`, `--export-mcpb` | headless | identical to the default build | identical | identical |
 
 The headless text is a plain command line text (`CliError::Usage`, `EXIT_USAGE` = 2), not a coded
-message. Unchanged in both builds: `--help` (header `Mbox Viewer <version> command line`), the MCP
+message. Unchanged in both builds: `--help` (header `Mbox Chat <version> command line`), the MCP
 `serverInfo.version`, the owner note `version` (`.lock-owner.json`), `--paths`. A script detects
 the headless build with `mbox-viewer --version | grep -q '(headless)'`.
 
@@ -2650,7 +2651,7 @@ the headless build with `mbox-viewer --version | grep -q '(headless)'`.
 - Environment: `HOME=/state`, `XDG_DATA_HOME=/state`, `XDG_CONFIG_HOME=/state/config`,
   `XDG_CACHE_HOME=/state/cache`. `VOLUME /state` (created with mode 0700, owner 1000),
   `WORKDIR /data`.
-- Labels: `org.opencontainers.image.title` (`Mbox Viewer (headless)`), `description`, `source`
+- Labels: `org.opencontainers.image.title` (`Mbox Chat (headless)`), `description`, `source`
   (`https://github.com/baptgb/mbox-viewer`), `url`, `documentation`
   (`https://baptgb.github.io/mbox-viewer/docs/command-line/docker.html`), `licenses` (`MIT`),
   `version` (`ARG VERSION=dev`).

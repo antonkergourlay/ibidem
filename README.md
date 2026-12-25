@@ -20,7 +20,7 @@ Une fois l'appli installée, le dossier du projet peut être supprimé si on ne 
 
 1. Exporter ses mails sur https://takeout.google.com (cocher seulement « Messagerie »).
 2. Glisser le fichier zip dans la fenêtre. Les autres boîtes marchent aussi si elles exportent en `.mbox` ou `.eml`.
-3. Si l'export est en plusieurs zips et que chacun donne une boîte, cliquer sur « Réunir les archives » sous la liste des boîtes. Les doublons sont écartés.
+3. Si l'export est en plusieurs fichiers (zip ou `.mbox`) et que chacun donne une boîte, cliquer sur « Réunir les boîtes » sous la liste. Les doublons sont écartés.
 4. Cliquer sur « Discuter ». L'appli regarde la mémoire de l'ordinateur et propose un modèle :
 
 | Mémoire | Modèle conseillé | Téléchargement |
@@ -30,6 +30,20 @@ Une fois l'appli installée, le dossier du projet peut être supprimé si on ne 
 | moins de 8 Go | Qwen 3.5 2B | 2,7 Go |
 
 Le modèle se change à tout moment en haut du panneau.
+
+### Zoom sur le mail
+
+Un mail s'ouvre ajusté à la largeur de sa colonne. Pour le changer :
+
+- boutons − et + au-dessus du mail, et le bouton à côté pour revenir à la largeur ;
+- Mac : Cmd, Option ou Ctrl avec la molette, ou pincer sur le trackpad ; Cmd + / Cmd − / Cmd 0 au clavier ;
+- Windows : Ctrl ou Alt avec la molette, ou pincer sur le pavé tactile ; Ctrl + / Ctrl − / Ctrl 0 au clavier.
+
+### Largeur des colonnes
+
+Appuyer sur la ligne entre deux colonnes et glisser. Un double-clic sur la ligne remet la largeur de départ. Les largeurs sont gardées.
+
+### Recherche par le sens
 
 La recherche « par le sens » (bouton Recherche IA) est à part : un petit modèle de 149 Mo. Une fois installé, la discussion s'en sert aussi.
 
@@ -44,7 +58,6 @@ La recherche « par le sens » (bouton Recherche IA) est à part : un petit mod�
 
 - Un petit modèle se trompe parfois. Chaque réponse liste les mails cités : un clic pour vérifier.
 - Pas encore de version Windows ou Linux préparée.
-- Dans certains écrans, le nom « Mbox Viewer » du projet d'origine apparaît encore.
 
 ## Code
 

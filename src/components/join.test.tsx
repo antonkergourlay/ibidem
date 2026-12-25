@@ -23,24 +23,24 @@ async function openTwo() {
 }
 
 describe("putting the archives together", () => {
-  it("replaces the separate mailboxes once the joined one is ready", async () => {
+  it("replaces the zip archives and the mbox file once the joined one is ready", async () => {
     const button = await openTwo();
     const before = names();
     expect(before).toHaveLength(3);
-    expect(button).toHaveTextContent("Put the 2 archives together");
+    expect(button).toHaveTextContent("Put the 3 mailboxes together");
     fireEvent.click(button);
     fireEvent.click(screen.getByTestId("join-confirm"));
-    await waitFor(() => expect(names().filter((n) => n === "All mail")).toHaveLength(2)); // the mailbox of the mock has this name too
+    await waitFor(() => expect(names().filter((n) => n === "All mail")).toHaveLength(2)); // the mbox file of the mock has this name too
     // still being made: nothing is removed, and the button is gone
     expect(names()).toHaveLength(4);
     expect(screen.queryByTestId("join-archives")).toBeNull();
-    await waitFor(() => expect(names()).toHaveLength(2), { timeout: 15000 });
+    await waitFor(() => expect(names()).toHaveLength(1), { timeout: 15000 });
     const joinedId = () => useStore.getState().mailboxes.find((m) => m.name === "All mail" && m.kind === "archive_zip")?.id;
     await waitFor(() => expect(useStore.getState().activeMailboxId).toBe(joinedId()));
     const s = useStore.getState();
     const joined = s.mailboxes.find((m) => m.name === "All mail" && m.kind === "archive_zip");
     expect(joined).toMatchObject({ status: "ready" });
-    expect(await mockApi.listMailboxes()).toHaveLength(2);
+    expect(await mockApi.listMailboxes()).toHaveLength(1);
   }, 40000);
 
   it("keeps them when it fails", async () => {

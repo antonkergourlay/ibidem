@@ -179,7 +179,7 @@ pub(crate) fn over_allowance(ctx: &Ctx, dir: &Path) -> ToolError {
     if ctx.written.remaining() <= free_space(dir).map_or(u64::MAX, |free| free / 2) {
         ToolError::invalid(format!(
             "This MCP session already wrote close to {} GiB of files, the most one session may \
-             write. Tell the user, who can export more from Mbox Viewer or start a new session.",
+             write. Tell the user, who can export more from Mbox Chat or start a new session.",
             ctx.written.limit / GIB
         ))
     } else {
@@ -261,7 +261,7 @@ fn out_of_date(folder: &crate::annotations::StoredFolder) -> crate::query::Warni
         );
     crate::query::Warning::other(format!(
         "the dynamic folder \"{name}\" may be out of date ({when}), so the export holds its \
-         messages as of that refresh. Open Mbox Viewer to refresh it."
+         messages as of that refresh. Open Mbox Chat to refresh it."
     ))
 }
 
@@ -418,7 +418,7 @@ fn tool_error(problem: ExportProblem) -> ToolError {
         ExportProblem::TooLarge(max) => ToolError::invalid(format!(
             "The selected messages exceed {} MiB, the most this session may still write into \
              the export folder (a session quota, and at most half of the free disk space). \
-             Narrow the selection, or tell the user to export from Mbox Viewer.",
+             Narrow the selection, or tell the user to export from Mbox Chat.",
             max / (1024 * 1024)
         )),
         ExportProblem::Exists(name) => ToolError::invalid(format!(

@@ -105,6 +105,11 @@ function ProgressLine({ label, pct }: { label: string; pct: number }) {
   );
 }
 
+/** Where the messages come from; mbox files put together (`joinArchives`) have parts without entry. */
+function sourceLine(m: MailboxInfo): string | null {
+  return m.archive_parts?.some((p) => p.entry === "") ? t("join.source") : sourceText(m.kind);
+}
+
 function MailboxStatusLine({ m }: { m: MailboxInfo }) {
   switch (m.status) {
     case "indexing": {
@@ -148,7 +153,7 @@ function MailboxStatusLine({ m }: { m: MailboxInfo }) {
             {tn("sidebar.messages", m.message_count)}
             <span className="mb-size">{formatSize(m.size_bytes, getLocale())}</span>
           </span>
-          {sourceText(m.kind) !== null && <span className="mb-meta mb-source">{sourceText(m.kind)}</span>}
+          {sourceLine(m) !== null && <span className="mb-meta mb-source">{sourceLine(m)}</span>}
         </>
       );
   }
@@ -167,7 +172,7 @@ function SourceWarningBadge({ m }: { m: MailboxInfo }) {
 
 /** Button that makes one mailbox out of those opened from zip archives, with its confirmation. */
 function JoinArchives() {
-  const count = useStore((s) => (s.join || s.mailboxes.some((m) => m.kind === "archive_zip" && m.status === "indexing") ? 0 : joinableArchives(s.mailboxes).length));
+  const count = useStore((s) => (s.join || s.mailboxes.some((m) => m.status === "indexing") ? 0 : joinableArchives(s.mailboxes).length));
   const joinArchives = useStore((s) => s.joinArchives);
   const [asking, setAsking] = useState(false);
   if (count < 2) return null;

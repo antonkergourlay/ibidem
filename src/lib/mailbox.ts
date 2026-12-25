@@ -63,7 +63,9 @@ export function sourceTitle(m: Pick<MailboxInfo, "kind" | "path"> & Partial<Pick
     case "archive_zip":
       if (!first) return t("sidebar.kindTitle.archive_zip", { path: m.path });
       return parts.length > 1
-        ? t("sidebar.kindTitle.archiveJoined", { count: parts.length, entry: first.entry, path: first.path })
+        ? parts.some((p) => p.entry === "")
+          ? parts.map((p) => (p.entry ? `${p.path}: ${p.entry}` : p.path)).join("\n")
+          : t("sidebar.kindTitle.archiveJoined", { count: parts.length, entry: first.entry, path: first.path })
         : t("sidebar.kindTitle.archiveEntry", { entry: first.entry, path: first.path });
     case "maildir":
     case "gzip":

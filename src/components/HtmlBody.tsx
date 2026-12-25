@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { InlineImage } from "../api";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { getApi, type InlineImage } from "../api";
 import { t } from "../i18n";
 import { createHeightTracker, measureContentHeight } from "../lib/autoHeight";
+import { listenersRun, relayPointer } from "../lib/framePointer";
 import { buildSrcDoc, sanitizeEmailHtml } from "../lib/sanitize";
+import { listenZoom, useReaderZoom, type ZoomAnchor } from "../readerZoom";
 import { useStore } from "../store";
 
 interface Props {
@@ -14,6 +16,8 @@ interface Props {
 
 const INITIAL_HEIGHT = 240;
 const MAX_HEIGHT = 60_000;
+/** Widest layout given to a message that does not fit its pane. */
+const MAX_WIDTH = 5_000;
 
 /** Link (`a[href]`, `area[href]`) targeted by a click, including when the target is a text node. */
 function linkFromEvent(e: Event): Element | null {
@@ -39,6 +43,9 @@ function linkFromEvent(e: Event): Element | null {
   *   new-window request, hence `allow-popups` (without `allow-popups-to-escape-sandbox`), which the
   *   backend must handle (`on_new_window`: open the filtered URL with the opener, refuse the window).
   * - Same WebKit limitation for relaying keyboard shortcuts pressed inside the iframe.
+ * - Zoom (`readerZoom.ts`): the iframe is laid out in the width it needs, then scaled. Under
+ *   WebKit, the mouse goes to the container (`lib/framePointer.ts`), which is what makes the wheel
+ *   and the trackpad usable over the message.
  */
 export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) {
   const sanitized = useMemo(() => sanitizeEmailHtml(html, { inlineImages, allowRemote }), [html, inlineImages, allowRemote]);
@@ -46,6 +53,79 @@ export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) 
   const frameRef = useRef<HTMLIFrameElement>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
   const [tracker] = useState(() => createHeightTracker(INITIAL_HEIGHT, MAX_HEIGHT));
+  const hostRef = useRef<HTMLDivElement>(null);
+  const sizerRef = useRef<HTMLDivElement>(null);
+  const scaleRef = useRef(1);
+  const zoom = useReaderZoom((s) => s.zoom);
+
+  /**
+   * Lays the document out in the width it needs, then scales it. A message with images or tables is
+   * magnified as it is (an image grows, and the pane scrolls sideways); one made of text only wraps
+   * again in the pane, like with the zoom of a browser. `anchor` stays where it is on the screen.
+   */
+  const layout = useCallback(
+    (anchor: ZoomAnchor | null) => {
+      const host = hostRef.current;
+      const sizer = sizerRef.current;
+      const frame = frameRef.current;
+      const doc = frame?.contentDocument;
+      if (!host || !sizer || !frame || !doc?.documentElement) return;
+      const pane = host.clientWidth;
+      const wanted = useReaderZoom.getState().zoom;
+      if (pane <= 0) return; // not displayed
+
+      // what is under the anchor, to find it again after the text has wrapped differently
+      let mark: { el: Element; fx: number; fy: number } | null = null;
+      if (anchor) {
+        const f = frame.getBoundingClientRect();
+        const x = (anchor.x - f.left) / scaleRef.current;
+        const y = (anchor.y - f.top) / scaleRef.current;
+        const el = doc.elementFromPoint(x, y) ?? doc.body;
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) mark = { el, fx: (x - r.left) / r.width, fy: (y - r.top) / r.height };
+      }
+
+      const textOnly = doc.body.querySelector("img, table, svg") === null;
+      const available = wanted === "fit" || !textOnly ? pane : pane / wanted;
+      frame.style.width = `${available}px`;
+      const needed = Math.min(MAX_WIDTH, doc.documentElement.scrollWidth);
+      const width = needed > available + 1 ? needed : available;
+      frame.style.width = `${width}px`;
+      const scale = wanted === "fit" ? Math.min(1, pane / width) : wanted;
+      const next = tracker.next(measureContentHeight(doc), false);
+      if (next !== null) frame.style.height = `${next}px`;
+      frame.style.transform = scale === 1 ? "" : `scale(${scale})`;
+      sizer.style.width = `${Math.floor(width * scale)}px`;
+      sizer.style.height = `${Math.ceil(tracker.height * scale)}px`;
+      scaleRef.current = scale;
+      useReaderZoom.getState().applied(scale);
+
+      if (anchor && mark) {
+        const f = frame.getBoundingClientRect();
+        const r = mark.el.getBoundingClientRect();
+        host.scrollLeft += f.left + (r.left + mark.fx * r.width) * scale - anchor.x;
+        const scroller = host.closest(".reader-scroll");
+        if (scroller) scroller.scrollTop += f.top + (r.top + mark.fy * r.height) * scale - anchor.y;
+      }
+    },
+    [tracker],
+  );
+
+  useLayoutEffect(() => layout(useReaderZoom.getState().anchor), [zoom, layout]);
+
+  // the pane changes width (window, columns)
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host || typeof ResizeObserver === "undefined") return;
+    let last = host.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (host.clientWidth === last) return;
+      last = host.clientWidth;
+      layout(null);
+    });
+    ro.observe(host);
+    return () => ro.disconnect();
+  }, [layout]);
 
   useEffect(() => {
     onBlocked(sanitized.blockedRemote);
@@ -70,10 +150,17 @@ export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) 
     tracker.reset();
     const measure = (fromObserver: boolean) => {
       const next = tracker.next(measureContentHeight(doc), fromObserver);
-      if (next !== null) frame.style.height = `${next}px`;
+      if (next === null) return;
+      frame.style.height = `${next}px`;
+      if (sizerRef.current) sizerRef.current.style.height = `${Math.ceil(next * scaleRef.current)}px`;
     };
-    const onImageLoad = () => measure(false);
+    // an image may also change the width the message needs
+    const onImageLoad = () => {
+      measure(false);
+      layout(null);
+    };
     measure(false);
+    layout(null);
     const images = Array.from(doc.images);
     for (const img of images) img.addEventListener("load", onImageLoad);
     let ro: ResizeObserver | null = null;
@@ -121,7 +208,29 @@ export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) 
     };
     doc.addEventListener("keydown", onKeyDown);
 
+    const place = (x: number, y: number) => {
+      const f = frame.getBoundingClientRect();
+      return { x: f.left + x * scaleRef.current, y: f.top + y * scaleRef.current };
+    };
+    const host = hostRef.current;
+    const native = listenersRun(doc);
+    frame.style.pointerEvents = native ? "" : "none";
+    const stopPointer = native
+      ? listenZoom(doc, place)
+      : host &&
+        relayPointer({
+          host,
+          doc,
+          toFrame: (x, y) => {
+            const f = frame.getBoundingClientRect();
+            return { x: (x - f.left) / scaleRef.current, y: (y - f.top) / scaleRef.current };
+          },
+          openLink: (link) => void useStore.getState().openLink(link.getAttribute("href")),
+          copyText: (text) => void getApi().then((api) => api.copyText(text)),
+        });
+
     cleanupRef.current = () => {
+      stopPointer?.();
       ro?.disconnect();
       for (const img of images) img.removeEventListener("load", onImageLoad);
       doc.removeEventListener("click", onLinkClick);
@@ -131,16 +240,19 @@ export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) 
   };
 
   return (
-    <iframe
-      ref={frameRef}
-      className="html-body"
-      title={t("reader.htmlTitle")}
-      sandbox="allow-same-origin allow-popups"
-      referrerPolicy="no-referrer"
-      srcDoc={srcDoc}
-      onLoad={onLoad}
-      style={{ height: INITIAL_HEIGHT }}
-      data-testid="message-html"
-    />
+    <div ref={hostRef} className="html-body" data-testid="message-html-host">
+      <div ref={sizerRef} className="html-body-size">
+        <iframe
+          ref={frameRef}
+          title={t("reader.htmlTitle")}
+          sandbox="allow-same-origin allow-popups"
+          referrerPolicy="no-referrer"
+          srcDoc={srcDoc}
+          onLoad={onLoad}
+          style={{ height: INITIAL_HEIGHT }}
+          data-testid="message-html"
+        />
+      </div>
+    </div>
   );
 }

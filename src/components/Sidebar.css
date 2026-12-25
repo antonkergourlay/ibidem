@@ -211,6 +211,12 @@
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--text-2);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sb-help svg {
+  flex: none;
 }
 .sb-help:hover {
   background: var(--hover);

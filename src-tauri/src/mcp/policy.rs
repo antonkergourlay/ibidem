@@ -88,7 +88,7 @@ impl ToolError {
     pub fn disabled() -> Self {
         Self::new(
             Code::McpDisabled,
-            "The Mbox Viewer MCP server is turned off. Ask the user to turn it on in Mbox Viewer > \
+            "The Mbox Chat MCP server is turned off. Ask the user to turn it on in Mbox Chat > \
              Settings > MCP server; no restart of this client is needed.",
         )
     }
@@ -97,7 +97,7 @@ impl ToolError {
         Self::new(
             Code::InvalidToken,
             "The token in this client configuration is not the current one. Ask the user to copy \
-             the configuration again from Mbox Viewer > Settings > MCP server and restart this \
+             the configuration again from Mbox Chat > Settings > MCP server and restart this \
              client.",
         )
     }
@@ -120,7 +120,7 @@ impl ToolError {
             Code::MailboxNotReady,
             format!(
                 "Mailbox \"{name}\" is {status} (indexing, modified on disk, or missing). Ask the \
-                 user to open Mbox Viewer so it can reindex, then retry."
+                 user to open Mbox Chat so it can reindex, then retry."
             ),
         )
     }
@@ -129,7 +129,7 @@ impl ToolError {
         Self::new(
             Code::WritesNotAllowed,
             "Changes to tags and folders are not allowed. Ask the user to turn on 'Allow changes' \
-             in Mbox Viewer > Settings > MCP server if they want this.",
+             in Mbox Chat > Settings > MCP server if they want this.",
         )
     }
 
@@ -137,7 +137,7 @@ impl ToolError {
         Self::new(
             Code::ExportDirNotSet,
             "No usable export folder is set, so attachments cannot be saved. Ask the user to \
-             choose an export folder in Mbox Viewer > Settings > MCP server.",
+             choose an export folder in Mbox Chat > Settings > MCP server.",
         )
     }
 
@@ -171,7 +171,7 @@ impl ToolError {
         Self::new(
             Code::Internal,
             "The server could not complete the call. Retry once; if it fails again, tell the user \
-             to check the Mbox Viewer MCP logs.",
+             to check the Mbox Chat MCP logs.",
         )
     }
 }
@@ -313,7 +313,7 @@ mod tests {
         );
         assert_eq!(
             ToolError::mailbox_not_ready("inbox", "stale").text(),
-            "mailbox_not_ready: Mailbox \"inbox\" is stale (indexing, modified on disk, or missing). Ask the user to open Mbox Viewer so it can reindex, then retry."
+            "mailbox_not_ready: Mailbox \"inbox\" is stale (indexing, modified on disk, or missing). Ask the user to open Mbox Chat so it can reindex, then retry."
         );
         let codes: std::collections::HashSet<&str> = Code::ALL.iter().map(|c| c.as_str()).collect();
         assert_eq!(codes.len(), Code::ALL.len());

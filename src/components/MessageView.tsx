@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type CSSProperties, type MouseEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { getApi, type Address, type Attachment, type MessageDetail, type MessageSummary } from "../api";
 import { getLocale, t, tn } from "../i18n";
 import { folderTerm, sortByName, tagColor } from "../lib/annotations";
@@ -7,6 +7,7 @@ import { errorMessage } from "../lib/errors";
 import { formatAddress, formatFullDate, formatListDate, formatSize } from "../lib/format";
 import { decodeEntities, highlightText } from "../lib/highlight";
 import { linkify } from "../lib/linkify";
+import { listenZoom, useReaderZoom, zoomKey } from "../readerZoom";
 import { useStore } from "../store";
 import { CopyButton } from "./AnnotationBits";
 import { Highlighted } from "./Highlighted";
@@ -24,6 +25,9 @@ import {
   PaperclipIcon,
   PlusIcon,
   WarningIcon,
+  ZoomFitIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
 } from "./Icons";
 import { LabelChips } from "./LabelChips";
 import "./MessageView.css";
@@ -475,7 +479,9 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
             {renderHtml ? (
               <HtmlBody html={html} inlineImages={detail.inline_images} allowRemote={allowRemote} onBlocked={onBlocked} />
             ) : detail.text_body?.trim() ? (
-              <TextBody text={detail.text_body} terms={terms} />
+              <ZoomedText>
+                <TextBody text={detail.text_body} terms={terms} />
+              </ZoomedText>
             ) : (
               <p className="reader-muted">{t("reader.noBody")}</p>
             )}
@@ -489,6 +495,69 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
   );
 }
 
+/** Plain text body: the zoom enlarges the letters, the lines still wrap in the pane. */
+function ZoomedText({ children }: { children: ReactNode }) {
+  const zoom = useReaderZoom((s) => (s.zoom === "fit" ? 1 : s.zoom));
+  const applied = useReaderZoom((s) => s.applied);
+  useEffect(() => applied(zoom), [applied, zoom]);
+  return <div style={{ zoom }}>{children}</div>;
+}
+
+function ZoomButtons() {
+  const scale = useReaderZoom((s) => s.scale);
+  const { step, zoomTo } = useReaderZoom.getState();
+  const percent = `${Math.round(scale * 100)} %`;
+  return (
+    <div className="reader-zoom" role="group" aria-label={t("zoom.label")}>
+      <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label={t("zoom.out")} title={t("zoom.out")} data-testid="zoom-out">
+        <ZoomOutIcon />
+      </button>
+      <button
+        type="button"
+        className="reader-zoom-value"
+        onClick={() => zoomTo(1)}
+        aria-label={t("zoom.actual", { percent })}
+        title={t("zoom.actual", { percent })}
+        data-testid="zoom-value"
+      >
+        {percent}
+      </button>
+      <button type="button" className="icon-btn" onClick={() => step(1)} aria-label={t("zoom.in")} title={t("zoom.in")} data-testid="zoom-in">
+        <ZoomInIcon />
+      </button>
+      <button type="button" className="icon-btn" onClick={() => zoomTo("fit")} aria-label={t("zoom.fit")} title={t("zoom.fit")} data-testid="zoom-fit">
+        <ZoomFitIcon />
+      </button>
+    </div>
+  );
+}
+
+/** Zoom of the open message with the keyboard, the wheel and the trackpad. */
+function useZoomInput(openId: number | null, active: boolean) {
+  const scroller = useRef<HTMLDivElement>(null);
+  // every message opens whole
+  useEffect(() => useReaderZoom.getState().zoomTo("fit"), [openId]);
+  useEffect(() => {
+    const el = scroller.current;
+    if (!active || !el) return;
+    const stop = listenZoom(el);
+    const onKey = (e: KeyboardEvent) => {
+      const key = zoomKey(e);
+      if (!key) return;
+      e.preventDefault();
+      const zoom = useReaderZoom.getState();
+      if (key === "fit") zoom.zoomTo("fit");
+      else zoom.step(key === "in" ? 1 : -1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      stop();
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [active]);
+  return scroller;
+}
+
 export function MessageView() {
   const detail = useStore((s) => s.detail);
   const status = useStore((s) => s.detailStatus);
@@ -500,6 +569,7 @@ export function MessageView() {
   const closeMessage = useStore((s) => s.closeMessage);
   const openMessage = useStore((s) => s.openMessage);
   const loadMore = useStore((s) => s.loadMore);
+  const scroller = useZoomInput(openId, !(openId === null || status === "idle" || !mailboxId));
 
   if (openId === null || status === "idle" || !mailboxId) {
     return (
@@ -525,6 +595,8 @@ export function MessageView() {
           <CloseIcon />
         </button>
         <span className="reader-bar-spacer" />
+        {status === "ready" && <ZoomButtons />}
+        <span className="reader-bar-spacer" />
         <button
           type="button"
           className="icon-btn"
@@ -539,7 +611,7 @@ export function MessageView() {
           <ChevronDownIcon />
         </button>
       </div>
-      <div className="reader-scroll">
+      <div className="reader-scroll" ref={scroller}>
         {status === "error" ? (
           <p className="reader-error" role="alert">
             {t("reader.error", { message: error ?? "" })}

@@ -5,11 +5,12 @@ import { useRef, type KeyboardEvent } from "react";
 import { t, type MessageKey } from "../i18n";
 import type { SettingsSection } from "../store";
 
+// No "updates" tab in this fork: the check reads the releases of the original project, which have
+// no chat. The code stays for the day this fork publishes its own releases.
 const TABS: ReadonlyArray<{ key: SettingsSection; label: MessageKey }> = [
   { key: "general", label: "settings.tab.general" },
   { key: "ai", label: "settings.tab.ai" },
   { key: "mcp", label: "settings.tab.mcp" },
-  { key: "updates", label: "settings.tab.updates" },
 ];
 
 export const settingsTabId = (key: SettingsSection) => `settings-tab-${key}`;

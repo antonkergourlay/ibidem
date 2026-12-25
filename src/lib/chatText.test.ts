@@ -13,6 +13,11 @@ describe("chat answers", () => {
       { kind: "text", text: "." },
     ]);
     expect(parseInline("Un MacBook M1 (2020)")).toEqual([{ kind: "text", text: "Un MacBook M1 (2020)" }]);
+    expect(parseInline("18 emails [M1-M24].")).toEqual([
+      { kind: "text", text: "18 emails " },
+      { kind: "refs", refs: ["M1", "M24"] },
+      { kind: "text", text: "." },
+    ]);
     expect(parseInline("**Free [M1]**")).toEqual([
       { kind: "bold", children: [{ kind: "text", text: "Free " }, { kind: "refs", refs: ["M1"] }] },
     ]);

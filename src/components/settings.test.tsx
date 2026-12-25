@@ -49,14 +49,14 @@ describe("Settings panel", () => {
     expect(within(dialog).getByRole("tab", { name: "General" })).toHaveFocus();
   });
 
-  it("opens on the General tab with four tabs, and keeps the fieldsets", async () => {
+  it("opens on the General tab with three tabs, and keeps the fieldsets", async () => {
     await renderApp();
     const dialog = openPanel();
     const list = within(dialog).getByRole("tablist", { name: "Settings" });
     const tabs = within(list).getAllByRole("tab");
-    expect(tabs.map((tab) => tab.textContent)).toEqual(["General", "AI search", "MCP server", "Updates"]);
-    expect(tabs.map((tab) => tab.getAttribute("aria-selected"))).toEqual(["true", "false", "false", "false"]);
-    expect(tabs.map((tab) => tab.tabIndex)).toEqual([0, -1, -1, -1]);
+    expect(tabs.map((tab) => tab.textContent)).toEqual(["General", "AI search", "MCP server"]);
+    expect(tabs.map((tab) => tab.getAttribute("aria-selected"))).toEqual(["true", "false", "false"]);
+    expect(tabs.map((tab) => tab.tabIndex)).toEqual([0, -1, -1]);
     const panel = within(dialog).getByTestId("settings-panel");
     expect(panel).toHaveAttribute("role", "tabpanel");
     expect(panel).toHaveAttribute("id", "settings-panel-general");
@@ -95,14 +95,14 @@ describe("Settings panel", () => {
     expect(tab("General")).toHaveFocus();
     // wrapping at both ends
     fireEvent.keyDown(tab("General"), { key: "ArrowUp" });
-    expect(tab("Updates")).toHaveFocus();
-    expect(tab("Updates")).toHaveAttribute("aria-selected", "true");
-    fireEvent.keyDown(tab("Updates"), { key: "ArrowDown" });
+    expect(tab("MCP server")).toHaveFocus();
+    expect(tab("MCP server")).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(tab("MCP server"), { key: "ArrowDown" });
     expect(tab("General")).toHaveFocus();
     fireEvent.keyDown(tab("General"), { key: "End" });
-    expect(tab("Updates")).toHaveFocus();
-    expect(within(dialog).getByTestId("settings-panel")).toHaveAttribute("id", "settings-panel-updates");
-    fireEvent.keyDown(tab("Updates"), { key: "Home" });
+    expect(tab("MCP server")).toHaveFocus();
+    expect(within(dialog).getByTestId("settings-panel")).toHaveAttribute("id", "settings-panel-mcp");
+    fireEvent.keyDown(tab("MCP server"), { key: "Home" });
     expect(tab("General")).toHaveFocus();
     expect(within(dialog).getByRole("radiogroup", { name: "Language" })).toBeInTheDocument();
   });
@@ -127,14 +127,14 @@ describe("Settings panel", () => {
   it("the last tab is remembered for the session", async () => {
     await renderApp();
     let dialog = openPanel();
-    fireEvent.click(within(dialog).getByRole("tab", { name: "Updates" }));
+    fireEvent.click(within(dialog).getByRole("tab", { name: "MCP server" }));
     fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
     expect(screen.queryByTestId("settings-dialog")).toBeNull();
     dialog = openPanel();
-    const updates = within(dialog).getByRole("tab", { name: "Updates" });
-    expect(updates).toHaveAttribute("aria-selected", "true");
-    expect(updates).toHaveFocus();
-    expect(within(dialog).getByTestId("settings-panel")).toHaveAttribute("id", "settings-panel-updates");
+    const last = within(dialog).getByRole("tab", { name: "MCP server" });
+    expect(last).toHaveAttribute("aria-selected", "true");
+    expect(last).toHaveFocus();
+    expect(within(dialog).getByTestId("settings-panel")).toHaveAttribute("id", "settings-panel-mcp");
   });
 
   it("a tab chosen after opening on a section keeps the focus on the tabs", async () => {
@@ -347,7 +347,7 @@ describe("Settings panel: MCP server section", () => {
     expect(shown).toHaveTextContent(token.slice(0, 4));
     expect(document.body.textContent ?? "").not.toContain(token);
     expect(document.body.textContent ?? "").not.toMatch(HEX64);
-    expect(within(sec).getByTestId("mcp-executable")).toHaveTextContent("/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer");
+    expect(within(sec).getByTestId("mcp-executable")).toHaveTextContent("/Applications/Mbox Chat.app/Contents/MacOS/mbox-viewer");
   });
 
   it("routine saves raise no toast: nothing piles up over the panel", async () => {
@@ -475,7 +475,7 @@ describe("Settings panel: MCP server section", () => {
     render(<App />);
     await waitFor(() => expect(useStore.getState().initialized).toBe(true));
     const sec = section();
-    expect(sec).toHaveTextContent("Open a mailbox in Mbox Viewer first");
+    expect(sec).toHaveTextContent("Open a mailbox in Mbox Chat first");
   });
 
   it("the writes toggle is persisted and carries its warning", async () => {
@@ -579,7 +579,7 @@ describe("Settings panel: MCP server section", () => {
     })();
     vi.spyOn(mockApi, "mcpConfigSnippets").mockResolvedValue({
       ...real,
-      executable: "/Volumes/Mbox Viewer/Mbox Viewer.app/Contents/MacOS/mbox-viewer",
+      executable: "/Volumes/Mbox Chat/Mbox Chat.app/Contents/MacOS/mbox-viewer",
     });
     await act(async () => {
       await useStore.getState().loadSettings();
@@ -598,7 +598,7 @@ describe("Settings panel: MCP server section", () => {
     });
     const sec = section();
     const warning = await within(sec).findByTestId("mcp-executable-warning");
-    expect(warning).toHaveTextContent("Move Mbox Viewer to the Applications folder");
+    expect(warning).toHaveTextContent("Move Mbox Chat to the Applications folder");
     const copyDesktop = within(sec).getByTestId("mcp-copy-desktop");
     expect(warning.compareDocumentPosition(copyDesktop) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -607,7 +607,7 @@ describe("Settings panel: MCP server section", () => {
     await renderApp();
     await mockApi.setSettings({ ...(await mockApi.getSettings()), mcp: { ...DEFAULT_MCP, enabled: true } });
     const real = await mockApi.mcpConfigSnippets();
-    const executable = "/Volumes/Mbox Viewer/Mbox Viewer.app/Contents/MacOS/mbox-viewer";
+    const executable = "/Volumes/Mbox Chat/Mbox Chat.app/Contents/MacOS/mbox-viewer";
     vi.spyOn(mockApi, "mcpConfigSnippets").mockResolvedValue({ ...real, executable, executable_warning: "removable_volume" });
     await act(async () => {
       await useStore.getState().loadSettings();
@@ -692,7 +692,7 @@ describe("Settings panel: MCP server section", () => {
     // no second "Save as" dialog while the first export runs
     expect(button).toBeDisabled();
     fireEvent.click(button);
-    const toast = await screen.findByText(/Mbox Viewer\.mcpb/);
+    const toast = await screen.findByText(/Mbox Chat\.mcpb/);
     expect(toast.closest("[data-testid=toast]")).toHaveTextContent(MOCK_BUNDLE_PATH);
     expect(toast.closest("[data-testid=toast]")).toHaveTextContent("Claude Desktop extension exported");
     expect(exportBundle).toHaveBeenCalledTimes(1);
@@ -782,7 +782,6 @@ describe("Settings panel: MCP server section", () => {
       "Général",
       "Recherche IA",
       "Serveur MCP",
-      "Mises à jour",
     ]);
     fireEvent.click(within(dialog).getByRole("tab", { name: "Serveur MCP" }));
     const sec = within(dialog).getByTestId("mcp-section");
@@ -797,7 +796,8 @@ describe("Settings panel: MCP server section", () => {
   });
 });
 
-describe("Settings panel: Updates tab", () => {
+// The tab is hidden in this fork (see SettingsTabs).
+describe.skip("Settings panel: Updates tab", () => {
   function section() {
     const dialog = openPanel();
     fireEvent.click(within(dialog).getByRole("tab", { name: "Updates" }));
@@ -816,7 +816,7 @@ describe("Settings panel: Updates tab", () => {
     const box = within(sec).getByTestId("updates-check");
     expect(box).toHaveAccessibleName("Tell me when a new version is out");
     expect(box).toHaveAccessibleDescription(
-      "When this is on, Mbox Viewer reads one small file on GitHub at startup, at most once a day. Nothing about you or your mail is sent.",
+      "When this is on, Mbox Chat reads one small file on GitHub at startup, at most once a day. Nothing about you or your mail is sent.",
     );
     expect(box).not.toBeChecked();
     fireEvent.click(box);

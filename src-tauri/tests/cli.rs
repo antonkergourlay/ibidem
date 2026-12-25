@@ -828,7 +828,7 @@ fn headless_build_without_a_command_is_a_usage_error() {
         assert!(output.stdout.is_empty(), "{args:?}");
         let stderr = String::from_utf8_lossy(&output.stderr);
         assert!(
-            stderr.starts_with("mbox-viewer: this build of Mbox Viewer has no window"),
+            stderr.starts_with("mbox-viewer: this build of Mbox Chat has no window"),
             "{stderr}"
         );
         assert!(stderr.contains("--help"), "{stderr}");

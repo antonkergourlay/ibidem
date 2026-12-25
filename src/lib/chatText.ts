@@ -10,7 +10,7 @@ export type Inline =
 
 export type Block = { kind: "p" | "h"; content: Inline[] } | { kind: "ul" | "ol"; items: Inline[][] };
 
-const INLINE = /\*\*(.+?)\*\*|`([^`]+)`|[[(]\s*(M\d+(?:\s*[,;]?\s*(?:et\s+|and\s+)?M\d+)*)\s*[\])]/gi;
+const INLINE = /\*\*(.+?)\*\*|`([^`]+)`|[[(]\s*(M\d+(?:\s*[,;\u2013-]?\s*(?:et\s+|and\s+)?M\d+)*)\s*[\])]/gi;
 
 export function parseInline(text: string): Inline[] {
   const out: Inline[] = [];

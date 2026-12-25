@@ -35,9 +35,9 @@ use crate::messages::ErrorCode;
 /// MCPB manifest specification version written into every bundle.
 pub const MANIFEST_VERSION: &str = "0.3";
 /// Name shown by Claude Desktop.
-pub const DISPLAY_NAME: &str = "Mbox Viewer";
+pub const DISPLAY_NAME: &str = "Mbox Chat";
 /// Default file name proposed by the "Save as" dialog.
-pub const DEFAULT_FILE_NAME: &str = "Mbox Viewer.mcpb";
+pub const DEFAULT_FILE_NAME: &str = "Mbox Chat.mcpb";
 /// Extension of a bundle file (dialog filter).
 pub const FILE_EXTENSION: &str = "mcpb";
 /// First argument of the CLI mode.
@@ -212,19 +212,19 @@ struct Compatibility {
 }
 
 const DESCRIPTION: &str =
-    "Search and read the mailboxes you share in Mbox Viewer, on your computer.";
-const LONG_DESCRIPTION: &str = "Gives Claude access to the mailboxes you choose in Mbox Viewer: \
+    "Search and read the mailboxes you share in Mbox Chat, on your computer.";
+const LONG_DESCRIPTION: &str = "Gives Claude access to the mailboxes you choose in Mbox Chat: \
 search them with Gmail-style queries, read messages, threads and the text of attached documents, \
 count messages by sender, domain, month or label, find similar messages, list labels, tags and \
 folders and, only if you allow it, tag and file messages or save attachments and export messages \
 (chosen by id, by search or by virtual folder) into one folder.\n\n\
 The server runs on your computer, opens no network port and reads the indexes of the app. \
-Mbox Viewer must be installed and opened at least once, with the MCP server turned on and at \
+Mbox Chat must be installed and opened at least once, with the MCP server turned on and at \
 least one mailbox shared in Settings, section MCP server (AI agents). Every request is \
 recorded in an audit log, never the message contents.";
-const AUTHOR: &str = "Mbox Viewer contributors";
+const AUTHOR: &str = "Mbox Chat contributors";
 const TOKEN_TITLE: &str = "Access token";
-const TOKEN_DESCRIPTION: &str = "The access token of Mbox Viewer: open Mbox Viewer, go to \
+const TOKEN_DESCRIPTION: &str = "The access token of Mbox Chat: open Mbox Chat, go to \
 Settings, section MCP server (AI agents), turn on the server and click Copy token, then paste it \
 here.";
 const KEYWORDS: &[&str] = &[
@@ -690,7 +690,7 @@ mod tests {
             );
             assert_eq!(m["manifest_version"], "0.3");
             assert_eq!(m["name"], "mbox-viewer");
-            assert_eq!(m["display_name"], "Mbox Viewer");
+            assert_eq!(m["display_name"], "Mbox Chat");
             assert_eq!(m["version"], VERSION);
             assert!(
                 m["description"]
@@ -700,7 +700,7 @@ mod tests {
             assert!(
                 m["long_description"]
                     .as_str()
-                    .is_some_and(|d| d.contains("Mbox Viewer"))
+                    .is_some_and(|d| d.contains("Mbox Chat"))
             );
             assert_eq!(keys(&m["author"]), sorted(&["name", "url"]));
             assert_eq!(m["author"]["url"], HOMEPAGE);
@@ -745,7 +745,7 @@ mod tests {
             assert!(token["title"].as_str().is_some_and(|t| !t.is_empty()));
             let description = token["description"].as_str().expect("description");
             assert!(
-                description.contains("Mbox Viewer") && description.contains("Copy token"),
+                description.contains("Mbox Chat") && description.contains("Copy token"),
                 "{description}"
             );
 
@@ -1041,7 +1041,7 @@ mod tests {
         let (exe, _) = fake_exe(tmp.path());
         let out = tmp.path().join("out");
         std::fs::create_dir(&out).expect("out");
-        let dest = out.join("Mbox Viewer.mcpb");
+        let dest = out.join("Mbox Chat.mcpb");
         // Another program creates the destination after the existence check, while the bundle
         // is being compressed.
         let err = write_with(
@@ -1061,7 +1061,7 @@ mod tests {
             "{err}"
         );
         assert_eq!(std::fs::read(&dest).expect("read"), b"keep me");
-        assert_eq!(dir_names(&out), vec!["Mbox Viewer.mcpb".to_string()]);
+        assert_eq!(dir_names(&out), vec!["Mbox Chat.mcpb".to_string()]);
 
         // The dialog variant (the user confirmed a replacement) replaces it.
         std::fs::remove_file(&dest).expect("remove");
@@ -1077,7 +1077,7 @@ mod tests {
         )
         .expect("replaced");
         assert!(entries(&dest).contains_key("manifest.json"));
-        assert_eq!(dir_names(&out), vec!["Mbox Viewer.mcpb".to_string()]);
+        assert_eq!(dir_names(&out), vec!["Mbox Chat.mcpb".to_string()]);
     }
 
     #[test]
@@ -1127,7 +1127,7 @@ mod tests {
             ".mbox-viewer--1.mcpb.tmp",
             ".mbox-viewer-12-3.mcpb",
             "mbox-viewer-12-3.mcpb.tmp",
-            ".Mbox Viewer.mcpb.12.3.tmp",
+            ".Mbox Chat.mcpb.12.3.tmp",
         ] {
             assert!(!is_temporary_name(other), "{other}");
         }
@@ -1193,7 +1193,7 @@ mod tests {
     #[test]
     fn a_bare_file_name_lives_in_the_current_directory() {
         // `Path::parent` of a bare file name is empty: it means the current directory.
-        assert_eq!(parent_dir(Path::new("Mbox Viewer.mcpb")), Path::new("."));
+        assert_eq!(parent_dir(Path::new("Mbox Chat.mcpb")), Path::new("."));
         assert_eq!(parent_dir(Path::new("out/x.mcpb")), Path::new("out"));
         assert_eq!(parent_dir(Path::new("/tmp/x.mcpb")), Path::new("/tmp"));
     }
@@ -1202,8 +1202,8 @@ mod tests {
     fn temporary_locations_are_refused() {
         let posix = snippets::Platform::Posix;
         for exe in [
-            "/private/var/folders/x/AppTranslocation/ABC/d/Mbox Viewer.app/Contents/MacOS/mbox-viewer",
-            "/Volumes/Mbox Viewer/Mbox Viewer.app/Contents/MacOS/mbox-viewer",
+            "/private/var/folders/x/AppTranslocation/ABC/d/Mbox Chat.app/Contents/MacOS/mbox-viewer",
+            "/Volumes/Mbox Chat/Mbox Chat.app/Contents/MacOS/mbox-viewer",
         ] {
             let err = location_error(Path::new(exe), posix).expect("refused");
             assert_eq!(
@@ -1214,14 +1214,14 @@ mod tests {
         }
         // An app kept on an external disk is refused too (the path cannot tell it from a disk
         // image), and the message names that case.
-        let external = "/Volumes/SSD/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer";
+        let external = "/Volumes/SSD/Applications/Mbox Chat.app/Contents/MacOS/mbox-viewer";
         let err = location_error(Path::new(external), posix).expect("refused");
         let message = err.to_string();
         for cause in ["quarantined download", "disk image", "external disk"] {
             assert!(message.contains(cause), "{message}");
         }
         for exe in [
-            "/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer",
+            "/Applications/Mbox Chat.app/Contents/MacOS/mbox-viewer",
             "/Users/me/src/mbox-viewer/src-tauri/target/debug/mbox-viewer",
         ] {
             assert!(location_error(Path::new(exe), posix).is_none(), "{exe}");
@@ -1231,7 +1231,7 @@ mod tests {
         assert!(location_error(Path::new(r"C:\100%\mbox-viewer.exe"), windows).is_none());
         assert!(
             location_error(
-                Path::new(r"C:\Program Files\Mbox Viewer\mbox-viewer.exe"),
+                Path::new(r"C:\Program Files\Mbox Chat\mbox-viewer.exe"),
                 windows
             )
             .is_none()
@@ -1258,8 +1258,8 @@ mod tests {
             Some(Ok(PathBuf::from("/tmp/x.mcpb")))
         );
         assert_eq!(
-            parse_export_args(&argv(&["--export-mcpb", "Mbox Viewer.mcpb"])),
-            Some(Ok(PathBuf::from("Mbox Viewer.mcpb")))
+            parse_export_args(&argv(&["--export-mcpb", "Mbox Chat.mcpb"])),
+            Some(Ok(PathBuf::from("Mbox Chat.mcpb")))
         );
         for rest in [
             vec!["--export-mcpb"],

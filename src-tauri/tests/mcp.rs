@@ -843,7 +843,7 @@ async fn copied_snippets_start_a_working_server() {
     let env = env_with(|root| root.join(base).join(IDENTIFIER));
     env.write_policy(|_| {});
     let home = env._tmp.path().join("home");
-    let dir = env._tmp.path().join("Mbox Viewer's copy");
+    let dir = env._tmp.path().join("Mbox Chat's copy");
     std::fs::create_dir_all(&dir).expect("mkdir");
     let exe = dir.join("mbox-viewer");
     std::os::unix::fs::symlink(env!("CARGO_BIN_EXE_mbox-viewer"), &exe).expect("symlink");

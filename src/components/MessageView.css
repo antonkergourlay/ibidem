@@ -38,7 +38,8 @@
   display: grid;
   gap: 14px;
   padding: 18px 24px 32px;
-  max-width: 980px;
+  /* the user sets the width of the column */
+  max-width: 1600px;
   min-width: 0;
 }
 
@@ -159,12 +160,42 @@
 .msg-body {
   min-width: 0;
 }
+/* The message on its white page; scrolls sideways when it is larger than the pane. */
 .html-body {
-  display: block;
-  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   background: #fff;
+}
+.html-body-size {
+  overflow: hidden;
+}
+.html-body iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+.reader-zoom {
+  display: flex;
+  align-items: center;
+}
+.reader-zoom-value {
+  min-width: 52px;
+  height: 28px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-s);
+  font-variant-numeric: tabular-nums;
+}
+.reader-zoom-value:hover {
+  background: var(--hover);
+  color: var(--text);
 }
 .text-body {
   white-space: pre-wrap;

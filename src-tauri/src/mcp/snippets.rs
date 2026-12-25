@@ -169,18 +169,18 @@ mod tests {
 
     #[test]
     fn posix_paths_are_single_quoted() {
-        let exe = Path::new("/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer");
+        let exe = Path::new("/Applications/Mbox Chat.app/Contents/MacOS/mbox-viewer");
         let s = build(exe, TOKEN, Platform::Posix, false);
         assert_eq!(
             s.claude_code_command,
             format!(
-                "claude mcp add --scope user mbox-viewer -e MBOX_VIEWER_MCP_TOKEN={TOKEN} -- '/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer' --mcp"
+                "claude mcp add --scope user mbox-viewer -e MBOX_VIEWER_MCP_TOKEN={TOKEN} -- '/Applications/Mbox Chat.app/Contents/MacOS/mbox-viewer' --mcp"
             )
         );
         assert_eq!(
             s.generic_command,
             format!(
-                "MBOX_VIEWER_MCP_TOKEN={TOKEN} '/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer' --mcp"
+                "MBOX_VIEWER_MCP_TOKEN={TOKEN} '/Applications/Mbox Chat.app/Contents/MacOS/mbox-viewer' --mcp"
             )
         );
         assert_eq!(s.args, vec!["--mcp".to_string()]);
@@ -224,18 +224,18 @@ mod tests {
 
     #[test]
     fn windows_paths_are_double_quoted() {
-        let exe = Path::new(r"C:\Program Files\Mbox Viewer\mbox-viewer.exe");
+        let exe = Path::new(r"C:\Program Files\Mbox Chat\mbox-viewer.exe");
         let s = build(exe, TOKEN, Platform::Windows, false);
         assert_eq!(
             s.claude_code_command,
             format!(
-                r#"claude mcp add --scope user mbox-viewer -e MBOX_VIEWER_MCP_TOKEN={TOKEN} -- "C:\Program Files\Mbox Viewer\mbox-viewer.exe" --mcp"#
+                r#"claude mcp add --scope user mbox-viewer -e MBOX_VIEWER_MCP_TOKEN={TOKEN} -- "C:\Program Files\Mbox Chat\mbox-viewer.exe" --mcp"#
             )
         );
         assert_eq!(
             s.generic_command,
             format!(
-                r#"set "MBOX_VIEWER_MCP_TOKEN={TOKEN}" && "C:\Program Files\Mbox Viewer\mbox-viewer.exe" --mcp"#
+                r#"set "MBOX_VIEWER_MCP_TOKEN={TOKEN}" && "C:\Program Files\Mbox Chat\mbox-viewer.exe" --mcp"#
             )
         );
         assert_eq!(s.executable_warning, None);
@@ -250,7 +250,7 @@ mod tests {
     fn an_appimage_is_run_through_its_file() {
         let mount = "/tmp/.mount_MboxViXy12Ab";
         let exe = Path::new("/tmp/.mount_MboxViXy12Ab/usr/bin/mbox-viewer");
-        let image = "/home/ana/Applications/Mbox Viewer_0.5.1_amd64.AppImage";
+        let image = "/home/ana/Applications/Mbox Chat_0.5.1_amd64.AppImage";
         let os = |s: &'static str| Some(std::ffi::OsStr::new(s));
         assert_eq!(
             appimage_file(exe, os(mount), os(image)),
@@ -289,7 +289,7 @@ mod tests {
         assert_eq!(
             s.generic_command,
             format!(
-                "MBOX_VIEWER_MCP_TOKEN={TOKEN} '/home/ana/Applications/Mbox Viewer_0.5.1_amd64.AppImage' --mcp"
+                "MBOX_VIEWER_MCP_TOKEN={TOKEN} '/home/ana/Applications/Mbox Chat_0.5.1_amd64.AppImage' --mcp"
             )
         );
         // An installed package keeps the path of its executable.
@@ -303,28 +303,28 @@ mod tests {
         let w = |exe: &str| executable_warning(exe, Platform::Posix, false);
         assert_eq!(
             w(
-                "/private/var/folders/x/AppTranslocation/ABC/d/Mbox Viewer.app/Contents/MacOS/mbox-viewer"
+                "/private/var/folders/x/AppTranslocation/ABC/d/Mbox Chat.app/Contents/MacOS/mbox-viewer"
             ),
             Some(ExecutableWarning::Translocated)
         );
         assert_eq!(
-            w("/Volumes/Mbox Viewer/Mbox Viewer.app/Contents/MacOS/mbox-viewer"),
+            w("/Volumes/Mbox Chat/Mbox Chat.app/Contents/MacOS/mbox-viewer"),
             Some(ExecutableWarning::RemovableVolume)
         );
         // Linux removable media (udisks mount points): an AppImage on a USB stick.
         assert_eq!(
-            w("/media/ann/USB/Mbox Viewer_0.5.1_amd64.AppImage"),
+            w("/media/ann/USB/Mbox Chat_0.5.1_amd64.AppImage"),
             Some(ExecutableWarning::RemovableVolume)
         );
         assert_eq!(
-            w("/run/media/ann/USB/Mbox Viewer_0.5.1_amd64.AppImage"),
+            w("/run/media/ann/USB/Mbox Chat_0.5.1_amd64.AppImage"),
             Some(ExecutableWarning::RemovableVolume)
         );
         assert_eq!(
-            w("/home/ann/Applications/Mbox Viewer_0.5.1_amd64.AppImage"),
+            w("/home/ann/Applications/Mbox Chat_0.5.1_amd64.AppImage"),
             None
         );
-        assert_eq!(w("/home/ann/media/Mbox Viewer.AppImage"), None);
+        assert_eq!(w("/home/ann/media/Mbox Chat.AppImage"), None);
         assert_eq!(w("/usr/bin/mbox-viewer"), None);
         assert_eq!(
             w("/Users/me/src/mbox-viewer/src-tauri/target/debug/mbox-viewer"),
@@ -335,7 +335,7 @@ mod tests {
             Some(ExecutableWarning::DevBuild)
         );
         assert_eq!(
-            w("/Applications/Mbox Viewer.app/Contents/MacOS/mbox-viewer"),
+            w("/Applications/Mbox Chat.app/Contents/MacOS/mbox-viewer"),
             None
         );
         assert_eq!(

@@ -21,18 +21,22 @@ const MAX_WORDS: usize = 8;
 /// Bytes read of one email (attachments included).
 const READ_BYTES: u64 = 25 * 1024 * 1024;
 
-/// Emails of the conversation, by short reference: `M1` is `refs[0]`.
+/// Emails of the conversation, by short reference: `M1` is `ids[0]`.
 #[derive(Debug, Default, Clone)]
-pub struct Refs(Vec<u64>);
+pub struct Refs {
+    ids: Vec<u64>,
+    /// Address of the person the mailbox belongs to (lowercase), when it is known.
+    pub owner: Option<String>,
+}
 
 impl Refs {
     /// Reference of the email `id`, given out on first use.
     pub fn of(&mut self, id: u64) -> String {
-        let n = match self.0.iter().position(|known| *known == id) {
+        let n = match self.ids.iter().position(|known| *known == id) {
             Some(n) => n,
             None => {
-                self.0.push(id);
-                self.0.len() - 1
+                self.ids.push(id);
+                self.ids.len() - 1
             }
         };
         format!("M{}", n + 1)
@@ -45,7 +49,7 @@ impl Refs {
             .trim_matches(['[', ']', '#'])
             .trim_start_matches(['M', 'm']);
         let n: usize = digits.parse().ok()?;
-        self.0.get(n.checked_sub(1)?).copied()
+        self.ids.get(n.checked_sub(1)?).copied()
     }
 
     /// References cited in brackets or parentheses in `text` (`[M1]`, `[M2, M5]`, `(M3)`), in
@@ -56,7 +60,7 @@ impl Refs {
             let Some(inside) = group.split([']', ')']).next().filter(|i| i.len() < 200) else {
                 continue;
             };
-            for part in inside.split([',', ';', ' ']) {
+            for part in inside.split([',', ';', ' ', '-', '\u{2013}']) {
                 let part = part.trim();
                 if !part.starts_with(['M', 'm']) {
                     continue;
@@ -70,6 +74,37 @@ impl Refs {
         }
         out
     }
+}
+
+/// Labels of the sent mail in the exports of Gmail, by language.
+const SENT_LABELS: [&str; 5] = [
+    "Sent",
+    "Messages envoyés",
+    "Envoyés",
+    "Sent Mail",
+    "Sent Messages",
+];
+
+/// Address of the person the mailbox belongs to: the sender of the sent mail, else the address
+/// found in most of the emails.
+pub fn owner(state: &AppState, mailbox: &str) -> Option<String> {
+    for label in SENT_LABELS {
+        let query = format!("label:\"{label}\"");
+        let stats = state.statistics(mailbox, &query, GroupBy::Sender, 1).ok()?;
+        if let Some(top) = stats.buckets.first()
+            && top.count * 2 > stats.total
+        {
+            return Some(top.key.to_lowercase());
+        }
+    }
+    let total = state.statistics(mailbox, "", GroupBy::Month, 1).ok()?.total;
+    let filter = PeopleFilter {
+        limit: Some(1),
+        ..PeopleFilter::default()
+    };
+    let people = state.people(mailbox, &filter, None).ok()?;
+    let top = people.people.first()?;
+    (total >= 10 && top.messages * 10 > total * 8).then(|| top.address.to_lowercase())
 }
 
 /// What a tool did: the text for the model, and what the panel shows.
@@ -154,7 +189,7 @@ pub fn run(
     let done = match name {
         "search_mail" => search(state, mailbox, refs, args),
         "read_mail" => read(state, mailbox, refs, body_chars, args),
-        "count_mail" => count(state, mailbox, args),
+        "count_mail" => count(state, mailbox, refs, args),
         "find_contact" => contact(state, mailbox, args),
         _ => Ok(Outcome::problem(
             "Unknown tool. Use search_mail, read_mail, count_mail or find_contact.",
@@ -437,7 +472,18 @@ fn search(
 /// One email of a list, on one line.
 fn line(refs: &mut Refs, m: &MessageSummary) -> String {
     let mut h = Hygiene::default();
-    let from = m.from.first().map(|a| h.address(a)).unwrap_or_default();
+    let sender = m.from.first();
+    let by_user = refs.owner.is_some()
+        && sender
+            .and_then(|a| a.address.as_deref())
+            .map(str::to_lowercase)
+            == refs.owner;
+    let from = if by_user {
+        let to = m.to.first().map(|a| h.address(a)).unwrap_or_default();
+        format!("the user, to {to}")
+    } else {
+        sender.map(|a| h.address(a)).unwrap_or_default()
+    };
     let mut out = format!(
         "[{}] {} | from {from} | \"{}\"",
         refs.of(m.id),
@@ -551,7 +597,12 @@ fn read(
     })
 }
 
-fn count(state: &AppState, mailbox: &str, args: &Map<String, Value>) -> Result<Outcome> {
+fn count(
+    state: &AppState,
+    mailbox: &str,
+    refs: &Refs,
+    args: &Map<String, Value>,
+) -> Result<Outcome> {
     let f = filters(args);
     let (group, name) = match text(args, "group_by") {
         "sender" => (GroupBy::Sender, Some("sender")),
@@ -577,8 +628,17 @@ fn count(state: &AppState, mailbox: &str, args: &Map<String, Value>) -> Result<O
         && total > 0
     {
         let mut h = Hygiene::default();
-        out.push_str(&format!(" Per {name}:"));
-        for b in &stats.buckets {
+        // "Who wrote to me most?": the user is not one of the answers.
+        let is_owner = |key: &str| group == GroupBy::Sender && refs.owner.as_deref() == Some(key);
+        if let Some(own) = stats.buckets.iter().find(|b| is_owner(&b.key)) {
+            out.push_str(&format!(
+                " The user sent {} of them ({}); the others, not counting the user:",
+                own.count, own.key
+            ));
+        } else {
+            out.push_str(&format!(" Per {name}:"));
+        }
+        for b in stats.buckets.iter().filter(|b| !is_owner(&b.key)) {
             out.push_str(&format!("\n- {}: {}", h.line(&b.key, 100), b.count));
         }
         let shown = u64::try_from(stats.buckets.len()).unwrap_or(u64::MAX);
@@ -675,6 +735,7 @@ mod tests {
         for r in ["M0", "M3", "", "x"] {
             assert_eq!(refs.get(r), None, "{r}");
         }
+        assert_eq!(refs.cited("18 emails [M1-M24]"), [("M1".to_string(), 900)]);
         let cited = refs.cited("Vu dans [M2, M1] et [M9], puis (m2). Un MacBook M1 ne compte pas.");
         assert_eq!(cited, [("M2".to_string(), 7), ("M1".to_string(), 900)]);
     }
@@ -740,11 +801,56 @@ mod tests {
         let r = go("count_mail", json!({ "group_by": "sender" }));
         assert_eq!(r.count, Some(4), "{}", r.text);
         assert!(r.text.contains("facture@free.example: 2"), "{}", r.text);
+        assert!(r.text.contains("anton@example.com: 1"), "{}", r.text);
         let r = go("count_mail", json!({ "words": "facture licorne" }));
         assert_eq!(r.count, Some(0));
         let r = go("find_contact", json!({ "name": "lucie" }));
         assert!(r.text.contains("lucie@mem.example"), "{}", r.text);
         let r = go("delete_mail", json!({}));
         assert!(r.text.starts_with("Unknown tool"));
+    }
+
+    #[test]
+    fn the_user_is_not_among_those_who_write_to_him() {
+        // 3 sent emails, 2 received
+        let mail = |n: u32, from: &str, to: &str, label: &str| {
+            format!(
+                "From a@b Mon Jan  5 00:00:00 2026\nX-Gmail-Labels: {label}\nFrom: {from}\nTo: {to}\n\
+                 Date: Mon, {n} Jan 2026 10:00:00 +0000\nSubject: Mail {n}\nMessage-ID: <{n}@x>\n\nBonjour\n\n"
+            )
+        };
+        let me = "Marc <Marc@example.com>";
+        let friend = "Francoise <francoise@example.com>";
+        let mbox: String = [
+            mail(5, me, friend, "Sent"),
+            mail(6, me, friend, "Sent"),
+            mail(7, me, friend, "Sent"),
+            mail(8, friend, me, "Inbox"),
+            mail(9, friend, me, "Inbox"),
+        ]
+        .concat();
+        let (state, id, _tmp) = open(&mbox);
+        let mut refs = Refs {
+            owner: owner(&state, &id),
+            ..Refs::default()
+        };
+        assert_eq!(refs.owner.as_deref(), Some("marc@example.com"));
+        let mut go = |t: &str, a: Value| run(&state, &id, &mut refs, 4000, t, &args(a));
+        let r = go("count_mail", json!({ "group_by": "sender" }));
+        assert_eq!(
+            r.text,
+            "5 emails match. The user sent 3 of them (marc@example.com); the others, not \
+             counting the user:\n- francoise@example.com: 2"
+        );
+        let r = go("search_mail", json!({ "order": "oldest" }));
+        assert!(
+            r.text
+                .contains("| from the user, to Francoise <francoise@example.com> |"),
+            "{}",
+            r.text
+        );
+        // No sent mail and nobody in most of the emails: unknown.
+        let (state, id, _tmp) = open(MBOX);
+        assert_eq!(owner(&state, &id), None);
     }
 }

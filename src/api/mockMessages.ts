@@ -41,7 +41,7 @@ export const ERRORS = {
     "The export directory must be an absolute path to an existing directory, other than the disk root, the home folder or the app data folders",
   mcp_disabled: "The MCP server is turned off: turn it on before exporting the Claude Desktop extension",
   bundle_temporary_location:
-    "Mbox Viewer is running from a quarantined download, a disk image or an external disk: move it to the Applications folder (on Linux, to a folder in your home folder) and open it from there before exporting the Claude Desktop extension",
+    "Mbox Chat is running from a quarantined download, a disk image or an external disk: move it to the Applications folder (on Linux, to a folder in your home folder) and open it from there before exporting the Claude Desktop extension",
   no_mail_files_in_folder: "The folder contains no .eml or .emlx file",
   too_many_files: "The folder contains more than {max} mail files",
   unsupported_file:
