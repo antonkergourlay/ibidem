@@ -171,7 +171,7 @@ pub(crate) fn attach_parent_console() {}
 pub fn run_stdio(options: McpOptions) -> i32 {
     let Some(token) = options.token.filter(|t| !t.is_empty()) else {
         return startup_error(&format!(
-            "missing token: set {} as copied from Mbox Chat > Settings > MCP server",
+            "missing token: set {} as copied from Ibidem > Settings > MCP server",
             snippets::TOKEN_ENV
         ));
     };

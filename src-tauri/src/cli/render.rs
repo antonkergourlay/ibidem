@@ -214,7 +214,7 @@ pub fn mailboxes(value: &Value) -> Rendered {
     let list = items(value, "mailboxes");
     if list.is_empty() {
         return Rendered::out(
-            "No mailbox is registered yet. Open a mailbox in Mbox Chat first.\n".to_string(),
+            "No mailbox is registered yet. Open a mailbox in Ibidem first.\n".to_string(),
         );
     }
     let rows: Vec<Vec<String>> = list

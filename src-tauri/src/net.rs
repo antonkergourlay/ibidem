@@ -258,7 +258,7 @@ impl LoopbackClient {
             .timeout_connect(Some(connect))
             .timeout_recv_response(Some(first))
             .timeout_per_read(Some(first))
-            .user_agent("mbox-chat")
+            .user_agent("ibidem")
             .build();
         LoopbackClient {
             agent: config.into(),

@@ -41,12 +41,12 @@ fn busy_text_at(
             let path = data_dir.display();
             match lang {
                 Lang::En => format!(
-                    "Another Mbox Chat process is using the data folder {path}. Close it, then \
-                     open Mbox Chat again."
+                    "Another Ibidem process is using the data folder {path}. Close it, then \
+                     open Ibidem again."
                 ),
                 Lang::Fr => format!(
-                    "Un autre processus Mbox Chat utilise le dossier de données\u{a0}: {path}. \
-                     Fermez-le, puis rouvrez Mbox Chat."
+                    "Un autre processus Ibidem utilise le dossier de données\u{a0}: {path}. \
+                     Fermez-le, puis rouvrez Ibidem."
                 ),
             }
         }
@@ -76,9 +76,9 @@ fn command_line_text(lang: Lang, owner: &LockOwner, now: DateTime<Local>) -> Str
                 None => String::new(),
             };
             format!(
-                "Mbox Chat cannot open its data folder because the command “{command}” \
+                "Ibidem cannot open its data folder because the command “{command}” \
                  (process {pid}{when}) is using it. Wait for it to finish or stop it, then open \
-                 Mbox Chat again."
+                 Ibidem again."
             )
         }
         Lang::Fr => {
@@ -94,9 +94,9 @@ fn command_line_text(lang: Lang, owner: &LockOwner, now: DateTime<Local>) -> Str
                 None => String::new(),
             };
             format!(
-                "Mbox Chat ne peut pas ouvrir son dossier de données, car la commande \
+                "Ibidem ne peut pas ouvrir son dossier de données, car la commande \
                  «\u{a0}{command}\u{a0}» (processus {pid}{when}) l’utilise. Attendez qu’elle se \
-                 termine ou arrêtez-la, puis rouvrez Mbox Chat."
+                 termine ou arrêtez-la, puis rouvrez Ibidem."
             )
         }
     }
@@ -233,9 +233,9 @@ mod tests {
         assert_eq!(
             body,
             format!(
-                "Mbox Chat cannot open its data folder because the command \
+                "Ibidem cannot open its data folder because the command \
                  “mbox-viewer --index” (process 5151, started at {}) is using it. Wait for it \
-                 to finish or stop it, then open Mbox Chat again.",
+                 to finish or stop it, then open Ibidem again.",
                 hh_mm(started)
             )
         );
@@ -251,9 +251,9 @@ mod tests {
         assert_eq!(
             body,
             format!(
-                "Mbox Chat ne peut pas ouvrir son dossier de données, car la commande \
+                "Ibidem ne peut pas ouvrir son dossier de données, car la commande \
                  «\u{a0}mbox-viewer --reindex\u{a0}» (processus 5151, lancée à {}) l’utilise. \
-                 Attendez qu’elle se termine ou arrêtez-la, puis rouvrez Mbox Chat.",
+                 Attendez qu’elle se termine ou arrêtez-la, puis rouvrez Ibidem.",
                 hh_mm(started)
             )
         );
@@ -352,8 +352,8 @@ mod tests {
         assert_eq!(
             body,
             format!(
-                "Another Mbox Chat process is using the data folder {}. Close it, then open \
-                 Mbox Chat again.",
+                "Another Ibidem process is using the data folder {}. Close it, then open \
+                 Ibidem again.",
                 path.display()
             )
         );
@@ -362,8 +362,8 @@ mod tests {
         assert_eq!(
             body,
             format!(
-                "Un autre processus Mbox Chat utilise le dossier de données\u{a0}: {}. \
-                 Fermez-le, puis rouvrez Mbox Chat.",
+                "Un autre processus Ibidem utilise le dossier de données\u{a0}: {}. \
+                 Fermez-le, puis rouvrez Ibidem.",
                 path.display()
             )
         );

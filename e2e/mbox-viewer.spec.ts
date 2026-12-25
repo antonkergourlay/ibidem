@@ -923,7 +923,7 @@ test.describe("MCP server settings", () => {
     await enable.check();
     await expect(copyDesktop).toBeEnabled();
     await expect(section.getByTestId("mcp-token")).toHaveText(/^[0-9a-f]{4}•+$/);
-    await expect(section.getByTestId("mcp-executable")).toContainText("/Applications/Mbox Chat.app");
+    await expect(section.getByTestId("mcp-executable")).toContainText("/Applications/Ibidem.app");
 
     await expect(section.getByTestId("mcp-no-mailbox")).toBeVisible();
     await section.getByRole("checkbox", { name: "All mail" }).check();
@@ -1217,7 +1217,7 @@ test.describe("AI search and local model", () => {
     const dialog = page.getByTestId("model-prompt");
     await expect(dialog.getByRole("heading", { name: "Enable AI search with a local model?" })).toBeVisible();
     await expect(dialog.getByTestId("model-prompt-what")).toHaveText(
-      "Mbox Chat can then find messages about a topic even when they do not contain the words you type, in French and in English, and suggest better similar messages.",
+      "Ibidem can then find messages about a topic even when they do not contain the words you type, in French and in English, and suggest better similar messages.",
     );
     await expect(dialog.getByTestId("model-prompt-size")).toHaveText(
       "This needs a one-time download of 149 MB. The model is stored in the app data folder on this computer, and you can remove it at any time in Settings.",
@@ -1410,7 +1410,7 @@ test.describe("Update check", () => {
     await expect(page.getByTestId("result-count")).toHaveText(/^45 messages$/);
     const prompt = page.getByTestId("update-prompt");
     await expect(prompt).toBeVisible({ timeout: 10_000 });
-    await expect(prompt.getByRole("heading")).toHaveText("Mbox Chat 0.0.1 is out");
+    await expect(prompt.getByRole("heading")).toHaveText("Ibidem 0.0.1 is out");
     await expect(prompt).toContainText("You have 0.0.0-mock.");
     await expect(prompt.getByTestId("update-see")).toBeFocused();
     await prompt.getByTestId("update-later").click();

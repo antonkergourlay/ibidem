@@ -70,7 +70,7 @@ pub fn run() {
             // `tauri.conf.json`) and `dirs::data_dir()/com.mboxviewer.app`.
             state::migrate_data_dir(&mcp::paths::legacy_data_dirs(), &data_dir);
             log::info!(
-                "Mbox Chat {}, data: {}",
+                "Ibidem {}, data: {}",
                 state::APP_VERSION,
                 data_dir.display()
             );
@@ -369,7 +369,7 @@ pub(crate) mod menu {
     /// Full screen (except on macOS: the predefined item is not supported there).
     #[cfg(not(target_os = "macos"))]
     pub const ID_FULLSCREEN: &str = "view-fullscreen";
-    const APP_NAME: &str = "Mbox Chat";
+    const APP_NAME: &str = "Ibidem";
     /// Linux custom items standing for the muda predefined items that GTK 3 skips (Close
     /// window, Quit, Minimize, Maximize), handled by [`on_event`].
     #[cfg(any(target_os = "linux", test))]
@@ -520,7 +520,7 @@ pub(crate) mod menu {
         open: "Ouvrir…",
         open_folder: "Ouvrir un dossier…",
         close_window: "Fermer la fenêtre",
-        quit: "Quitter Mbox Chat",
+        quit: "Quitter Ibidem",
         edit: "Édition",
         undo: "Annuler",
         redo: "Rétablir",
@@ -534,7 +534,7 @@ pub(crate) mod menu {
         minimize: "Réduire",
         maximize: "Agrandir",
         help: "Aide",
-        about: "À propos de Mbox Chat",
+        about: "À propos de Ibidem",
         about_comments: "Ouvre, indexe et recherche des fichiers mbox.",
         dialog_title: "Ouvrir des fichiers de messagerie",
         folder_dialog_title: "Ouvrir un dossier de messages",
@@ -546,7 +546,7 @@ pub(crate) mod menu {
         #[cfg(target_os = "macos")]
         services: "Services",
         #[cfg(target_os = "macos")]
-        hide: "Masquer Mbox Chat",
+        hide: "Masquer Ibidem",
         #[cfg(target_os = "macos")]
         hide_others: "Masquer les autres",
         #[cfg(target_os = "macos")]
@@ -560,7 +560,7 @@ pub(crate) mod menu {
         open: "Open…",
         open_folder: "Open Folder…",
         close_window: "Close Window",
-        quit: "Quit Mbox Chat",
+        quit: "Quit Ibidem",
         edit: "Edit",
         undo: "Undo",
         redo: "Redo",
@@ -574,7 +574,7 @@ pub(crate) mod menu {
         minimize: "Minimize",
         maximize: "Maximize",
         help: "Help",
-        about: "About Mbox Chat",
+        about: "About Ibidem",
         about_comments: "Open, index and search mbox files.",
         dialog_title: "Open mail files",
         folder_dialog_title: "Open a folder of messages",
@@ -586,7 +586,7 @@ pub(crate) mod menu {
         #[cfg(target_os = "macos")]
         services: "Services",
         #[cfg(target_os = "macos")]
-        hide: "Hide Mbox Chat",
+        hide: "Hide Ibidem",
         #[cfg(target_os = "macos")]
         hide_others: "Hide Others",
         #[cfg(target_os = "macos")]

@@ -432,7 +432,7 @@ fn every_command_is_refused_while_the_app_holds_the_data_folder() {
     ] {
         let (code, err) = env.fails(&args);
         assert_eq!(code, 5, "{args:?}: {err}");
-        assert!(err.contains("Mbox Chat (process"), "{args:?}: {err}");
+        assert!(err.contains("Ibidem (process"), "{args:?}: {err}");
         assert_eq!(snapshot(&env.data), before, "{args:?}");
     }
     let (_, err) = env.fails(&["--index", mbox.as_str()]);
@@ -450,7 +450,7 @@ fn wait_starts_once_the_app_releases_the_data_folder() {
     let mut child = spawn(&env.data, &["--update", "--wait", "30s", "--json"]);
     let mut err = BufReader::new(child.stderr.take().expect("stderr"));
     let line = read_until(&mut err, "waiting for");
-    assert!(line.contains("Mbox Chat (process"), "{line}");
+    assert!(line.contains("Ibidem (process"), "{line}");
     drop(guard);
     let mut rest = String::new();
     std::io::Read::read_to_string(&mut err, &mut rest).expect("stderr");

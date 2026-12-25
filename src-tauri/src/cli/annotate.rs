@@ -135,7 +135,7 @@ fn target(invocation: &Invocation, arg: &str) -> Result<Target, CliError> {
 fn write_error(mailbox: &ReadyMailbox, error: AppError) -> CliError {
     match error {
         AppError::MailboxNotFound(_) => CliError::Refused(format!(
-            "the mailbox \"{}\" was removed from Mbox Chat while the command ran, so nothing \
+            "the mailbox \"{}\" was removed from Ibidem while the command ran, so nothing \
              was changed.",
             clean(&mailbox.name)
         )),

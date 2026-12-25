@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Mbox Chat",
+  "productName": "Ibidem",
   "version": "0.13.1",
   "identifier": "com.mboxchat.app",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Mbox Chat",
+        "title": "Ibidem",
         "label": "main",
         "create": false,
         "width": 1280,
@@ -31,7 +31,7 @@
     "targets": ["app", "dmg", "nsis", "appimage", "deb"],
     "category": "Productivity",
     "shortDescription": "Open and search mbox files",
-    "longDescription": "Mbox Viewer opens .mbox files, indexes the emails and offers instant Gmail-style search.",
+    "longDescription": "Ibidem opens .mbox files, indexes the emails and offers instant Gmail-style search.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

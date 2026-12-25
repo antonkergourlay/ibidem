@@ -688,7 +688,7 @@ pub static COMMANDS: &[CommandSpec] = &[
         Info,
         "Info",
         "--paths [--json]",
-        "Prints the folders and files that Mbox Chat uses.",
+        "Prints the folders and files that Ibidem uses.",
         ["--json"]
     ),
     command!(
@@ -975,7 +975,7 @@ fn class_sentence(class: Class) -> &'static str {
              mailbox, and the app shows the change at its next read."
         }
         Class::Exclusive => {
-            "It needs the app to be closed: while Mbox Chat or another such command uses the \
+            "It needs the app to be closed: while Ibidem or another such command uses the \
              data folder, it exits with code 5 and changes nothing (add --wait DURATION to wait \
              instead)."
         }
@@ -1100,7 +1100,7 @@ const WIDTH: usize = 96;
 /// `--help`: the commands in groups, then the shared rules and the exit codes.
 pub fn help_text() -> String {
     let mut out = format!(
-        "Mbox Chat {} command line\n\nUsage:\n  {PROGRAM} <command> [<arguments>] [<options>]\n  \
+        "Ibidem {} command line\n\nUsage:\n  {PROGRAM} <command> [<arguments>] [<options>]\n  \
          {PROGRAM} --help <command>\n",
         env!("CARGO_PKG_VERSION")
     );

@@ -117,11 +117,11 @@ const DEFAULT_SETTINGS: Settings = {
   updates: { ...DEFAULT_UPDATES },
 };
 /** Plausible location of the installed app (macOS), used by `mcp_config_snippets`. */
-const MOCK_EXECUTABLE = "/Applications/Mbox Chat.app/Contents/MacOS/mbox-viewer";
+const MOCK_EXECUTABLE = "/Applications/Ibidem.app/Contents/MacOS/mbox-viewer";
 /** Directory "chosen" by `pickDirectory`. */
 export const MOCK_EXPORT_DIR = "/Users/emma/Documents/Mail exports";
 /** Path "written" by `exportMcpBundle` (the backend asks through a native "Save as" dialog). */
-export const MOCK_BUNDLE_PATH = "/Users/demo/Downloads/Mbox Chat.mcpb";
+export const MOCK_BUNDLE_PATH = "/Users/demo/Downloads/Ibidem.mcpb";
 /** Time taken by `exportMcpBundle` (the backend copies the whole executable into the zip). */
 const BUNDLE_EXPORT_MS = 150;
 /** Simulated duration of `export_messages_to_file` (the busy state is visible). */

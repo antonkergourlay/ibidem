@@ -60,7 +60,7 @@ fn contains(haystack: &[u8], needle: &[u8]) -> bool {
 #[test]
 fn export_writes_a_bundle_of_the_running_binary() {
     let tmp = tempfile::tempdir().expect("tmp");
-    let dest = tmp.path().join("Mbox Chat.mcpb");
+    let dest = tmp.path().join("Ibidem.mcpb");
     let output = export(&["--export-mcpb", dest.to_str().expect("utf-8 path")]);
     assert!(
         output.status.success(),
@@ -126,7 +126,7 @@ fn export_writes_a_bundle_of_the_running_binary() {
         .filter_map(|e| e.ok())
         .map(|e| e.file_name().to_string_lossy().into_owned())
         .collect();
-    assert_eq!(names, vec!["Mbox Chat.mcpb".to_string()]);
+    assert_eq!(names, vec!["Ibidem.mcpb".to_string()]);
 }
 
 #[test]

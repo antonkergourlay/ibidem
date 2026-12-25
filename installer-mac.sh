@@ -1,17 +1,18 @@
 #!/bin/bash
-# Construit Mbox Chat sur ce Mac et l'installe dans Applications.
+# Construit Ibidem sur ce Mac et l'installe dans Applications.
 #   bash installer-mac.sh
 # Ce qui manque (Node.js, Rust) est téléchargé dans le dossier .outils, à côté de ce script :
 # rien n'est installé ailleurs, à part l'appli elle-même. Le script ne supprime aucun fichier.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP="Mbox Chat.app"
+APP="Ibidem.app"
+ANCIENNE="Mbox Chat.app" # nom de l'appli jusqu'à la version 3
 OUTILS="$PWD/.outils"
 CIBLE="$PWD/src-tauri/target"
 # Mise à jour : ce qu'une version précédente a téléchargé et construit à côté resservira.
 if [ ! -d "$OUTILS" ]; then
-  for VOISIN in "$PWD"/../mbox-chat*; do
+  for VOISIN in "$PWD"/../mbox-chat* "$PWD"/../ibidem*; do
     if [ -d "$VOISIN/.outils" ]; then
       VOISIN=$(cd "$VOISIN" && pwd)
       OUTILS="$VOISIN/.outils"
@@ -102,14 +103,20 @@ CONSTRUITE="$CARGO_TARGET_DIR/release/bundle/macos/$APP"
 DOSSIER=/Applications
 if [ ! -w "$DOSSIER" ]; then DOSSIER="$HOME/Applications"; fi
 mkdir -p "$DOSSIER"
-if pgrep -f "$DOSSIER/$APP/Contents/MacOS/" >/dev/null 2>&1; then
-  osascript -e 'tell application "Mbox Chat" to quit' >/dev/null 2>&1 || true
-  sleep 2
-fi
+# L'ancienne appli et la nouvelle partagent les mêmes boîtes : jamais les deux ouvertes ensemble.
+for NOM in "$APP" "$ANCIENNE"; do
+  if pgrep -f "$DOSSIER/$NOM/Contents/MacOS/" >/dev/null 2>&1; then
+    osascript -e "tell application \"${NOM%.app}\" to quit" >/dev/null 2>&1 || true
+    sleep 2
+  fi
+done
 # Recouvre une version précédente.
 ditto "$CONSTRUITE" "$DOSSIER/$APP"
 
-dire "C'est prêt : Mbox Chat est dans $DOSSIER"
+dire "C'est prêt : Ibidem est dans $DOSSIER"
+if [ -d "$DOSSIER/$ANCIENNE" ]; then
+  echo "L'ancienne appli « Mbox Chat » est encore dans $DOSSIER : vous pouvez la mettre à la corbeille, vos boîtes sont dans Ibidem."
+fi
 if [ ! -d /Applications/Ollama.app ] && [ ! -d "$HOME/Applications/Ollama.app" ]; then
   echo "Il manque encore Ollama pour la discussion : https://ollama.com/download"
 fi

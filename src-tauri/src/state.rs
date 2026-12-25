@@ -99,7 +99,7 @@ const TMP_ATTEMPTS: u64 = 16;
 const TEMP_SLOTS: usize = 32;
 /// Application written into the macOS quarantine attribute.
 #[cfg(target_os = "macos")]
-const QUARANTINE_AGENT: &str = "Mbox Chat";
+const QUARANTINE_AGENT: &str = "Ibidem";
 
 static TMP_COUNTER: AtomicU64 = AtomicU64::new(0);
 /// Age below which a leftover temporary annotations file is kept at startup (it may be an
@@ -8088,7 +8088,7 @@ mod tests {
             {
                 let q = quarantine_of(file).unwrap_or_default();
                 assert!(q.starts_with("0081;"), "{}: {q:?}", file.display());
-                assert!(q.contains(";Mbox Chat;"), "{q:?}");
+                assert!(q.contains(";Ibidem;"), "{q:?}");
             }
             #[cfg(windows)]
             {

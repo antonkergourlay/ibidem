@@ -14,10 +14,11 @@ User-facing backend strings (English, shared by backend, frontend and mock): `do
 **The contracts are authoritative.** If a contract must change, update the contract file AND
 every usage, and say so explicitly in your final report.
 
-## This fork: Mbox Chat
+## This fork: Ibidem
 
-Fork of baptgb/mbox-viewer (MIT, keep `LICENSE`). Product name "Mbox Chat", identifier
-`com.mboxchat.app` (own data folder). It adds a chat with a local model through Ollama:
+Fork of baptgb/mbox-viewer (MIT, keep `LICENSE`). Product name "Ibidem", identifier
+`com.mboxchat.app` (own data folder; kept from the former name "Mbox Chat", changing it would lose
+the mailboxes already imported). It adds a chat with a local model through Ollama:
 
 - `src-tauri/src/chat/`: `ollama.rs` (client), `tools.rs` (4 read-only tools), `engine.rs` (one
   turn, tested with a scripted model), `mod.rs` (sessions, model for the memory of the computer).
@@ -38,7 +39,7 @@ Fork of baptgb/mbox-viewer (MIT, keep `LICENSE`). Product name "Mbox Chat", iden
 ## Environment (required in every shell)
 
 Node and Rust may only exist in the `.outils` folder that `installer-mac.sh` made, here or in a
-neighbouring `mbox-chat*` folder; they are NOT on the default PATH. Start every shell command that
+neighbouring `ibidem*` or `mbox-chat*` folder; they are NOT on the default PATH. Start every shell command that
 touches cargo/rustc/tauri/npm/playwright with:
 
 ```sh

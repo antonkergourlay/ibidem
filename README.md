@@ -1,8 +1,10 @@
-# Mbox Chat
+# Ibidem
 
 Lire, chercher et interroger un export de boîte mail, sans que rien ne quitte l'ordinateur.
 
 C'est une version modifiée de [Mbox Viewer](https://github.com/baptgb/mbox-viewer) de Baptiste Gouby (licence MIT). Ce qui est ajouté : un panneau pour discuter avec ses mails, avec un modèle d'IA qui tourne sur l'ordinateur grâce à [Ollama](https://ollama.com).
+
+*Ibidem* veut dire « au même endroit » en latin, comme le « ibid. » des notes de bas de page. Les mails restent au même endroit, sur l'ordinateur, et chaque réponse renvoie aux mails d'où elle vient. L'appli s'appelait Mbox Chat jusqu'à la version 3.
 
 ## Installer sur Mac
 
@@ -12,7 +14,7 @@ C'est une version modifiée de [Mbox Viewer](https://github.com/baptgb/mbox-view
 
 Si le script signale qu'il manque les outils d'Apple, accepter leur installation puis relancer la même commande.
 
-Pour mettre à jour : dézipper la nouvelle version à côté de l'ancienne et relancer la même commande depuis le nouveau dossier. Les boîtes déjà ouvertes sont conservées.
+Pour mettre à jour : dézipper la nouvelle version à côté de l'ancienne et relancer la même commande depuis le nouveau dossier. Les boîtes déjà ouvertes sont conservées, même en venant de Mbox Chat (l'ancienne appli peut ensuite aller à la corbeille).
 
 Une fois l'appli installée, le dossier du projet peut être supprimé si on ne compte pas modifier le code.
 

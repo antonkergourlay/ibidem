@@ -45,7 +45,7 @@ describe("startup proposal of the local model (local model)", () => {
     expect(dialog).toHaveAttribute("role", "dialog");
     expect(within(dialog).getByRole("heading", { name: "Enable AI search with a local model?" })).toBeInTheDocument();
     expect(within(dialog).getByTestId("model-prompt-what")).toHaveTextContent(
-      /^Mbox Chat can then find messages about a topic even when they do not contain the words you type, in French and in English, and suggest better similar messages\.$/,
+      /^Ibidem can then find messages about a topic even when they do not contain the words you type, in French and in English, and suggest better similar messages\.$/,
     );
     expect(within(dialog).getByTestId("model-prompt-size")).toHaveTextContent(
       /^This needs a one-time download of 149 MB\. The model is stored in the app data folder on this computer, and you can remove it at any time in Settings\.$/,
@@ -78,7 +78,7 @@ describe("startup proposal of the local model (local model)", () => {
     // download_bytes is now the size of the original model: the model itself is still 149 MB
     expect(useStore.getState().modelStatus?.download_bytes).toBe(530_977_691);
     expect(within(dialog).getByTestId("model-fallback")).toHaveTextContent(
-      "The usual copy of the model is no longer available. Mbox Chat can download the original model instead: 531 MB. It converts it on your computer to the same 149 MB model.",
+      "The usual copy of the model is no longer available. Ibidem can download the original model instead: 531 MB. It converts it on your computer to the same 149 MB model.",
     );
     expect(within(dialog).getByTestId("model-prompt-size")).toHaveTextContent("a one-time download of 149 MB.");
     const button = within(dialog).getByTestId("model-install");
@@ -224,7 +224,7 @@ describe("startup proposal of the local model (local model)", () => {
     const dialog = await screen.findByTestId("model-prompt");
     expect(within(dialog).getByRole("heading", { name: "Activer la recherche IA avec un modèle local ?" })).toBeInTheDocument();
     expect(within(dialog).getByTestId("model-prompt-what")).toHaveTextContent(
-      /^Mbox Chat pourra alors retrouver les messages qui parlent d'un sujet même s'ils ne contiennent pas les mots que vous tapez, en français comme en anglais, et proposer des messages similaires plus pertinents\.$/,
+      /^Ibidem pourra alors retrouver les messages qui parlent d'un sujet même s'ils ne contiennent pas les mots que vous tapez, en français comme en anglais, et proposer des messages similaires plus pertinents\.$/,
     );
     expect(within(dialog).getByTestId("model-prompt-size")).toHaveTextContent(
       /^Il faut pour cela un téléchargement unique de 149 Mo\. Le modèle est enregistré dans le dossier de données de l'application sur cet ordinateur, et vous pouvez le supprimer à tout moment dans les Paramètres\.$/,

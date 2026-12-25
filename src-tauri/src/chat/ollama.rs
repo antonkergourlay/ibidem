@@ -19,7 +19,7 @@ use crate::net::{FetchError, LoopbackClient};
 /// Default port of Ollama.
 pub const DEFAULT_PORT: u16 = 11434;
 /// Changes the port only (never the host): Ollama started on another port, tests.
-pub const PORT_ENV: &str = "MBOX_CHAT_OLLAMA_PORT";
+pub const PORT_ENV: &str = "IBIDEM_OLLAMA_PORT";
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(2);
 /// Loading a model from a slow disk and reading a long prompt both happen before the first byte.

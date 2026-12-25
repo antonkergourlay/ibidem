@@ -488,11 +488,11 @@ mod tests {
         );
         assert_eq!(
             export_file_name("../etc/passwd", ExportFormat::Mbox),
-            "Mbox Chat export.mbox"
+            "Ibidem export.mbox"
         );
         assert_eq!(
             export_file_name("", ExportFormat::EmlZip),
-            "Mbox Chat export.zip"
+            "Ibidem export.zip"
         );
     }
 
@@ -723,11 +723,11 @@ pub async fn pick_export_path(
 }
 
 /// File name proposed by the export dialog: `default_name` with the extension of `format`,
-/// sanitised like the MCP export names; `Mbox Chat export.<ext>` when it is unusable.
+/// sanitised like the MCP export names; `Ibidem export.<ext>` when it is unusable.
 fn export_file_name(default_name: &str, format: ExportFormat) -> String {
     use crate::mcp::export_tool::export_name;
-    export_name(Some(default_name), format, "Mbox Chat")
-        .or_else(|_| export_name(None, format, "Mbox Chat"))
+    export_name(Some(default_name), format, "Ibidem")
+        .or_else(|_| export_name(None, format, "Ibidem"))
         .unwrap_or_else(|_| format!("export{}", crate::mcp::export_tool::extension(format)))
 }
 
@@ -1114,7 +1114,7 @@ pub async fn reveal_mcp_audit_log(app: AppHandle) -> Result<()> {
 }
 
 /// Writes the Claude Desktop extension bundle (.mcpb) through a native "Save as" dialog opened
-/// here (Downloads directory, "Mbox Chat.mcpb"), never a path provided by the webview.
+/// here (Downloads directory, "Ibidem.mcpb"), never a path provided by the webview.
 /// Returns the written path, or `None` when the user cancels. Requires `Settings.mcp.enabled`
 /// (`mcp_disabled` otherwise); refused with `bundle_temporary_location` when the app runs
 /// translocated or from a mounted volume (disk image or external disk). The bundle never holds

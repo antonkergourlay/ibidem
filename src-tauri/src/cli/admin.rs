@@ -347,7 +347,7 @@ fn share(session: &Session, mailboxes: &[String], on: bool) -> Result<Reply, Cli
             CliError::DataDir(format!("the data directory cannot be read: {e}"))
         }
         RegistryError::Corrupt { .. } => CliError::DataDir(format!(
-            "the list of mailboxes cannot be read: {e}. Open Mbox Chat to rebuild it."
+            "the list of mailboxes cannot be read: {e}. Open Ibidem to rebuild it."
         )),
     })?;
     let mut ids: Vec<String> = Vec::new();
@@ -433,11 +433,11 @@ fn snippets_text(config: &McpConfigSnippets) -> String {
 fn warning_text(warning: ExecutableWarning) -> &'static str {
     match warning {
         ExecutableWarning::Translocated => {
-            "this copy of Mbox Chat runs from a temporary location (macOS App Translocation): \
+            "this copy of Ibidem runs from a temporary location (macOS App Translocation): \
              move it to the Applications folder, then print the configuration again"
         }
         ExecutableWarning::RemovableVolume => {
-            "this copy of Mbox Chat runs from a removable volume: the configuration stops \
+            "this copy of Ibidem runs from a removable volume: the configuration stops \
              working when the volume is ejected"
         }
         ExecutableWarning::DevBuild => {

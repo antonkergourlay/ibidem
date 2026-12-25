@@ -190,7 +190,7 @@ pub(crate) fn attachment_text_view(
     if length > MAX_ATTACHMENT_SCAN_BYTES {
         return Err(ToolError::invalid(format!(
             "This message is larger than {} MiB, too large to read its attachments here. Tell the \
-             user to open the attachment in Mbox Chat.",
+             user to open the attachment in Ibidem.",
             MAX_ATTACHMENT_SCAN_BYTES / (1024 * 1024)
         )));
     }
@@ -622,7 +622,7 @@ pub(crate) fn search_all_mailboxes(
             "total": 0,
             "items": [],
             "mailboxes": [],
-            "hint": "No mailbox is shared yet: ask the user to tick mailboxes in Mbox Chat > \
+            "hint": "No mailbox is shared yet: ask the user to tick mailboxes in Ibidem > \
                      Settings > MCP server."
         }));
     }

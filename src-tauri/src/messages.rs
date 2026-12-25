@@ -183,7 +183,7 @@ impl ErrorCode {
             ),
             ErrorCode::BundleTemporaryLocation => (
                 "bundle_temporary_location",
-                "Mbox Chat is running from a quarantined download, a disk image or an external \
+                "Ibidem is running from a quarantined download, a disk image or an external \
                  disk: move it to the Applications folder (on Linux, to a folder in your home \
                  folder) and open it from there before exporting the Claude Desktop extension",
             ),

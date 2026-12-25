@@ -347,7 +347,7 @@ describe("Settings panel: MCP server section", () => {
     expect(shown).toHaveTextContent(token.slice(0, 4));
     expect(document.body.textContent ?? "").not.toContain(token);
     expect(document.body.textContent ?? "").not.toMatch(HEX64);
-    expect(within(sec).getByTestId("mcp-executable")).toHaveTextContent("/Applications/Mbox Chat.app/Contents/MacOS/mbox-viewer");
+    expect(within(sec).getByTestId("mcp-executable")).toHaveTextContent("/Applications/Ibidem.app/Contents/MacOS/mbox-viewer");
   });
 
   it("routine saves raise no toast: nothing piles up over the panel", async () => {
@@ -475,7 +475,7 @@ describe("Settings panel: MCP server section", () => {
     render(<App />);
     await waitFor(() => expect(useStore.getState().initialized).toBe(true));
     const sec = section();
-    expect(sec).toHaveTextContent("Open a mailbox in Mbox Chat first");
+    expect(sec).toHaveTextContent("Open a mailbox in Ibidem first");
   });
 
   it("the writes toggle is persisted and carries its warning", async () => {
@@ -579,7 +579,7 @@ describe("Settings panel: MCP server section", () => {
     })();
     vi.spyOn(mockApi, "mcpConfigSnippets").mockResolvedValue({
       ...real,
-      executable: "/Volumes/Mbox Chat/Mbox Chat.app/Contents/MacOS/mbox-viewer",
+      executable: "/Volumes/Ibidem/Ibidem.app/Contents/MacOS/mbox-viewer",
     });
     await act(async () => {
       await useStore.getState().loadSettings();
@@ -598,7 +598,7 @@ describe("Settings panel: MCP server section", () => {
     });
     const sec = section();
     const warning = await within(sec).findByTestId("mcp-executable-warning");
-    expect(warning).toHaveTextContent("Move Mbox Chat to the Applications folder");
+    expect(warning).toHaveTextContent("Move Ibidem to the Applications folder");
     const copyDesktop = within(sec).getByTestId("mcp-copy-desktop");
     expect(warning.compareDocumentPosition(copyDesktop) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -607,7 +607,7 @@ describe("Settings panel: MCP server section", () => {
     await renderApp();
     await mockApi.setSettings({ ...(await mockApi.getSettings()), mcp: { ...DEFAULT_MCP, enabled: true } });
     const real = await mockApi.mcpConfigSnippets();
-    const executable = "/Volumes/Mbox Chat/Mbox Chat.app/Contents/MacOS/mbox-viewer";
+    const executable = "/Volumes/Ibidem/Ibidem.app/Contents/MacOS/mbox-viewer";
     vi.spyOn(mockApi, "mcpConfigSnippets").mockResolvedValue({ ...real, executable, executable_warning: "removable_volume" });
     await act(async () => {
       await useStore.getState().loadSettings();
@@ -692,7 +692,7 @@ describe("Settings panel: MCP server section", () => {
     // no second "Save as" dialog while the first export runs
     expect(button).toBeDisabled();
     fireEvent.click(button);
-    const toast = await screen.findByText(/Mbox Chat\.mcpb/);
+    const toast = await screen.findByText(/Ibidem\.mcpb/);
     expect(toast.closest("[data-testid=toast]")).toHaveTextContent(MOCK_BUNDLE_PATH);
     expect(toast.closest("[data-testid=toast]")).toHaveTextContent("Claude Desktop extension exported");
     expect(exportBundle).toHaveBeenCalledTimes(1);
@@ -816,7 +816,7 @@ describe.skip("Settings panel: Updates tab", () => {
     const box = within(sec).getByTestId("updates-check");
     expect(box).toHaveAccessibleName("Tell me when a new version is out");
     expect(box).toHaveAccessibleDescription(
-      "When this is on, Mbox Chat reads one small file on GitHub at startup, at most once a day. Nothing about you or your mail is sent.",
+      "When this is on, Ibidem reads one small file on GitHub at startup, at most once a day. Nothing about you or your mail is sent.",
     );
     expect(box).not.toBeChecked();
     fireEvent.click(box);

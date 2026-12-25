@@ -44,11 +44,11 @@ describe("MCP settings helpers", () => {
   });
 
   it("detects a temporary location of the executable (disk image, translocated or temporary copy)", () => {
-    expect(isTemporaryLocation("/Applications/Mbox Chat.app/Contents/MacOS/mbox-viewer")).toBe(false);
-    expect(isTemporaryLocation("C:\\Program Files\\Mbox Chat\\mbox-viewer.exe")).toBe(false);
-    expect(isTemporaryLocation("/Volumes/Mbox Chat/Mbox Chat.app/Contents/MacOS/mbox-viewer")).toBe(true);
+    expect(isTemporaryLocation("/Applications/Ibidem.app/Contents/MacOS/mbox-viewer")).toBe(false);
+    expect(isTemporaryLocation("C:\\Program Files\\Ibidem\\mbox-viewer.exe")).toBe(false);
+    expect(isTemporaryLocation("/Volumes/Ibidem/Ibidem.app/Contents/MacOS/mbox-viewer")).toBe(true);
     expect(
-      isTemporaryLocation("/private/var/folders/xy/abc/T/AppTranslocation/1234/d/Mbox Chat.app/Contents/MacOS/mbox-viewer"),
+      isTemporaryLocation("/private/var/folders/xy/abc/T/AppTranslocation/1234/d/Ibidem.app/Contents/MacOS/mbox-viewer"),
     ).toBe(true);
     expect(isTemporaryLocation("C:\\Users\\emma\\AppData\\Local\\Temp\\mbox-viewer.exe")).toBe(true);
   });

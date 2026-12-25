@@ -1,8 +1,9 @@
 # Puts Node and Rust on the PATH for development. Usage: source scripts/dev-env.sh
-# They are the ones installer-mac.sh downloaded in .outils, here or in a neighbouring mbox-chat*
-# folder. Works in bash and zsh, and changes nothing when both are already installed.
+# They are the ones installer-mac.sh downloaded in .outils, here or in a neighbouring ibidem* or
+# mbox-chat* folder (the name before version 4). Works in bash and zsh, and changes nothing when
+# no such folder exists.
 MC_ROOT=$(git rev-parse --show-toplevel)
-for MC_DIR in "$MC_ROOT" "$MC_ROOT"/../mbox-chat*; do
+while IFS= read -r MC_DIR; do
   if [ -d "$MC_DIR/.outils" ]; then
     MC_TOOLS=$(cd "$MC_DIR/.outils" && pwd)
     if [ -x "$MC_TOOLS/node/bin/node" ]; then export PATH="$MC_TOOLS/node/bin:$PATH"; fi
@@ -12,5 +13,8 @@ for MC_DIR in "$MC_ROOT" "$MC_ROOT"/../mbox-chat*; do
     fi
     break
   fi
-done
+done <<EOF
+$MC_ROOT
+$(find "$MC_ROOT/.." -maxdepth 1 -type d \( -name 'ibidem*' -o -name 'mbox-chat*' \))
+EOF
 unset MC_ROOT MC_DIR MC_TOOLS
