@@ -17,7 +17,7 @@ Windows compte autant que Mac. Une nouveauté n'est finie que si elle marche sur
 - Installation : on télécharge `Ibidem-Windows.exe` ou `Ibidem-Mac.dmg` sur la page des versions, sans Terminal. GitHub les construit (`.github/workflows/installeurs.yml`). Leurs noms ne changent jamais, pour que les liens du README donnent toujours la dernière version.
 - Pas de signature payante : Windows et macOS affichent un avertissement à la première ouverture. Le README explique quoi faire.
 - `installer-mac.sh` reste disponible pour construire l'appli soi-même sur un Mac. Il ne supprime aucun fichier, et ça doit rester ainsi.
-- Logo : le « i » d'Ibidem, avec une enveloppe pour point, placée en haut à droite comme un appel de note. Sources : `assets/icon.svg` (appli, Windows, Linux) et `assets/icon-mac.svg` (même dessin avec la marge de macOS). Les fichiers de `src-tauri/icons/` en sont tirés avec `npx tauri icon` ; `icon.icns` vient de la version Mac.
+- Logo : deux guillemets blancs sur fond noir, le signe « idem » des listes (« la même chose qu'au-dessus »), donc le sens d'ibidem. Sources : `assets/icon.svg` (appli, Windows, Linux) et `assets/icon-mac.svg` (même dessin avec la marge de macOS). Les fichiers de `src-tauri/icons/` en sont tirés avec `npx tauri icon` ; `icon.icns` vient de la version Mac.
 
 ## Versions
 
