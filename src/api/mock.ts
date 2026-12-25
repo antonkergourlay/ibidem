@@ -717,6 +717,16 @@ export const mockApi: Api = {
     return { entries: archiveEntries(path) };
   },
 
+  async joinArchives(ids, name) {
+    const parts = ids.flatMap((id) => mailboxes.get(id)?.info.archive_parts ?? []);
+    const key = `join:${parts.map((p) => `${p.path}\n${p.entry}`).sort().join("\n")}`;
+    const existing = mailboxes.get(mailboxId(key));
+    if (existing) return clone(existing.info);
+    const mb = addMailbox(parts[0]?.path ?? key, buildMainMessages(Date.now()), false, "archive_zip", key);
+    mb.info = { ...mb.info, name, archive_parts: parts };
+    return clone(mb.info);
+  },
+
   async openArchives(paths) {
     const zips = [...new Set(paths)];
     // every archive is checked before anything is opened

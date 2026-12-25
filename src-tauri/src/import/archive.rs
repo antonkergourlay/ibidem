@@ -254,6 +254,44 @@ pub fn check_source_count(count: usize) -> Result<()> {
     }
 }
 
+/// ONE source out of the entries of several mailboxes: archives in the order of their paths, the
+/// parts of a split export kept in their own order. The same entries always give the same source,
+/// whatever the order they come in.
+pub fn join_sources(name: &str, parts: &[ArchivePart]) -> ArchiveSource {
+    let mut archives: std::collections::BTreeMap<&str, std::collections::BTreeSet<&str>> =
+        Default::default();
+    for part in parts {
+        archives.entry(&part.path).or_default().insert(&part.entry);
+    }
+    let listings: Vec<(PathBuf, ArchiveListing)> = archives
+        .into_iter()
+        .map(|(path, entries)| {
+            let entries = entries
+                .into_iter()
+                .map(|entry| ArchiveEntry {
+                    name: entry.to_string(),
+                    size: 0,
+                    kind: entry_kind(entry).unwrap_or(ArchiveEntryKind::Mbox),
+                })
+                .collect();
+            (PathBuf::from(path), ArchiveListing { entries })
+        })
+        .collect();
+    ArchiveSource {
+        name: name.to_string(),
+        parts: plan_sources(&listings)
+            .into_iter()
+            .flat_map(|source| source.parts)
+            .collect(),
+    }
+}
+
+/// `next` continues the split mailbox of `previous`: a message may go on from one to the other.
+fn continues(previous: &ArchivePart, next: &ArchivePart) -> bool {
+    let key = |p: &ArchivePart| split_part(Path::new(&p.path), &p.entry).map(|(key, _, _)| key);
+    key(previous).is_some_and(|k| key(next) == Some(k))
+}
+
 type Zip = ZipArchive<BufReader<File>>;
 
 fn unreadable(path: &Path, e: impl std::fmt::Display) -> AppError {
@@ -280,7 +318,11 @@ pub fn list_archive(path: &Path) -> Result<ArchiveListing> {
     let mut entries = Vec::new();
     for index in 0..zip.len() {
         // zip 9 returns an error for a name it cannot decode: such an entry is skipped.
-        let Some(name) = zip.name_for_index(index).and_then(|n| n.ok()).map(|n| n.into_owned()) else {
+        let Some(name) = zip
+            .name_for_index(index)
+            .and_then(|n| n.ok())
+            .map(|n| n.into_owned())
+        else {
             continue;
         };
         let Some(kind) = entry_kind(&name) else {
@@ -530,8 +572,18 @@ struct Extractor<'a> {
 
 impl Extractor<'_> {
     /// Copies `reader` to the output; a read error keeps what was written and counts one error.
-    fn copy(&mut self, label: &str, reader: impl Read) -> Result<()> {
+    /// `separate`: another mailbox than the one just copied; its first message needs a blank line
+    /// before it to be seen as a message.
+    fn copy(&mut self, label: &str, reader: impl Read, separate: bool) -> Result<()> {
         let mut reader = BufReader::with_capacity(CHUNK, reader);
+        if separate
+            && self.last_byte.is_some()
+            && reader
+                .fill_buf()
+                .is_ok_and(|head| head.starts_with(b"From "))
+        {
+            self.write(b"\n\n")?;
+        }
         if self.last_byte.is_some_and(|b| b != b'\n')
             && reader
                 .fill_buf()
@@ -632,7 +684,10 @@ pub fn extract_parts(
     on_progress: &mut dyn FnMut(u64),
 ) -> Result<ExtractOutcome> {
     with_extractor(dest, guard, cancel, on_progress, |extractor| {
+        let mut previous: Option<&ArchivePart> = None;
         for part in parts {
+            let separate = previous.is_some_and(|p| !continues(p, part));
+            previous = Some(part);
             let path = Path::new(&part.path);
             let mut zip = open_zip(path)?;
             let label = format!("{}: {}", path.display(), part.entry);
@@ -646,11 +701,11 @@ pub fn extract_parts(
             match entry_kind(&part.entry) {
                 // Unbounded by the archive: the disk guard keeps a reserve past the expected size.
                 Some(ArchiveEntryKind::GzipMbox) => {
-                    extractor.copy(&label, flate2::read::MultiGzDecoder::new(file))?;
+                    extractor.copy(&label, flate2::read::MultiGzDecoder::new(file), separate)?;
                 }
                 _ => {
                     let declared = file.size();
-                    extractor.copy(&label, DeclaredSize::new(file, declared))?;
+                    extractor.copy(&label, DeclaredSize::new(file, declared), separate)?;
                 }
             }
         }
@@ -672,6 +727,7 @@ pub fn extract_gzip(
         extractor.copy(
             &label,
             flate2::read::MultiGzDecoder::new(BufReader::with_capacity(CHUNK, file)),
+            false,
         )
     })
 }

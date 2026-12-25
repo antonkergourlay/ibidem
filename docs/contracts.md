@@ -1223,6 +1223,14 @@ Events: `chat-progress` (`{ session, kind: "delta", text }`, `{ session, kind: "
 A session lives in memory and belongs to one mailbox. A failed question leaves it unchanged. The
 emails have short references (`M1`, `M2`) that stay the same for the whole session.
 
+## Joined archives
+
+`join_archives(mailboxIds, name)` → `MailboxInfo`: one `archive_zip` mailbox with every entry of the
+given `archive_zip` mailboxes, extracted again from the archives. The parts of a split export stay
+in order; a blank line separates the other files. A message with the same content (envelope line
+aside) is indexed once in any mailbox made of two parts or more. The given mailboxes are not
+removed: the frontend does it when the new one is `ready`, so a failure loses nothing.
+
 ## Dynamic folders and export (v0.7)
 
 Backend: `src-tauri/src/annotations.rs` (kinds, refresh bookkeeping, revision counter),
@@ -2135,6 +2143,7 @@ names a flag that is neither a command of the table nor an early flag (`--mcp`, 
 | `pick_export_path`, `reveal_exported_file` | excluded (window only): `--out` and `--file-name` choose the file, and the path is printed |
 | `reveal_mcp_audit_log` | excluded (window only): `--paths` prints the audit log path |
 | `get_app_version` | `--version` |
+| `join_archives` | excluded: joining opened mailboxes, only in the window |
 | `chat_status`, `chat_ask`, `chat_stop`, `chat_reset`, `chat_pull`, `chat_cancel_pull`, `chat_open_ollama` | excluded: a conversation with a model of Ollama, only in the window |
 | `check_for_update`, `startup_update_check`, `get_update_status` | excluded (window only, v0.12): the command line and the Docker image never check for updates; compare `--version` with the releases page |
 

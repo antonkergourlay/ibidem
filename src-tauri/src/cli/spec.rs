@@ -749,6 +749,10 @@ pub static GUI_COVERAGE: &[(&str, Coverage)] = &[
     ("open_messages", Coverage::Cli("--index")),
     ("list_archive", Coverage::Cli("--list-archive")),
     ("open_archives", Coverage::Cli("--index")),
+    (
+        "join_archives",
+        Coverage::Excluded("joining opened mailboxes, only in the window"),
+    ),
     ("list_mailboxes", Coverage::Cli("--list-mailboxes")),
     ("remove_mailbox", Coverage::Cli("--remove")),
     ("reindex_mailbox", Coverage::Cli("--reindex")),

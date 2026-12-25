@@ -15,6 +15,7 @@
 //! written into `index_dir`: its presence means "complete index".
 //! (It is not called `meta.json`: that name is reserved by tantivy in the same directory.)
 
+use std::collections::HashSet;
 use std::panic::AssertUnwindSafe;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -85,12 +86,27 @@ pub fn index_mailbox(
     cancel: &AtomicBool,
     on_progress: &mut dyn FnMut(IndexingProgress),
 ) -> Result<IndexingSummary> {
+    index_joined_mailbox(mailbox_id, mbox_path, index_dir, false, cancel, on_progress)
+}
+
+/// [`index_mailbox`]; with `once`, a message found several times (same content, envelope line
+/// aside) is indexed once. For the mailboxes made of several exported files: Google Takeout writes
+/// a message in the file of each of its labels.
+pub fn index_joined_mailbox(
+    mailbox_id: &str,
+    mbox_path: &Path,
+    index_dir: &Path,
+    once: bool,
+    cancel: &AtomicBool,
+    on_progress: &mut dyn FnMut(IndexingProgress),
+) -> Result<IndexingSummary> {
     let mut reporter = Reporter::new(mailbox_id, on_progress);
     let mut index_created = false;
     let result = run(
         mailbox_id,
         mbox_path,
         index_dir,
+        once,
         cancel,
         &mut reporter,
         &mut index_created,
@@ -137,6 +153,7 @@ fn run(
     mailbox_id: &str,
     mbox_path: &Path,
     index_dir: &Path,
+    once: bool,
     cancel: &AtomicBool,
     reporter: &mut Reporter<'_>,
     index_created: &mut bool,
@@ -153,7 +170,7 @@ fn run(
     let index = MailboxIndex::create(index_dir)?;
     let mut writer = index.writer(WRITER_HEAP_BYTES)?;
 
-    let fed = feed(&mut splitter, &mut writer, cancel, reporter).and_then(|()| {
+    let fed = feed(&mut splitter, &mut writer, once, cancel, reporter).and_then(|()| {
         reporter.bytes_read = splitter.total_bytes();
         check_cancel(cancel)
     });
@@ -191,10 +208,11 @@ fn run(
     };
     write_json_atomic(&index_dir.join(META_FILE), &meta)?;
     log::info!(
-        "indexing of {mailbox_id} done: {} messages, {} errors, {} deleted (Thunderbird) skipped, {} ms",
+        "indexing of {mailbox_id} done: {} messages, {} errors, {} deleted (Thunderbird) and {} duplicates skipped, {} ms",
         reporter.messages,
         reporter.errors,
         reporter.expunged,
+        reporter.duplicates,
         reporter.elapsed_ms()
     );
     Ok(IndexingSummary {
@@ -209,10 +227,12 @@ fn run(
 fn feed(
     splitter: &mut MboxSplitter,
     writer: &mut IndexWriterHandle,
+    once: bool,
     cancel: &AtomicBool,
     reporter: &mut Reporter<'_>,
 ) -> Result<()> {
     let mut batch: Vec<RawMessage> = Vec::with_capacity(BATCH_MAX_MESSAGES);
+    let mut seen: Option<HashSet<[u8; 32]>> = once.then(HashSet::new);
     let mut since_commit = 0u64;
     let mut last_commit = Instant::now();
     loop {
@@ -220,6 +240,11 @@ fn feed(
         fill_batch(splitter, &mut batch)?;
         if batch.is_empty() {
             return Ok(());
+        }
+        if let Some(seen) = &mut seen {
+            let before = batch.len();
+            drop_seen(&mut batch, seen);
+            reporter.duplicates += (before - batch.len()) as u64;
         }
         let stats = index_batch(writer, &batch)?;
         reporter.messages += stats.indexed;
@@ -260,6 +285,34 @@ fn fill_batch(splitter: &mut MboxSplitter, batch: &mut Vec<RawMessage>) -> Resul
         }
     }
     Ok(())
+}
+
+/// Removes from `batch` the messages already in `seen` and records the others. Their ids stay
+/// unused, like those of the messages deleted by Thunderbird.
+fn drop_seen(batch: &mut Vec<RawMessage>, seen: &mut HashSet<[u8; 32]>) {
+    let keys: Vec<[u8; 32]> = batch.par_iter().map(content_key).collect();
+    let mut keys = keys.into_iter();
+    batch.retain(|_| keys.next().is_none_or(|key| seen.insert(key)));
+}
+
+/// Digest of a message without its envelope line nor the blank lines that end it.
+fn content_key(raw: &RawMessage) -> [u8; 32] {
+    let content = if raw.bytes.starts_with(b"From ") {
+        raw.bytes
+            .iter()
+            .position(|b| *b == b'\n')
+            .and_then(|end| raw.bytes.get(end + 1..))
+            .unwrap_or_default()
+    } else {
+        &raw.bytes
+    };
+    let mut hasher = blake3::Hasher::new();
+    hasher.update(content.trim_ascii_end());
+    if raw.is_truncated() {
+        // only its start was compared: the length must match too
+        hasher.update(&raw.length.to_le_bytes());
+    }
+    *hasher.finalize().as_bytes()
 }
 
 /// Summary of a batch.
@@ -384,6 +437,8 @@ struct Reporter<'a> {
     errors: u64,
     /// Messages deleted (Thunderbird) skipped: log only.
     expunged: u64,
+    /// Messages found several times in the files of a joined mailbox: log only.
+    duplicates: u64,
 }
 
 impl<'a> Reporter<'a> {
@@ -399,6 +454,7 @@ impl<'a> Reporter<'a> {
             messages: 0,
             errors: 0,
             expunged: 0,
+            duplicates: 0,
         }
     }
 

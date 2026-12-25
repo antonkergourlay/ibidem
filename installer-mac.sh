@@ -8,6 +8,17 @@ cd "$(dirname "$0")"
 
 APP="Mbox Chat.app"
 OUTILS="$PWD/.outils"
+CIBLE="$PWD/src-tauri/target"
+# Mise à jour : ce qu'une version précédente a téléchargé et construit à côté resservira.
+if [ ! -d "$OUTILS" ]; then
+  for VOISIN in "$PWD"/../mbox-chat*; do
+    if [ -d "$VOISIN/.outils" ]; then
+      VOISIN=$(cd "$VOISIN" && pwd)
+      OUTILS="$VOISIN/.outils"
+      CIBLE="$VOISIN/src-tauri/target"
+    fi
+  done
+fi
 NODE_MIN=22
 RUST_MIN=94 # Rust 1.94
 
@@ -79,7 +90,7 @@ npm ci --no-audit --no-fund >> "$JOURNAL" 2>&1
 dire "Construction de l'appli (plusieurs minutes la première fois, le Mac va chauffer)"
 # Réglages plus rapides que ceux des versions publiées, pour le même résultat à l'écran.
 export CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
-export CARGO_TARGET_DIR="$PWD/src-tauri/target"
+export CARGO_TARGET_DIR="$CIBLE"
 if ! npx tauri build --bundles app >> "$JOURNAL" 2>&1; then
   tail -n 15 "$JOURNAL" >&2
   stop "L'appli n'a pas pu être construite. Le détail complet est dans : $JOURNAL"

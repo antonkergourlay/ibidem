@@ -408,3 +408,8 @@
   color: var(--text-3);
   font-style: italic;
 }
+
+.sb-join {
+  justify-content: center;
+  margin: 6px 10px 4px;
+}

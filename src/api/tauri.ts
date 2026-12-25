@@ -45,6 +45,7 @@ export const tauriApi: Api = {
   openMessages: (paths) => invoke<MailboxInfo>("open_messages", { paths }),
   listArchive: (path) => invoke<ArchiveListing>("list_archive", { path }),
   openArchives: (paths) => invoke<MailboxInfo[]>("open_archives", { paths }),
+  joinArchives: (mailboxIds, name) => invoke<MailboxInfo>("join_archives", { mailboxIds, name }),
   listMailboxes: () => invoke<MailboxInfo[]>("list_mailboxes"),
   removeMailbox: (mailboxId) => invoke<void>("remove_mailbox", { mailboxId }),
   reindexMailbox: (mailboxId) => invoke<MailboxInfo>("reindex_mailbox", { mailboxId }),

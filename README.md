@@ -12,13 +12,16 @@ C'est une version modifiée de [Mbox Viewer](https://github.com/baptgb/mbox-view
 
 Si le script signale qu'il manque les outils d'Apple, accepter leur installation puis relancer la même commande.
 
+Pour mettre à jour : dézipper la nouvelle version à côté de l'ancienne et relancer la même commande depuis le nouveau dossier. Les boîtes déjà ouvertes sont conservées.
+
 Une fois l'appli installée, le dossier du projet peut être supprimé si on ne compte pas modifier le code.
 
 ## Utiliser
 
 1. Exporter ses mails sur https://takeout.google.com (cocher seulement « Messagerie »).
 2. Glisser le fichier zip dans la fenêtre. Les autres boîtes marchent aussi si elles exportent en `.mbox` ou `.eml`.
-3. Cliquer sur « Discuter ». L'appli regarde la mémoire de l'ordinateur et propose un modèle :
+3. Si l'export est en plusieurs zips et que chacun donne une boîte, cliquer sur « Réunir les archives » sous la liste des boîtes. Les doublons sont écartés.
+4. Cliquer sur « Discuter ». L'appli regarde la mémoire de l'ordinateur et propose un modèle :
 
 | Mémoire | Modèle conseillé | Téléchargement |
 |---|---|---|

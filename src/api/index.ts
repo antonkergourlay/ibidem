@@ -56,6 +56,11 @@ export interface Api {
    * after the base. Returns the mailboxes opened, in order.
    */
   openArchives(paths: string[]): Promise<MailboxInfo[]>;
+  /**
+   * Opens one mailbox named `name` with every message of several mailboxes that come from zip
+   * archives, without duplicates (`join_archives`). They stay open: remove them once it is ready.
+   */
+  joinArchives(mailboxIds: string[], name: string): Promise<MailboxInfo>;
   listMailboxes(): Promise<MailboxInfo[]>;
   removeMailbox(mailboxId: string): Promise<void>;
   reindexMailbox(mailboxId: string): Promise<MailboxInfo>;

@@ -606,3 +606,126 @@ fn zip_archives_received_together_are_opened_together() {
         16
     );
 }
+
+fn zip_of(path: &Path, entry: &str, mbox: &str) {
+    use std::io::Write;
+    let mut zip = zip::ZipWriter::new(std::fs::File::create(path).expect("create"));
+    zip.start_file(entry, zip::write::SimpleFileOptions::default())
+        .expect("entry");
+    zip.write_all(mbox.as_bytes()).expect("write");
+    zip.finish().expect("finish");
+}
+
+#[test]
+fn mailboxes_of_several_archives_are_joined_into_one_without_duplicates() {
+    let env = env();
+    let mail = |envelope: &str, n: u32| {
+        format!(
+            "From {envelope}@xxx Mon Jan  1 00:00:00 2024\nSubject: Mail {n}\nMessage-ID: <{n}@x>\n\
+             Date: Mon, {n} Jan 2024 10:00:00 +0000\n\nBody {n}\n"
+        )
+    };
+    let dir = tempfile::tempdir().expect("tmp");
+    // The same message is in the files of two labels; the first file ends without a blank line.
+    let boxes = [
+        (
+            "a.zip",
+            "Takeout/Mail/Inbox.mbox",
+            format!("{}\n{}", mail("1", 1), mail("2", 2)),
+        ),
+        (
+            "b.zip",
+            "Takeout/Mail/Work.mbox",
+            format!("{}\n{}", mail("9", 2), mail("3", 3)),
+        ),
+    ];
+    let events = Arc::new(Events::default());
+    let mut ids = Vec::new();
+    for (name, entry, mbox) in &boxes {
+        let path = dir.path().join(name);
+        zip_of(&path, entry, mbox);
+        ids.push(open_entry(&env, &path, None).id);
+    }
+    let join = |ids: &[String]| {
+        let info = env
+            .state
+            .join_archives(ids, "Tous les mails", events.clone())
+            .expect("join");
+        settle(&env.state, &events, info)
+    };
+    let all = join(&ids);
+    assert_eq!(all.name, "Tous les mails");
+    assert_eq!((all.status, all.message_count), (MailboxStatus::Ready, 3));
+    assert_eq!(
+        subjects(&env.state, &all.id, ""),
+        ["Mail 1", "Mail 2", "Mail 3"]
+    );
+    // Each message is read back at its own place.
+    for item in env
+        .state
+        .search(&all.id, "", 0, 10, None)
+        .expect("search")
+        .items
+    {
+        let body = env
+            .state
+            .get_message(&all.id, item.id)
+            .expect("message")
+            .text_body
+            .expect("body");
+        assert_eq!(body.trim(), item.subject.replace("Mail", "Body"));
+    }
+    // The separate mailboxes are still there; joining again, in another order, changes nothing.
+    assert_eq!(env.state.list().len(), 3);
+    ids.reverse();
+    ids.push(all.id.clone());
+    assert_eq!(join(&ids).id, all.id);
+    assert_eq!(env.state.list().len(), 3);
+}
+
+#[test]
+fn joined_split_parts_stay_in_order_and_other_sources_are_refused() {
+    let env = env();
+    let events = Arc::new(Events::default());
+    let mut ids = Vec::new();
+    for name in [SPLIT_2, SPLIT_1] {
+        let path = copy(&env, name);
+        for info in env
+            .state
+            .open_archives(&[path], events.clone())
+            .expect("open")
+        {
+            ids.push(settle(&env.state, &events, info).id);
+        }
+    }
+    let info = env
+        .state
+        .join_archives(&ids, "All", events.clone())
+        .expect("join");
+    let entries: Vec<&str> = info
+        .archive_parts
+        .iter()
+        .map(|p| p.entry.as_str())
+        .collect();
+    assert_eq!(
+        entries,
+        [
+            format!("{ALL_MAIL}-001.mbox").as_str(),
+            format!("{ALL_MAIL}-002.mbox").as_str(),
+            "Takeout/Mail/Work.mbox",
+        ]
+    );
+    assert_eq!(settle(&env.state, &events, info).message_count, 4);
+    let mbox = env.data.with_file_name("plain.mbox");
+    std::fs::write(
+        &mbox,
+        "From a@b Mon Jan  1 00:00:00 2024\nSubject: x\n\ny\n",
+    )
+    .expect("write");
+    let plain = env.state.open_mailbox(&mbox, events.clone()).expect("open");
+    assert!(
+        env.state
+            .join_archives(&[plain.id], "All", events.clone())
+            .is_err()
+    );
+}

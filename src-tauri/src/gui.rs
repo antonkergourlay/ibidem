@@ -116,6 +116,7 @@ pub fn run() {
             commands::open_messages,
             commands::list_archive,
             commands::open_archives,
+            commands::join_archives,
             commands::list_mailboxes,
             commands::remove_mailbox,
             commands::reindex_mailbox,

@@ -5,7 +5,7 @@ import { formatNumber, formatSize } from "../lib/format";
 import { labelHue, sidebarLabels, systemLabel, type SystemLabel } from "../lib/labels";
 import { indexNeedsRebuild, mailboxLabel, mailboxWarnings, sourceText, sourceTitle, statusText } from "../lib/mailbox";
 import { labelTerm, queryHasTerm, selectTerm, sidebarSelectHandlers } from "../lib/query";
-import { useStore } from "../store";
+import { joinableArchives, useStore } from "../store";
 import {
   ArchiveIcon,
   CompressedFileIcon,
@@ -26,6 +26,7 @@ import {
   WarningIcon,
 } from "./Icons";
 import { ContextMenu, type MenuEntry } from "./ContextMenu";
+import { Modal } from "./Modal";
 import { SidebarAnnotations } from "./SidebarAnnotations";
 import "./Sidebar.css";
 
@@ -164,6 +165,45 @@ function SourceWarningBadge({ m }: { m: MailboxInfo }) {
   );
 }
 
+/** Button that makes one mailbox out of those opened from zip archives, with its confirmation. */
+function JoinArchives() {
+  const count = useStore((s) => (s.join || s.mailboxes.some((m) => m.kind === "archive_zip" && m.status === "indexing") ? 0 : joinableArchives(s.mailboxes).length));
+  const joinArchives = useStore((s) => s.joinArchives);
+  const [asking, setAsking] = useState(false);
+  if (count < 2) return null;
+  const close = () => setAsking(false);
+  return (
+    <>
+      <button type="button" className="btn sb-join" onClick={() => setAsking(true)} data-testid="join-archives">
+        {t("join.button", { count })}
+      </button>
+      {asking && (
+        <Modal title={t("join.title")} onClose={close} testId="join-dialog">
+          <p>{t("join.body", { count })}</p>
+          <p className="dlg-hint">{t("join.note")}</p>
+          <div className="dlg-actions">
+            <button type="button" className="btn" onClick={close}>
+              {t("dialog.cancel")}
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              data-autofocus=""
+              onClick={() => {
+                close();
+                void joinArchives();
+              }}
+              data-testid="join-confirm"
+            >
+              {t("join.confirm")}
+            </button>
+          </div>
+        </Modal>
+      )}
+    </>
+  );
+}
+
 export function Sidebar() {
   const mailboxes = useStore((s) => s.mailboxes);
   const activeId = useStore((s) => s.activeMailboxId);
@@ -253,6 +293,7 @@ export function Sidebar() {
           </li>
         ))}
       </ul>
+      <JoinArchives />
 
       {labels.length > 0 && (
         <>

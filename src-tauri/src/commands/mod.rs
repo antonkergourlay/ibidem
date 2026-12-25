@@ -199,6 +199,20 @@ pub async fn open_archives(
     blocking(move || state.open_archives(&paths, emitter)).await
 }
 
+/// Opens one mailbox named `name` with every message of several mailboxes that come from zip
+/// archives (`AppState::join_archives`). Returns its immediate state.
+#[tauri::command]
+pub async fn join_archives(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    mailbox_ids: Vec<String>,
+    name: String,
+) -> Result<MailboxInfo> {
+    let state = state.inner().clone();
+    let emitter = emitter_for(&app);
+    blocking(move || state.join_archives(&mailbox_ids, &name, emitter)).await
+}
+
 /// Opens several `.eml` / `.emlx` files as ONE mailbox named after their common parent folder
 /// (`AppState::open_messages`). Returns the immediate state.
 #[tauri::command]

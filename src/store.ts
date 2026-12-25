@@ -291,6 +291,10 @@ export interface AppState {
   pickFolderAndOpen(): Promise<void>;
   selectMailbox(id: string): void;
   removeMailbox(id: string): Promise<void>;
+  /** Mailbox being made out of the zip archives, and those it replaces once it is ready. */
+  join: { id: string; replaces: string[] } | null;
+  /** Makes one mailbox out of every ready mailbox that comes from a zip archive. */
+  joinArchives(): Promise<void>;
   reindexMailbox(id: string): Promise<void>;
   cancelIndexing(id: string): Promise<void>;
 
@@ -603,6 +607,7 @@ function initialData() {
   return {
     initialized: false,
     mailboxes: [] as MailboxInfo[],
+    join: null as { id: string; replaces: string[] } | null,
     activeMailboxId: null as string | null,
     query: "",
     activeQuery: "",
@@ -714,6 +719,11 @@ export const useStore = create<AppState>()((set, get) => ({
     const prev = get().mailboxes.find((x) => x.id === m.id);
     set((s) => ({ mailboxes: upsert(s.mailboxes, m) }));
     followNewIndex(prev, m);
+    if (get().join?.id === m.id) {
+      if (m.status === "ready") void finishJoin();
+      // failed or cancelled: the separate mailboxes stay
+      else if (m.status !== "indexing") set({ join: null });
+    }
     if (prev?.status === "indexing" && m.status === "ready") {
       get().pushToast("success", t("toast.indexed", { name: m.name, count: m.message_count }));
     }
@@ -841,6 +851,22 @@ export const useStore = create<AppState>()((set, get) => ({
     if (get().peopleOpen && get().people?.mailboxId !== id) {
       if (mb?.status === "ready") void get().loadPeople(id);
       else dropPeople();
+    }
+  },
+
+  async joinArchives() {
+    const ids = joinableArchives(get().mailboxes).map((m) => m.id);
+    if (ids.length < 2 || get().join) return;
+    try {
+      const info = await (await getApi()).joinArchives(ids, t("join.name"));
+      // a small mailbox may be ready before this answer
+      const known = get().mailboxes.find((m) => m.id === info.id);
+      if (known?.status !== "ready") set((s) => ({ mailboxes: upsert(s.mailboxes, info) }));
+      set({ join: { id: info.id, replaces: ids.filter((id) => id !== info.id) } });
+      get().selectMailbox(info.id);
+      if ((known ?? info).status === "ready") await finishJoin();
+    } catch (e) {
+      get().reportError(e);
     }
   },
 
@@ -1834,6 +1860,31 @@ export async function connectBackendEvents(): Promise<() => void> {
     window.removeEventListener("focus", sync);
     document.removeEventListener("visibilitychange", onVisible);
   };
+}
+
+/** The mailboxes that `joinArchives` puts together: ready, from a zip archive. */
+export function joinableArchives(mailboxes: readonly MailboxInfo[]): MailboxInfo[] {
+  return mailboxes.filter((m) => m.kind === "archive_zip" && m.status === "ready");
+}
+
+/** The joined mailbox is ready: the separate ones, whose messages it all has, leave the list. */
+async function finishJoin() {
+  const { join } = useStore.getState();
+  if (!join) return;
+  useStore.setState({ join: null });
+  const api = await getApi();
+  for (const id of join.replaces) {
+    try {
+      await api.removeMailbox(id);
+      useStore.setState((s) => ({ mailboxes: s.mailboxes.filter((m) => m.id !== id) }));
+    } catch (e) {
+      useStore.getState().reportError(e);
+    }
+  }
+  await useStore.getState().loadSettings();
+  // the user may have looked at one of them meanwhile
+  const s = useStore.getState();
+  if (s.activeMailboxId !== null && join.replaces.includes(s.activeMailboxId)) s.selectMailbox(join.id);
 }
 
 /** A `people-progress` event: kept on the directory being loaded for that mailbox. */

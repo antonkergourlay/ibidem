@@ -36,7 +36,9 @@ use crate::export::{
 use crate::import::archive::{ArchivePart, ArchiveSource};
 use crate::import::disk::FreeSpaceProbe;
 use crate::import::{DataSignature, MailboxKind, SourceSignature};
-use crate::index::indexer::{IndexingPhase, IndexingProgress, index_mailbox, read_meta};
+use crate::index::indexer::{
+    IndexingPhase, IndexingProgress, index_joined_mailbox, index_mailbox, read_meta,
+};
 use crate::index::people;
 use crate::index::schema::INDEX_FORMAT_VERSION;
 use crate::index::{
@@ -1315,6 +1317,35 @@ impl AppState {
                 Err(e)
             }
         }
+    }
+
+    /// Opens ONE mailbox named `name` with every message of the `archive_zip` mailboxes `ids`, read
+    /// again from their archives (a message found several times is kept once). The mailboxes
+    /// themselves are left as they are: the caller removes them once the new one is ready. The
+    /// same mailboxes always give the same new one (no double indexing).
+    pub fn join_archives(
+        &self,
+        ids: &[String],
+        name: &str,
+        emitter: Arc<dyn Emitter>,
+    ) -> Result<MailboxInfo> {
+        let known = self.list();
+        let mut parts = Vec::new();
+        for id in ids {
+            let info = known
+                .iter()
+                .find(|m| m.id == *id)
+                .ok_or_else(|| AppError::MailboxNotFound(id.clone()))?;
+            if info.archive_parts.is_empty() {
+                return Err(AppError::Other(format!(
+                    "\"{}\" does not come from a zip archive and cannot be joined",
+                    info.name
+                )));
+            }
+            parts.extend(info.archive_parts.iter().cloned());
+        }
+        let source = crate::import::archive::join_sources(name.trim(), &parts);
+        self.open_archive_source(source, emitter)
     }
 
     /// Opens the `archive_zip` source `source` (one entry, or the parts of a split export),
@@ -3726,9 +3757,15 @@ impl AppState {
             );
             (signature, outcome.errors.saturating_add(listing.unreadable))
         };
-        index_mailbox(id, &staging_import, staging_dir, cancel, &mut |progress| {
-            self.on_job_progress(id, cancel, progress, emitter);
-        })?;
+        let joined = source.archive.as_ref().is_some_and(|a| a.parts.len() > 1);
+        index_joined_mailbox(
+            id,
+            &staging_import,
+            staging_dir,
+            joined,
+            cancel,
+            &mut |progress| self.on_job_progress(id, cancel, progress, emitter),
+        )?;
         let recorded = (|| -> Result<()> {
             let mut meta = read_meta(staging_dir)
                 .ok_or_else(|| AppError::Other(MSG_INCOMPLETE.to_string()))?;
