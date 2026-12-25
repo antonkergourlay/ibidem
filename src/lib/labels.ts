@@ -58,6 +58,26 @@ export function sidebarLabels(labels: readonly LabelCount[]): LabelCount[] {
   return sortLabels(labels.filter((l) => !isHiddenLabel(l.label)));
 }
 
+/** Labels shown before "More labels". */
+export const LABELS_SHOWN = 10;
+
+/** Labels that Gmail sets by itself ("Category Updates", "Archived"…), less useful to browse. */
+function isAutomaticLabel(label: string): boolean {
+  const sys = systemLabel(label);
+  if (sys) return sys === "unread" || sys === "spam" || sys === "trash";
+  const f = fold(label).trim();
+  return f === "archived" || f === "archives" || /^categor(y|ie)\b/.test(f);
+}
+
+/** Splits the sidebar labels: those always listed, and those behind "More labels". */
+export function splitSidebarLabels(labels: readonly LabelCount[]): { main: LabelCount[]; more: LabelCount[] } {
+  const own = labels.filter((l) => !isAutomaticLabel(l.label));
+  const automatic = labels.filter((l) => isAutomaticLabel(l.label));
+  // one label left behind the button would take as much room as the button
+  if (own.length + automatic.length <= LABELS_SHOWN && automatic.length < 2) return { main: [...labels], more: [] };
+  return { main: own.slice(0, LABELS_SHOWN), more: [...own.slice(LABELS_SHOWN), ...automatic] };
+}
+
 /** Labels to display as chips on a list row or in a message header. */
 export function chipLabels(labels: readonly string[]): string[] {
   return labels.filter((l) => !systemLabel(l) && !HIDDEN_IN_ROW.has(fold(l).trim()));

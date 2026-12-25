@@ -9,12 +9,12 @@ import { useStore } from "./store";
 export type Column = "sidebar" | "list" | "chat";
 
 export const COLUMN_LIMITS: Record<Column, { min: number; max: number }> = {
-  sidebar: { min: 150, max: 460 },
-  list: { min: 200, max: 900 },
-  chat: { min: 240, max: 900 },
+  sidebar: { min: 180, max: 460 },
+  list: { min: 240, max: 900 },
+  chat: { min: 280, max: 900 },
 };
 /** Least width of the open message. */
-const READER_MIN = 280;
+const READER_MIN = 320;
 /** Least width of the list and the open message side by side. */
 export const SPLIT_MIN = COLUMN_LIMITS.list.min + READER_MIN + 40;
 
@@ -48,7 +48,7 @@ export const useColumns = create<Columns>((set, get) => ({
   },
 }));
 
-const DEFAULTS = { sidebar: 232, sidebarSmall: 196, chat: 360 };
+const DEFAULTS = { sidebar: 240, sidebarSmall: 208, chat: 380 };
 
 /** Widths on the screen of the columns around the mail (0 for a closed chat). */
 function around(windowWidth: number): { sidebar: number; chat: number } {

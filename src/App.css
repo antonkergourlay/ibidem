@@ -1,20 +1,20 @@
 /* Design tokens + base styles. Light/dark theme following the system. */
 
 :root {
-  --bg: #f3f4f6;
+  --bg: #f7f7f6;
   --surface: #ffffff;
-  --surface-2: #f8f9fb;
-  --hover: #eef0f4;
-  --selected: #e6eefb;
-  --selected-strong: #d6e3f8;
-  --text: #1d2129;
-  --text-2: #5f6672;
-  --text-3: #8a909a;
-  --border: #e1e4e9;
-  --border-strong: #cdd2d9;
-  --accent: #1f5fbf;
+  --surface-2: #fafaf9;
+  --hover: #f0f0ee;
+  --selected: #f0f0ee;
+  --selected-strong: #e8e8e5;
+  --text: #161616;
+  --text-2: #575755;
+  --text-3: #70706d;
+  --border: #e9e9e6;
+  --border-strong: #d2d2ce;
+  --accent: #161616;
   --accent-text: #ffffff;
-  --accent-soft: #e3ecfa;
+  --accent-soft: #ececea;
   --hl: #ffe08a;
   --hl-text: inherit;
   --danger: #b3261e;
@@ -25,43 +25,43 @@
   --chip-l: 92%;
   --chip-s: 55%;
   --chip-text-l: 28%;
-  --shadow-pop: 0 10px 30px rgba(20, 28, 40, 0.16), 0 1px 3px rgba(20, 28, 40, 0.12);
-  --radius-s: 4px;
-  --radius-m: 8px;
+  --shadow-pop: 0 12px 36px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+  --radius-s: 8px;
+  --radius-m: 12px;
   --radius-pill: 999px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", monospace;
-  --fs-xs: 11px;
-  --fs-s: 12px;
-  --fs-m: 13px;
-  --fs-l: 15px;
-  --fs-xl: 19px;
-  --sidebar-w: 232px;
+  --fs-xs: 12px;
+  --fs-s: 13px;
+  --fs-m: 14px;
+  --fs-l: 16px;
+  --fs-xl: 23px;
+  --sidebar-w: 240px;
   color-scheme: light dark;
 }
 
 @media (max-width: 1100px) {
   :root {
-    --sidebar-w: 196px;
+    --sidebar-w: 208px;
   }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1b1d21;
-    --surface: #23262b;
-    --surface-2: #272a30;
-    --hover: #2d3138;
-    --selected: #2b3a52;
-    --selected-strong: #334766;
-    --text: #e6e8eb;
-    --text-2: #a3aab4;
-    --text-3: #7d848e;
-    --border: #33373e;
-    --border-strong: #454a53;
-    --accent: #86aef7;
-    --accent-text: #10213f;
-    --accent-soft: #263552;
+    --bg: #141414;
+    --surface: #1b1b1b;
+    --surface-2: #1f1f1f;
+    --hover: #282828;
+    --selected: #2a2a2a;
+    --selected-strong: #303030;
+    --text: #ededeb;
+    --text-2: #b0b0ad;
+    --text-3: #91918e;
+    --border: #2b2b2b;
+    --border-strong: #454543;
+    --accent: #f2f2f0;
+    --accent-text: #161616;
+    --accent-soft: #2e2e2d;
     --hl: rgba(255, 196, 61, 0.38);
     --hl-text: #fff6dc;
     --danger: #f2b8b5;
@@ -92,7 +92,7 @@ body,
 body {
   font-family: var(--font);
   font-size: var(--fs-m);
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -142,9 +142,9 @@ mark {
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 12px;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-s);
   background: var(--surface);
@@ -164,7 +164,7 @@ mark {
 }
 .btn-primary:hover {
   background: var(--accent);
-  filter: brightness(1.08);
+  opacity: 0.86;
 }
 /* Split button: main action on the left, menu of the other actions on the right. In the toolbar
    it is as quiet as the icon buttons around it: no border, a hover band per part. */
@@ -201,8 +201,8 @@ mark {
 .icon-btn {
   display: inline-grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-s);
@@ -249,7 +249,7 @@ kbd {
 /* Window layout */
 .app {
   display: grid;
-  grid-template-rows: 56px minmax(0, 1fr);
+  grid-template-rows: 64px minmax(0, 1fr);
   height: 100%;
   min-width: 900px;
   min-height: 600px;
@@ -259,8 +259,8 @@ kbd {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: 0 12px 0 0;
+  gap: 16px;
+  padding: 0 16px 0 0;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
@@ -269,7 +269,7 @@ kbd {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-left: 18px;
+  padding-left: 20px;
   font-size: var(--fs-l);
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -285,7 +285,7 @@ kbd {
 .toolbar-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .workspace {
@@ -303,7 +303,7 @@ kbd {
   border-left: 1px solid var(--border);
 }
 .main.split {
-  grid-template-columns: minmax(200px, var(--list-w, 40%)) minmax(280px, 1fr);
+  grid-template-columns: minmax(240px, var(--list-w, 38%)) minmax(320px, 1fr);
 }
 .main.split > .reader {
   grid-area: 1 / 2;

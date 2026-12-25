@@ -378,6 +378,7 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
   const [allowRemote, setAllowRemote] = useState(showRemoteDefault);
   const [blocked, setBlocked] = useState(0);
   const [showSource, setShowSource] = useState(false);
+  const [details, setDetails] = useState(false);
   const [forceHtml, setForceHtml] = useState(false);
   const onBlocked = useCallback((n: number) => setBlocked(n), []);
   const s = detail.summary;
@@ -390,6 +391,8 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
   const rows: Array<[string, string, readonly Address[]]> = [
     ["from", t("reader.from"), s.from],
     ["to", t("reader.to"), s.to],
+  ];
+  const moreRows: typeof rows = [
     ["cc", t("reader.cc"), s.cc],
     ["bcc", t("reader.bcc"), detail.bcc],
     ["reply-to", t("reader.replyTo"), detail.reply_to],
@@ -401,10 +404,8 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
         <h1 className="msg-subject">
           <Highlighted segments={highlightText(subject, terms)} />
         </h1>
-        <LabelChips labels={s.labels} max={8} />
-        <MessageAnnotations summary={s} />
         <dl className="msg-fields">
-          {rows
+          {[...rows, ...(details ? moreRows : [])]
             .filter(([, , list]) => list.length > 0)
             .map(([key, label, list]) => (
               <div key={key} className="msg-field" data-testid={`field-${key}`}>
@@ -419,12 +420,20 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
             <dd title={detail.date_raw ?? undefined}>{formatFullDate(s.date, locale) || detail.date_raw || ""}</dd>
           </div>
         </dl>
+        {details && <LabelChips labels={s.labels} max={8} />}
         <div className="msg-tools">
-          <button type="button" className="btn btn-quiet" aria-pressed={showSource} onClick={() => setShowSource((v) => !v)} data-testid="toggle-source">
-            <CodeIcon />
-            {showSource ? t("reader.showMessage") : t("reader.showSource")}
+          <button type="button" className="btn btn-quiet" aria-expanded={details} onClick={() => setDetails((v) => !v)} data-testid="toggle-details">
+            <ChevronDownIcon size={14} />
+            {details ? t("reader.hideDetails") : t("reader.details")}
           </button>
+          {(details || showSource) && (
+            <button type="button" className="btn btn-quiet" aria-pressed={showSource} onClick={() => setShowSource((v) => !v)} data-testid="toggle-source">
+              <CodeIcon />
+              {showSource ? t("reader.showMessage") : t("reader.showSource")}
+            </button>
+          )}
         </div>
+        <MessageAnnotations summary={s} />
       </header>
 
       {detail.truncated && (

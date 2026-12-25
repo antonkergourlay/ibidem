@@ -6,7 +6,7 @@ import { getLocale, t, tn } from "../i18n";
 import { activeFolderId, proposedFolderName, sortByName, tagColor, tagState } from "../lib/annotations";
 import { exportSelectionName } from "../lib/exportFiles";
 import { isDynamic } from "../lib/folders";
-import { formatAddress, formatAddressList, formatFullDate, formatListDate, formatSize } from "../lib/format";
+import { formatAddress, formatAddressList, formatFullDate, formatListDate } from "../lib/format";
 import { decodeEntities, highlightText, parseSnippet } from "../lib/highlight";
 import { isEditableTarget } from "../lib/focus";
 import { hasSystemLabel } from "../lib/labels";
@@ -16,12 +16,11 @@ import { TagDots } from "./AnnotationBits";
 import { ContextMenu, type MenuEntry } from "./ContextMenu";
 import { FacetChips, FacetsPanel, FacetsToggle } from "./FacetsPanel";
 import { ChevronDownIcon, CloseIcon, DynamicFolderIcon, FolderIcon, FolderPlusIcon, MeaningIcon, PaperclipIcon, StarIcon } from "./Icons";
-import { LabelChips } from "./LabelChips";
 import { MailboxWarnings } from "./MailboxState";
 import { SearchWarnings } from "./SearchBar";
 import "./MessageList.css";
 
-export const ROW_HEIGHT = 62;
+export const ROW_HEIGHT = 92;
 
 function senderText(m: MessageSummary): string {
   if (hasSystemLabel(m.labels, "sent") || hasSystemLabel(m.labels, "drafts")) {
@@ -90,7 +89,6 @@ const Row = memo(function Row({ m, selected, opened, terms, now, locale, start, 
               <span className="visually-hidden">{tn("list.attachments", m.attachment_count)}</span>
             </span>
           )}
-          <span className="row-size">{formatSize(m.size, locale)}</span>
           <time
             className="row-date"
             dateTime={m.date !== null ? new Date(m.date * 1000).toISOString() : undefined}
@@ -102,8 +100,7 @@ const Row = memo(function Row({ m, selected, opened, terms, now, locale, start, 
       </div>
       <div className="row-line row-line-2">
         <span className="row-flag" />
-        <span className="row-text">
-          <LabelChips labels={m.labels} />
+        <span className="row-text row-subject">
           {m.attachment_match === true && (
             <span className="row-att-match" title={t("list.attachmentMatchTitle")} data-testid="attachment-match">
               <PaperclipIcon size={11} />
@@ -116,17 +113,17 @@ const Row = memo(function Row({ m, selected, opened, terms, now, locale, start, 
               {t("list.semanticMatch")}
             </span>
           )}
-          <span className="row-subject">
-            <Highlighted segments={subjectSegs} />
-          </span>
-          {excerpt.length > 0 && (
-            <span className="row-snippet">
-              <span className="row-sep"> · </span>
-              <Highlighted segments={excerpt} />
-            </span>
-          )}
+          <Highlighted segments={subjectSegs} />
         </span>
       </div>
+      {excerpt.length > 0 && (
+        <div className="row-line">
+          <span className="row-flag" />
+          <span className="row-text row-snippet">
+            <Highlighted segments={excerpt} />
+          </span>
+        </div>
+      )}
     </div>
   );
 });
@@ -212,7 +209,6 @@ function SaveToFolder() {
 function ListHeader() {
   const total = useStore((s) => s.total);
   const activeQuery = useStore((s) => s.activeQuery);
-  const tookMs = useStore((s) => s.tookMs);
   const status = useStore((s) => s.searchStatus);
   const sort = useStore((s) => s.sort);
   const setSort = useStore((s) => s.setSort);
@@ -236,7 +232,6 @@ function ListHeader() {
             : tn("list.messages", total)
           : ""}
       </span>
-      {status === "ready" && selectedCount <= 1 && <span className="list-took">{t("list.took", { ms: tookMs })}</span>}
       <span className="list-head-spacer" />
       {activeQuery && status === "ready" && total > 0 && <SaveToFolder />}
       {(status === "ready" || status === "loading") && <FacetsToggle />}

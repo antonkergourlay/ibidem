@@ -54,11 +54,11 @@ describe("columns", () => {
 
   it("no column can push the others out", () => {
     act(() => useChat.setState({ open: true }));
-    expect(clampColumn("chat", 5000)).toBe(1470 - 232 - 520);
-    expect(clampColumn("list", 5000)).toBe(1470 - 232 - 360 - 280);
+    expect(clampColumn("chat", 5000)).toBe(1470 - 240 - 600);
+    expect(clampColumn("list", 5000)).toBe(1470 - 240 - 380 - 320);
     expect(clampColumn("sidebar", 5000)).toBe(460);
-    expect(clampColumn("chat", 10)).toBe(240);
-    expect(clampColumn("sidebar", 10)).toBe(150);
+    expect(clampColumn("chat", 10)).toBe(280);
+    expect(clampColumn("sidebar", 10)).toBe(180);
     // a small window shows the list or the message, not both
     expect(splitFits(1470)).toBe(true);
     expect(splitFits(1050)).toBe(false);

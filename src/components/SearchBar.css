@@ -1,5 +1,8 @@
 .searchbar {
   position: relative;
+  /* a query container may be a stacking context (Safari): its popovers stay above the columns */
+  z-index: 25;
+  container: searchbar / inline-size;
   width: 100%;
   max-width: 760px;
 }
@@ -8,8 +11,8 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  height: 40px;
-  padding: 0 6px 0 6px;
+  height: 44px;
+  padding: 0 8px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: var(--hover);
@@ -28,7 +31,8 @@
   border-radius: var(--radius-pill);
 }
 
-.search-input {
+/* the pill shows the focus */
+.search-pill .search-input {
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -39,6 +43,8 @@
   font-size: var(--fs-l);
 }
 .search-input::placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--text-3);
 }
 .search-input:disabled {

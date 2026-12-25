@@ -274,7 +274,7 @@ function MeaningButton({ ready, beforeToggle }: { ready: boolean; beforeToggle()
         data-state="installed"
       >
         <MeaningIcon size={14} />
-        {t("search.semantic")}
+        <span className="semantic-toggle-label">{t("search.semantic")}</span>
       </button>
     );
   }
@@ -292,7 +292,7 @@ function MeaningButton({ ready, beforeToggle }: { ready: boolean; beforeToggle()
       data-state={installing ? "installing" : "available"}
     >
       <MeaningIcon size={14} />
-      {t("search.semantic")}
+      <span className="semantic-toggle-label">{t("search.semantic")}</span>
       {installing && (
         <span className="semantic-toggle-bar" aria-hidden="true">
           <span style={{ width: `${percent}%` }} data-testid="semantic-toggle-progress" />

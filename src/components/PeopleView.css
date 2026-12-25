@@ -8,13 +8,14 @@
 }
 
 .people-view {
-  --pp-cols: minmax(180px, 1fr) 76px 50px 50px 68px 68px 88px 86px;
+  --pp-cols: minmax(160px, 1fr) 88px 52px 52px 84px 84px 108px 100px;
   --pp-card-w: 320px;
   display: flex;
   flex-direction: column;
   min-height: 0;
   min-width: 0;
   background: var(--surface);
+  container: people / inline-size;
 }
 @media (max-width: 1100px) {
   .people-view {
@@ -157,7 +158,7 @@
   display: grid;
   grid-template-columns: var(--pp-cols);
   align-items: center;
-  min-width: 640px;
+  min-width: 756px;
   padding: 0 14px 0 13px;
   border-left: 3px solid transparent;
 }
@@ -216,7 +217,7 @@
 
 .pp-inner {
   position: relative;
-  min-width: 640px;
+  min-width: 756px;
 }
 .pp-row {
   position: absolute;
@@ -283,8 +284,8 @@
   place-items: center;
   flex: none;
   border-radius: 50%;
-  background: hsl(var(--avatar-h, 220) var(--chip-s) var(--chip-l));
-  color: hsl(var(--avatar-h, 220) 45% var(--chip-text-l));
+  background: var(--accent-soft);
+  color: var(--text-2);
   font-weight: 600;
   letter-spacing: 0.02em;
   user-select: none;
@@ -453,9 +454,40 @@
 .pp-actions .btn {
   justify-content: center;
   min-width: 0;
-  height: 30px;
-  padding: 0 10px;
+  height: auto;
+  min-height: 34px;
+  padding: 5px 10px;
+  white-space: normal;
 }
 .pp-actions .pp-action-wide {
   grid-column: 1 / -1;
+}
+
+/* Narrow: the header wraps, the card goes under the table. */
+@container people (max-width: 720px) {
+  .pp-head-row {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .pp-title {
+    max-width: 100%;
+  }
+  .pp-filter {
+    flex: 1 1 160px;
+    margin-left: 0;
+  }
+  .pp-count {
+    min-width: 0;
+  }
+  .pp-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(120px, 1fr) minmax(0, auto);
+  }
+  .pp-scroll {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pp-card {
+    max-height: 280px;
+  }
 }

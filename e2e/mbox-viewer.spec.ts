@@ -243,6 +243,7 @@ test.describe("Reading a message", () => {
     await gotoApp(page);
     await rows(page).first().click();
     const view = page.getByTestId("message-view");
+    await view.getByTestId("toggle-details").click();
     await view.getByTestId("toggle-source").click();
     await expect(view.getByTestId("message-source")).toContainText("Message-ID:");
     await view.getByTestId("toggle-source").click();

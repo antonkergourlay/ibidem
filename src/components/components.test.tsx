@@ -6,7 +6,7 @@ import { setLang } from "../i18n";
 import { resetStore, useStore } from "../store";
 import * as framePointer from "../lib/framePointer";
 import { HtmlBody } from "./HtmlBody";
-import { MessageList } from "./MessageList";
+import { MessageList, ROW_HEIGHT } from "./MessageList";
 import { HTML_AUTO_RENDER_LIMIT, MessageView } from "./MessageView";
 import type { Attachment, MessageDetail } from "../api";
 import { SearchBar } from "./SearchBar";
@@ -203,14 +203,14 @@ describe("MessageList: scrolling", () => {
     render(<MessageList />);
     const list = screen.getByTestId("message-list");
     // jsdom does not compute scrollHeight (the virtualizer bounds scrolling with it)
-    Object.defineProperty(list, "scrollHeight", { configurable: true, get: () => useStore.getState().results.length * 62 });
+    Object.defineProperty(list, "scrollHeight", { configurable: true, get: () => useStore.getState().results.length * ROW_HEIGHT });
     const spy = trackScrollTo(list);
     await act(async () => {
       useStore.getState().select(useStore.getState().results[30]?.id ?? -1);
     });
     await waitFor(() => expect(spy).toHaveBeenCalled());
-    expect(list.scrollTop).toBeGreaterThanOrEqual(31 * 62 - 800);
-    expect(list.scrollTop).toBeLessThanOrEqual(30 * 62);
+    expect(list.scrollTop).toBeGreaterThanOrEqual(31 * ROW_HEIGHT - 800);
+    expect(list.scrollTop).toBeLessThanOrEqual(30 * ROW_HEIGHT);
   });
 
   it("changing the sort or re-running the same search scrolls back to the top", async () => {
@@ -342,6 +342,8 @@ describe("MessageView", () => {
     await act(async () => {
       await useStore.getState().openMessage(0);
     });
+    expect(screen.queryByTestId("toggle-source")).toBeNull();
+    fireEvent.click(screen.getByTestId("toggle-details"));
     fireEvent.click(screen.getByTestId("toggle-source"));
     expect(await screen.findByTestId("message-source")).toHaveTextContent("Message-ID:");
   });
@@ -572,7 +574,7 @@ describe("App", () => {
     render(<App />);
     await waitFor(() => expect(screen.getAllByTestId("message-row").length).toBeGreaterThan(0));
     fireEvent.click(screen.getByTestId("toggle-reader"));
-    userScroll(screen.getByTestId("message-list"), 1200);
+    userScroll(screen.getByTestId("message-list"), 1800);
     const row = screen.getAllByTestId("message-row").find((r) => r.getAttribute("data-id") === String(useStore.getState().results[22]?.id));
     if (!row) throw new Error("row expected");
     fireEvent.click(row);
@@ -582,7 +584,7 @@ describe("App", () => {
     trackScrollTo(Element.prototype);
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() => expect(screen.getByTestId("message-list")).toBeInTheDocument());
-    await waitFor(() => expect(screen.getByTestId("message-list").scrollTop).toBe(1200));
+    await waitFor(() => expect(screen.getByTestId("message-list").scrollTop).toBe(1800));
     // the selected row is visible (rendered by the virtualized list)
     expect(screen.getByTestId("message-list").querySelector('[aria-selected="true"]')).not.toBeNull();
   });
@@ -608,9 +610,24 @@ describe("App", () => {
     expect(search).not.toHaveBeenCalled();
   });
 
+  it("the automatic labels stay behind More labels, except the one in use", async () => {
+    render(<App />);
+    const more = await screen.findByTestId("more-labels");
+    const names = () => screen.getAllByTestId("sidebar-label").map((x) => x.getAttribute("data-label"));
+    expect(names()).toContain("Family");
+    expect(names()).not.toContain("Category Promotions");
+    act(() => void useStore.getState().runSearch('label:"Category Promotions"'));
+    await waitFor(() => expect(names()).toContain("Category Promotions"));
+    expect(names()).not.toContain("Archived");
+    fireEvent.click(more);
+    expect(more).toHaveAttribute("aria-expanded", "true");
+    expect(names()).toContain("Archived");
+  });
+
   it("clicking a label selects only that label; clicking it again clears the query", async () => {
     render(<App />);
-    const promotions = await screen.findByRole("button", { name: /Category Promotions/ });
+    fireEvent.click(await screen.findByTestId("more-labels"));
+    const promotions = screen.getByRole("button", { name: /Category Promotions/ });
     const invoices = screen.getByRole("button", { name: /Invoices/ });
     fireEvent.click(promotions);
     await waitFor(() => expect(useStore.getState().activeQuery).toBe('label:"Category Promotions"'));
@@ -635,7 +652,8 @@ describe("App", () => {
 
   it("Cmd/Ctrl/Shift+click (or Enter with the modifier) combines labels by toggling them", async () => {
     render(<App />);
-    const promotions = await screen.findByRole("button", { name: /Category Promotions/ });
+    fireEvent.click(await screen.findByTestId("more-labels"));
+    const promotions = screen.getByRole("button", { name: /Category Promotions/ });
     const invoices = screen.getByRole("button", { name: /Invoices/ });
     fireEvent.click(promotions);
     await waitFor(() => expect(useStore.getState().activeQuery).toBe('label:"Category Promotions"'));

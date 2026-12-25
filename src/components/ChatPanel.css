@@ -1,29 +1,36 @@
 /* Chat panel, right of the mail. Same tokens as the rest of the app (App.css). */
 
 .workspace.with-chat {
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) min(var(--chat-w, 360px), 45vw);
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) min(var(--chat-w, 380px), 45vw);
 }
 
+/* The main action of the window: the only filled button of the toolbar. */
 .toolbar-actions .chat-toggle {
-  border-color: transparent;
-  background: transparent;
-  color: var(--text-2);
-  padding: 0 10px;
+  border-color: var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  padding: 0 16px;
 }
 .toolbar-actions .chat-toggle:hover {
-  background: var(--hover);
-  color: var(--text);
+  background: var(--accent);
+  opacity: 0.86;
 }
 .toolbar-actions .chat-toggle[aria-pressed="true"] {
-  background: var(--accent-soft);
+  background: transparent;
   color: var(--accent);
+}
+.toolbar-actions .chat-toggle[aria-pressed="true"]:hover {
+  background: var(--hover);
+  opacity: 1;
 }
 
 .chat {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background: var(--surface-2);
+  background: var(--surface);
   border-left: 1px solid var(--border);
 }
 .chat h2,
@@ -36,15 +43,12 @@
 .chat-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 4px 8px;
-  padding: 8px 10px 8px 16px;
-  border-bottom: 1px solid var(--border);
+  align-items: start;
+  gap: 2px 8px;
+  padding: 14px 12px 8px 20px;
 }
 .chat-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding-top: 4px;
   font-size: var(--fs-l);
   font-weight: 600;
 }
@@ -71,17 +75,17 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
 .chat-question {
   align-self: flex-end;
   max-width: 88%;
-  padding: 8px 12px;
-  border-radius: 12px 12px 3px 12px;
+  padding: 10px 14px;
+  border-radius: 16px 16px 4px 16px;
   background: var(--accent-soft);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -90,7 +94,7 @@
 .chat-answer {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   overflow-wrap: anywhere;
 }
 .chat-steps {
@@ -98,7 +102,7 @@
   padding: 0;
   list-style: none;
   font-size: var(--fs-s);
-  color: var(--text-2);
+  color: var(--text-3);
 }
 .chat-steps li {
   padding: 1px 0;
@@ -116,8 +120,8 @@
 .chat-text {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  line-height: 1.5;
+  gap: 10px;
+  line-height: 1.6;
   user-select: text;
   -webkit-user-select: text;
 }
@@ -191,7 +195,7 @@
   grid-template-columns: 17px minmax(0, 1fr);
   column-gap: 8px;
   width: 100%;
-  padding: 7px 10px;
+  padding: 10px 12px;
   border: 0;
   background: transparent;
   text-align: left;
@@ -228,7 +232,7 @@
   color: var(--text-2);
 }
 .chat > .chat-note {
-  padding: 16px;
+  padding: 20px;
 }
 .chat-error {
   display: flex;
@@ -247,55 +251,60 @@
 .chat-empty {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 8px;
   margin-top: auto;
 }
 .chat-empty p {
-  margin-bottom: 4px;
+  margin-bottom: 8px;
+  text-wrap: pretty;
   color: var(--text-2);
 }
+/* Full width with moderate corners: one or two lines of text sit well at any width. */
 .chat-example {
-  padding: 7px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--hover);
+  line-height: 1.4;
   text-align: left;
+  text-wrap: balance;
 }
 .chat-example:hover {
-  background: var(--hover);
+  background: var(--selected-strong);
 }
 
 .chat-composer {
-  padding: 10px 12px 10px;
-  border-top: 1px solid var(--border);
+  padding: 8px 16px 14px;
 }
 .chat-composer .chat-note {
-  margin-top: 6px;
-  padding-left: 2px;
+  margin-top: 8px;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--text-3);
 }
 .chat-field {
   display: flex;
   align-items: flex-end;
   gap: 4px;
-  padding: 4px;
+  padding: 6px;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-m);
+  border-radius: 23px;
   background: var(--surface);
 }
 .chat-field:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
 }
 .chat-field textarea {
   flex: 1;
   min-width: 0;
-  padding: 5px 8px;
+  padding: 6px 4px 6px 12px;
   border: 0;
   outline: 0;
   resize: none;
   background: transparent;
-  line-height: 18px;
+  line-height: 20px;
 }
 .chat-field textarea::placeholder {
   overflow: hidden;
@@ -305,13 +314,38 @@
 .chat-send {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   flex: none;
+  padding: 0;
   border: 0;
-  border-radius: var(--radius-s);
+  border-radius: 50%;
   background: var(--accent);
   color: var(--accent-text);
+}
+/* Second round button of the field, left of the send button. */
+.chat-tool {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+}
+.chat-tool:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+.chat-tool[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.chat-tool:disabled {
+  opacity: 0.35;
 }
 .chat-send:disabled {
   background: var(--hover);
@@ -325,7 +359,7 @@
   gap: 12px;
   min-height: 0;
   overflow-y: auto;
-  padding: 20px 16px;
+  padding: 20px;
 }
 .chat-setup h3 {
   font-size: var(--fs-l);
@@ -350,14 +384,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 14px;
 }
 .chat-models li + li {
   border-top: 1px solid var(--border);
 }
 .chat-model-name {
   display: flex;
-  flex: 1;
+  flex: 1 1 140px;
   flex-direction: column;
   min-width: 0;
 }

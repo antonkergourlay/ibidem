@@ -254,8 +254,7 @@
 /* not installed: off, available (a click opens the dialog of the model) */
 .semantic-toggle.is-available,
 .semantic-toggle.is-installing {
-  border-style: dashed;
-  border-color: var(--border);
+  border-color: transparent;
 }
 .semantic-toggle.is-available:hover {
   border-color: var(--accent);
@@ -280,4 +279,17 @@
   height: 100%;
   background: var(--accent);
   transition: width 140ms linear;
+}
+/* narrow window: the icon alone, the name stays in the tooltip and for screen readers */
+@container searchbar (max-width: 480px) {
+  .semantic-toggle {
+    padding: 0 8px;
+  }
+  .semantic-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
 }

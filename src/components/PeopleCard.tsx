@@ -1,17 +1,15 @@
-import type { CSSProperties } from "react";
 import type { Person } from "../api";
 import { getLocale, t, tn } from "../i18n";
 import { formatDate } from "../lib/format";
-import { labelHue } from "../lib/labels";
 import { personInitials } from "../lib/people";
 import { useStore } from "../store";
 import { CopyButton } from "./AnnotationBits";
 import { PaperclipIcon, SearchIcon } from "./Icons";
 
-/** Avatar with the initials of a person, its hue derived from the address. */
+/** Avatar with the initials of a person, in a neutral circle. */
 export function Avatar({ person, size }: { person: Pick<Person, "name" | "address">; size: "s" | "l" }) {
   return (
-    <span className={`pp-avatar pp-avatar-${size}`} style={{ "--avatar-h": labelHue(person.address) } as CSSProperties} aria-hidden="true">
+    <span className={`pp-avatar pp-avatar-${size}`} aria-hidden="true">
       {personInitials(person)}
     </span>
   );

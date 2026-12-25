@@ -1,13 +1,15 @@
 import { useState, type ReactNode } from "react";
-import type { IndexingProgress, MailboxInfo, MailboxKind } from "../api";
+import type { IndexingProgress, LabelCount, MailboxInfo, MailboxKind } from "../api";
 import { getLocale, t, tn } from "../i18n";
 import { formatNumber, formatSize } from "../lib/format";
-import { labelHue, sidebarLabels, systemLabel, type SystemLabel } from "../lib/labels";
+import { sidebarLabels, splitSidebarLabels, systemLabel, type SystemLabel } from "../lib/labels";
 import { indexNeedsRebuild, mailboxLabel, mailboxWarnings, sourceText, sourceTitle, statusText } from "../lib/mailbox";
 import { labelTerm, queryHasTerm, selectTerm, sidebarSelectHandlers } from "../lib/query";
+import { loadJson, saveJson } from "../lib/storage";
 import { joinableArchives, useStore } from "../store";
 import {
   ArchiveIcon,
+  ChevronDownIcon,
   CompressedFileIcon,
   DraftIcon,
   FolderIcon,
@@ -149,9 +151,8 @@ function MailboxStatusLine({ m }: { m: MailboxInfo }) {
       }
       return (
         <>
-          <span className="mb-meta">
+          <span className="mb-meta" title={formatSize(m.size_bytes, getLocale())}>
             {tn("sidebar.messages", m.message_count)}
-            <span className="mb-size">{formatSize(m.size_bytes, getLocale())}</span>
           </span>
           {sourceLine(m) !== null && <span className="mb-meta mb-source">{sourceLine(m)}</span>}
         </>
@@ -205,6 +206,69 @@ function JoinArchives() {
           </div>
         </Modal>
       )}
+    </>
+  );
+}
+
+const MORE_LABELS_KEY = "mbox-viewer.moreLabels";
+
+/** Labels of the mailbox: the useful ones, the others behind "More labels" (choice kept). */
+function Labels({ labels, activeQuery, onSelect }: { labels: LabelCount[]; activeQuery: string; onSelect(label: string, combine: boolean): void }) {
+  const [open, setOpen] = useState(() => loadJson(MORE_LABELS_KEY, false, (v): v is boolean => typeof v === "boolean"));
+  const { main, more } = splitSidebarLabels(labels);
+  const isSelected = (l: LabelCount) => queryHasTerm(activeQuery, labelTerm(l.label));
+  // a label in use is always on the screen
+  const shown = open ? [...main, ...more] : [...main, ...more.filter(isSelected)];
+  return (
+    <>
+      <div className="sb-section-head">
+        <h2>{t("sidebar.labels")}</h2>
+      </div>
+      <ul className="sb-list sb-labels">
+        {shown.map((l) => {
+          const { label, count } = l;
+          const sys = systemLabel(label);
+          const selected = isSelected(l);
+          return (
+            <li key={label}>
+              <button
+                type="button"
+                className={`lb-item${selected ? " is-active" : ""}`}
+                aria-pressed={selected}
+                data-testid="sidebar-label"
+                data-label={label}
+                title={t("sidebar.labelFilter", { label })}
+                {...sidebarSelectHandlers((combine) => onSelect(label, combine))}
+              >
+                <span className="lb-icon" aria-hidden="true">
+                  {(sys && SYSTEM_ICONS[sys]) ?? <TagIcon />}
+                </span>
+                <span className="lb-name">{label}</span>
+                <span className="lb-count">{count}</span>
+              </button>
+            </li>
+          );
+        })}
+        {more.length > 0 && (
+          <li>
+            <button
+              type="button"
+              className="lb-item lb-more"
+              aria-expanded={open}
+              data-testid="more-labels"
+              onClick={() => {
+                setOpen(!open);
+                saveJson(MORE_LABELS_KEY, !open);
+              }}
+            >
+              <span className="lb-icon" aria-hidden="true">
+                <ChevronDownIcon />
+              </span>
+              <span className="lb-name">{open ? t("sidebar.fewerLabels") : t("sidebar.moreLabels")}</span>
+            </button>
+          </li>
+        )}
+      </ul>
     </>
   );
 }
@@ -300,42 +364,7 @@ export function Sidebar() {
       </ul>
       <JoinArchives />
 
-      {labels.length > 0 && (
-        <>
-          <div className="sb-section-head">
-            <h2>{t("sidebar.labels")}</h2>
-          </div>
-          <ul className="sb-list sb-labels">
-            {labels.map(({ label, count }) => {
-              const sys = systemLabel(label);
-              const selected = queryHasTerm(activeQuery, labelTerm(label));
-              return (
-                <li key={label}>
-                  <button
-                    type="button"
-                    className={`lb-item${selected ? " is-active" : ""}`}
-                    aria-pressed={selected}
-                    data-testid="sidebar-label"
-                    data-label={label}
-                    title={t("sidebar.labelFilter", { label })}
-                    {...sidebarSelectHandlers((combine) => applyLabel(label, combine))}
-                  >
-                    <span className="lb-icon" aria-hidden="true">
-                      {sys && SYSTEM_ICONS[sys] ? (
-                        SYSTEM_ICONS[sys]
-                      ) : (
-                        <TagIcon style={{ color: `hsl(${labelHue(label)} 55% 50%)` }} />
-                      )}
-                    </span>
-                    <span className="lb-name">{label}</span>
-                    <span className="lb-count">{count}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
+      {labels.length > 0 && <Labels labels={labels} activeQuery={activeQuery} onSelect={applyLabel} />}
 
       {active?.status === "ready" && (
         <ul className="sb-list sb-people">
@@ -362,7 +391,7 @@ export function Sidebar() {
       <div className="sb-foot">
         <button type="button" className="sb-help" onClick={() => setHelpOpen(true)} data-testid="help-button">
           <HelpIcon />
-          {t("sidebar.help")}
+          <span>{t("sidebar.help")}</span>
         </button>
       </div>
 
