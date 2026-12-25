@@ -584,6 +584,17 @@ function upsert(list: MailboxInfo[], m: MailboxInfo): MailboxInfo[] {
   return next;
 }
 
+/**
+ * Adds the answer of an opening or a reindexing. A small mailbox may be indexed before this answer
+ * arrives: its `mailbox-updated` event, received since `before`, is then newer than the answer.
+ */
+function upsertOpened(before: MailboxInfo[], list: MailboxInfo[], info: MailboxInfo): MailboxInfo[] {
+  const known = list.find((m) => m.id === info.id);
+  const updated = known !== undefined && known !== before.find((m) => m.id === info.id);
+  if (updated && info.status === "indexing" && known.status !== "indexing") return list;
+  return upsert(list, info);
+}
+
 const emptyResults = {
   results: [] as MessageSummary[],
   total: 0,
@@ -759,9 +770,10 @@ export const useStore = create<AppState>()((set, get) => ({
     // a .mbox.gz file is extracted inside the indexing job (phase `extracting` of the panel)
     try {
       const api = await getApi();
+      const before = get().mailboxes;
       const info = await api.openMailbox(path);
       addRecent(info.path);
-      set((s) => ({ mailboxes: upsert(s.mailboxes, info) }));
+      set((s) => ({ mailboxes: upsertOpened(before, s.mailboxes, info) }));
       get().selectMailbox(info.id);
     } catch (e) {
       get().reportError(e);
@@ -788,8 +800,9 @@ export const useStore = create<AppState>()((set, get) => ({
     for (const entry of entries) {
       try {
         const api = await getApi();
+        const before = get().mailboxes;
         const info = entry === undefined ? await api.openMailbox(path) : await api.openMailbox(path, entry);
-        set((s) => ({ mailboxes: upsert(s.mailboxes, info) }));
+        set((s) => ({ mailboxes: upsertOpened(before, s.mailboxes, info) }));
         get().selectMailbox(info.id);
         opened = true;
       } catch (e) {
@@ -809,10 +822,11 @@ export const useStore = create<AppState>()((set, get) => ({
   async openMessages(paths) {
     try {
       const api = await getApi();
+      const before = get().mailboxes;
       const info = await api.openMessages(paths);
       // not a recent entry: its path is the common folder, whose opening would import the whole
       // folder instead of the files picked together
-      set((s) => ({ mailboxes: upsert(s.mailboxes, info) }));
+      set((s) => ({ mailboxes: upsertOpened(before, s.mailboxes, info) }));
       get().selectMailbox(info.id);
     } catch (e) {
       get().reportError(e);
@@ -900,9 +914,11 @@ export const useStore = create<AppState>()((set, get) => ({
   async reindexMailbox(id) {
     try {
       const api = await getApi();
-      const info = await api.reindexMailbox(id);
+      const before = get().mailboxes;
+      const answer = await api.reindexMailbox(id);
       const prev = get().mailboxes.find((x) => x.id === id);
-      set((s) => ({ mailboxes: upsert(s.mailboxes, info) }));
+      set((s) => ({ mailboxes: upsertOpened(before, s.mailboxes, answer) }));
+      const info = get().mailboxes.find((x) => x.id === id) ?? answer;
       followNewIndex(prev, info);
       if (get().activeMailboxId === id) {
         searchSeq++;
@@ -2129,8 +2145,9 @@ function addRecent(path: string) {
 async function openArchivesWith(paths: string[]): Promise<boolean> {
   try {
     const api = await getApi();
+    const before = useStore.getState().mailboxes;
     const infos = await api.openArchives(paths);
-    useStore.setState((s) => ({ mailboxes: infos.reduce(upsert, s.mailboxes) }));
+    useStore.setState((s) => ({ mailboxes: infos.reduce((list, info) => upsertOpened(before, list, info), s.mailboxes) }));
     const last = infos[infos.length - 1];
     if (last) useStore.getState().selectMailbox(last.id);
     return true;

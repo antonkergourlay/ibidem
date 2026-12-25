@@ -504,6 +504,38 @@ describe("store: archives, compressed files and Maildir (v0.8)", () => {
     expect(s().recentPaths.some((p) => PARTS.includes(p))).toBe(false);
   });
 
+  it.each([
+    ["openMailbox", () => s().openMailbox("/mail/tiny.mbox")],
+    ["openMessages", () => s().openMessages(["/mail/a.eml", "/mail/b.eml"])],
+    ["openArchives", () => s().openArchives(["/mail/a.zip", "/mail/b.zip"])],
+    ["openArchive", () => s().openArchive("/mail/tiny.zip")],
+    ["reindexMailbox", () => s().selectMailbox("tiny") ?? s().reindexMailbox("tiny")],
+  ] as const)("%s: a mailbox ready before the answer of the opening stays ready", async (method, open) => {
+    const ready = { ...s().mailboxes[0]!, id: "tiny", path: "/mail/tiny", name: "tiny", status: "ready" as const, progress: null };
+    const answer = { ...ready, status: "indexing" as const };
+    const early = async () => {
+      s().applyMailboxUpdate(answer);
+      s().applyMailboxUpdate({ ...ready });
+      return answer;
+    };
+    if (method === "reindexMailbox") s().applyMailboxUpdate(ready);
+    if (method === "openArchive") {
+      vi.spyOn(mockApi, "listArchive").mockResolvedValueOnce({ entries: [{ name: "tiny.mbox", size: 1 }] } as never);
+      vi.spyOn(mockApi, "openMailbox").mockImplementationOnce(early);
+    } else if (method === "openArchives") vi.spyOn(mockApi, method).mockImplementationOnce(async () => [await early()]);
+    else vi.spyOn(mockApi, method).mockImplementationOnce(early);
+    await open();
+    expect(s().mailboxes.find((m) => m.id === "tiny")?.status).toBe("ready");
+    expect(s().activeMailboxId).toBe("tiny");
+  });
+
+  it("a ready mailbox whose file changed shows its new indexing", async () => {
+    const known = s().mailboxes.find((m) => m.status === "ready")!;
+    vi.spyOn(mockApi, "openMailbox").mockResolvedValueOnce({ ...known, status: "indexing" });
+    await s().openMailbox(known.path);
+    expect(s().mailboxes.find((m) => m.id === known.id)?.status).toBe("indexing");
+  });
+
   it("one zip holding several parts of one split export joins them like archives opened together", async () => {
     const zip = "/Users/emma/Downloads/takeout-all-parts.zip";
     const grouped = vi.spyOn(mockApi, "openArchives");
