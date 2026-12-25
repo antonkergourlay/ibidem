@@ -1,0 +1,177 @@
+name: Installeurs
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+      - run: npm ci
+
+      - name: Build the installer
+        shell: bash
+        run: |
+          # Tag vN gives version N.0.0; any other run keeps the version of the project files.
+          if [[ "$GITHUB_REF" =~ ^refs/tags/v([0-9]+)$ ]]; then
+            echo "{\"version\":\"${BASH_REMATCH[1]}.0.0\"}" > version.json
+          else
+            echo '{}' > version.json
+          fi
+          npx tauri build --bundles nsis --config version.json
+          mkdir -p sortie
+          cp src-tauri/target/release/bundle/nsis/*-setup.exe sortie/Ibidem-Windows.exe
+
+      - name: Install, open and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force essai | Out-Null
+          $setup = Start-Process -FilePath "$PWD\sortie\Ibidem-Windows.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "The installer returned $($setup.ExitCode)" }
+          $folder = Join-Path $env:LOCALAPPDATA 'Ibidem'
+          $exe = Get-ChildItem $folder -Filter *.exe | Where-Object Name -ne 'uninstall.exe' | Select-Object -First 1
+          if (-not $exe) { throw "No application in $folder" }
+          Write-Host "Installed: $($exe.FullName) $($exe.VersionInfo.ProductVersion)"
+
+          $app = Start-Process -FilePath $exe.FullName -PassThru
+          Start-Sleep -Seconds 25
+          $app.Refresh()
+
+          # The screenshot comes before the checks: it is most useful when one of them fails.
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $image = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
+          $graphics = [System.Drawing.Graphics]::FromImage($image)
+          $graphics.CopyFromScreen($screen.Location, [System.Drawing.Point]::Empty, $screen.Size)
+          $image.Save("$PWD\essai\windows.png")
+
+          if ($app.HasExited) { throw "The application closed with code $($app.ExitCode)" }
+          Write-Host "Window title: $($app.MainWindowTitle)"
+          if ($app.MainWindowTitle -notlike '*Ibidem*') { throw 'The window of Ibidem did not open' }
+
+          Stop-Process -Id $app.Id -Force
+          $app.WaitForExit()
+          Start-Process -FilePath (Join-Path $folder 'uninstall.exe') -ArgumentList '/S' -Wait
+          # The uninstaller hands over to a copy of itself and returns early.
+          Start-Sleep -Seconds 10
+          if (Test-Path $exe.FullName) { throw 'The application is still there after uninstalling' }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Ibidem-Windows
+          path: sortie/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: essai-windows
+          path: essai/
+          if-no-files-found: ignore
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+      - run: npm ci
+
+      - name: Build the application
+        env:
+          # Ad hoc signature: free, and required to run on Apple Silicon.
+          APPLE_SIGNING_IDENTITY: "-"
+        run: |
+          # Tag vN gives version N.0.0; any other run keeps the version of the project files.
+          if [[ "$GITHUB_REF" =~ ^refs/tags/v([0-9]+)$ ]]; then
+            echo "{\"version\":\"${BASH_REMATCH[1]}.0.0\"}" > version.json
+          else
+            echo '{}' > version.json
+          fi
+          npx tauri build --target universal-apple-darwin --bundles app --config version.json
+          codesign --verify --deep --strict src-tauri/target/universal-apple-darwin/release/bundle/macos/Ibidem.app
+
+      - name: Make the disk image
+        run: |
+          mkdir -p sortie image
+          ditto src-tauri/target/universal-apple-darwin/release/bundle/macos/Ibidem.app image/Ibidem.app
+          ln -s /Applications image/Applications
+          hdiutil create -volname Ibidem -srcfolder image -fs HFS+ -format UDZO sortie/Ibidem-Mac.dmg
+          hdiutil verify sortie/Ibidem-Mac.dmg
+
+      - name: Install and open
+        run: |
+          mkdir -p essai montage
+          hdiutil attach sortie/Ibidem-Mac.dmg -nobrowse -readonly -mountpoint "$PWD/montage"
+          ditto montage/Ibidem.app /Applications/Ibidem.app
+          hdiutil detach "$PWD/montage"
+          codesign --verify --deep --strict /Applications/Ibidem.app
+          lipo -archs /Applications/Ibidem.app/Contents/MacOS/*
+          open /Applications/Ibidem.app
+          sleep 25
+          screencapture -x essai/mac.png || true
+          pgrep -fl /Applications/Ibidem.app/Contents/MacOS/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Ibidem-Mac
+          path: sortie/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: essai-mac
+          path: essai/
+          if-no-files-found: ignore
+
+  publier:
+    if: github.ref_type == 'tag'
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: Ibidem-*
+          merge-multiple: true
+      - name: Publish the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          sha256sum Ibidem-Windows.exe Ibidem-Mac.dmg > SHA256SUMS.txt
+          cat > notes.md <<'NOTES'
+          **Windows** : téléchargez `Ibidem-Windows.exe` et ouvrez-le.
+
+          **Mac** : téléchargez `Ibidem-Mac.dmg`, ouvrez-le, puis glissez Ibidem dans Applications.
+
+          À la première ouverture, Windows ou macOS affiche un avertissement, car l'appli n'a pas de signature payante. Le README explique quoi faire.
+          NOTES
+          gh release create "$TAG" Ibidem-Windows.exe Ibidem-Mac.dmg SHA256SUMS.txt \
+            --verify-tag --latest --title "Ibidem $TAG" --notes-file notes.md

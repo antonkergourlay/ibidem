@@ -37,3 +37,8 @@ notes/
 
 # Notes personnelles pour Claude Code, jamais publiées
 CLAUDE.local.md
+
+# Un export de mails posé ici ne doit jamais être publié
+/*.mbox
+/*.eml
+/*.zip

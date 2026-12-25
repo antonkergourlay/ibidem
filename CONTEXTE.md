@@ -6,13 +6,17 @@ Pour reprendre le développement d'Ibidem. Les règles de code sont dans `CLAUDE
 
 Relire, chercher et interroger un export de boîte mail (zip Google Takeout, `.mbox`, `.eml`) avec une IA qui tourne sur l'ordinateur. L'outil vise les gens qui n'ont pas d'abonnement à une IA et ne veulent pas envoyer leurs mails sur un serveur. Il doit rester gratuit, en lecture seule et open source.
 
+Windows compte autant que Mac. Une nouveauté n'est finie que si elle marche sur les deux, et une version sort toujours avec ses deux installeurs.
+
 ## Choix faits
 
 - Nom : Ibidem, « au même endroit » en latin, et le « ibid. » des notes de bas de page. Les mails restent sur l'ordinateur et chaque réponse cite ses mails. L'appli s'appelait Mbox Chat jusqu'à la v3.
 - Base : baptgb/mbox-viewer (Baptiste Gouby, MIT). Son nom et `LICENSE` restent dans le dépôt. Un autre projet proche, silvionit/mbox-viewer, a été écarté : il n'a pas de licence.
 - IA : Ollama avec Qwen 3.5. La taille dépend de la mémoire détectée : 9B dès 16 Go, 4B dès 8 Go, 2B en dessous.
 - L'appli ne parle qu'à `127.0.0.1`. Les modèles `:cloud` sont refusés. Le modèle dispose de 4 outils de lecture : chercher, lire, compter, trouver un contact.
-- Installation : `installer-mac.sh` construit l'appli sur le Mac. Il ne supprime aucun fichier, et ça doit rester ainsi.
+- Installation : on télécharge `Ibidem-Windows.exe` ou `Ibidem-Mac.dmg` sur la page des versions, sans Terminal. GitHub les construit (`.github/workflows/installeurs.yml`). Leurs noms ne changent jamais, pour que les liens du README donnent toujours la dernière version.
+- Pas de signature payante : Windows et macOS affichent un avertissement à la première ouverture. Le README explique quoi faire.
+- `installer-mac.sh` reste disponible pour construire l'appli soi-même sur un Mac. Il ne supprime aucun fichier, et ça doit rester ainsi.
 
 ## Versions
 
@@ -22,8 +26,9 @@ Relire, chercher et interroger un export de boîte mail (zip Google Takeout, `.m
 | v2 | Réunion de plusieurs archives zip en une seule boîte, sans doublons |
 | v3 | Zoom sur le mail, colonnes à glisser, réunion des `.mbox`, propriétaire de la boîte exclu des classements |
 | v4 | Nouveau nom : Ibidem |
+| v5 | Installeurs Windows et Mac construits par GitHub, README pour débutants |
 
-Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle version : un commit sur `main`, une étiquette `vN`, une ligne dans ce tableau.
+Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle version : un commit sur `main`, une étiquette `vN`, une ligne dans ce tableau. Pousser l'étiquette suffit : GitHub construit les deux installeurs, les installe et les ouvre une fois, puis publie la version. L'installeur de `vN` porte le numéro `N.0.0` ; le `0.13.1` des fichiers du projet est celui du projet d'origine.
 
 ## Ce qui a été vérifié
 
@@ -41,14 +46,13 @@ Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle versi
 
 - L'identifiant interne reste `com.mboxchat.app`. Le changer ferait perdre les boîtes déjà importées : il faudrait d'abord déplacer le dossier de données. Le programme en ligne de commande garde aussi son nom d'origine, `mbox-viewer`.
 - Sous WebKit (Mac), aucun écouteur ne tourne dans le cadre isolé qui affiche le mail. La page autour s'occupe donc des liens, de la sélection et du zoom : `src/lib/framePointer.ts`.
-- Les fichiers de `.github` du projet d'origine sont retirés : ils publiaient ses installeurs, son image Docker et son site.
+- Les fichiers de `.github` du projet d'origine sont retirés : ils publiaient ses installeurs, son image Docker et son site. Ceux d'aujourd'hui (`installeurs.yml`, `tests.yml`) sont propres à Ibidem.
 - La page « Mises à jour » est cachée, car elle proposerait les versions du projet d'origine.
 - `site/`, `site-src/` et une partie de `docs/` décrivent encore le projet d'origine.
 
 ## Idées pour la suite
 
 - Garder les conversations après la fermeture (aujourd'hui elles disparaissent).
-- Un installeur Windows, puis une appli Mac déjà construite pour ne plus passer par le Terminal.
 - Une icône et une identité propres au projet (l'icône est encore celle de Mbox Viewer). Piste : un petit chiffre en exposant, comme un appel de note.
 
 ## Travailler dessus
