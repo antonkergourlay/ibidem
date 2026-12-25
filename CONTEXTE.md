@@ -27,7 +27,7 @@ Windows compte autant que Mac. Une nouveauté n'est finie que si elle marche sur
 | v2 | Réunion de plusieurs archives zip en une seule boîte, sans doublons |
 | v3 | Zoom sur le mail, colonnes à glisser, réunion des `.mbox`, propriétaire de la boîte exclu des classements |
 | v4 | Nouveau nom : Ibidem |
-| v5 | Installeurs Windows et Mac construits par GitHub, README pour débutants, nouveau logo, zoom à la molette sur les mails larges, correction d'une petite boîte bloquée à l'indexation |
+| v5 | Installeurs Windows et Mac construits par GitHub, README pour débutants, nouveau logo, zoom à la molette sur les mails larges, accents des mails HTML sans encodage annoncé, correction d'une petite boîte bloquée à l'indexation |
 
 Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle version : un commit sur `main`, une étiquette `vN`, une ligne dans ce tableau. Pousser l'étiquette suffit : GitHub construit les deux installeurs, les installe et les ouvre une fois, puis publie la version. L'installeur de `vN` porte le numéro `N.0.0` ; le `0.13.1` des fichiers du projet est celui du projet d'origine.
 

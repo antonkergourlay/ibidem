@@ -735,10 +735,11 @@ fn normalize_newlines(text: String) -> String {
 }
 
 fn html_body(root: MessageRef<'_>) -> Option<String> {
-    let parts: Vec<Cow<'_, str>> = root
+    let parts: Vec<String> = root
         .html_body()
         .filter(|p| matches!(p.kind(), PartKind::Html))
-        .filter_map(|p| p.html_utf8())
+        .filter_map(|p| part_text(&p))
+        .map(|html| mail_parser::strip_charset_meta(&html).into_owned())
         .collect();
     (!parts.is_empty()).then(|| parts.join("\n"))
 }
@@ -1332,6 +1333,42 @@ mod tests {
                 .as_bytes(),
         );
         assert_eq!(m.subject.as_deref(), Some("déjà vu UTF-8"));
+    }
+
+    #[test]
+    fn undeclared_or_mislabelled_8bit_html_falls_back_like_text() {
+        let html = "<p>Le café est prêt à Noël</p>";
+        let latin1: Vec<u8> = html
+            .chars()
+            .map(|c| u8::try_from(c).expect("latin-1"))
+            .collect();
+        let cases: [(&str, &[u8]); 5] = [
+            ("text/html", &latin1),
+            ("text/html; charset=us-ascii", &latin1),
+            ("text/html; charset=us-ascii", html.as_bytes()),
+            ("text/html; charset=iso-8859-1", &latin1),
+            ("text/html; charset=utf-8", html.as_bytes()),
+        ];
+        for (content_type, body) in cases {
+            let mut raw = format!("Subject: x\nContent-Type: {content_type}\n\n").into_bytes();
+            raw.extend_from_slice(body);
+            let m = parse_message(&raw);
+            assert_eq!(m.html_body.as_deref(), Some(html), "{content_type}");
+            // The text shown in the lists and searched comes from the same HTML.
+            let text = m.text_body.expect("text");
+            assert!(
+                text.contains("Le café est prêt à Noël"),
+                "{content_type}: {text}"
+            );
+        }
+        // The charset of the page is still rewritten: the frame reads UTF-8.
+        let m = parse_message(
+            b"Content-Type: text/html\n\n<head><meta charset=\"iso-8859-1\"></head><body>caf\xe9</body>",
+        );
+        assert_eq!(
+            m.html_body.as_deref(),
+            Some("<head><meta charset=\"utf-8\"></head><body>café</body>")
+        );
     }
 
     #[test]
