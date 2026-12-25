@@ -40,6 +40,7 @@ Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle versi
 ## Pas encore vérifié
 
 - Cmd + molette avec une vraie souris dans l'appli Mac (essayé seulement avec une molette simulée).
+- Sur Mac, avec le calque posé sur le mail : le pincement, un vrai clic sur un lien et la sélection en glissant.
 - Windows : l'installeur a été installé, l'appli ouverte puis désinstallée sur une machine Windows de GitHub. Les gestes, la discussion et un vrai PC restent à essayer.
 - Le classement « qui m'a le plus écrit » avec le vrai Qwen : il n'est couvert que par un test.
 
