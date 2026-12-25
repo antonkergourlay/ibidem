@@ -45,7 +45,10 @@ function linkFromEvent(e: Event): Element | null {
   * - Same WebKit limitation for relaying keyboard shortcuts pressed inside the iframe.
  * - Zoom (`readerZoom.ts`): the iframe is laid out in the width it needs, then scaled. Under
  *   WebKit, the mouse goes to the container (`lib/framePointer.ts`), which is what makes the wheel
- *   and the trackpad usable over the message.
+ *   and the trackpad usable over the message. A transparent cover lies over the iframe there: once
+ *   the message is wider than the pane, macOS scrolls it without telling the page, and Cmd + wheel
+ *   would scroll instead of zooming. A cover with its own `wheel` listener brings the events back
+ *   (a listener on the containers or on the window does not; seen on macOS 27).
  */
 export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) {
   const sanitized = useMemo(() => sanitizeEmailHtml(html, { inlineImages, allowRemote }), [html, inlineImages, allowRemote]);
@@ -55,6 +58,7 @@ export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) 
   const [tracker] = useState(() => createHeightTracker(INITIAL_HEIGHT, MAX_HEIGHT));
   const hostRef = useRef<HTMLDivElement>(null);
   const sizerRef = useRef<HTMLDivElement>(null);
+  const coverRef = useRef<HTMLDivElement>(null);
   const scaleRef = useRef(1);
   const zoom = useReaderZoom((s) => s.zoom);
 
@@ -130,6 +134,14 @@ export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) 
   useEffect(() => {
     onBlocked(sanitized.blockedRemote);
   }, [sanitized.blockedRemote, onBlocked]);
+
+  // the zoom itself is done by `listenZoom` on the reader: this listener only has to exist
+  useEffect(() => {
+    const cover = coverRef.current;
+    const noop = () => {};
+    cover?.addEventListener("wheel", noop, { passive: false });
+    return () => cover?.removeEventListener("wheel", noop);
+  }, []);
 
   useEffect(
     () => () => {
@@ -215,6 +227,7 @@ export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) 
     const host = hostRef.current;
     const native = listenersRun(doc);
     frame.style.pointerEvents = native ? "" : "none";
+    if (coverRef.current) coverRef.current.hidden = native;
     const stopPointer = native
       ? listenZoom(doc, place)
       : host &&
@@ -252,6 +265,7 @@ export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) 
           style={{ height: INITIAL_HEIGHT }}
           data-testid="message-html"
         />
+        <div ref={coverRef} className="html-body-cover" hidden data-testid="message-html-cover" />
       </div>
     </div>
   );

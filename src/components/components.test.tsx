@@ -1,9 +1,10 @@
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 import { mockApi, resetMock } from "../api/mock";
 import { setLang } from "../i18n";
 import { resetStore, useStore } from "../store";
+import * as framePointer from "../lib/framePointer";
 import { HtmlBody } from "./HtmlBody";
 import { MessageList } from "./MessageList";
 import { HTML_AUTO_RENDER_LIMIT, MessageView } from "./MessageView";
@@ -26,6 +27,18 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+});
+
+describe("cover over the HTML body", () => {
+  it("is there when the page hears nothing from the iframe (macOS), and only then", () => {
+    mountHtmlBody("<p>Hello</p>");
+    expect(screen.getByTestId("message-html-cover").hidden).toBe(true);
+    cleanup();
+    vi.spyOn(framePointer, "listenersRun").mockReturnValue(false);
+    const { frame } = mountHtmlBody("<p>Hello</p>");
+    expect(frame.style.pointerEvents).toBe("none");
+    expect(screen.getByTestId("message-html-cover").hidden).toBe(false);
+  });
 });
 
 /** Mounts HtmlBody and loads `body` into the iframe document (jsdom does not load srcdoc). */

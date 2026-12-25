@@ -38,7 +38,7 @@ Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle versi
 
 ## Pas encore vérifié
 
-- Le pincement sur le trackpad et Cmd + molette sur un vrai Mac.
+- Cmd + molette avec une vraie souris dans l'appli Mac (essayé seulement avec une molette simulée).
 - Windows : l'installeur a été installé, l'appli ouverte puis désinstallée sur une machine Windows de GitHub. Les gestes, la discussion et un vrai PC restent à essayer.
 - Le classement « qui m'a le plus écrit » avec le vrai Qwen : il n'est couvert que par un test.
 
@@ -46,6 +46,7 @@ Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle versi
 
 - L'identifiant interne reste `com.mboxchat.app`. Le changer ferait perdre les boîtes déjà importées : il faudrait d'abord déplacer le dossier de données. Le programme en ligne de commande garde aussi son nom d'origine, `mbox-viewer`.
 - Sous WebKit (Mac), aucun écouteur ne tourne dans le cadre isolé qui affiche le mail. La page autour s'occupe donc des liens, de la sélection et du zoom : `src/lib/framePointer.ts`.
+- Sous WebKit, un mail plus large que le volet défile sans que la page reçoive la molette : le calque `.html-body-cover` de `HtmlBody.tsx` sert à la récupérer.
 - Les fichiers de `.github` du projet d'origine sont retirés : ils publiaient ses installeurs, son image Docker et son site. Ceux d'aujourd'hui (`installeurs.yml`, `tests.yml`) sont propres à Ibidem.
 - La page « Mises à jour » est cachée, car elle proposerait les versions du projet d'origine.
 - `site/`, `site-src/` et une partie de `docs/` décrivent encore le projet d'origine.

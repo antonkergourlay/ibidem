@@ -169,7 +169,17 @@
   background: #fff;
 }
 .html-body-size {
+  position: relative;
   overflow: hidden;
+}
+/* macOS only: keeps the wheel events coming to the page (see HtmlBody.tsx). */
+.html-body-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.html-body-cover[hidden] {
+  display: none;
 }
 .html-body iframe {
   display: block;
