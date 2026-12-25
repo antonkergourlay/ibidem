@@ -20,7 +20,7 @@ import { MailboxWarnings } from "./MailboxState";
 import { SearchWarnings } from "./SearchBar";
 import "./MessageList.css";
 
-export const ROW_HEIGHT = 92;
+export const ROW_HEIGHT = 77;
 
 function senderText(m: MessageSummary): string {
   if (hasSystemLabel(m.labels, "sent") || hasSystemLabel(m.labels, "drafts")) {

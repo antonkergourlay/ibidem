@@ -78,7 +78,8 @@
   width: 100%;
   display: grid;
   align-content: center;
-  gap: 2px;
+  gap: 1px;
+  line-height: 1.4;
   padding: 0 18px 0 4px;
   border-bottom: 1px solid var(--border);
   border-left: 3px solid transparent;

@@ -574,7 +574,7 @@ describe("App", () => {
     render(<App />);
     await waitFor(() => expect(screen.getAllByTestId("message-row").length).toBeGreaterThan(0));
     fireEvent.click(screen.getByTestId("toggle-reader"));
-    userScroll(screen.getByTestId("message-list"), 1800);
+    userScroll(screen.getByTestId("message-list"), 1500);
     const row = screen.getAllByTestId("message-row").find((r) => r.getAttribute("data-id") === String(useStore.getState().results[22]?.id));
     if (!row) throw new Error("row expected");
     fireEvent.click(row);
@@ -584,7 +584,7 @@ describe("App", () => {
     trackScrollTo(Element.prototype);
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() => expect(screen.getByTestId("message-list")).toBeInTheDocument());
-    await waitFor(() => expect(screen.getByTestId("message-list").scrollTop).toBe(1800));
+    await waitFor(() => expect(screen.getByTestId("message-list").scrollTop).toBe(1500));
     // the selected row is visible (rendered by the virtualized list)
     expect(screen.getByTestId("message-list").querySelector('[aria-selected="true"]')).not.toBeNull();
   });
