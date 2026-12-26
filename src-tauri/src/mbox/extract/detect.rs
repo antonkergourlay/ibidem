@@ -66,6 +66,7 @@ fn by_extension(filename: &str) -> Option<AttachmentFormat> {
     let (_, ext) = name.rsplit_once('.')?;
     Some(match ext.to_ascii_lowercase().as_str() {
         "pdf" => AttachmentFormat::Pdf,
+        "doc" | "dot" => AttachmentFormat::Doc,
         "docx" | "docm" | "dotx" | "dotm" => AttachmentFormat::Docx,
         "xlsx" | "xlsm" | "xltx" | "xltm" => AttachmentFormat::Xlsx,
         "pptx" | "pptm" | "potx" | "potm" | "ppsx" | "ppsm" => AttachmentFormat::Pptx,
@@ -85,6 +86,7 @@ fn by_extension(filename: &str) -> Option<AttachmentFormat> {
 fn by_mime(mime: &str) -> Option<AttachmentFormat> {
     Some(match mime {
         "application/pdf" | "application/x-pdf" => AttachmentFormat::Pdf,
+        "application/msword" | "application/vnd.ms-word" => AttachmentFormat::Doc,
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         | "application/vnd.openxmlformats-officedocument.wordprocessingml.template"
         | "application/vnd.ms-word.document.macroenabled.12" => AttachmentFormat::Docx,
@@ -120,6 +122,10 @@ fn by_magic(bytes: &[u8]) -> Option<AttachmentFormat> {
     }
     if bytes.starts_with(b"PK\x03\x04") {
         return zip_format(bytes);
+    }
+    // Also the signature of old Excel and PowerPoint files, which the reader refuses.
+    if bytes.starts_with(super::word97::SIGNATURE) {
+        return Some(AttachmentFormat::Doc);
     }
     None
 }

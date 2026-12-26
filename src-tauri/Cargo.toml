@@ -89,6 +89,8 @@ unicode-normalization = "0.1"
 # OpenDocument XML through quick-xml (already a transitive dependency).
 lopdf = { version = "0.48", default-features = false }
 quick-xml = "0.42"
+# Word files before 2007: the container (already in the tree through tauri).
+cfb = "0.14"
 # Local model (meaning search): vocabulary FST (already in the tree through
 # tantivy), the precompiled charsmap of the tokenizer, grapheme clusters, checksums of the pinned
 # files (sha2 already in the tree), and the HTTPS client of the one-time model download (ureq with

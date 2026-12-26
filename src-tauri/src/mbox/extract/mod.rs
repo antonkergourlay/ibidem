@@ -1,4 +1,4 @@
-//! Text extraction from attachments (v0.6), local and pure Rust: PDF, DOCX, XLSX, PPTX, ODT,
+//! Text extraction from attachments (v0.6), local and pure Rust: PDF, DOC, DOCX, XLSX, PPTX, ODT,
 //! ODS, ODP, plain text, CSV, Markdown, HTML, EML and RTF.
 //!
 //! Contract ([`attachment_text`]):
@@ -32,6 +32,7 @@ mod pdf_text;
 mod rtf;
 mod sink;
 mod text;
+mod word97;
 mod xml;
 mod zipped;
 
@@ -64,6 +65,7 @@ pub const MAX_CONCURRENT_CONTAINER_EXTRACTIONS: usize = 2;
 #[serde(rename_all = "snake_case")]
 pub enum AttachmentFormat {
     Pdf,
+    Doc,
     Docx,
     Xlsx,
     Pptx,
@@ -95,6 +97,7 @@ impl AttachmentFormat {
     pub fn as_str(self) -> &'static str {
         match self {
             AttachmentFormat::Pdf => "pdf",
+            AttachmentFormat::Doc => "doc",
             AttachmentFormat::Docx => "docx",
             AttachmentFormat::Xlsx => "xlsx",
             AttachmentFormat::Pptx => "pptx",
@@ -242,6 +245,7 @@ fn extract_now(format: AttachmentFormat, bytes: &[u8], deadline: Instant) -> Opt
 fn read(format: AttachmentFormat, bytes: &[u8], sink: &mut Sink) -> ReadResult {
     match format {
         AttachmentFormat::Pdf => pdf::read(bytes, sink),
+        AttachmentFormat::Doc => word97::read(bytes, sink),
         AttachmentFormat::Docx => office::docx(bytes, sink),
         AttachmentFormat::Xlsx => office::xlsx(bytes, sink),
         AttachmentFormat::Pptx => office::pptx(bytes, sink),

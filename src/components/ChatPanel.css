@@ -240,6 +240,7 @@
 }
 
 .chat-note {
+  overflow-wrap: anywhere;
   font-size: var(--fs-s);
   color: var(--text-2);
 }

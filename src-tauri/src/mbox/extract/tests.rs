@@ -37,6 +37,112 @@ fn pdf_text_of_every_page_in_order() {
 }
 
 #[test]
+fn doc_of_word_97_without_field_codes() {
+    for mime in ["application/msword", "application/octet-stream"] {
+        let out = extract("sample.doc", mime);
+        assert_eq!(out.format, AttachmentFormat::Doc);
+        assert_contains(
+            &out.text,
+            &[
+                "L’appui n° 2 s’est affaissé de 14 mm « depuis l’hiver ».",
+                "Voir le dossier complet.",
+                "Fissure A\t3 mm",
+                "coût 18 400 €",
+            ],
+        );
+        assert!(!out.text.contains("HYPERLINK"), "{}", out.text);
+    }
+}
+
+/// A compound file with a stream `WordDocument`, as Word 6 and 95 made it.
+fn word_95(version: u16, flags: u16, text: &[u8]) -> Vec<u8> {
+    let mut doc = vec![0u8; 0x300];
+    doc[0x02..0x04].copy_from_slice(&version.to_le_bytes());
+    doc[0x0A..0x0C].copy_from_slice(&flags.to_le_bytes());
+    doc[0x18..0x1C].copy_from_slice(&0x300u32.to_le_bytes());
+    let end = 0x300 + u32::try_from(text.len()).expect("small");
+    doc[0x1C..0x20].copy_from_slice(&end.to_le_bytes());
+    doc.extend_from_slice(text);
+    let mut file = cfb::CompoundFile::create(std::io::Cursor::new(Vec::new())).expect("create");
+    let mut stream = file.create_stream("/WordDocument").expect("stream");
+    stream.write_all(&doc).expect("write");
+    drop(stream);
+    file.flush().expect("flush");
+    file.into_inner().into_inner()
+}
+
+#[test]
+fn doc_of_word_95_and_files_only_named_doc() {
+    let old = word_95(0x0068, 0, b"Pile fissur\xe9e\rFin");
+    let out = attachment_text(&old, "", Some("NOTE.DOC")).expect("text");
+    assert_eq!(out.text, "Pile fissurée\nFin");
+    // protected by a password, or an old Excel file
+    let locked = word_95(0x0068, 0x0100, b"xxx");
+    assert_eq!(attachment_text(&locked, "", Some("a.doc")), None);
+    let sheet = cfb::CompoundFile::create(std::io::Cursor::new(Vec::new())).expect("create");
+    let sheet = sheet.into_inner().into_inner();
+    assert_eq!(
+        attachment_text(&sheet, "application/octet-stream", None),
+        None
+    );
+    for (name, word) in [
+        ("sample.rtf", "axolotl"),
+        ("sample.docx", "platypus"),
+        ("sample.html", "tapir"),
+    ] {
+        let out = attachment_text(&fixture(name), "application/msword", Some("a.doc"));
+        assert_contains(&out.expect("text").text, &[word]);
+    }
+    assert_eq!(attachment_text(b"\x00\x01", "", Some("a.doc")), None);
+}
+
+#[test]
+fn doc_made_to_fill_the_memory_is_refused_or_bounded() {
+    // a list of 20 000 sectors naming 127 times each the same allocation table: 1.3 GB if loaded
+    let mut bomb = fixture("sample.doc");
+    let first = u32::try_from(bomb.len() / 512 - 1).expect("small");
+    bomb[0x44..0x48].copy_from_slice(&first.to_le_bytes());
+    for i in 0..20_000u32 {
+        bomb.extend_from_slice(&[0; 508]);
+        let next = if i == 19_999 {
+            0xFFFF_FFFE
+        } else {
+            first + i + 1
+        };
+        bomb.extend_from_slice(&next.to_le_bytes());
+    }
+    assert_eq!(attachment_text(&bomb, "", Some("a.doc")), None);
+    // 5000 pieces that are all the same 64 KiB: the text stops at the limit
+    let (length, n) = (0x10000u32, 5000u32);
+    let mut table = vec![2u8];
+    table.extend_from_slice(&(n * 12 + 4).to_le_bytes());
+    (0..=n).for_each(|i| table.extend_from_slice(&(i * length).to_le_bytes()));
+    for _ in 0..n {
+        table.extend_from_slice(&[0, 0]);
+        table.extend_from_slice(&(0x4000_0000u32 | (0x300 * 2)).to_le_bytes());
+        table.extend_from_slice(&[0, 0]);
+    }
+    let mut doc = word_95(0x00C1, 0, &vec![b'a'; length as usize]);
+    let mut file = cfb::CompoundFile::open(std::io::Cursor::new(&mut doc)).expect("open");
+    let mut stream = file.open_stream("/WordDocument").expect("stream");
+    std::io::Seek::seek(&mut stream, std::io::SeekFrom::Start(0x01A6)).expect("seek");
+    let size = u32::try_from(table.len()).expect("small");
+    stream.write_all(&size.to_le_bytes()).expect("write");
+    drop(stream);
+    let mut stream = file.create_stream("/0Table").expect("stream");
+    stream.write_all(&table).expect("write");
+    drop(stream);
+    file.flush().expect("flush");
+    drop(file);
+    let out = attachment_text(&doc, "", Some("a.doc")).expect("text");
+    assert!(
+        out.truncated && out.text.len() == MAX_TEXT_BYTES,
+        "{}",
+        out.text.len()
+    );
+}
+
+#[test]
 fn docx_body_then_header_without_field_codes() {
     let out = extract("sample.docx", "application/octet-stream");
     assert_eq!(out.format, AttachmentFormat::Docx);
@@ -128,6 +234,7 @@ fn rtf_and_eml() {
 fn generic_attachments_are_sniffed() {
     for (name, format) in [
         ("sample.pdf", AttachmentFormat::Pdf),
+        ("sample.doc", AttachmentFormat::Doc),
         ("sample.docx", AttachmentFormat::Docx),
         ("sample.xlsx", AttachmentFormat::Xlsx),
         ("sample.pptx", AttachmentFormat::Pptx),
@@ -165,6 +272,7 @@ fn unsupported_formats_give_none() {
 fn corrupt_inputs_never_panic_and_stay_deterministic() {
     let names = [
         "sample.pdf",
+        "sample.doc",
         "sample.docx",
         "sample.xlsx",
         "sample.pptx",

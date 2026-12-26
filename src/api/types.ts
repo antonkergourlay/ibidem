@@ -671,8 +671,17 @@ export interface ChatAnswer {
   sources: ChatSource[];
   stopped: boolean;
   cut: boolean;
-  /** Summary of an email, or of a conversation, too long to be read whole. */
+  /** Summary of an email, or of a conversation, too long to be read whole, attached files included. */
   partial: boolean;
+  /** Attached files of that email that could not be read. */
+  unread: UnreadFile[];
+}
+
+/** An attached file without a text that the app can read. */
+export interface UnreadFile {
+  name: string;
+  /** Scanned pages; a photo or a drawing; a format that is not read, a damaged or protected file. */
+  reason: "scan" | "picture" | "format";
 }
 
 export interface ChatQuestion {
@@ -711,6 +720,12 @@ export interface PersonFullSummary {
   messages: number;
   /** Emails read for it. */
   read: number;
+  /** Attached files read for it; absent from the summaries of before. */
+  files?: number;
+  /** Those of them that were too long to be read whole. */
+  files_cut?: number;
+  /** Attached files that could not be read. */
+  unread?: UnreadFile[];
   /** Parts written, out of `total`; complete when they are equal. */
   done: number;
   total: number;

@@ -98,7 +98,7 @@ describe("full summary of a person", () => {
     await openPeople();
     await pick(OLIVIA);
     const by = await screen.findByTestId("people-full-by");
-    expect(by).toHaveTextContent(new RegExp(`^From ${steps()?.read} emails, written by Gemma 4 12B$`));
+    expect(by).toHaveTextContent(new RegExp(`^From ${steps()?.read} emails and 2 attachments, written by Gemma 4 12B$`));
     expect(steps()?.done).toBe(steps()?.total);
     expect(within(screen.getByTestId("people-full-text")).getAllByRole("heading").length).toBeGreaterThan(1);
     const copy = vi.spyOn(mockApi, "copyText").mockResolvedValue();

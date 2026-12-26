@@ -15,6 +15,7 @@ import { formatDate, formatDecimalSize } from "../lib/format";
 import { useStore } from "../store";
 import { DictationButton, DictationLine, DictationNotice } from "./Dictation";
 import { ArrowUpIcon, ChatIcon, CloseIcon, CopyIcon, NewChatIcon, StopIcon } from "./Icons";
+import { UnreadFiles } from "./UnreadFiles";
 import "./ChatPanel.css";
 
 const OLLAMA_DOWNLOAD = "https://ollama.com/download";
@@ -483,6 +484,7 @@ function AnswerView({ message: m, summary, last }: { message: ChatMessage; summa
       {m.state === "stopped" && <p className="chat-note">{t("chat.stopped")}</p>}
       {m.cut && <p className="chat-note">{t("chat.cut")}</p>}
       {m.partial && <p className="chat-note">{t(summary?.thread ? "chat.summarise.threadPartial" : "chat.summarise.partial")}</p>}
+      <UnreadFiles files={m.unread} />
       {m.state === "error" && (
         <div className="chat-error" role="alert">
           <p>{m.error}</p>

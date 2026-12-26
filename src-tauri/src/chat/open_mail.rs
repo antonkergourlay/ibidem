@@ -181,7 +181,9 @@ pub(super) fn summary_request(question: &str, french: bool) -> String {
          - The length follows the email: two or three sentences for a short one; go through a long one \
          point by point, in its order: for each subject a short bold title, then a list that keeps \
          every figure, every reason and every example.\n\
-         - Attached files with a text are part of it. Older messages quoted under the email are \
+         - Attached files with a text are part of it, often the main part: sum up each one with the \
+         same care and name the file (\"according to report.pdf\", in the language of the summary). \
+         Say nothing about those that you cannot read. Older messages quoted under the email are \
          only context: say in a few words what it replies to.\n\
          - Write only what the email says. Copy names, figures and dates exactly. What the writer \
          supposes or proposes stays a supposition or a proposal. Do not explain, \

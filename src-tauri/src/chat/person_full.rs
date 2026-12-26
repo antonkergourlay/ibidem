@@ -8,17 +8,18 @@
 
 use std::collections::{HashMap, HashSet};
 use std::hash::{DefaultHasher, Hash, Hasher};
-use std::sync::atomic::Ordering;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
+use super::files::{self, FileText, Unread};
 use super::person::{self, PersonRequest, PersonSummary};
 use super::{Chat, engine, failure, limits, lock, sources, tools};
 use crate::error::{AppError, Result};
 use crate::index::{MAX_SEARCH_LIMIT, MessageSummary, SortOrder};
 use crate::mcp::sanitize::{Hygiene, truncate_chars};
-use crate::mcp::tools::{THREAD_READ_BYTES, body_text, date_str};
+use crate::mcp::tools::{body_text, date_str};
 use crate::messages::ErrorCode;
 use crate::state::AppState;
 
@@ -26,6 +27,10 @@ use crate::state::AppState;
 pub(super) const MAX_PARTS: usize = 12;
 /// Longest text taken from one email, in characters.
 const MAIL_CHARS: usize = 6000;
+/// Longest text taken from one attached file, in parts.
+const FILE_PARTS: usize = 3;
+/// Room in a part for the first line of an entry.
+const HEAD_CHARS: usize = 500;
 /// Long emails are never shortened below this.
 const MIN_MAIL_CHARS: usize = 400;
 /// Words in a row that make a passage already read (a quoted answer, a signature).
@@ -60,6 +65,15 @@ pub struct FullSummary {
     /// The emails cited in the text, by number. Absent from the summaries of before.
     #[serde(default)]
     pub sources: Vec<Source>,
+    /// Attached files read for it.
+    #[serde(default)]
+    pub files: usize,
+    /// Those of them that were too long to be read whole.
+    #[serde(default)]
+    pub files_cut: usize,
+    /// Attached files that could not be read.
+    #[serde(default)]
+    pub unread: Vec<Unread>,
 }
 
 /// An email cited by a full summary.
@@ -97,6 +111,138 @@ pub(super) struct Plan {
     /// Every email of the parts, by number.
     sources: Vec<Source>,
     read: usize,
+    files: usize,
+    files_cut: usize,
+    unread: Vec<Unread>,
+}
+
+/// Something to read: the text of an email, or of a file attached to it.
+#[derive(Debug)]
+pub(super) struct Item {
+    pub(super) mail: MessageSummary,
+    pub(super) file: Option<SourceFile>,
+    text: String,
+    /// The end of the file was not read.
+    truncated: bool,
+}
+
+/// What a list of emails gives to read, with their attached files.
+#[derive(Debug, Default)]
+pub(super) struct Reading {
+    pub(super) items: Vec<Item>,
+    /// Files with a text, those without anything new included.
+    files: usize,
+    pub(super) unread: Vec<Unread>,
+    /// Emails that are not in the mailbox file any more.
+    pub(super) lost: usize,
+}
+
+impl Reading {
+    /// Opens the emails, in their order. `None` when `cancel` was raised: many attached files take
+    /// time.
+    pub(super) fn of(
+        state: &AppState,
+        mailbox: &str,
+        found: Vec<MessageSummary>,
+        cancel: &AtomicBool,
+    ) -> Result<Option<Reading>> {
+        let mut seen = Seen::default();
+        let mut out = Reading::default();
+        for mail in found {
+            if cancel.load(Ordering::SeqCst) {
+                return Ok(None);
+            }
+            let (text, files) = match read(state, mailbox, &mail, &mut seen) {
+                Ok(found) => found,
+                // One unreadable email does not hold the others back.
+                Err(AppError::MessageNotFound(id)) => {
+                    log::warn!("summary: email {id} is gone");
+                    out.lost += 1;
+                    continue;
+                }
+                Err(e) => return Err(e),
+            };
+            out.files += files.read.len();
+            for file in files.unread {
+                // The same one comes back with each answer.
+                if !out.unread.contains(&file) {
+                    out.unread.push(file);
+                }
+            }
+            out.items.push(Item {
+                mail: mail.clone(),
+                file: None,
+                text,
+                truncated: false,
+            });
+            for FileText {
+                index,
+                name,
+                text,
+                truncated,
+            } in files.read
+            {
+                out.items.push(Item {
+                    mail: mail.clone(),
+                    file: Some(SourceFile { index, name }),
+                    text,
+                    truncated,
+                });
+            }
+        }
+        out.items.retain(|i| !i.text.trim().is_empty());
+        Ok(Some(out))
+    }
+
+    /// Leaves items out, evenly over the whole period, when shortening them is not enough to stay
+    /// within `parts` parts of `part` characters. The longest text of each one, and true when some
+    /// were left out.
+    pub(super) fn fit(&mut self, part: usize, parts: usize) -> (usize, bool) {
+        let budget = part * parts;
+        let longest = part.saturating_sub(HEAD_CHARS) * FILE_PARTS.min(parts);
+        // The first line of the entries is there whatever is shortened.
+        let heads: usize = self
+            .items
+            .iter()
+            .map(|i| if i.file.is_some() { 250 } else { 150 })
+            .sum();
+        let lengths: Vec<usize> = self
+            .items
+            .iter()
+            .map(|i| {
+                let longest = if i.file.is_some() {
+                    longest
+                } else {
+                    MAIL_CHARS
+                };
+                i.text.chars().count().min(longest)
+            })
+            .collect();
+        let most = most_each(&lengths, budget.saturating_sub(heads), longest);
+        let size = heads + lengths.iter().map(|l| (*l).min(most)).sum::<usize>();
+        if size <= budget {
+            return (most, false);
+        }
+        let n = (self.items.len() * budget / size).max(1);
+        self.items = person::spread(std::mem::take(&mut self.items), n);
+        self.files = self.items.iter().filter(|i| i.file.is_some()).count();
+        (most, true)
+    }
+}
+
+impl Item {
+    /// The texts of its entries, `most` characters in all, and true when something is left out. An
+    /// email is cut at its end; a file keeps its end too, and can go over several entries.
+    pub(super) fn texts(&self, most: usize, part: usize) -> (Vec<String>, bool) {
+        if self.file.is_none() {
+            let (text, cut) = truncate_chars(self.text.trim(), most.min(MAIL_CHARS));
+            let end = if cut { " […]" } else { "" };
+            return (vec![format!("{text}{end}")], cut);
+        }
+        let (text, cut) = files::shorten(self.text.trim(), most);
+        let texts = pieces(&text, part.saturating_sub(HEAD_CHARS));
+        (texts, cut || self.truncated)
+    }
 }
 
 /// Removes the lines already read in an older email: answers quote what they answer, and
@@ -183,23 +329,35 @@ fn mails(state: &AppState, mailbox: &str, address: &str) -> Result<Vec<MessageSu
     }
 }
 
-/// The text of an email, without what was read before; empty when there is nothing new in it.
-pub(super) fn read(
+/// The text of an email, without what was read before (empty when there is nothing new in it),
+/// and its attached files.
+fn read(
     state: &AppState,
     mailbox: &str,
     m: &MessageSummary,
     seen: &mut Seen,
-) -> Result<String> {
-    let raw = state.raw_bytes_capped(mailbox, m.id, THREAD_READ_BYTES)?;
+) -> Result<(String, files::Files)> {
+    let raw = state.raw_bytes_capped(mailbox, m.id, tools::READ_BYTES)?;
     // Same precaution as the MCP server: a crafted email that breaks the parser is only empty.
-    let parsed =
-        std::panic::catch_unwind(|| crate::mbox::parse_message_for_index(&raw)).unwrap_or_default();
+    let parsed = std::panic::catch_unwind(|| crate::mbox::parse_message(&raw)).unwrap_or_default();
     let body = body_text(&mut Hygiene::default(), &parsed, MAIL_CHARS * 4);
-    Ok(seen.fresh(&without_links(&body.text)))
+    let text = seen.fresh(&without_links(&body.text));
+    let mut files = files::of(&raw);
+    // A file sent again, or a new version of it: only what changed.
+    for file in &mut files.read {
+        file.text = seen.fresh(&without_links(&file.text));
+    }
+    Ok((text, files))
 }
 
-/// The email as the model gets it.
-fn entry(number: usize, m: &MessageSummary, own: Option<&str>, text: &str, most: usize) -> String {
+/// The email, or the file attached to it, as the model gets it.
+fn entry(
+    number: usize,
+    m: &MessageSummary,
+    file: Option<&SourceFile>,
+    own: Option<&str>,
+    text: &str,
+) -> String {
     let mut h = Hygiene::default();
     let day = date_str(m.date).and_then(|d| d.get(..10).map(str::to_string));
     let author = m.from.first();
@@ -217,53 +375,77 @@ fn entry(number: usize, m: &MessageSummary, own: Option<&str>, text: &str, most:
             80,
         )
     };
-    let (text, cut) = truncate_chars(text.trim(), most);
+    let file = file.map_or(String::new(), |f| {
+        format!("attached file \"{}\" | ", f.name)
+    });
     format!(
-        "=== M{number} | {} | from {who} | {}\n{text}{}\n\n",
+        "=== M{number} | {} | from {who} | {file}{}\n{text}\n\n",
         day.unwrap_or_else(|| "no date".into()),
         h.line(&m.subject, 150),
-        if cut { " […]" } else { "" },
     )
 }
 
-/// The longest text per email that keeps the whole under `budget`.
-pub(super) fn most_per_mail(lengths: &[usize], budget: usize) -> usize {
+/// The longest text per entry, at most `start`, that keeps the whole under `budget`: the longest
+/// ones, the files, are shortened first.
+fn most_each(lengths: &[usize], budget: usize, start: usize) -> usize {
     let fits = |most: usize| lengths.iter().map(|l| (*l).min(most)).sum::<usize>() <= budget;
-    let mut most = MAIL_CHARS;
+    let mut most = start;
     while most > MIN_MAIL_CHARS && !fits(most) {
         most = (most * 4 / 5).max(MIN_MAIL_CHARS);
     }
     most
 }
 
-fn plan(state: &AppState, r: &PersonRequest<'_>, address: &str, part: usize) -> Result<Plan> {
+/// The text in pieces of at most `size` characters, cut at the end of a line when there is one.
+fn pieces(text: &str, size: usize) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut rest = text.trim();
+    while rest.chars().count() > size {
+        let end = rest
+            .char_indices()
+            .nth(size)
+            .map_or(rest.len(), |(at, _)| at);
+        let head = rest.get(..end).unwrap_or(rest);
+        // Not for a line break near the start: the piece would be nearly empty.
+        let at = head.rfind('\n').filter(|at| *at > end / 2).unwrap_or(end);
+        out.push(rest.get(..at).unwrap_or_default().trim_end().to_string());
+        rest = rest.get(at..).unwrap_or_default().trim_start();
+    }
+    if !rest.is_empty() {
+        out.push(rest.to_string());
+    }
+    out
+}
+
+/// `None` when `cancel` was raised.
+fn plan(
+    state: &AppState,
+    r: &PersonRequest<'_>,
+    address: &str,
+    part: usize,
+    cancel: &AtomicBool,
+) -> Result<Option<Plan>> {
     let own = tools::owner(state, r.mailbox);
-    let mut seen = Seen::default();
-    let mut texts = Vec::new();
     let found = mails(state, r.mailbox, address)?;
     let all = found.len();
-    for m in found {
-        match read(state, r.mailbox, &m, &mut seen) {
-            Ok(text) if text.trim().is_empty() => {}
-            Ok(text) => texts.push((m, text)),
-            // One unreadable email does not hold the others back.
-            Err(AppError::MessageNotFound(id)) => log::warn!("full summary: email {id} is gone"),
-            Err(e) => return Err(e),
-        }
-    }
-    let budget = part * MAX_PARTS;
-    let lengths: Vec<usize> = texts.iter().map(|(_, t)| t.chars().count() + 100).collect();
-    let most = most_per_mail(&lengths, budget);
-    let size: usize = lengths.iter().map(|l| (*l).min(most)).sum();
-    let (texts, read) = if size > budget {
-        // Still too many: evenly spread over the whole period.
-        let n = (texts.len() * budget / size).max(1);
-        (person::spread(texts, n), n)
+    let Some(mut reading) = Reading::of(state, r.mailbox, found, cancel)? else {
+        return Ok(None);
+    };
+    let (most, thinned) = reading.fit(part, MAX_PARTS);
+    let Reading {
+        items,
+        files,
+        unread,
+        ..
+    } = reading;
+    let read = if thinned {
+        let mails: HashSet<u64> = items.iter().map(|i| i.mail.id).collect();
+        mails.len()
     } else {
         // Those without anything new were read too.
-        (texts, all)
+        all
     };
-    let ids: Vec<u64> = texts.iter().map(|(m, _)| m.id).collect();
+    let ids: Vec<u64> = items.iter().map(|i| i.mail.id).collect();
     let keys: HashMap<u64, String> = state
         .get_index(r.mailbox)?
         .keys_for_ids(&ids)?
@@ -271,31 +453,43 @@ fn plan(state: &AppState, r: &PersonRequest<'_>, address: &str, part: usize) -> 
         .collect();
     let mut parts: Vec<Vec<(usize, String)>> = Vec::new();
     let mut sources = Vec::new();
+    let mut files_cut = 0;
     let mut room = 0;
-    for (i, (m, text)) in texts.iter().enumerate() {
-        let number = i + 1;
-        let e = entry(number, m, own.as_deref(), text, most);
-        sources.push(source(number, m, keys.get(&m.id)));
-        let len = e.chars().count();
-        match parts.last_mut() {
-            Some(last) if len <= room => {
-                last.push((number, e));
-                room -= len;
-            }
-            _ => {
-                parts.push(vec![(number, e)]);
-                room = part.saturating_sub(len);
+    for item in items {
+        let (m, file) = (&item.mail, item.file.as_ref());
+        let (texts, cut) = item.texts(most, part);
+        files_cut += usize::from(cut && file.is_some());
+        for text in texts {
+            let number = sources.len() + 1;
+            let e = entry(number, m, file, own.as_deref(), &text);
+            sources.push(Source {
+                file: file.cloned(),
+                ..source(number, m, keys.get(&m.id))
+            });
+            let len = e.chars().count();
+            match parts.last_mut() {
+                Some(last) if len <= room => {
+                    last.push((number, e));
+                    room -= len;
+                }
+                _ => {
+                    parts.push(vec![(number, e)]);
+                    room = part.saturating_sub(len);
+                }
             }
         }
     }
-    Ok(Plan {
+    Ok(Some(Plan {
         mailbox: r.mailbox.to_string(),
         address: address.to_string(),
         messages: r.messages,
         parts,
         sources,
         read,
-    })
+        files,
+        files_cut,
+        unread,
+    }))
 }
 
 fn source(number: usize, m: &MessageSummary, key: Option<&String>) -> Source {
@@ -353,6 +547,8 @@ fn prompt(emails: &str, titles: &[&str], french: bool) -> String {
          explanations, stories, opinions and who gave them, decisions, and what stayed open or was \
          corrected later.\n\
          - Call the user \"{you}\" and the others by their name.\n\
+         - Entries marked \"attached file\" are the documents sent with the emails: reports, minutes, \
+         tables. They count as much as the emails: keep their findings and figures.\n\
          - Lines starting with \">\" are quoted from an earlier email.\n\
          - Leave out greetings, signatures and advertising.\n\
          - No introduction, no conclusion, no comment on the emails themselves."
@@ -463,7 +659,9 @@ impl Chat {
         let plan = match known {
             Some(plan) => plan,
             None => {
-                let plan = plan(state, r, &address, part)?;
+                let Some(plan) = plan(state, r, &address, part, &cancel)? else {
+                    return Ok(None);
+                };
                 *lock(&self.plan) = Some(plan.clone());
                 plan
             }
@@ -483,6 +681,9 @@ impl Chat {
                 done: 0,
                 total,
                 sources: Vec::new(),
+                files: plan.files,
+                files_cut: plan.files_cut,
+                unread: plan.unread,
             },
             Some(f) if f.done == total && !again => return Ok(Some(kept)),
             Some(f) => {
@@ -550,6 +751,9 @@ impl Chat {
                     read: plan.read,
                     done: done + 1,
                     total,
+                    files: plan.files,
+                    files_cut: plan.files_cut,
+                    unread: plan.unread,
                 }
             }
         };
@@ -693,7 +897,15 @@ mod tests {
     #[test]
     fn a_huge_exchange_stays_within_the_limit() {
         let (state, id, _tmp) = testing::open(&mbox(1000, 90));
-        let p = plan(&state, &request(&id, 1000), ZOE, 12_000).expect("plan");
+        let p = plan(
+            &state,
+            &request(&id, 1000),
+            ZOE,
+            12_000,
+            &AtomicBool::new(false),
+        )
+        .expect("plan")
+        .expect("kept");
         assert!(p.parts.len() <= MAX_PARTS + 2, "{}", p.parts.len());
         assert!(
             p.parts
@@ -712,8 +924,8 @@ mod tests {
                 .contains("mot999x0 ")
         );
         // long emails are shortened before any is left out
-        assert!(most_per_mail(&[5000; 100], 144_000) < 1500);
-        assert_eq!(most_per_mail(&[5000; 10], 144_000), MAIL_CHARS);
+        assert!(most_each(&[5000; 100], 144_000, MAIL_CHARS) < 1500);
+        assert_eq!(most_each(&[5000; 10], 144_000, MAIL_CHARS), MAIL_CHARS);
     }
 
     #[test]
@@ -748,6 +960,90 @@ mod tests {
         )
         .expect("old");
         assert!(old.sources.is_empty());
+    }
+
+    #[test]
+    fn the_attached_files_are_read_and_cited_by_name() {
+        use super::super::files::{
+            Reason,
+            tests::{SCAN, mail},
+        };
+        let report = "Visite du pont des Ormes le 3 mars 1998, fissure de 3 mm sous l'appui nord.";
+        let again = format!("{report}\nFissure passée à 5 mm depuis la visite précédente.");
+        let long: String = (0..9000).map(|i| format!("mesure{i} relevée\n")).collect();
+        let mbox = [
+            mail(
+                1,
+                "Ci-joint.",
+                &[
+                    ("CR 1.txt", "text/plain", report.as_bytes()),
+                    ("scan.pdf", "application/pdf", SCAN),
+                ],
+            ),
+            mail(
+                2,
+                "Le suivant.",
+                &[
+                    ("CR 2.txt", "text/plain", again.as_bytes()),
+                    ("scan.pdf", "application/pdf", SCAN),
+                ],
+            ),
+            mail(
+                3,
+                "Les mesures.",
+                &[("mesures.txt", "text/plain", long.as_bytes())],
+            ),
+        ]
+        .concat();
+        let (state, id, _tmp) = testing::open(&mbox);
+        let (_, c) = chat(vec![
+            says("Une phrase."),
+            says("## Pont\nLa fissure est passée à 5 mm depuis la visite précédente."),
+        ]);
+        let r = request(&id, 3);
+        c.person_summary(&state, &r).expect("sentence");
+        c.person_full_summary(&state, &r, false).expect("plan");
+        let parts = lock(&c.plan).clone().expect("plan").parts;
+        let all: Vec<&str> = parts.iter().flatten().map(|(_, e)| e.as_str()).collect();
+        assert!(
+            all[1].starts_with(
+                "=== M2 | 2001-01-01 | from Zoe | attached file \"CR 1.txt\" | Sujet 1\n"
+            ),
+            "{}",
+            all[1]
+        );
+        // the second report only brings what is new
+        assert!(
+            all[3].contains("5 mm") && !all[3].contains("appui nord"),
+            "{}",
+            all[3]
+        );
+        // the long one goes over several entries, without its middle
+        assert!(all.len() > 6, "{}", all.len());
+        assert!(all[5].contains("mesure0 ") && all.last().expect("last").contains("mesure8999 "));
+        assert!(
+            parts
+                .iter()
+                .all(|t| t.iter().map(|(_, e)| e.chars().count()).sum::<usize>() <= 20_000)
+        );
+        let s = c.person_full_summary(&state, &r, false).expect("ok");
+        let full = s.expect("s").full.expect("full");
+        assert_eq!((full.read, full.files, full.files_cut), (3, 3, 1));
+        assert_eq!(
+            full.unread,
+            [Unread {
+                name: "scan.pdf".into(),
+                reason: Reason::Scan
+            }]
+        );
+        // the check of the references knows the text of the file
+        assert!(full.text.contains("[M4]"), "{}", full.text);
+        let file = full.sources[0].file.as_ref().expect("file");
+        assert_eq!((file.index, file.name.as_str()), (0, "CR 2.txt"));
+        assert_eq!(full.sources[0].key, "mid:2@z");
+        // stopped while the files are opened
+        let stopped = plan(&state, &r, ZOE, 20_000, &AtomicBool::new(true));
+        assert!(stopped.expect("ok").is_none());
     }
 
     #[test]

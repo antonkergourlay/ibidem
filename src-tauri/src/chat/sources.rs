@@ -78,7 +78,14 @@ pub(super) struct Emails {
 
 impl Emails {
     pub(super) fn new<'a>(emails: impl Iterator<Item = (usize, &'a str)>) -> Self {
-        let list: Vec<(usize, HashSet<String>)> = emails.map(|(n, t)| (n, words(t))).collect();
+        let mut list: Vec<(usize, HashSet<String>)> = Vec::new();
+        for (n, text) in emails {
+            // An email and its attached files can share a number: one source.
+            match list.iter_mut().find(|(known, _)| *known == n) {
+                Some((_, all)) => all.extend(words(text)),
+                None => list.push((n, words(text))),
+            }
+        }
         let mut count: HashMap<String, usize> = HashMap::new();
         for word in list.iter().flat_map(|(_, words)| words) {
             *count.entry(word.clone()).or_default() += 1;
@@ -255,6 +262,22 @@ mod tests {
             ]
             .into_iter(),
         )
+    }
+
+    #[test]
+    fn an_email_and_its_files_are_one_source() {
+        let texts = [
+            (4, "Le devis Dumas est arrivé."),
+            (
+                4,
+                "Devis Dumas : enrochement 38500 francs, arrivé en mairie.",
+            ),
+        ];
+        let e = Emails::new(texts.into_iter());
+        assert_eq!(
+            e.check("Le devis Dumas est arrivé, 38500 francs [M4]."),
+            "Le devis Dumas est arrivé, 38500 francs [M4]."
+        );
     }
 
     #[test]

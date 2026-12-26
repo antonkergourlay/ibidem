@@ -2764,6 +2764,7 @@ dependencies = [
  "base64 0.23.1",
  "blake3",
  "block2",
+ "cfb",
  "chrono",
  "cpal",
  "dirs",

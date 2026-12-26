@@ -25,6 +25,7 @@ use crate::messages::ErrorCode;
 use crate::state::AppState;
 
 pub mod engine;
+pub mod files;
 pub mod ollama;
 mod open_mail;
 pub mod person;

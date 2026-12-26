@@ -265,62 +265,119 @@ fn extract_attachments_text(
     message: &mail_parser::Message<'_>,
     attachments: &[(PartId, Attachment)],
 ) -> Option<String> {
-    use super::extract::{Candidate, MAX_INPUT_BYTES, candidate, detect_format, extract_within};
-
-    let mut spent = std::time::Duration::ZERO;
     let mut out = String::new();
-    let mut extracted = 0usize;
-    for (part_id, attachment) in attachments.iter().filter(|(_, a)| !a.is_inline) {
-        if extracted >= MAX_EXTRACTED_ATTACHMENTS
-            || out.len() >= MAX_MESSAGE_ATTACHMENT_TEXT
-            || spent >= MESSAGE_EXTRACTION_BUDGET
-        {
-            break;
-        }
-        let known = candidate(&attachment.mime_type, attachment.filename.as_deref());
-        if known == Candidate::Unsupported {
-            continue;
-        }
-        let Some(part) = message.part(*part_id) else {
+    for (_, content) in read_attachments(message, attachments) {
+        let AttachmentContent::Text { text, .. } = content else {
             continue;
         };
-        if let Candidate::Known(format) = known
-            && !format.reads_prefix()
-            && part.decoded_len() > MAX_INPUT_BYTES
-        {
-            // Too large to be read: not even decoded.
-            continue;
-        }
-        let bytes = part.decoded();
-        let format = match known {
-            Candidate::Known(format) => Some(format),
-            _ => detect_format(&bytes, "", None),
-        };
-        let Some(format) = format else {
-            continue;
-        };
-        let (text, took) = extract_within(format, &bytes, MESSAGE_EXTRACTION_BUDGET - spent);
-        spent += took;
-        let Some(text) = text else {
-            continue;
-        };
-        extracted += 1;
-        if text.text.trim().is_empty() {
-            continue;
-        }
         if !out.is_empty() {
             out.push_str("\n\n");
         }
         let room = MAX_MESSAGE_ATTACHMENT_TEXT.saturating_sub(out.len());
-        let mut end = text.text.len().min(room);
-        while end > 0 && !text.text.is_char_boundary(end) {
+        let mut end = text.len().min(room);
+        while end > 0 && !text.is_char_boundary(end) {
             end -= 1;
         }
-        out.push_str(text.text.get(..end).unwrap_or_default());
+        out.push_str(text.get(..end).unwrap_or_default());
     }
     let trimmed = out.trim_end().len();
     out.truncate(trimmed);
     (!out.is_empty()).then_some(out)
+}
+
+/// What could be read in one attachment.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum AttachmentContent {
+    /// `truncated`: the end of the file was not read.
+    Text { text: String, truncated: bool },
+    /// The file opens but holds no text: a scanned document.
+    NoText,
+    /// Format without a reader, damaged or protected file, or limits of the message reached.
+    Unread,
+}
+
+/// The real attachments of a message (not the images shown in the body), in order, each with its
+/// own text: [`ParsedMessage::attachment_text`] file by file, under the same limits.
+pub fn attachment_contents(raw: &[u8]) -> Vec<(Attachment, AttachmentContent)> {
+    let (_, content) = prepare(raw);
+    let Some(message) = PARSER.parse(content.as_ref()) else {
+        return Vec::new();
+    };
+    let root = message.root();
+    let html = html_body(root);
+    let attachments = collect_attachments(root, html.as_deref());
+    read_attachments(&message, &attachments)
+        .into_iter()
+        .map(|(a, content)| (a.clone(), content))
+        .collect()
+}
+
+fn read_attachments<'a>(
+    message: &mail_parser::Message<'_>,
+    attachments: &'a [(PartId, Attachment)],
+) -> Vec<(&'a Attachment, AttachmentContent)> {
+    let mut spent = std::time::Duration::ZERO;
+    let (mut extracted, mut size) = (0usize, 0usize);
+    attachments
+        .iter()
+        .filter(|(_, a)| !a.is_inline)
+        .map(|(part_id, attachment)| {
+            if extracted >= MAX_EXTRACTED_ATTACHMENTS
+                || size >= MAX_MESSAGE_ATTACHMENT_TEXT
+                || spent >= MESSAGE_EXTRACTION_BUDGET
+            {
+                return (attachment, AttachmentContent::Unread);
+            }
+            let content = match read_attachment(message, *part_id, attachment, &mut spent) {
+                None => AttachmentContent::Unread,
+                Some(found) => {
+                    extracted += 1;
+                    if found.text.trim().is_empty() {
+                        AttachmentContent::NoText
+                    } else {
+                        size += found.text.len();
+                        AttachmentContent::Text {
+                            text: found.text,
+                            truncated: found.truncated,
+                        }
+                    }
+                }
+            };
+            (attachment, content)
+        })
+        .collect()
+}
+
+/// Text of one attachment, `None` when it cannot be read; adds the reading time to `spent`.
+fn read_attachment(
+    message: &mail_parser::Message<'_>,
+    part_id: PartId,
+    attachment: &Attachment,
+    spent: &mut std::time::Duration,
+) -> Option<super::extract::ExtractedText> {
+    use super::extract::{Candidate, MAX_INPUT_BYTES, candidate, detect_format, extract_within};
+
+    let known = candidate(&attachment.mime_type, attachment.filename.as_deref());
+    if known == Candidate::Unsupported {
+        return None;
+    }
+    let part = message.part(part_id)?;
+    if let Candidate::Known(format) = known
+        && !format.reads_prefix()
+        && part.decoded_len() > MAX_INPUT_BYTES
+    {
+        // Too large to be read: not even decoded.
+        return None;
+    }
+    let bytes = part.decoded();
+    let format = match known {
+        Candidate::Known(format) => format,
+        _ => detect_format(&bytes, "", None)?,
+    };
+    let left = MESSAGE_EXTRACTION_BUDGET.saturating_sub(*spent);
+    let (text, took) = extract_within(format, &bytes, left);
+    *spent += took;
+    text
 }
 
 /// Appends to `out` (bounded by `MAX_ATTACHED_TEXT`) the text of the messages attached to `message`.

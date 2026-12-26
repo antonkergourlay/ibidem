@@ -2,7 +2,7 @@
 // download of a model. Kept apart from `store.ts`, which it only reads (active mailbox, open email).
 
 import { create } from "zustand";
-import { getApi, type ChatProgress, type ChatPull, type ChatSource, type ChatStatus, type ChatStep } from "./api";
+import { getApi, type ChatProgress, type ChatPull, type ChatSource, type ChatStatus, type ChatStep, type UnreadFile } from "./api";
 import { getLocale, t } from "./i18n";
 import { displaySubject } from "./lib/backendText";
 import { errorMessage } from "./lib/errors";
@@ -38,6 +38,8 @@ export interface ChatMessage {
   cut: boolean;
   /** Summary of an email too long to be read whole. */
   partial: boolean;
+  /** Attached files of that email that could not be read. */
+  unread: UnreadFile[];
   error: string | null;
   /** Question: what it asks the summary of. */
   summaryOf: SummaryOf | null;
@@ -260,7 +262,7 @@ export const useChat = create<ChatState>((set, get) => {
       if (!text || s.busy || !model || mailbox?.status !== "ready") return;
       get().followMailbox(mailbox.id);
       const { session } = get();
-      const blank = { steps: [], sources: [], cut: false, partial: false, error: null, summaryOf };
+      const blank = { steps: [], sources: [], cut: false, partial: false, unread: [], error: null, summaryOf };
       set((c) => ({
         busy: true,
         messages: [
@@ -275,7 +277,7 @@ export const useChat = create<ChatState>((set, get) => {
         const french = getLocale().startsWith("fr");
         const answer = await (await getApi()).chatAsk({ session, mailboxId: mailbox.id, model, text, openMail, summary: summaryOf !== null, thread: summaryOf?.thread === true, french });
         if (!current()) return;
-        patchLast(() => ({ text: answer.text, sources: answer.sources, cut: answer.cut, partial: answer.partial, state: answer.stopped ? "stopped" : "done" }));
+        patchLast(() => ({ text: answer.text, sources: answer.sources, cut: answer.cut, partial: answer.partial, unread: answer.unread, state: answer.stopped ? "stopped" : "done" }));
       } catch (e) {
         if (!current()) return;
         patchLast(() => ({ text: "", state: "error", error: errorMessage(e) }));

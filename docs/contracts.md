@@ -758,7 +758,7 @@ Everything below runs locally, in pure Rust, with no model and no network access
   AttachmentFormat, hidden_text_suspected: bool, invisible_chars_removed: bool }` (the two flags
   since the v0.6 review, serde default `false`). `bytes` are the decoded attachment (`mbox::attachment_bytes`), `mime`
   is `Attachment.mime_type`, `filename` is `Attachment.filename`.
-- `AttachmentFormat` (serde snake_case): `pdf`, `docx`, `xlsx`, `pptx`, `odt`, `ods`, `odp`,
+- `AttachmentFormat` (serde snake_case): `pdf`, `doc`, `docx`, `xlsx`, `pptx`, `odt`, `ods`, `odp`,
   `text`, `csv`, `markdown`, `html`, `eml`, `rtf`. `mbox::extract::detect_format(bytes, mime,
   filename) -> Option<AttachmentFormat>` tells the format: the file name extension first, then
   the MIME type (any other `text/*` is `text`), then the magic bytes (`%PDF-`, `{\rtf`, the
@@ -794,6 +794,10 @@ Everything below runs locally, in pure Rust, with no model and no network access
   `TJ` adjustment beyond 100 thousandths is a space); the `/ActualText` of a marked content
   span replaces the glyphs it covers (ligatures drawn apart by macOS Quartz); text in render
   mode 3 (invisible) is kept and sets `hidden_text_suspected`.
+  DOC (`word97.rs`, crate `cfb`): the pieces of text of Word 97 to 2003 (body, footnotes, headers,
+  comments), or the single run of Word 6 and 95; field codes skipped, hidden text and deleted
+  revisions not told apart; protected files refused; a file only named `.doc` is read as the RTF,
+  HTML or DOCX it is.
   DOCX: body, then headers, footers, footnotes, endnotes and comments (`w:t` only, field codes
   skipped; runs with `w:vanish` or `w:specVanish` left out, white or at most 2 half-point runs
   kept; both set `hidden_text_suspected`). PPTX: slides in numeric order, then speaker notes. XLSX: worksheets in numeric
@@ -1213,12 +1217,12 @@ mirrored in `src/api/types.ts` (`Chat*`).
 | Command | Parameters | Result |
 |---|---|---|
 | `chat_status` | | `ChatStatus` (never an error when Ollama is off: `running: false`). `installed`: `chat_open_ollama` can start it. `engine_size`: bytes of Ollama itself, downloaded by `chat_pull` when it is missing; `null` where Ibidem cannot install it |
-| `chat_ask` | `session`, `mailboxId`, `model`, `text`, `openMail`, `summary`, `thread`, `french` | `ChatAnswer`. `summary: true`: a full summary of `openMail`, `partial` when that email is too long to be read whole; with `thread: true`, of its whole conversation, `partial` when emails were shortened or left out; errors `ollama_unreachable`, `chat_model_missing`, `chat_model_no_tools`, `chat_busy`, `chat_failed`, `mailbox_not_ready` |
+| `chat_ask` | `session`, `mailboxId`, `model`, `text`, `openMail`, `summary`, `thread`, `french` | `ChatAnswer`. `summary: true`: a full summary of `openMail`, `partial` when that email or its attached files are too long to be read whole, `unread` its attached files without a readable text (`{ name, reason: "scan" \| "picture" \| "format" }`); with `thread: true`, of its whole conversation, `partial` when emails or files were shortened or left out; errors `ollama_unreachable`, `chat_model_missing`, `chat_model_no_tools`, `chat_busy`, `chat_failed`, `mailbox_not_ready` |
 | `chat_stop`, `chat_reset` | `session` | nothing |
 | `chat_pull` | `model` | installs Ollama when it is missing, starts it, downloads the model: `true`, or `false` when cancelled; errors `chat_download_failed`, `chat_engine_failed`, `chat_no_space`, `chat_model_missing`, `chat_busy`, `ollama_unreachable`. What was downloaded is kept for the next call |
 | `person_summaries` | `mailboxId` | `Record<address, PersonSummary>`: the sentences already written (`{ text, model, messages }`), empty when there is none |
 | `person_summary` | `mailboxId`, `address`, `messages`, `model`, `french` | writes one sentence on the emails exchanged with a person, keeps it in place of the one before: `PersonSummary`, or `null` when it was stopped or replaced by a newer request; errors `ollama_unreachable`, `chat_model_missing`, `chat_failed`, `chat_no_answer` (also without any email), `mailbox_not_ready` |
-| `person_full_summary` | `mailboxId`, `address`, `messages`, `model`, `french`, `again` | one step of the full summary of a person who has a sentence: `PersonSummary` with `full` (`{ text, model, messages, read, done, total, sources }`), or `null` when it was stopped or replaced. The first step only counts the parts (`done: 0`), each next one writes a part; complete when `done` is `total`. `again` starts from the first part, the text before staying until it is written. Errors as `person_summary` |
+| `person_full_summary` | `mailboxId`, `address`, `messages`, `model`, `french`, `again` | one step of the full summary of a person who has a sentence: `PersonSummary` with `full` (`{ text, model, messages, read, done, total, sources, files, files_cut, unread }`), or `null` when it was stopped or replaced. The first step only counts the parts (`done: 0`), each next one writes a part; complete when `done` is `total`. `again` starts from the first part, the text before staying until it is written. Errors as `person_summary` |
 | `person_source` | `mailboxId`, `key` | id of the email that the `key` of a source designates, `null` when it is not in the mailbox any more |
 | `person_summary_stop` | | nothing |
 | `chat_open_ollama` | | nothing, once Ollama answers; errors `chat_engine_failed`, `ollama_unreachable` |
@@ -1232,11 +1236,17 @@ A session lives in memory and belongs to one mailbox. A failed question leaves i
 emails have short references (`M1`, `M2`) that stay the same for the whole session.
 
 Full summaries of people (`chat/person_full.rs`): the model reads the text of all the emails
-exchanged with a person, oldest first, without the passages already read in an older email nor the
-attached files, in at most 12 parts that fit its context (beyond, long emails are shortened, then
+exchanged with a person and of their attached files (`chat/files.rs`), oldest first, without the
+passages already read before, in at most 12 parts that fit its context (beyond, long emails are shortened, then
 some are left out, spread over the period). `text` holds lines, `## ` for a title and `- ` for an
 item, shown as text only; sections with the same title are joined without the model. Kept with the
 sentence after each part, so it goes on after a stop or a restart.
+
+Attached files (`chat/files.rs`): each readable one is an entry of its own after its email, with its
+own number and `file` in its source; at most three parts of one file (beginning and end), so a long
+one has several entries. `files` counts them, `files_cut` those not read whole, `unread` lists the
+others. Signatures, invitations and contact cards are left out. `read_mail` gives them under their
+names, in the room that the text of the email leaves.
 
 The open email (`openMail`, `chat/open_mail.rs`): when the question points at it ("this email", "le
 mail ouvert"), the app runs `read_mail` on it before the model speaks, with its `step`; otherwise the

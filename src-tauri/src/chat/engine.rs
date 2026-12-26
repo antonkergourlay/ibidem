@@ -7,6 +7,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
+use super::files::Unread;
 use super::ollama::{self, OllamaError, Transport};
 use super::open_mail;
 use super::thread_full;
@@ -133,8 +134,11 @@ pub struct Answer {
     pub stopped: bool,
     /// It reached the longest length.
     pub cut: bool,
-    /// Summary of an email, or of a conversation, too long to be read whole.
+    /// Summary of an email, or of a conversation, too long to be read whole, attached files
+    /// included.
     pub partial: bool,
+    /// Attached files of that email that could not be read.
+    pub unread: Vec<Unread>,
 }
 
 /// Why a turn has no answer.
@@ -475,7 +479,7 @@ impl Turn<'_> {
             .messages
             .push(json!({ "role": "user", "content": content }));
         let mut done: Vec<Call> = Vec::new();
-        let mut partial = false;
+        let mut missing = (false, Vec::new());
         if let Some(reference) = given {
             let mut args = Map::new();
             args.insert("mail".into(), json!(reference));
@@ -486,7 +490,10 @@ impl Turn<'_> {
                 self.limits.body_chars
             };
             session.push_calls(std::slice::from_ref(&call));
-            partial = self.call(session, body_chars, call, &mut read, &mut done, on) && summary;
+            let out = self.call(session, body_chars, call, &mut read, &mut done, on);
+            if summary {
+                missing = out;
+            }
         }
         for step in 1..=MAX_STEPS {
             shrink(&mut session.messages, start, self.limits.num_ctx);
@@ -521,7 +528,8 @@ impl Turn<'_> {
                     text,
                     stopped,
                     cut: reply.cut,
-                    partial,
+                    partial: missing.0,
+                    unread: missing.1,
                 });
             }
             if !reply.text.is_empty() {
@@ -537,8 +545,8 @@ impl Turn<'_> {
         Err(OllamaError::Broken("too many steps".into()))
     }
 
-    /// Runs one tool and gives its result to the model; true when an email was too long to be
-    /// given whole.
+    /// Runs one tool and gives its result to the model. What the model did not get: true when an
+    /// email was too long to be given whole, and the attached files that could not be read.
     fn call(
         &self,
         session: &mut Session,
@@ -547,9 +555,9 @@ impl Turn<'_> {
         read: &mut Vec<u64>,
         done: &mut Vec<Call>,
         on: &mut dyn FnMut(Progress),
-    ) -> bool {
+    ) -> (bool, Vec<Unread>) {
         let (name, args) = &call;
-        let mut partial = false;
+        let mut missing = (false, Vec::new());
         let text = if done.contains(&call) {
             "You already did exactly this. Use the earlier result, try something else, or answer \
              now."
@@ -573,7 +581,7 @@ impl Turn<'_> {
             {
                 read.push(id);
             }
-            partial = r.partial;
+            missing = (r.partial, r.unread);
             r.text
         };
         session.messages.push(json!({
@@ -582,7 +590,7 @@ impl Turn<'_> {
             "content": text,
         }));
         done.push(call);
-        partial
+        missing
     }
 
     /// Reference and subject of the email open on the screen.
@@ -922,6 +930,58 @@ mod tests {
             false,
         );
         assert_eq!(r.answer.expect("answer").sources.len(), 1);
+    }
+
+    #[test]
+    fn a_summary_names_the_attached_files_and_tells_those_that_were_not_read() {
+        use crate::chat::files::{
+            Reason,
+            tests::{SCAN, mail},
+        };
+        let report = format!(
+            "Rapport. {}Conclusion : pile saine.",
+            "Mesure faite. ".repeat(900)
+        );
+        let run = |report: &str| {
+            let files: [(&str, &str, &[u8]); 3] = [
+                ("rapport.txt", "text/plain", report.as_bytes()),
+                ("scan.pdf", "application/pdf", SCAN),
+                ("devis.csv", "text/csv", b"poste;prix\nbeton;420"),
+            ];
+            run_turns(
+                &mail(1, "Ci-joint le rapport.", &files),
+                vec![says(&["Zoe envoie un rapport."])],
+                &[("Résume ce mail", Some(0), Ask::MailSummary)],
+                false,
+            )
+        };
+        let r = run(&report);
+        let answer = r.answer.expect("answer");
+        // a short email leaves its room to the files
+        assert!(!answer.partial);
+        assert_eq!(answer.unread.len(), 1);
+        assert_eq!(
+            (answer.unread[0].name.as_str(), answer.unread[0].reason),
+            ("scan.pdf", Reason::Scan)
+        );
+        let sent = r.fake.sent.lock().expect("lock");
+        let sent = sent.first().expect("a call")["messages"].to_string();
+        for part in [
+            "attached file \\\"rapport.txt",
+            "pile saine",
+            "attached file \\\"devis.csv",
+            "beton;420",
+            "cannot read",
+        ] {
+            assert!(sent.contains(part), "{part}: {sent}");
+        }
+        // too long: cut in the middle, the small file stays whole
+        let r = run(&report.repeat(4));
+        assert!(r.answer.expect("answer").partial);
+        let sent = r.fake.sent.lock().expect("lock");
+        let sent = sent.first().expect("a call")["messages"].to_string();
+        assert!(sent.contains("[…]") && sent.contains("beton;420"));
+        assert!(sent.contains("this file is not shown whole"));
     }
 
     #[test]

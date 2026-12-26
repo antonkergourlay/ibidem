@@ -11,6 +11,7 @@ import { useStore } from "../store";
 import { currentFull, currentSummary, isComplete, useSummaries } from "../summaryStore";
 import { CopyButton } from "./AnnotationBits";
 import { SourcedText } from "./SourcedText";
+import { UnreadFiles } from "./UnreadFiles";
 import { PaperclipIcon, SearchIcon } from "./Icons";
 
 /** Avatar with the initials of a person, tinted with the colour of the person. */
@@ -167,12 +168,26 @@ function SummaryFull({ summary }: { summary: Summary }) {
         </div>
       )}
       {full && <FullText text={full.text} sources={sources} />}
+      {full && full.text !== "" && !busy && (
+        <>
+          {full.files_cut ? <p className="chat-note">{tn("people.full.cut", full.files_cut)}</p> : null}
+          <UnreadFiles files={full.unread ?? []} />
+        </>
+      )}
       {error !== null && <SummaryError summary={summary} />}
       {!busy && error === null && (
         <div className="pp-summary-foot">
           {full && full.text !== "" && (
             <span data-testid="people-full-by">
-              {tn("people.full.by", full.read, { model: modelLabel(full.model), count: formatNumber(full.read, locale) })}
+              {full.files
+                ? t("people.full.withFiles", {
+                    what: tn("people.full.files", full.files, {
+                      emails: tn("people.full.emails", full.read, { count: formatNumber(full.read, locale) }),
+                      count: formatNumber(full.files, locale),
+                    }),
+                    model: modelLabel(full.model),
+                  })
+                : tn("people.full.by", full.read, { model: modelLabel(full.model), count: formatNumber(full.read, locale) })}
             </span>
           )}
           <span className="pp-full-actions">

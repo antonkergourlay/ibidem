@@ -4,7 +4,7 @@
 
 import type { Api, Unsubscribe } from "./index";
 import { codedError } from "./mockMessages";
-import type { ChatAnswer, ChatModel, ChatProgress, ChatProposal, ChatPull, ChatQuestion, ChatSource, MessageSummary, PersonFullSummary, PersonSummary, SearchResponse } from "./types";
+import type { ChatAnswer, ChatModel, ChatProgress, ChatProposal, ChatPull, ChatQuestion, ChatSource, MessageSummary, PersonFullSummary, PersonSummary, SearchResponse, UnreadFile } from "./types";
 
 type Preset = "ready" | "off" | "unsupported" | "closed" | "nomodel";
 
@@ -60,6 +60,14 @@ export function resetMockChat(preset: Preset = presetFromUrl(), stepDelay = dela
 }
 resetMockChat();
 
+/** Files that the app cannot read either, told by their names. */
+function unreadFiles(mails: MessageSummary[]): UnreadFile[] {
+  return mails
+    .flatMap((m) => m.attachment_names)
+    .filter((name) => /\.(jpe?g|png|fig|zip)$/i.test(name))
+    .map((name) => ({ name, reason: /\.(jpe?g|png)$/i.test(name) ? "picture" : "format" }));
+}
+
 const wait = () => new Promise<void>((r) => setTimeout(r, delay));
 
 function subscribe<T>(set: Set<(p: T) => void>, cb: (p: T) => void): Promise<Unsubscribe> {
@@ -79,7 +87,7 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
     const from = mail.from[0]?.name ?? mail.from[0]?.address ?? "";
     send({ session, kind: "step", tool: "read_mail", detail: mail.subject, count: null });
     await wait();
-    return say(session, french ? `${from} écrit au sujet de « ${mail.subject} ».\n\n- ${mail.preview}` : `${from} writes about “${mail.subject}”.\n\n- ${mail.preview}`, [source(mail, 0, false)], send);
+    return say(session, french ? `${from} écrit au sujet de « ${mail.subject} ».\n\n- ${mail.preview}` : `${from} writes about “${mail.subject}”.\n\n- ${mail.preview}`, [mail], [source(mail, 0, false)], send);
   }
 
   /** Each email of the conversation on a line, with its reference. */
@@ -88,7 +96,7 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
     await wait();
     const lines = thread.map((m, i) => `- ${m.preview} [M${i + 1}]`);
     const text = `${french ? "## Le sujet" : "## The matter"}\n${lines.join("\n")}`;
-    return say(session, text, thread.map((m, i) => source(m, i, true)), send);
+    return say(session, text, thread, thread.map((m, i) => source(m, i, true)), send);
   }
 
   const source = (m: MessageSummary, i: number, cited: boolean): ChatSource => ({
@@ -100,15 +108,15 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
     cited,
   });
 
-  async function say(session: string, text: string, sources: ChatSource[], send: (p: ChatProgress) => void): Promise<ChatAnswer> {
+  async function say(session: string, text: string, mails: MessageSummary[], sources: ChatSource[], send: (p: ChatProgress) => void): Promise<ChatAnswer> {
     let said = "";
     for (const piece of text.match(/\S+\s*/g) ?? []) {
-      if (stopped.has(session)) return { text: said, sources: [], stopped: true, cut: false, partial: false };
+      if (stopped.has(session)) return { text: said, sources: [], stopped: true, cut: false, partial: false, unread: [] };
       said += piece;
       send({ session, kind: "delta", text: piece });
       await wait();
     }
-    return { text, sources, stopped: false, cut: false, partial: false };
+    return { text, sources, stopped: false, cut: false, partial: false, unread: unreadFiles(mails) };
   }
 
   return {
@@ -151,12 +159,12 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
       const text = sources.length > 0 ? `Here is what I found:\n${sources.map((s) => `- **${s.subject}** [${s.reference}]`).join("\n")}` : "I found nothing.";
       let said = "";
       for (const piece of text.match(/\S+\s*/g) ?? []) {
-        if (stopped.has(session)) return { text: said, sources: [], stopped: true, cut: false, partial: false };
+        if (stopped.has(session)) return { text: said, sources: [], stopped: true, cut: false, partial: false, unread: [] };
         said += piece;
         send({ session, kind: "delta", text: piece });
         await wait();
       }
-      return { text, sources, stopped: false, cut: false, partial: false };
+      return { text, sources, stopped: false, cut: false, partial: false, unread: [] };
     },
     async chatStop(session) {
       stopped.add(session);
@@ -226,8 +234,12 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
           from: m.from[0]?.name ?? m.from[0]?.address ?? "",
           subject: m.subject,
         }));
+        const unread = unreadFiles(found.items);
+        const names = found.items.flatMap((m) => m.attachment_names);
         full = {
           ...full,
+          files: names.length - unread.length,
+          unread,
           done: done + 1,
           text: `${again ? "" : before.text}${lines.join("\n")}\n`,
           sources: [...(again ? [] : (before.sources ?? [])), ...sources],

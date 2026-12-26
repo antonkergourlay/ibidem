@@ -106,6 +106,15 @@ describe("chat panel", () => {
     expect(screen.getByTestId("summarise-mail")).toBeTruthy();
   });
 
+  it("tells the attached files that a summary leaves out", async () => {
+    render(<App />);
+    await waitFor(() => expect(useStore.getState().results.length).toBeGreaterThan(0));
+    const mail = (await mockApi.search(useStore.getState().activeMailboxId!, "filename:fig", 0, 1)).items[0]!;
+    await act(() => useStore.getState().openMessage(mail.id));
+    fireEvent.click(await screen.findByTestId("summarise-mail"));
+    expect(await screen.findByTestId("unread-files", undefined, { timeout: 5000 })).toHaveTextContent("Attachments that the AI could not read: Atlas_mockups_v2.fig (format not read).");
+  });
+
   it("starts the AI for a summary, and forgets it when another email is opened", async () => {
     resetMockChat("closed");
     render(<App />);
