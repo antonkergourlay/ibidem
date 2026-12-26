@@ -1,3 +1,5 @@
+// First: at equal weight the styles of a component win over the base ones, here and in the build.
+import "./App.css";
 import { useEffect, useState } from "react";
 import { DragGhost } from "./components/AnnotationBits";
 import { AnnotationDialogs } from "./components/AnnotationDialogs";
@@ -26,7 +28,6 @@ import { t } from "./i18n";
 import { focusSearchInput, isEditableTarget } from "./lib/focus";
 import { connectBackendEvents, useLang, useStore, type AppState } from "./store";
 import { useTheme } from "./theme";
-import "./App.css";
 
 /** Opens the tag picker on the selection, below the current row (or centered). */
 function openTagPickerOnSelection(s: AppState) {

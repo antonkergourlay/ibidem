@@ -191,6 +191,10 @@
   color: #fff;
   font-weight: 600;
 }
+.btn-danger:hover {
+  background: var(--danger);
+  opacity: 0.86;
+}
 :root[data-theme="dark"] .btn-danger {
   color: #2a0f0e;
 }
