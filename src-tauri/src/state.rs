@@ -75,6 +75,10 @@ pub const MAX_DISPLAYED_BODY_BYTES: usize = 8 * 1024 * 1024;
 pub const MAX_ATTACHMENT_SCAN_BYTES: u64 = 256 * 1024 * 1024;
 /// Marker appended to a cut body (plain text; a `<p>` paragraph in the HTML).
 pub const TRUNCATION_MARKER: &str = "[… content truncated …]";
+/// Address given to an image left out of an HTML body that is too large (`drop_large_data_urls`).
+pub const OMITTED_DATA_URL: &str = "data:,";
+/// A smaller `data:` URL is never left out: icons and pixels are not what makes a body large.
+const OMITTED_DATA_URL_MIN_BYTES: usize = 16 * 1024;
 /// Exclusive lock of the data directory (a single instance of the application).
 pub const INSTANCE_LOCK_FILE: &str = ".lock";
 /// Maximum number of simultaneous indexing jobs (CONC-5): each one uses the rayon pool, a
@@ -2591,6 +2595,7 @@ impl AppState {
                 .map(|text| truncate_text_body(text, MAX_DISPLAYED_BODY_BYTES)),
             html_body: parsed
                 .html_body
+                .map(|html| drop_large_data_urls(html, MAX_DISPLAYED_BODY_BYTES))
                 .map(|html| truncate_html_body(html, MAX_DISPLAYED_BODY_BYTES)),
             attachments,
             inline_images,
@@ -5057,6 +5062,55 @@ fn truncate_text_body(mut text: String, max: usize) -> String {
     text.push_str("\n\n");
     text.push_str(TRUNCATION_MARKER);
     text
+}
+
+/// Images written inside the HTML (`data:` URLs) are left out before anything is cut, largest
+/// first, until the body fits in `max` bytes: the text of the message matters more. The page shows
+/// a note in place of an image whose address is [`OMITTED_DATA_URL`].
+fn drop_large_data_urls(html: String, max: usize) -> String {
+    if html.len() <= max {
+        return html;
+    }
+    let bytes = html.as_bytes();
+    let mut urls: Vec<std::ops::Range<usize>> = Vec::new();
+    let mut from = 0;
+    while let Some(start) = memchr::memmem::find(&bytes[from..], b"data:").map(|at| from + at) {
+        // Base64 may be folded over several lines: only the closing delimiter ends the URL.
+        let rest = &bytes[start..];
+        let length = match start.checked_sub(1).map(|before| bytes[before]) {
+            Some(quote @ (b'"' | b'\'')) => memchr::memchr(quote, rest),
+            Some(b'(') => memchr::memchr(b')', rest),
+            _ => rest
+                .iter()
+                .position(|b| b.is_ascii_whitespace() || b"\"')&>".contains(b)),
+        }
+        .unwrap_or(rest.len());
+        if length >= OMITTED_DATA_URL_MIN_BYTES {
+            urls.push(start..start + length);
+        }
+        from = start + length.max(b"data:".len());
+    }
+    urls.sort_by_key(|url| std::cmp::Reverse(url.len()));
+    let mut size = html.len();
+    let needed = urls
+        .iter()
+        .take_while(|url| {
+            let over = size > max;
+            size = size.saturating_sub(url.len() - OMITTED_DATA_URL.len());
+            over
+        })
+        .count();
+    urls.truncate(needed);
+    urls.sort_by_key(|url| url.start);
+    let mut out = String::with_capacity(max.min(html.len()));
+    let mut done = 0;
+    for url in urls {
+        out.push_str(html.get(done..url.start).unwrap_or_default());
+        out.push_str(OMITTED_DATA_URL);
+        done = url.end;
+    }
+    out.push_str(html.get(done..).unwrap_or_default());
+    out
 }
 
 /// HTML body cut at `max` bytes, without a started tag (cut before an unclosed `<`), followed
@@ -8480,6 +8534,37 @@ mod tests {
         assert_eq!(
             truncate_html_body("<b>été</b>".to_string(), 5),
             format!("<b>é\n<p>{TRUNCATION_MARKER}</p>")
+        );
+    }
+
+    #[test]
+    fn a_large_embedded_image_is_left_out_before_the_text() {
+        let image = |size: usize| format!("data:image/png;base64,{}", "A".repeat(size));
+        let html = format!(
+            "<p>été</p><img src=\"{}\"><img src='{}\n'><p>fin</p><img src={}><i style=\"x:url({})\">",
+            image(100_000),
+            image(50_000),
+            image(20_000),
+            image(10),
+        );
+        // Fits: unchanged.
+        assert_eq!(drop_large_data_urls(html.clone(), html.len()), html);
+        // The largest one is enough.
+        let one = drop_large_data_urls(html.clone(), 90_000);
+        assert!(one.starts_with("<p>été</p><img src=\"data:,\"><img src='data:image/png"));
+        assert!(one.contains("<p>fin</p><img src=data:image/png"));
+        // All of them, the small one excepted.
+        assert_eq!(
+            drop_large_data_urls(html, 100),
+            format!(
+                "<p>été</p><img src=\"data:,\"><img src='data:,'><p>fin</p><img src=data:,><i style=\"x:url({})\">",
+                image(10)
+            )
+        );
+        // An address that never ends.
+        assert_eq!(
+            drop_large_data_urls(format!("a<img src=\"{}", image(20_000)), 10),
+            "a<img src=\"data:,"
         );
     }
 

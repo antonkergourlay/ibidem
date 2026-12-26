@@ -25,6 +25,12 @@ describe("sanitizeEmailHtml", () => {
     expect(html).not.toContain("cid:");
   });
 
+  it("shows a note in place of an image left out by the backend", () => {
+    const { html } = sanitizeEmailHtml(`<p>before</p><img src="data:,"><img src="${PNG}"><p>after</p>`, { inlineImages: [], allowRemote: false });
+    expect(html).toContain('<p>before</p><span class="mbv-omitted">Image too large to be shown</span>');
+    expect(html).toContain(`src="${PNG}"`);
+  });
+
   it("blocks remote images by default, then allows them", () => {
     const raw = `<img src="https://tracker.example.com/pixel.gif"><div style="background:url(http://x.com/a.png)">t</div>`;
     const blocked = sanitizeEmailHtml(raw, { inlineImages: [], allowRemote: false });

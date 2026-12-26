@@ -5,6 +5,7 @@
 
 import DOMPurify from "dompurify";
 import type { InlineImage } from "../api/types";
+import { t } from "../i18n";
 import { CONTENT_END_MARKUP } from "./autoHeight";
 
 export interface SanitizeOptions {
@@ -45,6 +46,9 @@ const FORBID_TAGS = [
 ];
 
 const FORBID_ATTR = ["srcset", "action", "formaction", "ping", "background", "poster", "xlink:href"];
+
+/** Address that the backend gives to an embedded image left out of a body that is too large. */
+const OMITTED_IMAGE = "data:,";
 
 const REMOTE_URL = /^\s*(?:https?:)?\/\//i;
 const CSS_REMOTE_URL = /url\(\s*(['"]?)\s*(?:https?:)?\/\/[^)]*\)/gi;
@@ -133,6 +137,13 @@ export function sanitizeEmailHtml(raw: string, options: SanitizeOptions): Saniti
     if (css.includes("<")) style.textContent = css.replace(/</g, "\\3C ");
   }
 
+  for (const img of Array.from(root.querySelectorAll(`img[src="${OMITTED_IMAGE}"]`))) {
+    const note = root.ownerDocument.createElement("span");
+    note.className = "mbv-omitted";
+    note.textContent = t("reader.imageOmitted");
+    img.replaceWith(note);
+  }
+
   // The <style> elements of the head are kept (newsletter formatting); the rest of the <head> is not.
   const head = root.querySelector("head");
   const body = root.querySelector("body");
@@ -146,6 +157,7 @@ html{color-scheme:light;}
 body{margin:0;padding:16px 20px;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#1d2129;background:#fff;overflow-wrap:anywhere;}
 img{max-width:100%;height:auto;}
 img[data-blocked]{display:inline-block;min-width:16px;min-height:16px;background:#eef0f3;border:1px dashed #c9ced6;}
+.mbv-omitted{display:inline-block;padding:6px 10px;background:#eef0f3;border:1px dashed #c9ced6;color:#5f6672;font-size:13px;}
 table{max-width:100%;}
 pre{white-space:pre-wrap;}
 a{color:#1f5fbf;}
