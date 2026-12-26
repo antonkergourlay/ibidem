@@ -691,6 +691,23 @@ export interface PersonSummary {
   model: string;
   /** `Person.messages` at that time: another number makes the sentence outdated. */
   messages: number;
+  /** The full summary under the sentence, complete or in progress. */
+  full?: PersonFullSummary;
+}
+
+/** What the emails exchanged with a person say, from their text, written part by part. */
+export interface PersonFullSummary {
+  /** Lines: `## ` starts a title, `- ` an item of a list. */
+  text: string;
+  /** The model that wrote the last part. */
+  model: string;
+  /** `Person.messages` at that time: another number makes it outdated. */
+  messages: number;
+  /** Emails read for it. */
+  read: number;
+  /** Parts written, out of `total`; complete when they are equal. */
+  done: number;
+  total: number;
 }
 
 export interface PersonSummaryRequest {

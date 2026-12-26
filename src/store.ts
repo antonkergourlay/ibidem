@@ -373,6 +373,8 @@ export interface AppState {
 
   /** Copies an address to the clipboard ("Address copied" toast). */
   copyAddress(address: string, title?: string): Promise<void>;
+  /** Copies the full summary of a person, without its marks. */
+  copySummary(text: string): Promise<void>;
   /** Link in an email: http(s) → browser, mailto: → address copied, other scheme → toast. */
   openLink(href: string | null | undefined): Promise<void>;
 
@@ -1372,6 +1374,15 @@ export const useStore = create<AppState>()((set, get) => ({
     try {
       await (await getApi()).copyText(value);
       get().pushToast("success", value, title);
+    } catch (e) {
+      get().reportError(e);
+    }
+  },
+
+  async copySummary(text) {
+    try {
+      await (await getApi()).copyText(text.replace(/\n## /g, "\n\n").replace(/^## /, "").trim());
+      get().pushToast("success", t("people.full.copied"));
     } catch (e) {
       get().reportError(e);
     }

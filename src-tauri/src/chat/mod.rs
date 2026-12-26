@@ -5,9 +5,10 @@
 //! - [`tools`]: what the model can do: search, read, count, find a contact. Read-only.
 //! - [`engine`]: one question, from the first search to the answer and its sources.
 //! - [`person`]: one sentence on the emails exchanged with a person.
+//! - [`person_full`]: the full summary under it, from the text of the emails.
 //!
 //! Conversations live in memory: nothing is written to disk, and they end with the app. Only the
-//! sentences of [`person`] are kept, in the data folder of the app.
+//! sentences and summaries of [`person`] are kept, in the data folder of the app.
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -23,6 +24,7 @@ use crate::state::AppState;
 pub mod engine;
 pub mod ollama;
 pub mod person;
+pub mod person_full;
 pub mod runtime;
 pub mod tools;
 
@@ -150,6 +152,8 @@ pub struct Chat {
     running: Mutex<HashMap<String, Arc<AtomicBool>>>,
     /// Flag of the last summary of a person asked for.
     summary: Mutex<Arc<AtomicBool>>,
+    /// Emails of the full summary in progress.
+    plan: Mutex<Option<person_full::Plan>>,
 }
 
 const PULL: &str = "pull";
@@ -200,6 +204,7 @@ impl Chat {
             sessions: Mutex::default(),
             running: Mutex::default(),
             summary: Mutex::default(),
+            plan: Mutex::default(),
         }
     }
 

@@ -23,6 +23,13 @@
   }
 }
 
+/* Room to read the full summary, while the table keeps the larger part. */
+@media (min-width: 1300px) {
+  .people-view {
+    --pp-card-w: clamp(320px, 38cqw, 480px);
+  }
+}
+
 /* Header: title and mailbox, filter, count; the way back under the title. */
 .pp-head {
   display: grid;
@@ -452,6 +459,66 @@
 }
 .pp-summary-redo:hover {
   text-decoration: underline;
+}
+/* Full summary: the searches stay at hand above it. */
+.pp-full {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.pp-full h3,
+.pp-full h4,
+.pp-full p {
+  margin: 0;
+}
+.pp-full h3 {
+  color: var(--ai);
+  font-size: var(--fs-s);
+  font-weight: 600;
+}
+.pp-full-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--text-2);
+}
+.pp-full-progress .pp-bar {
+  width: 100%;
+}
+.pp-full-progress .pp-bar > span {
+  background: var(--ai);
+}
+.pp-full-text {
+  display: grid;
+  gap: 8px;
+  user-select: text;
+}
+.pp-full-text:empty {
+  display: none;
+}
+.pp-full-text h4 {
+  font-weight: 600;
+}
+.pp-full-text h4:not(:first-child) {
+  margin-top: 10px;
+}
+.pp-full-item {
+  position: relative;
+  padding-left: 14px;
+}
+.pp-full-item::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  color: var(--ai);
+}
+.pp-full-actions {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
 }
 .pp-facts {
   display: grid;

@@ -234,7 +234,13 @@ export interface Api {
    * stopped or replaced by a newer request.
    */
   personSummary(request: PersonSummaryRequest): Promise<PersonSummary | null>;
-  /** Stops the sentence being written. */
+  /**
+   * One step of the full summary of a person who has a sentence: the first one counts the parts,
+   * each next one writes a part, until `full.done` is `full.total`. `again` starts from the first
+   * part. Null when it was stopped or replaced by a newer request.
+   */
+  personFullSummary(request: PersonSummaryRequest & { again: boolean }): Promise<PersonSummary | null>;
+  /** Stops the sentence or the part being written. */
   personSummaryStop(): Promise<void>;
   onChatProgress(cb: (p: ChatProgress) => void): Promise<Unsubscribe>;
   onChatPull(cb: (p: ChatPull) => void): Promise<Unsubscribe>;

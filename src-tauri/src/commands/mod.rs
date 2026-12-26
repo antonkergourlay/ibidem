@@ -1013,6 +1013,36 @@ pub async fn person_summary(
     .await
 }
 
+/// Goes one step further in the full summary of a person (see `Chat::person_full_summary`): called
+/// until `full.done` is `full.total`; `null` when a newer request or `person_summary_stop`
+/// replaced this one.
+#[tauri::command]
+#[allow(clippy::too_many_arguments)]
+pub async fn person_full_summary(
+    state: State<'_, AppState>,
+    chat: State<'_, Arc<crate::chat::Chat>>,
+    mailbox_id: String,
+    address: String,
+    messages: u64,
+    model: String,
+    french: bool,
+    again: bool,
+) -> Result<Option<crate::chat::person::PersonSummary>> {
+    let state = state.inner().clone();
+    let chat = Arc::clone(&chat);
+    blocking(move || {
+        let request = crate::chat::person::PersonRequest {
+            mailbox: &mailbox_id,
+            address: &address,
+            messages,
+            model: &model,
+            french,
+        };
+        chat.person_full_summary(&state, &request, again)
+    })
+    .await
+}
+
 /// Stops the summary being written (idempotent).
 #[tauri::command]
 pub async fn person_summary_stop(chat: State<'_, Arc<crate::chat::Chat>>) -> Result<()> {

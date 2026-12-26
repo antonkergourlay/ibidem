@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 import { mockApi, resetMock } from "../api/mock";
@@ -52,7 +52,7 @@ describe("summary of a person", () => {
     act(() => useChat.getState().chooseModel("qwen3.5:4b"));
     expect(screen.getByTestId("people-summary-model")).toHaveTextContent("Gemma 4 12B");
     expect(ask).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByTestId("people-summary-redo"));
+    fireEvent.click(await screen.findByTestId("people-summary-redo"));
     await waitFor(() => expect(screen.getByTestId("people-summary-model")).toHaveTextContent("Written by Qwen 3.5 4B"));
     expect(Object.keys(kept())).toEqual([OLIVIA]);
 
@@ -87,6 +87,77 @@ describe("summary of a person", () => {
     fireEvent.click(screen.getByTestId("people-summary-redo"));
     expect(await screen.findByTestId("people-summary-text")).toBeTruthy();
     expect(screen.queryByText(/^No summary:/)).toBeNull();
+  });
+});
+
+describe("full summary of a person", () => {
+  const steps = () => useSummaries.getState().kept[useStore.getState().activeMailboxId ?? ""]?.[OLIVIA]?.full;
+  const wait = (ms: number) => act(() => new Promise((r) => setTimeout(r, ms)));
+
+  it("follows the sentence, says from how many emails, and is copied", async () => {
+    await openPeople();
+    await pick(OLIVIA);
+    const by = await screen.findByTestId("people-full-by");
+    expect(by).toHaveTextContent(new RegExp(`^From ${steps()?.read} emails, written by Gemma 4 12B$`));
+    expect(steps()?.done).toBe(steps()?.total);
+    expect(within(screen.getByTestId("people-full-text")).getAllByRole("heading").length).toBeGreaterThan(1);
+    const copy = vi.spyOn(mockApi, "copyText").mockResolvedValue();
+    fireEvent.click(screen.getByTestId("people-full-copy"));
+    await waitFor(() => expect(copy).toHaveBeenCalled());
+    expect(copy.mock.calls[0]?.[0]).not.toContain("#");
+  });
+
+  it("stops, goes on where it was, and is not lost while it is written again", async () => {
+    resetMockChat("ready", 15);
+    const ask = vi.spyOn(mockApi, "personFullSummary");
+    await openPeople();
+    await pick(OLIVIA);
+    await waitFor(() => expect(steps()?.done).toBe(1), { timeout: 4000 });
+    expect(steps()?.total).toBeGreaterThan(1);
+    expect(screen.getByTestId("people-full")).toHaveTextContent(`The AI is reading your emails, part 2 of ${steps()?.total}…`);
+    fireEvent.click(screen.getByTestId("people-full-stop"));
+    const calls = ask.mock.calls.length;
+    await wait(700);
+    expect(ask).toHaveBeenCalledTimes(calls);
+    expect(steps()?.done).toBe(1);
+    fireEvent.click(screen.getByTestId("people-full-resume"));
+    // a question of the chat goes first, and the part starts again after it
+    await wait(50);
+    act(() => useChat.setState({ busy: true }));
+    expect(screen.getByTestId("people-full")).toHaveTextContent("Paused while the AI answers you");
+    act(() => useChat.setState({ busy: false }));
+    await waitFor(() => expect(steps()?.done).toBe(steps()?.total), { timeout: 4000 });
+
+    const text = steps()?.text;
+    fireEvent.click(await screen.findByTestId("people-summary-redo"));
+    await wait(150);
+    expect(steps()?.text).toBe(text);
+    expect(screen.getByTestId("people-full-text")).toBeTruthy();
+    await waitFor(() => expect(steps()?.done).toBe(1), { timeout: 4000 });
+  });
+
+  it("goes on when the card closes, with a line that stops it", async () => {
+    resetMockChat("ready", 15);
+    await openPeople();
+    await pick(OLIVIA);
+    await waitFor(() => expect(steps()?.done).toBe(1), { timeout: 4000 });
+    expect(screen.queryByTestId("summary-progress")).toBeNull();
+    fireEvent.click(screen.getByTestId("people-back"));
+    expect(screen.getByTestId("summary-progress")).toHaveTextContent(/Summary of .*Olivia.*: part 2 of/);
+    fireEvent.click(screen.getByTestId("summary-stop"));
+    expect(screen.queryByTestId("summary-progress")).toBeNull();
+    await wait(400);
+    expect(steps()?.done).toBe(1);
+  });
+
+  it("tells a failure under the sentence and tries again", async () => {
+    vi.spyOn(mockApi, "personFullSummary").mockRejectedValueOnce({ kind: "other", message: "x", code: "chat_no_answer", params: {} });
+    await openPeople();
+    await pick(OLIVIA);
+    expect(await screen.findByText(/^No summary:/)).toBeTruthy();
+    expect(screen.getByTestId("people-summary-text")).toBeTruthy();
+    fireEvent.click(screen.getByTestId("people-summary-redo"));
+    expect(await screen.findByTestId("people-full-by")).toBeTruthy();
   });
 });
 

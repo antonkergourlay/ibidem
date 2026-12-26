@@ -10,7 +10,7 @@ type Preset = "ready" | "off" | "unsupported" | "closed" | "nomodel";
 
 type ChatApi = Pick<
   Api,
-  "chatStatus" | "chatAsk" | "chatStop" | "chatReset" | "chatPull" | "chatCancelPull" | "chatOpenOllama" | "personSummaries" | "personSummary" | "personSummaryStop" | "onChatProgress" | "onChatPull"
+  "chatStatus" | "chatAsk" | "chatStop" | "chatReset" | "chatPull" | "chatCancelPull" | "chatOpenOllama" | "personSummaries" | "personSummary" | "personFullSummary" | "personSummaryStop" | "onChatProgress" | "onChatPull"
 >;
 
 const PROPOSALS: ChatProposal[] = [
@@ -33,6 +33,8 @@ let pullCancelled = false;
 let delay = 0;
 let summaries: Record<string, Record<string, PersonSummary>> = {};
 let summarySeq = 0;
+/** Emails in one part of a full summary. */
+const MOCK_PART = 4;
 
 function presetFromUrl(): Preset {
   const v = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("chat");
@@ -149,9 +151,34 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
       if (found.items.length === 0) throw codedError("other", "chat_no_answer", {});
       const subjects = [...new Set(found.items.map((m) => m.subject.replace(/^(re|fwd?)\s*:\s*/i, "")))].map((s) => `“${s}”`);
       const text = french ? `Vous parlez surtout de ${subjects.join(" et de ")}.` : `You mostly talk about ${subjects.join(" and ")}.`;
-      const summary = { text, model, messages };
+      const summary: PersonSummary = { ...summaries[mailboxId]?.[address], text, model, messages };
       summaries[mailboxId] = { ...summaries[mailboxId], [address]: summary };
       return summary;
+    },
+    async personFullSummary({ mailboxId, address, messages, model, french, again }) {
+      const seq = ++summarySeq;
+      if (!running) throw codedError("other", "ollama_unreachable", {});
+      if (!models.some((m) => m.name === model)) throw codedError("other", "chat_model_missing", { model });
+      const known = summaries[mailboxId]?.[address];
+      if (!known) throw codedError("other", "chat_no_answer", {});
+      const total = Math.ceil(messages / MOCK_PART);
+      const before = known.full?.messages === messages ? known.full : null;
+      if (before?.done === total && !again) return structuredClone(known);
+      let full = { text: "", model, messages, read: messages, done: 0, total };
+      if (before) {
+        const done = again ? 0 : before.done;
+        const found = await search(mailboxId, `{from:"${address}" to:"${address}" cc:"${address}"}`, 200);
+        for (let i = 0; i < 12; i++) await wait();
+        const lines = found.items.slice(done * MOCK_PART, (done + 1) * MOCK_PART).map((m) => {
+          const said = m.preview.slice(0, 160);
+          return french ? `## ${m.subject}\nLe mail dit : ${said}` : `## ${m.subject}\nThe email says: ${said}`;
+        });
+        full = { ...full, done: done + 1, text: `${again ? "" : before.text}${lines.join("\n")}\n` };
+      }
+      if (seq !== summarySeq) return null;
+      const summary: PersonSummary = { ...known, full };
+      summaries[mailboxId] = { ...summaries[mailboxId], [address]: summary };
+      return structuredClone(summary);
     },
     async personSummaryStop() {
       summarySeq++;

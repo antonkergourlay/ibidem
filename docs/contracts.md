@@ -1218,6 +1218,7 @@ mirrored in `src/api/types.ts` (`Chat*`).
 | `chat_pull` | `model` | installs Ollama when it is missing, starts it, downloads the model: `true`, or `false` when cancelled; errors `chat_download_failed`, `chat_engine_failed`, `chat_no_space`, `chat_model_missing`, `chat_busy`, `ollama_unreachable`. What was downloaded is kept for the next call |
 | `person_summaries` | `mailboxId` | `Record<address, PersonSummary>`: the sentences already written (`{ text, model, messages }`), empty when there is none |
 | `person_summary` | `mailboxId`, `address`, `messages`, `model`, `french` | writes one sentence on the emails exchanged with a person, keeps it in place of the one before: `PersonSummary`, or `null` when it was stopped or replaced by a newer request; errors `ollama_unreachable`, `chat_model_missing`, `chat_failed`, `chat_no_answer` (also without any email), `mailbox_not_ready` |
+| `person_full_summary` | `mailboxId`, `address`, `messages`, `model`, `french`, `again` | one step of the full summary of a person who has a sentence: `PersonSummary` with `full` (`{ text, model, messages, read, done, total }`), or `null` when it was stopped or replaced. The first step only counts the parts (`done: 0`), each next one writes a part; complete when `done` is `total`. `again` starts from the first part, the text before staying until it is written. Errors as `person_summary` |
 | `person_summary_stop` | | nothing |
 | `chat_open_ollama` | | nothing, once Ollama answers; errors `chat_engine_failed`, `ollama_unreachable` |
 | `chat_cancel_pull` | | nothing |
@@ -1228,6 +1229,13 @@ Ollama included when it is downloaded too).
 
 A session lives in memory and belongs to one mailbox. A failed question leaves it unchanged. The
 emails have short references (`M1`, `M2`) that stay the same for the whole session.
+
+Full summaries of people (`chat/person_full.rs`): the model reads the text of all the emails
+exchanged with a person, oldest first, without the passages already read in an older email nor the
+attached files, in at most 12 parts that fit its context (beyond, long emails are shortened, then
+some are left out, spread over the period). `text` holds lines, `## ` for a title and `- ` for an
+item, shown as text only; sections with the same title are joined without the model. Kept with the
+sentence after each part, so it goes on after a stop or a restart.
 
 Sentences about people (`chat/person.rs`, `src/summaryStore.ts`): the model gets the subject and
 the first words of at most 24 emails spread over the whole period, one per conversation, never the
@@ -2187,7 +2195,7 @@ names a flag that is neither a command of the table nor an early flag (`--mcp`, 
 | `get_app_version` | `--version` |
 | `join_archives` | excluded: joining opened mailboxes, only in the window |
 | `chat_status`, `chat_ask`, `chat_stop`, `chat_reset`, `chat_pull`, `chat_cancel_pull`, `chat_open_ollama` | excluded: a conversation with a model of Ollama, only in the window |
-| `person_summaries`, `person_summary`, `person_summary_stop` | excluded: a sentence of a model of Ollama in the People view, only in the window |
+| `person_summaries`, `person_summary`, `person_full_summary`, `person_summary_stop` | excluded: a sentence of a model of Ollama in the People view, only in the window |
 | `dictation_status`, `dictation_install`, `dictation_cancel_install`, `dictation_start`, `dictation_stop`, `dictation_cancel` | excluded: dictation of a question in the chat panel, only in the window |
 | `check_for_update`, `startup_update_check`, `get_update_status` | excluded (window only, v0.12): the command line and the Docker image never check for updates; compare `--version` with the releases page |
 

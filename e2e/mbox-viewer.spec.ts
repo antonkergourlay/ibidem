@@ -1439,6 +1439,7 @@ test.describe("People directory", () => {
     await page.getByTestId("people-row").nth(1).click();
     await expect(page.getByTestId("people-summary-text")).toContainText("You mostly talk about");
     await expect(page.getByTestId("people-summary-model")).toHaveText("Written by Gemma 4 12B");
+    await expect(page.getByTestId("people-full-by")).toHaveText(/^From \d+ emails?, written by Gemma 4 12B$/);
     await page.getByTestId("people-summarise-all").click();
     await expect(page.getByTestId("people-summarise-all")).toHaveCount(0);
     await page.getByTestId("people-row").nth(5).click();

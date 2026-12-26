@@ -1,7 +1,7 @@
 //! One sentence on what the user and a person write to each other about, for the card of the
 //! People view.
 //!
-//! The model does not read the emails: it gets the subject and the first words of a sample spread
+//! For the sentence, the model does not read the emails: it gets the subject and the first words of a sample spread
 //! over the whole period, one email per conversation. That stays quick on a computer without a
 //! graphics chip, however many emails there are. One sentence is kept per person, whatever the
 //! model that wrote it, until another one is asked for.
@@ -14,6 +14,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
+use super::person_full::FullSummary;
 use super::{Chat, engine, failure, limits, lock, tools};
 use crate::error::{AppError, Result};
 use crate::index::{MAX_SEARCH_LIMIT, MessageSummary, SortOrder};
@@ -41,12 +42,15 @@ pub struct PersonSummary {
     /// Emails exchanged at that time, as counted by the People view: another number makes the
     /// sentence outdated.
     pub messages: u64,
+    /// The full summary, written after the sentence (see [`super::person_full`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub full: Option<FullSummary>,
 }
 
 /// By address (lowercase).
 pub type Summaries = BTreeMap<String, PersonSummary>;
 
-fn load(path: &Path) -> Summaries {
+pub(super) fn load(path: &Path) -> Summaries {
     let Ok(bytes) = std::fs::read(path) else {
         return Summaries::new();
     };
@@ -56,7 +60,7 @@ fn load(path: &Path) -> Summaries {
     })
 }
 
-fn keep(path: &Path, all: &Summaries) -> Result<()> {
+pub(super) fn keep(path: &Path, all: &Summaries) -> Result<()> {
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir)?;
     }
@@ -77,7 +81,7 @@ fn base_subject(subject: &str) -> String {
 }
 
 /// `n` items of `list`, evenly spread, first and last included.
-fn spread<T>(list: Vec<T>, n: usize) -> Vec<T> {
+pub(super) fn spread<T>(list: Vec<T>, n: usize) -> Vec<T> {
     let len = list.len();
     if len <= n || n < 2 {
         return list;
@@ -100,10 +104,15 @@ enum Way {
     ToThem,
 }
 
+/// The search that finds every email exchanged with a person.
+pub(super) fn query(address: &str) -> String {
+    let q = format!("\"{}\"", address.replace('"', ""));
+    format!("{{from:{q} to:{q} cc:{q}}}")
+}
+
 /// Emails exchanged with the person, oldest first, one per conversation, and who wrote them.
 fn sample(state: &AppState, mailbox: &str, address: &str) -> Result<(Vec<MessageSummary>, Way)> {
-    let q = format!("\"{}\"", address.replace('"', ""));
-    let query = format!("{{from:{q} to:{q} cc:{q}}}");
+    let query = query(address);
     let page =
         |offset, limit| state.search(mailbox, &query, offset, limit, Some(SortOrder::DateAsc));
     let first = page(0, MAX_SEARCH_LIMIT)?;
@@ -237,6 +246,14 @@ pub struct PersonRequest<'a> {
 }
 
 impl Chat {
+    /// Flag of a new request: the one in progress stops.
+    pub(super) fn new_summary(&self) -> Arc<AtomicBool> {
+        let cancel = Arc::new(AtomicBool::new(false));
+        std::mem::replace(&mut *lock(&self.summary), Arc::clone(&cancel))
+            .store(true, Ordering::SeqCst);
+        cancel
+    }
+
     /// The sentences already written about the people of a mailbox.
     pub fn person_summaries(&self, state: &AppState, mailbox: &str) -> Summaries {
         load(&state.summaries_path(mailbox))
@@ -250,9 +267,7 @@ impl Chat {
         state: &AppState,
         r: &PersonRequest<'_>,
     ) -> Result<Option<PersonSummary>> {
-        let cancel = Arc::new(AtomicBool::new(false));
-        std::mem::replace(&mut *lock(&self.summary), Arc::clone(&cancel))
-            .store(true, Ordering::SeqCst);
+        let cancel = self.new_summary();
         let address = r.address.trim().to_lowercase();
         self.check_model(r.model)?;
         let (mails, way) = sample(state, r.mailbox, &address)?;
@@ -288,15 +303,17 @@ impl Chat {
         if text.is_empty() {
             return Err(AppError::coded(ErrorCode::ChatNoAnswer, []));
         }
-        let summary = PersonSummary {
+        let mut summary = PersonSummary {
             text,
             model: r.model.to_string(),
             messages: r.messages,
+            full: None,
         };
         // The mailbox may have been removed meanwhile, with its summaries.
         if state.list().iter().any(|m| m.id == r.mailbox) {
             let path = state.summaries_path(r.mailbox);
             let mut all = load(&path);
+            summary.full = all.remove(&address).and_then(|before| before.full);
             all.insert(address, summary.clone());
             // Best effort: the sentence is shown anyway, and written again next time.
             if let Err(e) = keep(&path, &all) {

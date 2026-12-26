@@ -164,6 +164,7 @@ export const tauriApi: Api = {
   chatOpenOllama: () => invoke<void>("chat_open_ollama"),
   personSummaries: (mailboxId) => invoke<Record<string, PersonSummary>>("person_summaries", { mailboxId }),
   personSummary: (r) => invoke<PersonSummary | null>("person_summary", { ...r }),
+  personFullSummary: (r) => invoke<PersonSummary | null>("person_full_summary", { ...r }),
   personSummaryStop: () => invoke<void>("person_summary_stop"),
   onChatProgress: (cb) => listen<ChatProgress>(EVENTS.chatProgress, (e) => cb(e.payload)),
   onChatPull: (cb) => listen<ChatPull>(EVENTS.chatPull, (e) => cb(e.payload)),

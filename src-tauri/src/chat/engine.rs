@@ -193,7 +193,8 @@ impl ThinkFilter {
 pub(super) struct Reply {
     pub(super) text: String,
     calls: Vec<(String, Map<String, Value>)>,
-    cut: bool,
+    /// It reached the longest length.
+    pub(super) cut: bool,
 }
 
 fn as_call(function: &Value) -> Option<(String, Map<String, Value>)> {

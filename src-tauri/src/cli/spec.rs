@@ -890,6 +890,10 @@ pub static GUI_COVERAGE: &[(&str, Coverage)] = &[
         Coverage::Excluded("People view: a sentence of a model of Ollama, only in the window"),
     ),
     (
+        "person_full_summary",
+        Coverage::Excluded("People view: a summary of a model of Ollama, only in the window"),
+    ),
+    (
         "person_summary_stop",
         Coverage::Excluded("People view: a sentence of a model of Ollama, only in the window"),
     ),

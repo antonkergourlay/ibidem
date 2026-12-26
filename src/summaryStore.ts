@@ -1,9 +1,9 @@
-// Sentences of the local model about the people of a mailbox: the person open in the People view
-// first, then everyone when asked. One is written at a time, with the model of the chat, and a
+// What the local model writes about the people of a mailbox: a sentence then a full summary for the
+// person open in the People view, first, and a sentence for everyone when asked. One is written at a time, with the model of the chat, and a
 // question of the chat goes before them.
 
 import { create } from "zustand";
-import { getApi, type PersonSummary } from "./api";
+import { getApi, type PersonFullSummary, type PersonSummary } from "./api";
 import { activeModel, useChat } from "./chatStore";
 import { getLocale, t } from "./i18n";
 import { errorMessage, toAppError } from "./lib/errors";
@@ -16,6 +16,12 @@ export interface SummaryPerson {
 
 interface Job extends SummaryPerson {
   mailboxId: string;
+}
+
+/** Person whose card asks for the sentence, then for the full summary. */
+interface Wanted extends Job {
+  /** Not written again yet, although it is there. */
+  again: { sentence: boolean; full: boolean };
 }
 
 export interface SummaryBatch {
@@ -31,17 +37,22 @@ export interface SummaryBatch {
 export interface SummaryState {
   /** Sentences by mailbox, then by address; a mailbox is missing until `load`. */
   kept: Record<string, Record<string, PersonSummary>>;
-  /** Person asked for (card open), until its sentence is there. */
-  wanted: Job | null;
+  /** Person asked for by a card, until the sentence and the full summary are there. */
+  wanted: Wanted | null;
+  /** Person whose summary was stopped: it waits for a click to go on. */
+  held: { mailboxId: string; address: string } | null;
   /** Failure of the last person asked for. */
   failed: { mailboxId: string; address: string; error: string } | null;
   batch: SummaryBatch | null;
 
   load(mailboxId: string): Promise<void>;
-  /** Writes the sentence of a person now, in place of the one before. */
-  want(mailboxId: string, person: SummaryPerson): void;
-  /** The card shows someone else: that sentence is not needed any more. */
-  unwant(mailboxId: string, address: string): void;
+  /**
+   * Writes what is missing for a person now, or everything `again`. It goes on when the card
+   * closes, until someone else is asked for.
+   */
+  want(mailboxId: string, person: SummaryPerson, again?: boolean): void;
+  /** Stops the summary of the person asked for; the parts already written stay. */
+  stopWanted(): void;
   /** Writes the missing sentences, in the order given. */
   startAll(mailboxId: string, people: readonly SummaryPerson[]): void;
   /** Stops the sentences of everyone; those already written stay. */
@@ -61,7 +72,19 @@ export function currentSummary(s: Pick<SummaryState, "kept">, mailboxId: string,
   return known && known.messages === person.messages ? known : null;
 }
 
-const initial = () => ({ kept: {}, wanted: null, failed: null, batch: null });
+/** The full summary kept for a person, complete or not, unless emails were added or removed since. */
+export function currentFull(s: Pick<SummaryState, "kept">, mailboxId: string, person: SummaryPerson): PersonFullSummary | null {
+  const known = s.kept[mailboxId]?.[person.address]?.full;
+  return known && known.messages === person.messages ? known : null;
+}
+
+/** Nothing left to write for a person. */
+export function isComplete(s: Pick<SummaryState, "kept">, mailboxId: string, person: SummaryPerson): boolean {
+  const full = currentFull(s, mailboxId, person);
+  return currentSummary(s, mailboxId, person) !== null && full !== null && full.done >= full.total;
+}
+
+const initial = () => ({ kept: {}, wanted: null, held: null, failed: null, batch: null });
 
 /** People left of the batch, the next one first. */
 let queue: Job[] = [];
@@ -141,9 +164,19 @@ export const useSummaries = create<SummaryState>((set, get) => {
           if (useChat.getState().busy || !same(get().wanted ?? queue[0], job)) continue;
           const api = await getApi();
           const french = getLocale().startsWith("fr");
-          const summary = await api.personSummary({ mailboxId: job.mailboxId, address: job.address, messages: job.messages, model, french });
+          const request = { mailboxId: job.mailboxId, address: job.address, messages: job.messages, model, french };
+          const sentence = !wanted || wanted.again.sentence || !currentSummary(get(), job.mailboxId, job);
+          const again = wanted?.again.full ?? false;
+          const summary = sentence ? await api.personSummary(request) : await api.personFullSummary({ ...request, again });
           if (mine !== run) break;
-          if (summary) {
+          if (summary && wanted) {
+            set((s) => ({ kept: { ...s.kept, [job.mailboxId]: { ...s.kept[job.mailboxId], [job.address]: summary } } }));
+            failures = 0;
+            // The counting step of an outdated summary leaves nothing of it: not `again` any more.
+            const left = sentence ? { sentence: false, full: again } : { sentence: false, full: false };
+            if (get().wanted === wanted) set({ wanted: { ...wanted, again: left } });
+            if (!left.full && isComplete(get(), job.mailboxId, job)) next();
+          } else if (summary) {
             set((s) => ({ kept: { ...s.kept, [job.mailboxId]: { ...s.kept[job.mailboxId], [job.address]: summary } } }));
             timed += 1;
             spent += (Date.now() - begin) / 1000;
@@ -191,20 +224,20 @@ export const useSummaries = create<SummaryState>((set, get) => {
       }
     },
 
-    want(mailboxId, { address, messages }) {
-      const job = { mailboxId, address, messages };
+    want(mailboxId, { address, messages }, again = false) {
+      const job = { mailboxId, address, messages, again: { sentence: again, full: again } };
       if (same(get().wanted, job)) return;
       const inProgress = get().wanted === null && same(queue[0], job);
-      set({ wanted: job, failed: null });
+      set({ wanted: job, held: null, failed: null });
       if (!inProgress) makeRoom();
       void work();
     },
 
-    unwant(mailboxId, address) {
+    stopWanted() {
       const { wanted } = get();
-      if (wanted?.mailboxId !== mailboxId || wanted.address !== address) return;
-      set({ wanted: null });
-      if (!same(queue[0], wanted)) makeRoom();
+      if (!wanted) return;
+      set({ wanted: null, held: { mailboxId: wanted.mailboxId, address: wanted.address } });
+      makeRoom();
     },
 
     startAll(mailboxId, people) {

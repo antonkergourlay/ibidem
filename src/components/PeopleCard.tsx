@@ -4,10 +4,10 @@ import { activeModel, useChat } from "../chatStore";
 import { getLocale, t, tn } from "../i18n";
 import { modelLabel } from "../lib/chatText";
 import { personColor } from "../lib/colors";
-import { formatDate } from "../lib/format";
+import { formatDate, formatNumber } from "../lib/format";
 import { personInitials } from "../lib/people";
 import { useStore } from "../store";
-import { currentSummary, useSummaries } from "../summaryStore";
+import { currentFull, currentSummary, isComplete, useSummaries } from "../summaryStore";
 import { CopyButton } from "./AnnotationBits";
 import { PaperclipIcon, SearchIcon } from "./Icons";
 
@@ -23,67 +23,178 @@ export function Avatar({ person, size }: { person: Pick<Person, "name" | "addres
 /** Before a person clicked is read: going down the list with the arrows reads no one. */
 const SUMMARY_DELAY_MS = 400;
 
-/** What the emails with the person are about, in one sentence of the local model. */
-function SummaryText({ person, mailboxId }: { person: Person; mailboxId: string }) {
+/** What the card knows of the summary of its person; null while there is nothing to show. */
+function useSummary(mailboxId: string, person: Person) {
   const { address, messages } = person;
+  const isThis = (o: { mailboxId: string; address: string } | null) => o?.address === address && o.mailboxId === mailboxId;
   const loaded = useSummaries((s) => s.kept[mailboxId] !== undefined);
-  const summary = useSummaries((s) => currentSummary(s, mailboxId, person));
-  const working = useSummaries((s) => s.wanted?.address === address && s.wanted.mailboxId === mailboxId);
-  const error = useSummaries((s) => (s.failed?.address === address && s.failed.mailboxId === mailboxId ? s.failed.error : null));
+  const sentence = useSummaries((s) => currentSummary(s, mailboxId, person));
+  const full = useSummaries((s) => currentFull(s, mailboxId, person));
+  const complete = useSummaries((s) => isComplete(s, mailboxId, person));
+  const working = useSummaries((s) => isThis(s.wanted));
+  const held = useSummaries((s) => isThis(s.held));
+  const error = useSummaries((s) => (isThis(s.failed) ? (s.failed?.error ?? null) : null));
   const model = useChat(activeModel);
   // Ollama may be closed: its models are not known, but it can start.
   const available = useChat((s) => activeModel(s) !== null || (s.status !== null && !s.status.running && s.status.installed));
-  const missing = loaded && summary === null && error === null && available;
-  const { want, unwant } = useSummaries.getState();
+  const missing = loaded && !complete && !held && error === null && available;
+  const { want } = useSummaries.getState();
 
   useEffect(() => {
     if (!missing) return;
     const timer = window.setTimeout(() => want(mailboxId, { address, messages }), SUMMARY_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, [missing, mailboxId, address, messages, want]);
-  useEffect(() => () => unwant(mailboxId, address), [mailboxId, address, unwant]);
 
-  if (!summary && !available) return null;
-  const redo = () => want(mailboxId, { address, messages });
-  let body: React.ReactNode;
-  if (working || missing) {
-    body = (
-      <>
-        <p className="pp-summary-wait">{t("people.summary.working")}</p>
-        <span className="pp-bar" aria-hidden="true">
-          <span className="is-indeterminate" />
-        </span>
-      </>
-    );
-  } else if (summary || error !== null) {
-    body = (
-      <>
-        {summary && <p data-testid="people-summary-text">{summary.text}</p>}
-        {error !== null && <p role="alert">{t("people.summary.failed", { message: error })}</p>}
-      </>
-    );
-  } else return null;
+  return { sentence, full, complete, busy: working || missing, held, error, model, available, want: (again: boolean) => want(mailboxId, { address, messages }, again) };
+}
 
+type Summary = ReturnType<typeof useSummary>;
+
+/** What the emails with the person are about, in one sentence of the local model. */
+function SummarySentence({ summary }: { summary: Summary }) {
+  const { sentence, complete, busy, error, model, available, want } = summary;
+  const waiting = busy && !sentence;
+  if (!waiting && !sentence && error === null) return null;
   return (
-    <section className="pp-summary" data-testid="people-summary" aria-label={t("people.summary.title")} aria-live="polite" aria-busy={working || missing}>
-      {body}
-      {!working && !missing && (
+    <section className="pp-summary" data-testid="people-summary" aria-label={t("people.summary.title")} aria-live="polite" aria-busy={waiting}>
+      {waiting ? (
+        <>
+          <p className="pp-summary-wait">{t("people.summary.working")}</p>
+          <span className="pp-bar" aria-hidden="true">
+            <span className="is-indeterminate" />
+          </span>
+        </>
+      ) : (
+        sentence && (
+          <>
+            <p data-testid="people-summary-text">{sentence.text}</p>
+            <div className="pp-summary-foot">
+              <span data-testid="people-summary-model">{t("people.summary.by", { model: modelLabel(sentence.model) })}</span>
+              {available && complete && !busy && error === null && (
+                <button
+                  type="button"
+                  className="pp-summary-redo"
+                  data-testid="people-summary-redo"
+                  title={model ? t("people.summary.redoWith", { model: modelLabel(model) }) : undefined}
+                  onClick={() => want(true)}
+                >
+                  {t("people.summary.redo")}
+                </button>
+              )}
+            </div>
+          </>
+        )
+      )}
+      {!sentence && error !== null && <SummaryError summary={summary} />}
+    </section>
+  );
+}
+
+function SummaryError({ summary: { error, available, want } }: { summary: Summary }) {
+  return (
+    <>
+      <p role="alert">{t("people.summary.failed", { message: error ?? "" })}</p>
+      {available && (
         <div className="pp-summary-foot">
-          {summary && <span data-testid="people-summary-model">{t("people.summary.by", { model: modelLabel(summary.model) })}</span>}
-          {available && (
-            <button
-              type="button"
-              className="pp-summary-redo"
-              data-testid="people-summary-redo"
-              title={model ? t("people.summary.redoWith", { model: modelLabel(model) }) : undefined}
-              onClick={redo}
-            >
-              {error !== null ? t("chat.retry") : t("people.summary.redo")}
-            </button>
+          <button type="button" className="pp-summary-redo" data-testid="people-summary-redo" onClick={() => want(false)}>
+            {t("chat.retry")}
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** The lines of a full summary: titles, paragraphs and lists, as text only. */
+function FullText({ text }: { text: string }) {
+  return (
+    <div className="pp-full-text" data-testid="people-full-text">
+      {text
+        .split("\n")
+        .filter((line) => line !== "")
+        .map((line, i) => {
+          if (line.startsWith("## ")) return <h4 key={i}>{line.slice(3)}</h4>;
+          if (line.startsWith("- "))
+            return (
+              <p key={i} className="pp-full-item">
+                {line.slice(2)}
+              </p>
+            );
+          return <p key={i}>{line}</p>;
+        })}
+    </div>
+  );
+}
+
+/** What the emails with the person say, written part by part from their text. */
+function SummaryFull({ summary }: { summary: Summary }) {
+  const { sentence, full, complete, busy, held, error, available, want } = summary;
+  const copyFull = useStore((s) => s.copySummary);
+  const paused = useChat((s) => s.busy);
+  // The sentence says that the AI is at work, and what went wrong, until it is there.
+  if (!sentence || (!full && !busy && !held && error === null)) return null;
+  if (complete && full?.text === "" && !busy) return null;
+  const locale = getLocale();
+  // Written again: the text before stays until the first part is there.
+  const part = full && full.total > 0 && !complete ? full.done + 1 : null;
+  let progress = t("people.full.working");
+  if (paused) progress = t("people.summary.paused");
+  else if (part !== null && full && full.total > 1) progress = t("people.full.part", { part, total: full.total });
+  return (
+    <section className="pp-full" data-testid="people-full" aria-label={t("people.full.title")} aria-busy={busy}>
+      <h3>{t("people.full.title")}</h3>
+      {busy && (
+        <div className="pp-full-progress" role="status">
+          <span>{progress}</span>
+          <button type="button" className="pp-summary-redo" data-testid="people-full-stop" onClick={() => useSummaries.getState().stopWanted()}>
+            {t("people.summary.stop")}
+          </button>
+          <span className="pp-bar" aria-hidden="true">
+            {part !== null && full && full.done > 0 ? (
+              <span style={{ width: `${(full.done / full.total) * 100}%` }} />
+            ) : (
+              <span className="is-indeterminate" />
+            )}
+          </span>
+        </div>
+      )}
+      {full && <FullText text={full.text} />}
+      {error !== null && <SummaryError summary={summary} />}
+      {!busy && error === null && (
+        <div className="pp-summary-foot">
+          {full && full.text !== "" && (
+            <span data-testid="people-full-by">
+              {tn("people.full.by", full.read, { model: modelLabel(full.model), count: formatNumber(full.read, locale) })}
+            </span>
           )}
+          <span className="pp-full-actions">
+            {full && full.text !== "" && (
+              <button type="button" className="pp-summary-redo" data-testid="people-full-copy" onClick={() => void copyFull(full.text)}>
+                {t("reader.copyShort")}
+              </button>
+            )}
+            {available && !complete && (
+              <button type="button" className="pp-summary-redo" data-testid="people-full-resume" onClick={() => want(false)}>
+                {t("people.full.resume")}
+              </button>
+            )}
+          </span>
         </div>
       )}
     </section>
+  );
+}
+
+/** Around the searches: the sentence above them, the full summary under them. */
+function WithSummary({ person, mailboxId, children }: { person: Person; mailboxId: string; children: React.ReactNode }) {
+  const summary = useSummary(mailboxId, person);
+  return (
+    <>
+      <SummarySentence summary={summary} />
+      {children}
+      <SummaryFull summary={summary} />
+    </>
   );
 }
 
@@ -96,7 +207,7 @@ export function PeopleCard() {
   const mailboxId = useStore((s) => s.activeMailboxId);
   const runPersonQuery = useStore((s) => s.runPersonQuery);
 
-  if (!person) {
+  if (!person || mailboxId === null) {
     return (
       <aside className="pp-card pp-card-empty">
         <p>{t("people.selectHint")}</p>
@@ -132,7 +243,36 @@ export function PeopleCard() {
           </div>
         </div>
 
-        {mailboxId !== null && <SummaryText key={`${mailboxId} ${person.address}`} person={person} mailboxId={mailboxId} />}
+        <WithSummary key={`${mailboxId} ${person.address}`} person={person} mailboxId={mailboxId}>
+          <div className="pp-actions">
+            <button type="button" className="btn btn-primary pp-action-wide" data-testid="people-action-all" onClick={() => runPersonQuery("all")}>
+              <SearchIcon size={14} />
+              {t("people.action.all")}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              data-testid="people-action-from"
+              disabled={person.from_count === 0}
+              onClick={() => runPersonQuery("from")}
+            >
+              {t("people.action.from")}
+            </button>
+            <button type="button" className="btn" data-testid="people-action-to" disabled={person.to_count === 0} onClick={() => runPersonQuery("to")}>
+              {t("people.action.to")}
+            </button>
+            <button
+              type="button"
+              className="btn pp-action-wide"
+              data-testid="people-action-attachments"
+              disabled={person.attachments === 0}
+              onClick={() => runPersonQuery("attachments")}
+            >
+              <PaperclipIcon size={14} />
+              {t("people.action.attachments")}
+            </button>
+          </div>
+        </WithSummary>
 
         <ul className="pp-facts">
           <li className="pp-fact-main">{tn("people.card.messages", person.messages)}</li>
@@ -161,35 +301,6 @@ export function PeopleCard() {
             </ul>
           </section>
         )}
-
-        <div className="pp-actions">
-          <button type="button" className="btn btn-primary pp-action-wide" data-testid="people-action-all" onClick={() => runPersonQuery("all")}>
-            <SearchIcon size={14} />
-            {t("people.action.all")}
-          </button>
-          <button
-            type="button"
-            className="btn"
-            data-testid="people-action-from"
-            disabled={person.from_count === 0}
-            onClick={() => runPersonQuery("from")}
-          >
-            {t("people.action.from")}
-          </button>
-          <button type="button" className="btn" data-testid="people-action-to" disabled={person.to_count === 0} onClick={() => runPersonQuery("to")}>
-            {t("people.action.to")}
-          </button>
-          <button
-            type="button"
-            className="btn pp-action-wide"
-            data-testid="people-action-attachments"
-            disabled={person.attachments === 0}
-            onClick={() => runPersonQuery("attachments")}
-          >
-            <PaperclipIcon size={14} />
-            {t("people.action.attachments")}
-          </button>
-        </div>
       </div>
     </aside>
   );
