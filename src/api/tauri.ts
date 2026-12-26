@@ -19,6 +19,7 @@ import {
   type ChatAnswer,
   type ChatProgress,
   type ChatPull,
+  type PersonSummary,
   type ChatStatus,
   type DictationLevel,
   type DictationProgress,
@@ -161,6 +162,9 @@ export const tauriApi: Api = {
   chatPull: (model) => invoke<boolean>("chat_pull", { model }),
   chatCancelPull: () => invoke<void>("chat_cancel_pull"),
   chatOpenOllama: () => invoke<void>("chat_open_ollama"),
+  personSummaries: (mailboxId) => invoke<Record<string, PersonSummary>>("person_summaries", { mailboxId }),
+  personSummary: (r) => invoke<PersonSummary | null>("person_summary", { ...r }),
+  personSummaryStop: () => invoke<void>("person_summary_stop"),
   onChatProgress: (cb) => listen<ChatProgress>(EVENTS.chatProgress, (e) => cb(e.payload)),
   onChatPull: (cb) => listen<ChatPull>(EVENTS.chatPull, (e) => cb(e.payload)),
 

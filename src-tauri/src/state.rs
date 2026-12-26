@@ -88,6 +88,8 @@ pub const MAX_CONCURRENT_INDEXING: usize = 2;
 
 pub(crate) const REGISTRY_FILE: &str = "mailboxes.json";
 pub(crate) const INDEXES_DIR: &str = "indexes";
+/// Sentences written by the local model about the people of each mailbox (`chat::person`).
+const SUMMARIES_DIR: &str = "summaries";
 /// Suffix of the directory where an index is built before replacing the current index.
 pub(crate) const STAGING_SUFFIX: &str = ".staging";
 /// Suffix of the old index while it is being replaced.
@@ -1104,6 +1106,13 @@ impl AppState {
         self.data_dir.join(INDEXES_DIR).join(mailbox_id)
     }
 
+    /// Sentences about the people of a mailbox: outside the index, which is built again.
+    pub fn summaries_path(&self, mailbox_id: &str) -> PathBuf {
+        self.data_dir
+            .join(SUMMARIES_DIR)
+            .join(format!("{mailbox_id}.json"))
+    }
+
     /// Directory where the index is built before replacing [`AppState::index_dir`].
     fn staging_dir(&self, mailbox_id: &str) -> PathBuf {
         self.data_dir
@@ -1717,6 +1726,7 @@ impl AppState {
             crate::import::import_path(&self.data_dir, mailbox_id),
             crate::import::staging_import_path(&self.data_dir, mailbox_id),
             crate::import::members_path(&self.data_dir, mailbox_id),
+            self.summaries_path(mailbox_id),
         ] {
             remove_file_if_exists(&file);
         }

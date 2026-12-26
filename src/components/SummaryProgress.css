@@ -1,0 +1,41 @@
+/* In the flow under the main pane: it covers neither the emails nor the chat. */
+.summary-progress {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 12px;
+  flex: none;
+  flex-wrap: wrap;
+  min-height: 40px;
+  padding: 4px 8px 4px 16px;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: var(--fs-s);
+  font-variant-numeric: tabular-nums;
+}
+.summary-progress-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.summary-progress-bar {
+  flex: none;
+  width: 120px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+.summary-progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--ai);
+  transition: width 200ms linear;
+}
+.summary-progress-pct {
+  min-width: 4ch;
+  text-align: right;
+  color: var(--text);
+  font-weight: 600;
+}

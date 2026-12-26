@@ -117,6 +117,15 @@
   background: var(--hover);
 }
 
+.pp-head-links {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.pp-summarise {
+  margin: 0 -8px 0 0;
+}
+
 /* A later page failed: full-width band under the header, the rows stay below. */
 .pp-alert {
   display: flex;
@@ -400,6 +409,49 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* The sentence of the AI, in its colour. */
+.pp-summary {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-m);
+  background: var(--ai-soft);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.pp-summary p {
+  margin: 0;
+  user-select: text;
+}
+.pp-summary .pp-summary-wait {
+  color: var(--text-2);
+}
+.pp-summary .pp-bar {
+  width: 100%;
+}
+.pp-summary .pp-bar > span {
+  background: var(--ai);
+}
+.pp-summary-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  font-size: var(--fs-s);
+  color: var(--text-2);
+}
+.pp-summary-redo {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ai);
+  font-size: inherit;
+  font-weight: 500;
+}
+.pp-summary-redo:hover {
+  text-decoration: underline;
 }
 .pp-facts {
   display: grid;

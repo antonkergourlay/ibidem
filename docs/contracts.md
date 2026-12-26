@@ -1216,6 +1216,9 @@ mirrored in `src/api/types.ts` (`Chat*`).
 | `chat_ask` | `session`, `mailboxId`, `model`, `text`, `openMail`, `french` | `ChatAnswer`; errors `ollama_unreachable`, `chat_model_missing`, `chat_model_no_tools`, `chat_busy`, `chat_failed`, `mailbox_not_ready` |
 | `chat_stop`, `chat_reset` | `session` | nothing |
 | `chat_pull` | `model` | installs Ollama when it is missing, starts it, downloads the model: `true`, or `false` when cancelled; errors `chat_download_failed`, `chat_engine_failed`, `chat_no_space`, `chat_model_missing`, `chat_busy`, `ollama_unreachable`. What was downloaded is kept for the next call |
+| `person_summaries` | `mailboxId` | `Record<address, PersonSummary>`: the sentences already written (`{ text, model, messages }`), empty when there is none |
+| `person_summary` | `mailboxId`, `address`, `messages`, `model`, `french` | writes one sentence on the emails exchanged with a person, keeps it in place of the one before: `PersonSummary`, or `null` when it was stopped or replaced by a newer request; errors `ollama_unreachable`, `chat_model_missing`, `chat_failed`, `chat_no_answer` (also without any email), `mailbox_not_ready` |
+| `person_summary_stop` | | nothing |
 | `chat_open_ollama` | | nothing, once Ollama answers; errors `chat_engine_failed`, `ollama_unreachable` |
 | `chat_cancel_pull` | | nothing |
 
@@ -1225,6 +1228,15 @@ Ollama included when it is downloaded too).
 
 A session lives in memory and belongs to one mailbox. A failed question leaves it unchanged. The
 emails have short references (`M1`, `M2`) that stay the same for the whole session.
+
+Sentences about people (`chat/person.rs`, `src/summaryStore.ts`): the model gets the subject and
+the first words of at most 24 emails spread over the whole period, one per conversation, never the
+full emails. One sentence per person is kept in `summaries/<mailbox_id>.json` of the data folder
+(deleted with the mailbox, kept when the index is built again), with the model that wrote it:
+choosing another model leaves it, "Redo" replaces it. `messages` is `Person.messages` at that time;
+another number makes the sentence outdated and the frontend asks for it again. The frontend writes
+one at a time: the person open in the People view, then everyone if the user asked for it; a
+question of the chat goes first.
 
 ## Dictation
 
@@ -2175,6 +2187,7 @@ names a flag that is neither a command of the table nor an early flag (`--mcp`, 
 | `get_app_version` | `--version` |
 | `join_archives` | excluded: joining opened mailboxes, only in the window |
 | `chat_status`, `chat_ask`, `chat_stop`, `chat_reset`, `chat_pull`, `chat_cancel_pull`, `chat_open_ollama` | excluded: a conversation with a model of Ollama, only in the window |
+| `person_summaries`, `person_summary`, `person_summary_stop` | excluded: a sentence of a model of Ollama in the People view, only in the window |
 | `dictation_status`, `dictation_install`, `dictation_cancel_install`, `dictation_start`, `dictation_stop`, `dictation_cancel` | excluded: dictation of a question in the chat panel, only in the window |
 | `check_for_update`, `startup_update_check`, `get_update_status` | excluded (window only, v0.12): the command line and the Docker image never check for updates; compare `--version` with the releases page |
 

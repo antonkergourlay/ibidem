@@ -190,8 +190,8 @@ impl ThinkFilter {
 
 /// One message of the model.
 #[derive(Default)]
-struct Reply {
-    text: String,
+pub(super) struct Reply {
+    pub(super) text: String,
     calls: Vec<(String, Map<String, Value>)>,
     cut: bool,
 }
@@ -214,6 +214,84 @@ fn calls_in_text(text: &str) -> Vec<(String, Map<String, Value>)> {
         .filter_map(|json| serde_json::from_str::<Value>(json.trim()).ok())
         .filter_map(|v| as_call(&v))
         .collect()
+}
+
+/// One exchange with the model. `body` asks for no reasoning; a model without that option is asked
+/// again without it.
+pub(super) fn complete(
+    transport: &Arc<dyn Transport>,
+    cancel: &AtomicBool,
+    mut body: Value,
+    on: &mut dyn FnMut(Progress),
+) -> std::result::Result<Reply, OllamaError> {
+    match stream(transport, cancel, body.clone(), on) {
+        Err(OllamaError::Refused(_, why)) if why.contains("think") => {
+            if let Some(body) = body.as_object_mut() {
+                body.remove("think");
+            }
+            stream(transport, cancel, body, on)
+        }
+        other => other,
+    }
+}
+
+fn stream(
+    transport: &Arc<dyn Transport>,
+    cancel: &AtomicBool,
+    body: Value,
+    on: &mut dyn FnMut(Progress),
+) -> std::result::Result<Reply, OllamaError> {
+    let mut reply = Reply::default();
+    let mut filter = ThinkFilter::default();
+    let mut finished = false;
+    let r = ollama::stream(transport, "/api/chat", body, cancel, |line| {
+        let message = line.get("message");
+        if let Some(piece) = message
+            .and_then(|m| m.get("content"))
+            .and_then(Value::as_str)
+        {
+            let piece = filter.push(piece);
+            if !piece.is_empty() {
+                reply.text.push_str(&piece);
+                // a call written as text is not shown while it comes
+                if !reply.text.contains("<tool_call") {
+                    on(Progress::Delta { text: piece });
+                }
+            }
+        }
+        let calls = message
+            .and_then(|m| m.get("tool_calls"))
+            .and_then(Value::as_array);
+        reply.calls.extend(
+            calls
+                .into_iter()
+                .flatten()
+                .filter_map(|c| c.get("function"))
+                .filter_map(as_call),
+        );
+        if line.get("done").and_then(Value::as_bool) == Some(true) {
+            reply.cut = line.get("done_reason").and_then(Value::as_str) == Some("length");
+            finished = true;
+        }
+        Ok(!finished)
+    });
+    let rest = filter.finish();
+    if !rest.is_empty() {
+        reply.text.push_str(&rest);
+        on(Progress::Delta { text: rest });
+    }
+    match r {
+        // Stopped by the user: what was written so far is kept.
+        Err(OllamaError::Cancelled) => Ok(reply),
+        Err(e) => Err(e),
+        Ok(()) if finished => {
+            if reply.calls.is_empty() {
+                reply.calls = calls_in_text(&reply.text);
+            }
+            Ok(reply)
+        }
+        Ok(()) => Err(OllamaError::Broken("the answer stopped early".into())),
+    }
 }
 
 /// Everything a turn needs besides the conversation.
@@ -256,73 +334,7 @@ impl Turn<'_> {
         if with_tools {
             body["tools"] = tools::definitions();
         }
-        match self.stream(body.clone(), on) {
-            Err(OllamaError::Refused(_, why)) if why.contains("think") => {
-                if let Some(body) = body.as_object_mut() {
-                    body.remove("think");
-                }
-                self.stream(body, on)
-            }
-            other => other,
-        }
-    }
-
-    fn stream(
-        &self,
-        body: Value,
-        on: &mut dyn FnMut(Progress),
-    ) -> std::result::Result<Reply, OllamaError> {
-        let mut reply = Reply::default();
-        let mut filter = ThinkFilter::default();
-        let mut finished = false;
-        let r = ollama::stream(&self.transport, "/api/chat", body, self.cancel, |line| {
-            let message = line.get("message");
-            if let Some(piece) = message
-                .and_then(|m| m.get("content"))
-                .and_then(Value::as_str)
-            {
-                let piece = filter.push(piece);
-                if !piece.is_empty() {
-                    reply.text.push_str(&piece);
-                    // a call written as text is not shown while it comes
-                    if !reply.text.contains("<tool_call") {
-                        on(Progress::Delta { text: piece });
-                    }
-                }
-            }
-            let calls = message
-                .and_then(|m| m.get("tool_calls"))
-                .and_then(Value::as_array);
-            reply.calls.extend(
-                calls
-                    .into_iter()
-                    .flatten()
-                    .filter_map(|c| c.get("function"))
-                    .filter_map(as_call),
-            );
-            if line.get("done").and_then(Value::as_bool) == Some(true) {
-                reply.cut = line.get("done_reason").and_then(Value::as_str) == Some("length");
-                finished = true;
-            }
-            Ok(!finished)
-        });
-        let rest = filter.finish();
-        if !rest.is_empty() {
-            reply.text.push_str(&rest);
-            on(Progress::Delta { text: rest });
-        }
-        match r {
-            // Stopped by the user: what was written so far is kept.
-            Err(OllamaError::Cancelled) => Ok(reply),
-            Err(e) => Err(e),
-            Ok(()) if finished => {
-                if reply.calls.is_empty() {
-                    reply.calls = calls_in_text(&reply.text);
-                }
-                Ok(reply)
-            }
-            Ok(()) => Err(OllamaError::Broken("the answer stopped early".into())),
-        }
+        complete(&self.transport, self.cancel, body, on)
     }
 
     /// Answers `question`. The conversation is left as it was when there is no answer.

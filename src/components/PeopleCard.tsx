@@ -1,9 +1,13 @@
+import { useEffect } from "react";
 import type { Person } from "../api";
+import { activeModel, useChat } from "../chatStore";
 import { getLocale, t, tn } from "../i18n";
+import { modelLabel } from "../lib/chatText";
 import { personColor } from "../lib/colors";
 import { formatDate } from "../lib/format";
 import { personInitials } from "../lib/people";
 import { useStore } from "../store";
+import { currentSummary, useSummaries } from "../summaryStore";
 import { CopyButton } from "./AnnotationBits";
 import { PaperclipIcon, SearchIcon } from "./Icons";
 
@@ -16,12 +20,80 @@ export function Avatar({ person, size }: { person: Pick<Person, "name" | "addres
   );
 }
 
+/** Before a person clicked is read: going down the list with the arrows reads no one. */
+const SUMMARY_DELAY_MS = 400;
+
+/** What the emails with the person are about, in one sentence of the local model. */
+function SummaryText({ person, mailboxId }: { person: Person; mailboxId: string }) {
+  const { address, messages } = person;
+  const loaded = useSummaries((s) => s.kept[mailboxId] !== undefined);
+  const summary = useSummaries((s) => currentSummary(s, mailboxId, person));
+  const working = useSummaries((s) => s.wanted?.address === address && s.wanted.mailboxId === mailboxId);
+  const error = useSummaries((s) => (s.failed?.address === address && s.failed.mailboxId === mailboxId ? s.failed.error : null));
+  const model = useChat(activeModel);
+  // Ollama may be closed: its models are not known, but it can start.
+  const available = useChat((s) => activeModel(s) !== null || (s.status !== null && !s.status.running && s.status.installed));
+  const missing = loaded && summary === null && error === null && available;
+  const { want, unwant } = useSummaries.getState();
+
+  useEffect(() => {
+    if (!missing) return;
+    const timer = window.setTimeout(() => want(mailboxId, { address, messages }), SUMMARY_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [missing, mailboxId, address, messages, want]);
+  useEffect(() => () => unwant(mailboxId, address), [mailboxId, address, unwant]);
+
+  if (!summary && !available) return null;
+  const redo = () => want(mailboxId, { address, messages });
+  let body: React.ReactNode;
+  if (working || missing) {
+    body = (
+      <>
+        <p className="pp-summary-wait">{t("people.summary.working")}</p>
+        <span className="pp-bar" aria-hidden="true">
+          <span className="is-indeterminate" />
+        </span>
+      </>
+    );
+  } else if (summary || error !== null) {
+    body = (
+      <>
+        {summary && <p data-testid="people-summary-text">{summary.text}</p>}
+        {error !== null && <p role="alert">{t("people.summary.failed", { message: error })}</p>}
+      </>
+    );
+  } else return null;
+
+  return (
+    <section className="pp-summary" data-testid="people-summary" aria-label={t("people.summary.title")} aria-live="polite" aria-busy={working || missing}>
+      {body}
+      {!working && !missing && (
+        <div className="pp-summary-foot">
+          {summary && <span data-testid="people-summary-model">{t("people.summary.by", { model: modelLabel(summary.model) })}</span>}
+          {available && (
+            <button
+              type="button"
+              className="pp-summary-redo"
+              data-testid="people-summary-redo"
+              title={model ? t("people.summary.redoWith", { model: modelLabel(model) }) : undefined}
+              onClick={redo}
+            >
+              {error !== null ? t("chat.retry") : t("people.summary.redo")}
+            </button>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
 /** Right pane of the People view: the selected person, its counts and the searches on it. */
 export function PeopleCard() {
   const person = useStore((s) => {
     if (s.peopleSelected === null || s.people?.mailboxId !== s.activeMailboxId) return null;
     return s.people.items.find((p) => p.address === s.peopleSelected) ?? null;
   });
+  const mailboxId = useStore((s) => s.activeMailboxId);
   const runPersonQuery = useStore((s) => s.runPersonQuery);
 
   if (!person) {
@@ -59,6 +131,8 @@ export function PeopleCard() {
             )}
           </div>
         </div>
+
+        {mailboxId !== null && <SummaryText key={`${mailboxId} ${person.address}`} person={person} mailboxId={mailboxId} />}
 
         <ul className="pp-facts">
           <li className="pp-fact-main">{tn("people.card.messages", person.messages)}</li>

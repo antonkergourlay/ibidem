@@ -7,6 +7,8 @@ import type {
   ChatAnswer,
   ChatProgress,
   ChatPull,
+  PersonSummary,
+  PersonSummaryRequest,
   ChatQuestion,
   ChatStatus,
   DictationLevel,
@@ -225,6 +227,15 @@ export interface Api {
   chatCancelPull(): Promise<void>;
   /** Starts the Ollama of this computer; resolves once it answers. */
   chatOpenOllama(): Promise<void>;
+  /** The sentences already written about the people of a mailbox, by address (lowercase). */
+  personSummaries(mailboxId: string): Promise<Record<string, PersonSummary>>;
+  /**
+   * Writes the sentence of a person and keeps it in place of the one before; null when it was
+   * stopped or replaced by a newer request.
+   */
+  personSummary(request: PersonSummaryRequest): Promise<PersonSummary | null>;
+  /** Stops the sentence being written. */
+  personSummaryStop(): Promise<void>;
   onChatProgress(cb: (p: ChatProgress) => void): Promise<Unsubscribe>;
   onChatPull(cb: (p: ChatPull) => void): Promise<Unsubscribe>;
 

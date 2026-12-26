@@ -4,8 +4,10 @@
 //! - [`runtime`]: finds, installs, starts and stops Ollama.
 //! - [`tools`]: what the model can do: search, read, count, find a contact. Read-only.
 //! - [`engine`]: one question, from the first search to the answer and its sources.
+//! - [`person`]: one sentence on the emails exchanged with a person.
 //!
-//! Conversations live in memory: nothing is written to disk, and they end with the app.
+//! Conversations live in memory: nothing is written to disk, and they end with the app. Only the
+//! sentences of [`person`] are kept, in the data folder of the app.
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -20,6 +22,7 @@ use crate::state::AppState;
 
 pub mod engine;
 pub mod ollama;
+pub mod person;
 pub mod runtime;
 pub mod tools;
 
@@ -145,6 +148,8 @@ pub struct Chat {
     sessions: Mutex<HashMap<String, Session>>,
     /// Flags of the turns and the download in progress.
     running: Mutex<HashMap<String, Arc<AtomicBool>>>,
+    /// Flag of the last summary of a person asked for.
+    summary: Mutex<Arc<AtomicBool>>,
 }
 
 const PULL: &str = "pull";
@@ -194,6 +199,7 @@ impl Chat {
             ram,
             sessions: Mutex::default(),
             running: Mutex::default(),
+            summary: Mutex::default(),
         }
     }
 
@@ -242,6 +248,16 @@ impl Chat {
         lock(&self.sessions).remove(session);
     }
 
+    /// Checked at each request: a model name may come to mean a remote model.
+    fn check_model(&self, model: &str) -> Result<()> {
+        let known = ollama::models(self.transport.as_ref()).map_err(|e| failure(e, model))?;
+        if known.iter().any(|m| m.name == model) {
+            Ok(())
+        } else {
+            Err(missing(model))
+        }
+    }
+
     /// Answers a question. One question at a time per conversation.
     pub fn ask(
         &self,
@@ -250,11 +266,7 @@ impl Chat {
         on: &mut dyn FnMut(Progress),
     ) -> Result<Answer> {
         let (_running, cancel) = self.start(q.session)?;
-        // Checked at each question: a model name may come to mean a remote model.
-        let known = ollama::models(self.transport.as_ref()).map_err(|e| failure(e, q.model))?;
-        if !known.iter().any(|m| m.name == q.model) {
-            return Err(missing(q.model));
-        }
+        self.check_model(q.model)?;
         // A mailbox being indexed gives its usual error.
         state.get_index(q.mailbox)?;
         let info = state

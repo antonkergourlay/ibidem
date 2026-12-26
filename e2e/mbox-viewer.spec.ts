@@ -1433,6 +1433,18 @@ test.describe("Update check", () => {
 });
 
 test.describe("People directory", () => {
+  test("a clicked person gets a sentence of the AI, and everyone on request", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("sidebar-people").click();
+    await page.getByTestId("people-row").nth(1).click();
+    await expect(page.getByTestId("people-summary-text")).toContainText("You mostly talk about");
+    await expect(page.getByTestId("people-summary-model")).toHaveText("Written by Gemma 4 12B");
+    await page.getByTestId("people-summarise-all").click();
+    await expect(page.getByTestId("people-summarise-all")).toHaveCount(0);
+    await page.getByTestId("people-row").nth(5).click();
+    await expect(page.getByTestId("people-summary-text")).toBeVisible();
+  });
+
   test("the people directory lists correspondents and runs a search from the card", async ({ page }) => {
     await gotoApp(page);
     await page.getByTestId("sidebar-people").click();

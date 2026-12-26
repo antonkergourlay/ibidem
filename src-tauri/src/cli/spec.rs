@@ -882,6 +882,18 @@ pub static GUI_COVERAGE: &[(&str, Coverage)] = &[
         Coverage::Excluded("chat panel: a conversation with a model of Ollama, only in the window"),
     ),
     (
+        "person_summaries",
+        Coverage::Excluded("People view: a sentence of a model of Ollama, only in the window"),
+    ),
+    (
+        "person_summary",
+        Coverage::Excluded("People view: a sentence of a model of Ollama, only in the window"),
+    ),
+    (
+        "person_summary_stop",
+        Coverage::Excluded("People view: a sentence of a model of Ollama, only in the window"),
+    ),
+    (
         "dictation_status",
         Coverage::Excluded("dictation of a question in the chat panel, only in the window"),
     ),

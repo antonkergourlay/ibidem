@@ -684,6 +684,23 @@ export interface ChatQuestion {
   french: boolean;
 }
 
+/** One sentence of the local model on the emails exchanged with a person. */
+export interface PersonSummary {
+  text: string;
+  /** The model that wrote it. */
+  model: string;
+  /** `Person.messages` at that time: another number makes the sentence outdated. */
+  messages: number;
+}
+
+export interface PersonSummaryRequest {
+  mailboxId: string;
+  address: string;
+  messages: number;
+  model: string;
+  french: boolean;
+}
+
 /** Download of a model, Ollama included when it comes with it. */
 export interface ChatPull {
   model: string;

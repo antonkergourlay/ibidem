@@ -1,0 +1,70 @@
+//! Writes the sentence of the People view for the people of an invented mailbox, with one model.
+//! Development aid: `resumer_personnes MBOX DATA MODEL [MOST]`, DATA being an empty folder, so the
+//! real mail is out of reach. Prints one line per person.
+
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::time::{Duration, Instant};
+
+use mbox_viewer_lib::chat::{Chat, ollama, person::PersonRequest, total_memory};
+use mbox_viewer_lib::index::PeopleFilter;
+use mbox_viewer_lib::index::indexer::IndexingProgress;
+use mbox_viewer_lib::state::{AppState, Emitter, MailboxInfo, MailboxStatus, PeopleProgress};
+
+struct Quiet;
+impl Emitter for Quiet {
+    fn emit_progress(&self, _: &IndexingProgress) {}
+    fn emit_mailbox(&self, _: &MailboxInfo) {}
+    fn emit_people_progress(&self, _: &PeopleProgress) {}
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let [mbox, data, model, most @ ..] = args.as_slice() else {
+        return Err("usage: resumer_personnes MBOX DATA MODEL [MOST]".into());
+    };
+    let most = most.first().map_or(Ok(20), |n| n.parse())?;
+    let state = AppState::new(PathBuf::from(data));
+    let id = state.open_mailbox(Path::new(mbox), Arc::new(Quiet))?.id;
+    let start = Instant::now();
+    while !state
+        .list()
+        .iter()
+        .any(|m| m.id == id && m.status == MailboxStatus::Ready)
+    {
+        if start.elapsed() > Duration::from_secs(60) {
+            return Err("the mailbox is not indexed after one minute".into());
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    let filter = PeopleFilter {
+        limit: Some(most),
+        ..PeopleFilter::default()
+    };
+    let chat = Chat::new(ollama::local_transport(), total_memory());
+    for p in state.people(&id, &filter, None)?.people {
+        let begin = Instant::now();
+        let r = chat.person_summary(
+            &state,
+            &PersonRequest {
+                mailbox: &id,
+                address: &p.address,
+                messages: p.messages,
+                model,
+                french: true,
+            },
+        );
+        let text = match r {
+            Ok(Some(s)) => s.text,
+            Ok(None) => "(nothing)".into(),
+            Err(e) => format!("(error) {e}"),
+        };
+        println!(
+            "{:5.1} s  {} ({}): {text}",
+            begin.elapsed().as_secs_f64(),
+            p.address,
+            p.messages
+        );
+    }
+    Ok(())
+}

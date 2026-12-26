@@ -41,6 +41,11 @@ gui = [
 name = "comparer_modeles"
 required-features = ["gui"]
 
+# Sentence of the People view, tried on an invented mailbox.
+[[example]]
+name = "resumer_personnes"
+required-features = ["gui"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [], optional = true }
 

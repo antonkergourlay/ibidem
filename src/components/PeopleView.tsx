@@ -1,11 +1,13 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { memo, useDeferredValue, useEffect, useMemo, useRef, type KeyboardEvent } from "react";
 import type { PeopleOrder, PeopleSort, Person } from "../api";
+import { activeModel, useChat } from "../chatStore";
 import { getLocale, t, tn, type MessageKey } from "../i18n";
 import { formatAddressList, formatMonth, formatNumber } from "../lib/format";
 import { mailboxLabel } from "../lib/mailbox";
 import { filterPeople, sortPeople } from "../lib/people";
 import { useStore } from "../store";
+import { currentSummary, useSummaries } from "../summaryStore";
 import { ArrowLeftIcon, SearchIcon } from "./Icons";
 import { Avatar, PeopleCard } from "./PeopleCard";
 import "./PeopleView.css";
@@ -121,6 +123,25 @@ function ColumnHeader({ sort, order, onSort }: { sort: PeopleSort; order: People
   );
 }
 
+/** Sums up everyone who has no sentence yet, those with the most emails first. */
+function SummariseAll({ mailboxId, people }: { mailboxId: string; people: readonly Person[] }) {
+  const available = useChat((s) => activeModel(s) !== null);
+  const running = useSummaries((s) => s.batch !== null && s.batch.error === null);
+  const left = useSummaries((s) => (s.kept[mailboxId] ? people.reduce((n, p) => n + (currentSummary(s, mailboxId, p) ? 0 : 1), 0) : 0));
+  if (!available || running || left === 0) return null;
+  return (
+    <button
+      type="button"
+      className="pp-back pp-summarise"
+      data-testid="people-summarise-all"
+      title={tn("people.summary.allHint", left)}
+      onClick={() => useSummaries.getState().startAll(mailboxId, people)}
+    >
+      {t("people.summary.all")}
+    </button>
+  );
+}
+
 export function PeopleView() {
   const mailbox = useStore((s) => s.mailboxes.find((m) => m.id === s.activeMailboxId) ?? null);
   const people = useStore((s) => s.people);
@@ -172,6 +193,12 @@ export function PeopleView() {
     selectPerson(p.address);
     virtualizer.scrollToIndex(next, { align: "auto" });
   };
+
+  const mailboxId = mailbox?.id ?? null;
+  useEffect(() => {
+    void useChat.getState().refresh();
+    if (mailboxId !== null) void useSummaries.getState().load(mailboxId);
+  }, [mailboxId]);
 
   // the count is known from the first page on
   const total = current?.total ?? 0;
@@ -260,10 +287,13 @@ export function PeopleView() {
             {countText}
           </span>
         </div>
-        <button type="button" className="pp-back" data-testid="people-back" onClick={closePeople}>
-          <ArrowLeftIcon size={14} />
-          {t("people.back")}
-        </button>
+        <div className="pp-head-row pp-head-links">
+          <button type="button" className="pp-back" data-testid="people-back" onClick={closePeople}>
+            <ArrowLeftIcon size={14} />
+            {t("people.back")}
+          </button>
+          {mailboxId !== null && current?.status === "ready" && <SummariseAll mailboxId={mailboxId} people={items} />}
+        </div>
       </header>
       {current?.status === "error" && items.length > 0 && (
         // a later page failed: the rows already loaded stay, the error and Retry show above them

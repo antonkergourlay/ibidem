@@ -14,6 +14,7 @@ import { OpenButton } from "./components/OpenButton";
 import { PeopleView } from "./components/PeopleView";
 import { SearchBar } from "./components/SearchBar";
 import { SettingsDialog } from "./components/SettingsDialog";
+import { SummaryProgress } from "./components/SummaryProgress";
 import { Sidebar } from "./components/Sidebar";
 import { TagPicker } from "./components/TagPicker";
 import { Toasts } from "./components/Toasts";
@@ -260,6 +261,7 @@ export default function App() {
           <ColumnHandle column="sidebar" />
           <div className="main-wrap">
             <MainPane />
+            <SummaryProgress />
           </div>
           {chatOpen && (
             <>

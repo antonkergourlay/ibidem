@@ -974,6 +974,52 @@ pub async fn chat_reset(chat: State<'_, Arc<crate::chat::Chat>>, session: String
     Ok(())
 }
 
+/// The sentences already written about the people of a mailbox, by address.
+#[tauri::command]
+pub async fn person_summaries(
+    state: State<'_, AppState>,
+    chat: State<'_, Arc<crate::chat::Chat>>,
+    mailbox_id: String,
+) -> Result<crate::chat::person::Summaries> {
+    let state = state.inner().clone();
+    let chat = Arc::clone(&chat);
+    blocking(move || Ok(chat.person_summaries(&state, &mailbox_id))).await
+}
+
+/// Writes one sentence on the emails exchanged with a person; `null` when a newer request or
+/// `person_summary_stop` replaced this one.
+#[tauri::command]
+pub async fn person_summary(
+    state: State<'_, AppState>,
+    chat: State<'_, Arc<crate::chat::Chat>>,
+    mailbox_id: String,
+    address: String,
+    messages: u64,
+    model: String,
+    french: bool,
+) -> Result<Option<crate::chat::person::PersonSummary>> {
+    let state = state.inner().clone();
+    let chat = Arc::clone(&chat);
+    blocking(move || {
+        let request = crate::chat::person::PersonRequest {
+            mailbox: &mailbox_id,
+            address: &address,
+            messages,
+            model: &model,
+            french,
+        };
+        chat.person_summary(&state, &request)
+    })
+    .await
+}
+
+/// Stops the summary being written (idempotent).
+#[tauri::command]
+pub async fn person_summary_stop(chat: State<'_, Arc<crate::chat::Chat>>) -> Result<()> {
+    chat.stop_person_summary();
+    Ok(())
+}
+
 /// Downloads a model, and Ollama first when it is missing (`chat-pull` events); `false` when cancelled.
 #[tauri::command]
 pub async fn chat_pull(

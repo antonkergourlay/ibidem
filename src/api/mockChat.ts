@@ -4,13 +4,13 @@
 
 import type { Api, Unsubscribe } from "./index";
 import { codedError } from "./mockMessages";
-import type { ChatModel, ChatProgress, ChatProposal, ChatPull, ChatSource, SearchResponse } from "./types";
+import type { ChatModel, ChatProgress, ChatProposal, ChatPull, ChatSource, PersonSummary, SearchResponse } from "./types";
 
 type Preset = "ready" | "off" | "unsupported" | "closed" | "nomodel";
 
 type ChatApi = Pick<
   Api,
-  "chatStatus" | "chatAsk" | "chatStop" | "chatReset" | "chatPull" | "chatCancelPull" | "chatOpenOllama" | "onChatProgress" | "onChatPull"
+  "chatStatus" | "chatAsk" | "chatStop" | "chatReset" | "chatPull" | "chatCancelPull" | "chatOpenOllama" | "personSummaries" | "personSummary" | "personSummaryStop" | "onChatProgress" | "onChatPull"
 >;
 
 const PROPOSALS: ChatProposal[] = [
@@ -31,6 +31,8 @@ let models: ChatModel[] = [];
 let stopped = new Set<string>();
 let pullCancelled = false;
 let delay = 0;
+let summaries: Record<string, Record<string, PersonSummary>> = {};
+let summarySeq = 0;
 
 function presetFromUrl(): Preset {
   const v = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("chat");
@@ -45,6 +47,8 @@ export function resetMockChat(preset: Preset = presetFromUrl(), stepDelay = 0) {
   stopped = new Set();
   pullCancelled = false;
   delay = stepDelay;
+  summaries = {};
+  summarySeq++;
 }
 resetMockChat();
 
@@ -125,6 +129,26 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
     },
     async chatOpenOllama() {
       running = true;
+    },
+    async personSummaries(mailboxId) {
+      return structuredClone(summaries[mailboxId] ?? {});
+    },
+    async personSummary({ mailboxId, address, messages, model, french }) {
+      const seq = ++summarySeq;
+      if (!running) throw codedError("other", "ollama_unreachable", {});
+      if (!models.some((m) => m.name === model)) throw codedError("other", "chat_model_missing", { model });
+      const found = await search(mailboxId, `{from:"${address}" to:"${address}" cc:"${address}"}`, 2);
+      for (let i = 0; i < 6; i++) await wait();
+      if (seq !== summarySeq) return null;
+      if (found.items.length === 0) throw codedError("other", "chat_no_answer", {});
+      const subjects = [...new Set(found.items.map((m) => m.subject.replace(/^(re|fwd?)\s*:\s*/i, "")))].map((s) => `“${s}”`);
+      const text = french ? `Vous parlez surtout de ${subjects.join(" et de ")}.` : `You mostly talk about ${subjects.join(" and ")}.`;
+      const summary = { text, model, messages };
+      summaries[mailboxId] = { ...summaries[mailboxId], [address]: summary };
+      return summary;
+    },
+    async personSummaryStop() {
+      summarySeq++;
     },
     onChatProgress: (cb) => subscribe(progress, cb),
     onChatPull: (cb) => subscribe(pulls, cb),
