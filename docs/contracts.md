@@ -1283,7 +1283,8 @@ summary when it asks for one.
 `file` = `{ index, name }` of an attached file; `key` = the annotation key, which a new index does
 not change). `chat/sources.rs` compares each sentence with the emails of its part: a reference that
 does not fit is replaced by the email that does, or removed. The window shows `[12]`, which opens
-the email; copied text has the source in full (`src/lib/citations.ts`).
+the email; copied text has the author and date instead, then the list of the
+sources in full, or the only source in full (`src/lib/citations.ts`).
 
 Sentences about people (`chat/person.rs`, `src/summaryStore.ts`): the model gets the subject and
 the first words of at most 24 emails spread over the whole period, one per conversation, never the

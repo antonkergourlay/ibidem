@@ -9,7 +9,7 @@ import { activeModel, useChat, type ChatMessage } from "../chatStore";
 import { useDictation } from "../dictationStore";
 import { getLocale, t, tn } from "../i18n";
 import { displaySubject } from "../lib/backendText";
-import { copyWithSources, sourceText, withSources } from "../lib/citations";
+import { copyWithSources, sourceData, sourceText, withSources } from "../lib/citations";
 import { modelLabel, parseAnswer, plainAnswer, type Inline } from "../lib/chatText";
 import { formatDate, formatDecimalSize } from "../lib/format";
 import { useStore } from "../store";
@@ -484,7 +484,7 @@ function AnswerView({ message: m, question: asked, last }: { message: ChatMessag
           role="button"
           tabIndex={0}
           className="chat-ref"
-          data-copy={sourceText(known.source)}
+          {...sourceData(known.source)}
           onClick={open}
           onKeyDown={(e) => {
             if (e.key !== "Enter" && e.key !== " ") return;

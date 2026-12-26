@@ -95,7 +95,10 @@ describe("chat panel", () => {
     await waitFor(() => expect(copy).toHaveBeenCalled());
     const text = copy.mock.calls[0]![0];
     expect(text).not.toMatch(/\[M\d|##/);
-    expect(text.match(/\[email from /g)).toHaveLength(thread.length);
+    // each email by its author and date after what it says, and in full in the list at the end
+    const [said = "", list = ""] = text.split("\n\nSources\n");
+    expect(said.match(/\[[^\]]+, \w+ \d+, \d{4}[^\]]*\]/g)).toHaveLength(thread.length);
+    expect(list.match(/^- email from .+”/gm)).toHaveLength(thread.length);
     fireEvent.keyDown(refs[0]!, { key: "Enter" });
     await waitFor(() => expect(useStore.getState().openId).toBe(thread[0]!.id));
     // an email alone in its conversation has one button
@@ -123,7 +126,8 @@ describe("chat panel", () => {
     const copy = vi.spyOn(mockApi, "copyText");
     fireEvent.click(button);
     await waitFor(() => expect(copy).toHaveBeenCalled());
-    expect(copy.mock.calls[0]![0]).toContain(`${name} [attached file “${name}”, email from `);
+    expect(copy.mock.calls[0]![0]).toContain(`${name} [“${name}”, `);
+    expect(copy.mock.calls[0]![0]).toContain(`\n- attached file “${name}”, email from `);
     const keep = vi.spyOn(mockApi, "addNote");
     fireEvent.click(within(screen.getByTestId("chat-answer")).getByTestId("keep"));
     await waitFor(() => expect(keep).toHaveBeenCalled());

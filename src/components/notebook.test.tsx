@@ -6,6 +6,7 @@ import { mockApi, resetMock } from "../api/mock";
 import { resetChat, useChat } from "../chatStore";
 import { setLang } from "../i18n";
 import { filterNotes, noteToCopy } from "../lib/noteText";
+import { sourceText } from "../lib/citations";
 import { resetNotebook, useNotebook } from "../notebookStore";
 import { resetStore, useStore } from "../store";
 import { resetNotebookPlace } from "./NotebookView";
@@ -105,7 +106,7 @@ describe("notebook", () => {
     const copy = vi.spyOn(mockApi, "copyText");
     fireEvent.click(screen.getAllByTestId("note-copy")[0]!);
     await waitFor(() => expect(copy).toHaveBeenCalled());
-    expect(copy.mock.calls[0]![0]).toMatch(/^“Second”\n\[email from .+, .+\d{4}, “.+”\]$/);
+    expect(copy.mock.calls[0]![0]).toMatch(/^“Second”\n\[email from .+, .+\d{4}, .+M, “.+”\]$/);
 
     act(() => useStore.setState({ toasts: [] }));
     fireEvent.click(screen.getAllByTestId("note-remove")[0]!);
@@ -134,7 +135,7 @@ describe("notebook", () => {
   it("writes the sources of an AI text in place of its references", () => {
     const source = { mailbox_id: "m", key: "mid:1", from: "Paul Martin", date: 1552392000, subject: "Bridge" };
     const note = { id: "1", kind: "summary" as const, title: "Summary of Paul", model: "qwen3.5:9b", created_at: 1, text: "## Works\n- It **leaks** [M3].\n- Unknown [M9].", sources: [{ ...source, reference: "M3" }] };
-    expect(noteToCopy(note)).toBe("Summary of Paul\n\nWorks\n- It leaks [email from Paul Martin, Mar 12, 2019, “Bridge”].\n- Unknown.");
+    expect(noteToCopy(note)).toBe(`Summary of Paul\n\nWorks\n- It leaks ${sourceText(source)}.\n- Unknown.`);
     expect(filterNotes([note], "bridge MARTIN")).toHaveLength(1);
     expect(filterNotes([note], "bridge dupont")).toHaveLength(0);
   });

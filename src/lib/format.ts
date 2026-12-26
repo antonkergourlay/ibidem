@@ -40,6 +40,14 @@ export function formatDate(ts: number | null, locale: string): string {
   return safeFormat(locale, { dateStyle: "medium" }, d);
 }
 
+/** Time without the date, in local time ("10:30 AM", "10:30"); "" for an unknown date. */
+export function formatTime(ts: number | null, locale: string): string {
+  if (ts === null || !Number.isFinite(ts)) return "";
+  const d = new Date(ts * 1000);
+  if (Number.isNaN(d.getTime())) return "";
+  return safeFormat(locale, { timeStyle: "short" }, d);
+}
+
 /** Month and year in local time ("Mar 2019", "mars 2019"); "" for an unknown date. */
 export function formatMonth(ts: number | null, locale: string): string {
   if (ts === null || !Number.isFinite(ts)) return "";

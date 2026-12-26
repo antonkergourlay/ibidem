@@ -106,7 +106,8 @@ describe("full summary of a person", () => {
     await waitFor(() => expect(copy).toHaveBeenCalled());
     expect(copy.mock.calls[0]?.[0]).not.toContain("#");
     expect(copy.mock.calls[0]?.[0]).not.toMatch(/\[M?\d+\]/);
-    expect(copy.mock.calls[0]?.[0]).toMatch(/\[email from Olivia Bennett, .+ 20\d\d, “.+”\]/);
+    expect(copy.mock.calls[0]?.[0]).toMatch(/ \[Olivia Bennett, .+ 20\d\d[^\]]*\]/);
+    expect(copy.mock.calls[0]?.[0]).toMatch(/\n\nSources\n- email from .+, .+ 20\d\d, .+M, “.+”/);
   });
 
   it("opens the email behind a number, and comes back", async () => {

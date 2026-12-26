@@ -239,7 +239,14 @@ fn push(out: &mut String, sentence: &str, refs: &[usize]) {
     if !out.is_empty() && !out.ends_with(' ') && !text.starts_with([' ', ',', ';', '.', ')']) {
         out.push(' ');
     }
-    let said = text.trim_end_matches(['.', '!', '?', '…', ':', ';', ',']);
+    let mut said = text.trim_end_matches(['.', '!', '?', '…', ':', ';', ',']);
+    // The point of `et suiv.` stays with its word.
+    let word = last_word(said).to_lowercase();
+    if text.get(said.len()..) == Some(".")
+        && (SHORT.contains(&word.as_str()) || SHORT_AT_END.contains(&word.as_str()))
+    {
+        said = text;
+    }
     out.push_str(said.trim_end());
     if !refs.is_empty() {
         let list: Vec<String> = refs.iter().map(|n| format!("M{n}")).collect();
@@ -249,7 +256,57 @@ fn push(out: &mut String, sentence: &str, refs: &[usize]) {
     out.push_str(space);
 }
 
-/// A paragraph cut after each sentence; `M. Dupont` and `n. 3` are not ends.
+/// Words cut short: their point ends no sentence.
+const SHORT: [&str; 62] = [
+    "adr", "app", "approx", "art", "av", "bat", "bibl", "bld", "boul", "bull", "cap", "cf", "chap",
+    "coll", "col", "dept", "dir", "doc", "éd", "ed", "env", "ép", "ex", "fasc", "fig", "figs",
+    "fol", "hab", "ing", "imp", "inv", "jr", "lib", "max", "min", "mme", "mlle", "mm", "ms", "no",
+    "nos", "obs", "op", "p", "par", "pl", "pp", "prof", "réf", "ref", "rev", "rép", "sér", "ser",
+    "st", "ste", "sect", "tab", "tél", "tel", "tom", "vol",
+];
+/// Those that can also be the last word of a sentence.
+const SHORT_AT_END: [&str; 7] = ["al", "cit", "etc", "ibid", "id", "seq", "suiv"];
+
+/// The word that a point follows, without what opens or joins it: `(p`, `J.-P`.
+fn last_word(text: &str) -> &str {
+    text.rsplit(|c: char| !c.is_alphanumeric())
+        .next()
+        .unwrap_or("")
+}
+
+/// The point after `before` belongs to a word cut short, given what follows it.
+fn cut_short(before: &str, next: &str) -> bool {
+    let word = last_word(before);
+    if word.is_empty() || !word.chars().all(char::is_alphabetic) {
+        // `12. 3`, but `en 1883. 12 ouvriers`
+        return next.starts_with(|c: char| c.is_ascii_digit()) && word.len() < 4;
+    }
+    let lower = word.to_lowercase();
+    let known = |list: &[&str]| list.contains(&lower.as_str());
+    if known(&SHORT_AT_END) {
+        return !next.starts_with(|c: char| c.is_uppercase() || c == '«');
+    }
+    // An initial (`M. L. Grüner`), a title (`Dr. Roche`), a word without a vowel (`bd.`).
+    let length = lower.chars().count();
+    length == 1
+        || known(&SHORT)
+        || (length == 2 && word.starts_with(char::is_uppercase))
+        || !lower.contains(|c: char| "aeiouyàâäéèêëîïôöùûüœæ".contains(c))
+        // Any other word before a number: `série. 6` is rare, `spéc. 12` is not.
+        || (length < 5 && next.starts_with(|c: char| c.is_ascii_digit()))
+}
+
+/// Inside `(…)` or `« … »`, closed further on.
+fn inside(before: &str, rest: &str) -> bool {
+    [('(', ')'), ('[', ']'), ('«', '»')]
+        .iter()
+        .any(|(open, close)| {
+            let count = |c: char| before.chars().filter(|x| *x == c).count();
+            count(*open) > count(*close) && rest.contains(*close)
+        })
+}
+
+/// A paragraph cut after each sentence; `M. Dupont`, `vol. 12` and `(p. 207 et suiv.)` hold none.
 fn sentences(text: &str) -> Vec<&str> {
     let mut out = Vec::new();
     let mut from = 0;
@@ -259,20 +316,20 @@ fn sentences(text: &str) -> Vec<&str> {
         }
         let after = i + c.len_utf8();
         let rest = text.get(after..).unwrap_or("");
-        let next = rest.trim_start_matches([' ', '\u{a0}', '»', '"']);
+        let next = rest.trim_start_matches([' ', '\u{a0}', '\u{202f}', '»', '"', '”', ')']);
         let before = text.get(from..i).unwrap_or("");
-        let word = before.rsplit([' ', '\u{a0}']).next().unwrap_or("");
-        let short = c == '.'
-            && word.chars().all(char::is_alphabetic)
-            && match word.chars().count() {
-                1 => true,
-                2 => word.starts_with(char::is_uppercase),
-                _ => false,
-            };
-        let starts = next.starts_with(|c: char| c.is_uppercase() || c.is_ascii_digit() || c == '«');
-        if next.len() < rest.len() && starts && !short {
-            let end = text.len() - next.len();
-            out.push(text.get(from..end).unwrap_or(""));
+        let starts = next
+            .starts_with(|c: char| c.is_uppercase() || c.is_ascii_digit() || "«\"“(".contains(c));
+        let gap = rest.get(..rest.len() - next.len()).unwrap_or("");
+        let end = text.len() - next.len();
+        // What closes right here does not hold the next sentence.
+        let closed = text.get(from..end).unwrap_or("");
+        if gap.contains(char::is_whitespace)
+            && starts
+            && !(c == '.' && gap.trim().is_empty() && cut_short(before, next))
+            && !inside(closed, next)
+        {
+            out.push(closed);
             from = end;
         }
     }
@@ -329,6 +386,46 @@ mod tests {
             "Le marché de 1883 et les charges de 1944 [M3, M4]."
         );
         assert_eq!(e.check("- Vous dites oui [M7]."), "- Vous dites oui [M7].");
+    }
+
+    #[test]
+    fn a_word_cut_short_does_not_cut_the_sentence() {
+        let whole = |text: &str| assert_eq!(sentences(text), [text]);
+        whole("Annales, série 6, vol. 12, article de M. L. Grüner (p. 207 et suiv.) sur le fer");
+        whole("Voir pp. 12 à 30, chap. IV, art. 7, fig. 3 et pl. XII du t. 2");
+        whole("Selon MM. J.-P. Dumas et Dr. Roche, cf. Annales, bd. 4, spéc. 12");
+        whole("Il écrit (Vol. 3. Lyon. Dumas éd.) à ce sujet");
+        whole("Elle dit : « Le toit fuit. Il faut agir. »");
+        assert_eq!(
+            sentences(
+                "Voir p. 207 et suiv. Le pont date de 1883. 12 ouvriers y sont morts (fig. 2). Fin."
+            ),
+            [
+                "Voir p. 207 et suiv. ",
+                "Le pont date de 1883. ",
+                "12 ouvriers y sont morts (fig. 2). ",
+                "Fin."
+            ]
+        );
+        let e = Emails::new(
+            [
+                (1, "2012-05-03 Odile Annales des mines, série 6, vol. 12, article de M. L. Grüner sur l'acier (p. 207 et suiv.)."),
+                (2, "2012-05-03 Odile Les rivets du pont tiennent par serrage."),
+            ]
+            .into_iter(),
+        );
+        for refs in ["", " [M1]", " [M2]"] {
+            assert_eq!(
+                e.check(&format!(
+                    "- Annales des mines, série 6, vol. 12, article de M. L. Grüner sur l'acier (p. 207 et suiv.){refs}."
+                )),
+                "- Annales des mines, série 6, vol. 12, article de M. L. Grüner sur l'acier (p. 207 et suiv.) [M1]."
+            );
+        }
+        assert_eq!(
+            e.check("Annales des mines, article de M. L. Grüner, p. 207 et suiv."),
+            "Annales des mines, article de M. L. Grüner, p. 207 et suiv. [M1]"
+        );
     }
 
     #[test]
