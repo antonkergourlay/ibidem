@@ -84,7 +84,7 @@ describe("chat panel", () => {
   });
 
   it("goes on with a download after a restart, and forgets a cancelled one", async () => {
-    resetMockChat("off", 15);
+    resetMockChat("off", 60);
     await openChat();
     fireEvent.click(await screen.findByTestId("chat-install-go"));
     const stored = () => (JSON.parse(window.localStorage.getItem("mbox-viewer.chat") ?? "{}") as { pending?: string }).pending;
