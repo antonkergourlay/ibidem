@@ -3,6 +3,8 @@
   flex-direction: column;
   min-height: 0;
   overflow-y: auto;
+  /* a scroll bar that takes room (Windows) leaves more to the names */
+  scrollbar-width: thin;
   padding: 12px 12px 0;
   background: var(--bg);
   user-select: none;
@@ -229,7 +231,11 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.lb-more {
+  padding-right: 0;
+}
 .lb-count {
+  margin-left: -6px;
   font-size: var(--fs-xs);
   color: var(--text-3);
   font-variant-numeric: tabular-nums;
