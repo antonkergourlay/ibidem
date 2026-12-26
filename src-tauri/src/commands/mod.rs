@@ -1066,6 +1066,48 @@ pub async fn person_summary_stop(chat: State<'_, Arc<crate::chat::Chat>>) -> Res
     Ok(())
 }
 
+/// The notes of the user, the last one kept first.
+#[tauri::command]
+pub async fn get_notebook(state: State<'_, AppState>) -> Result<Vec<crate::notebook::Note>> {
+    let state = state.inner().clone();
+    blocking(move || state.notebook()).await
+}
+
+/// Keeps a passage or a text of the model with its sources; the note already there when the same
+/// one was kept before.
+#[tauri::command]
+pub async fn add_note(
+    state: State<'_, AppState>,
+    note: crate::notebook::NewNote,
+) -> Result<crate::notebook::Note> {
+    let state = state.inner().clone();
+    blocking(move || state.add_note(note)).await
+}
+
+#[tauri::command]
+pub async fn remove_note(state: State<'_, AppState>, id: String) -> Result<()> {
+    let state = state.inner().clone();
+    blocking(move || state.remove_note(&id)).await
+}
+
+/// Puts back a note just removed.
+#[tauri::command]
+pub async fn restore_note(state: State<'_, AppState>, note: crate::notebook::Note) -> Result<()> {
+    let state = state.inner().clone();
+    blocking(move || state.restore_note(note)).await
+}
+
+/// Where the email of a source is now; `null` when no open mailbox has it.
+#[tauri::command]
+pub async fn find_note_source(
+    state: State<'_, AppState>,
+    mailbox_id: String,
+    key: String,
+) -> Result<Option<crate::notebook::FoundSource>> {
+    let state = state.inner().clone();
+    blocking(move || Ok(state.find_note_source(&mailbox_id, &key))).await
+}
+
 /// Downloads a model, and Ollama first when it is missing (`chat-pull` events); `false` when cancelled.
 #[tauri::command]
 pub async fn chat_pull(

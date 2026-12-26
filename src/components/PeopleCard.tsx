@@ -13,6 +13,7 @@ import { CopyButton } from "./AnnotationBits";
 import { SourcedText } from "./SourcedText";
 import { UnreadFiles } from "./UnreadFiles";
 import { PaperclipIcon, SearchIcon } from "./Icons";
+import { KeepButton } from "./KeepButton";
 
 /** Avatar with the initials of a person, tinted with the colour of the person. */
 export function Avatar({ person, size }: { person: Pick<Person, "name" | "address">; size: "s" | "l" }) {
@@ -135,7 +136,7 @@ function FullText({ text, sources }: { text: string; sources: readonly Cited[] }
 }
 
 /** What the emails with the person say, written part by part from their text. */
-function SummaryFull({ summary }: { summary: Summary }) {
+function SummaryFull({ summary, person, mailboxId }: { summary: Summary; person: Person; mailboxId: string }) {
   const { sentence, full, complete, busy, held, error, available, want } = summary;
   const copyFull = useStore((s) => s.copySummary);
   const paused = useChat((s) => s.busy);
@@ -196,6 +197,19 @@ function SummaryFull({ summary }: { summary: Summary }) {
                 {t("reader.copyShort")}
               </button>
             )}
+            {full && full.text !== "" && (
+              <KeepButton
+                className="pp-summary-redo pp-keep"
+                note={{
+                  mailbox_id: mailboxId,
+                  kind: "summary",
+                  text: full.text,
+                  title: t("people.full.strip", { name: person.name ?? person.address }),
+                  model: full.model,
+                  sources: sources.map(({ reference, key, file }) => ({ reference, key, ...(file && { file }) })),
+                }}
+              />
+            )}
             {available && !complete && (
               <button type="button" className="pp-summary-redo" data-testid="people-full-resume" onClick={() => want(false)}>
                 {t("people.full.resume")}
@@ -215,7 +229,7 @@ function WithSummary({ person, mailboxId, children }: { person: Person; mailboxI
     <>
       <SummarySentence summary={summary} />
       {children}
-      <SummaryFull summary={summary} />
+      <SummaryFull summary={summary} person={person} mailboxId={mailboxId} />
     </>
   );
 }

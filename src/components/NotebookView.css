@@ -1,0 +1,161 @@
+/* Notebook: one column of cards. The header is the one of the People view. */
+.notebook {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+  container: notebook / inline-size;
+}
+.nb-head {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.nb-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+}
+.nb-list {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.nb-note {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  overflow-wrap: anywhere;
+}
+.nb-note p,
+.nb-note h2,
+.nb-note h4 {
+  margin: 0;
+}
+.nb-kind {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--fs-s);
+  color: var(--text-2);
+}
+.nb-note-title {
+  font-size: var(--fs-l);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.nb-text {
+  line-height: 1.6;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.nb-text.is-folded {
+  max-height: 14.4em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 75%, transparent);
+  mask-image: linear-gradient(#000 75%, transparent);
+}
+/* the list of notes is one already */
+.nb-text ul {
+  list-style: disc;
+}
+.nb-passage {
+  white-space: pre-line;
+}
+.nb-link {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--fs-s);
+  font-weight: 500;
+}
+.nb-link:hover {
+  text-decoration: underline;
+}
+.nb-sources {
+  display: grid;
+  /* the marks line up with the text */
+  margin: 0 -12px;
+  padding: 0;
+  list-style: none;
+}
+.nb-sources button {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  text-align: left;
+}
+.nb-sources button:hover {
+  background: var(--hover);
+}
+.nb-source-mark {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+}
+.nb-source-mark svg {
+  vertical-align: middle;
+}
+.nb-source-subject,
+.nb-source-meta {
+  display: block;
+}
+.nb-source-meta {
+  font-size: var(--fs-s);
+  color: var(--text-2);
+}
+.nb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.nb-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 44ch;
+  margin: 12vh auto 0;
+  color: var(--text-2);
+  text-align: center;
+}
+.nb-empty p {
+  margin: 0;
+}
+.nb-next {
+  display: flex;
+  height: auto;
+  min-height: 34px;
+  margin: 16px auto 0;
+  white-space: normal;
+}
+@container notebook (max-width: 420px) {
+  .nb-scroll {
+    padding: 12px;
+  }
+  .nb-note {
+    padding: 14px;
+  }
+  .nb-head .pp-filter {
+    flex: 1 1 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+}

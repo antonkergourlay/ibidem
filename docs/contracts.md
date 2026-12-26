@@ -1209,6 +1209,26 @@ when the mailbox is removed or rebuilt (the staging directory replaces the old o
   `total` is 0: `No person matches the query.` if `--query` has at least one word, else
   `No person in this mailbox.` (the JSON output is the same in both cases).
 
+## Notebook
+
+Texts that the user chose to keep: a passage selected in an email, a summary or an answer of the
+local model. `src-tauri/src/notebook.rs` (feature `gui`), mirrored in `src/api/types.ts` (`Note*`);
+`src/notebookStore.ts`, `src/components/NotebookView.tsx`, `src/components/KeepButton.tsx`.
+
+| Command | Parameters | Result |
+|---|---|---|
+| `get_notebook` | | `Note[]`, the last one kept first |
+| `add_note` | `note`: `NewNote` | `Note`. A source is given by `id`, or by stable `key`; the backend reads its sender, date and subject from the index. The same text with the same sources is kept once: the note already there is returned. Errors `message_not_found` (passage), `mailbox_not_ready` |
+| `remove_note` | `id` | nothing |
+| `restore_note` | `note`: `Note` | nothing; puts back a note just removed, in its place |
+| `find_note_source` | `mailboxId`, `key` | `{ mailbox_id, id }` of the email now: in its mailbox, else in any other one opened; `null` when it is in none |
+
+One notebook for every mailbox: `notebook.json` of the data folder (`{ version: 1, notes }`, oldest
+first). Removing a mailbox leaves it as it is: each source keeps a copy of the sender, date and
+subject, and its annotation key (`mid:` or `h:`), which does not change with the index. A file that
+cannot be read is an error and is never replaced. The archives stay read-only, and nothing of the
+notebook is given to the model, the command line or the MCP server.
+
 ## Chat
 
 Chat about one mailbox with a model run by Ollama on this computer. `src-tauri/src/chat/`,
@@ -2223,6 +2243,7 @@ names a flag that is neither a command of the table nor an early flag (`--mcp`, 
 | `get_app_version` | `--version` |
 | `join_archives` | excluded: joining opened mailboxes, only in the window |
 | `chat_status`, `chat_ask`, `chat_stop`, `chat_reset`, `chat_pull`, `chat_cancel_pull`, `chat_open_ollama` | excluded: a conversation with a model of Ollama, only in the window |
+| `get_notebook`, `add_note`, `remove_note`, `restore_note`, `find_note_source` | excluded: the notebook of the user, read and filled in the window |
 | `person_summaries`, `person_summary`, `person_full_summary`, `person_source`, `person_summary_stop` | excluded: a sentence of a model of Ollama in the People view, only in the window |
 | `dictation_status`, `dictation_install`, `dictation_cancel_install`, `dictation_start`, `dictation_stop`, `dictation_cancel` | excluded: dictation of a question in the chat panel, only in the window |
 | `check_for_update`, `startup_update_check`, `get_update_status` | excluded (window only, v0.12): the command line and the Docker image never check for updates; compare `--version` with the releases page |

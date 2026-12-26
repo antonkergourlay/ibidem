@@ -1,0 +1,13 @@
+.msg-body {
+  position: relative;
+}
+/* above the cover of the HTML body */
+.keep-selection {
+  position: absolute;
+  z-index: 2;
+  box-shadow: var(--shadow-pop);
+}
+/* the text around shows through a translucent button */
+.keep-selection:hover {
+  opacity: 1;
+}

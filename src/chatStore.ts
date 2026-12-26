@@ -41,6 +41,8 @@ export interface ChatMessage {
   /** Attached files of that email that could not be read. */
   unread: UnreadFile[];
   error: string | null;
+  /** The model that answers. */
+  model: string;
   /** Question: what it asks the summary of. */
   summaryOf: SummaryOf | null;
 }
@@ -126,7 +128,7 @@ function initial() {
 /** The email shown in the reading pane, once it is there. */
 function openMailId(): number | null {
   const main = useStore.getState();
-  return main.detailStatus === "ready" && !main.peopleOpen ? main.openId : null;
+  return main.detailStatus === "ready" && !main.peopleOpen && !main.notebookOpen ? main.openId : null;
 }
 
 export const useChat = create<ChatState>((set, get) => {
@@ -262,7 +264,7 @@ export const useChat = create<ChatState>((set, get) => {
       if (!text || s.busy || !model || mailbox?.status !== "ready") return;
       get().followMailbox(mailbox.id);
       const { session } = get();
-      const blank = { steps: [], sources: [], cut: false, partial: false, unread: [], error: null, summaryOf };
+      const blank = { steps: [], sources: [], cut: false, partial: false, unread: [], error: null, model, summaryOf };
       set((c) => ({
         busy: true,
         messages: [

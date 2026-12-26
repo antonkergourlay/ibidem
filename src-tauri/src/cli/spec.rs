@@ -902,6 +902,26 @@ pub static GUI_COVERAGE: &[(&str, Coverage)] = &[
         Coverage::Excluded("People view: a sentence of a model of Ollama, only in the window"),
     ),
     (
+        "get_notebook",
+        Coverage::Excluded("notebook of the user: read and filled in the window"),
+    ),
+    (
+        "add_note",
+        Coverage::Excluded("notebook of the user: read and filled in the window"),
+    ),
+    (
+        "remove_note",
+        Coverage::Excluded("notebook of the user: read and filled in the window"),
+    ),
+    (
+        "restore_note",
+        Coverage::Excluded("notebook of the user: read and filled in the window"),
+    ),
+    (
+        "find_note_source",
+        Coverage::Excluded("notebook of the user: read and filled in the window"),
+    ),
+    (
         "dictation_status",
         Coverage::Excluded("dictation of a question in the chat panel, only in the window"),
     ),

@@ -460,6 +460,11 @@
 .pp-summary-redo:hover {
   text-decoration: underline;
 }
+.pp-keep {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
 /* Full summary: the searches stay at hand above it. */
 .pp-full {
   display: grid;
@@ -517,7 +522,9 @@
 }
 .pp-full-actions {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 16px;
   margin-left: auto;
 }
 .pp-facts {

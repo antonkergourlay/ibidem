@@ -24,6 +24,9 @@ the mailboxes already imported). It adds a chat with a local model through Ollam
   turn, tested with a scripted model), `person.rs` (one sentence per person, kept on disk), `mod.rs` (sessions, model for the memory of the computer).
   Contract: `docs/contracts.md`, "Chat".
 - `src/chatStore.ts`, `src/summaryStore.ts`, `src/components/ChatPanel.tsx`, `src/lib/chatText.ts`, `src/api/mockChat.ts`.
+- `src-tauri/src/notebook.rs`, `src/notebookStore.ts`, `src/components/NotebookView.tsx`,
+  `src/components/KeepButton.tsx`: notebook of the texts kept by the user, with their sources.
+  Contract: `docs/contracts.md`, "Notebook".
 - `src-tauri/src/dictation/`: dictation of a question (microphone, download of the speech model,
   recognition inside the app). `src/dictationStore.ts`, `src/components/Dictation.tsx`,
   `src/api/mockDictation.ts`. Contract: `docs/contracts.md`, "Dictation".

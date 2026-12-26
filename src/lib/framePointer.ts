@@ -4,6 +4,9 @@
 // does the work: links, cursor, selection of text and copy. Chromium runs the listeners: the frame
 // keeps its own behaviour and this file is not used.
 
+/** Event of the window: the selection may have changed inside the frame. */
+export const FRAME_SELECTION = "mbx-frame-selection";
+
 /** `true` when listeners attached to `doc` by the page run. */
 export function listenersRun(doc: Document): boolean {
   let ran = false;

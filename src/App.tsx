@@ -12,6 +12,7 @@ import { MailboxState } from "./components/MailboxState";
 import { MessageList } from "./components/MessageList";
 import { MessageView } from "./components/MessageView";
 import { ModelPrompt } from "./components/ModelPrompt";
+import { NotebookView } from "./components/NotebookView";
 import { OpenButton } from "./components/OpenButton";
 import { PeopleView } from "./components/PeopleView";
 import { SearchBar } from "./components/SearchBar";
@@ -56,7 +57,7 @@ function useShortcuts() {
       }
       // Cmd/Ctrl+A: all loaded messages (outside input fields, list displayed)
       if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "a") {
-        if (isEditableTarget(e.target) || s.helpOpen || s.dialog || s.peopleOpen || s.results.length === 0) return;
+        if (isEditableTarget(e.target) || s.helpOpen || s.dialog || s.peopleOpen || s.notebookOpen || s.results.length === 0) return;
         if (!document.querySelector("[data-testid=message-list]")) return;
         e.preventDefault();
         s.selectAll();
@@ -70,6 +71,8 @@ function useShortcuts() {
         else if (s.peopleOpen) {
           // a dialog open above the view (settings, tags, folders) handles Escape itself first
           if (!s.settingsOpen && !s.dialog && !s.tagPicker) s.closePeople();
+        } else if (s.notebookOpen) {
+          if (!s.settingsOpen && !s.dialog && !s.tagPicker) s.closeNotebook();
         } else if (s.selectedIds.length > 1) s.clearSelection();
         else if (s.openId !== null) s.closeMessage();
         return;
@@ -77,7 +80,7 @@ function useShortcuts() {
       if (s.helpOpen || isEditableTarget(e.target)) return;
       // the message shortcuts do not reach the hidden list; the table has its own arrow keys
       const messageKey = ["j", "k", "ArrowDown", "ArrowUp", "Enter", "t"].includes(e.key);
-      if (s.peopleOpen && messageKey) return;
+      if ((s.peopleOpen || s.notebookOpen) && messageKey) return;
 
       const onControl = e.target instanceof HTMLElement && e.target.closest("button, a, [role=menu], [role=dialog]") !== null;
       switch (e.key) {
@@ -137,9 +140,17 @@ function MainPane() {
   const readerVisible = useStore((s) => s.readerVisible) && fits;
   const openId = useStore((s) => s.openId);
   const peopleOpen = useStore((s) => s.peopleOpen);
+  const notebookOpen = useStore((s) => s.notebookOpen);
 
   if (!mailbox) {
     return <section className="main" />;
+  }
+  if (notebookOpen) {
+    return (
+      <section className="main split people">
+        <NotebookView />
+      </section>
+    );
   }
   // `stale`: the backend has no open index for a changed file (search impossible):
   // reindexing is offered instead of an empty list.

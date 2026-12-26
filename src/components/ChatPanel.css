@@ -436,6 +436,11 @@
 }
 
 /* summary of an email: its text, for another document */
+.chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
 .chat-copy {
   display: inline-flex;
   align-items: center;

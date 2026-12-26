@@ -19,6 +19,7 @@ import {
   type ChatAnswer,
   type ChatProgress,
   type ChatPull,
+  type Note,
   type PersonSummary,
   type ChatStatus,
   type DictationLevel,
@@ -169,6 +170,12 @@ export const tauriApi: Api = {
   personSummaryStop: () => invoke<void>("person_summary_stop"),
   onChatProgress: (cb) => listen<ChatProgress>(EVENTS.chatProgress, (e) => cb(e.payload)),
   onChatPull: (cb) => listen<ChatPull>(EVENTS.chatPull, (e) => cb(e.payload)),
+
+  getNotebook: () => invoke<Note[]>("get_notebook"),
+  addNote: (note) => invoke<Note>("add_note", { note }),
+  removeNote: (id) => invoke<void>("remove_note", { id }),
+  restoreNote: (note) => invoke<void>("restore_note", { note }),
+  findNoteSource: (mailboxId, key) => invoke<{ mailbox_id: string; id: number } | null>("find_note_source", { mailboxId, key }),
 
   dictationStatus: () => invoke<DictationStatus>("dictation_status"),
   dictationInstall: () => invoke<boolean>("dictation_install"),

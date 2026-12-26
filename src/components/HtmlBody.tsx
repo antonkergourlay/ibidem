@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { getApi, type InlineImage } from "../api";
 import { t } from "../i18n";
 import { createHeightTracker, measureContentHeight } from "../lib/autoHeight";
-import { listenersRun, relayPointer } from "../lib/framePointer";
+import { FRAME_SELECTION, listenersRun, relayPointer } from "../lib/framePointer";
 import { buildSrcDoc, sanitizeEmailHtml } from "../lib/sanitize";
 import { listenZoom, useReaderZoom, type ZoomAnchor } from "../readerZoom";
 import { useStore } from "../store";
@@ -232,6 +232,12 @@ export function HtmlBody({ html, inlineImages, allowRemote, onBlocked, onBlank }
     };
     doc.addEventListener("keydown", onKeyDown);
 
+    // a passage may be selected: the button that keeps it is in the page (Chromium; WebKit has the
+    // mouse of the page itself)
+    const onSelection = () => window.dispatchEvent(new Event(FRAME_SELECTION));
+    doc.addEventListener("mouseup", onSelection);
+    doc.addEventListener("keyup", onSelection);
+
     const place = (x: number, y: number) => {
       const f = frame.getBoundingClientRect();
       return { x: f.left + x * scaleRef.current, y: f.top + y * scaleRef.current };
@@ -261,6 +267,8 @@ export function HtmlBody({ html, inlineImages, allowRemote, onBlocked, onBlank }
       doc.removeEventListener("click", onLinkClick);
       doc.removeEventListener("auxclick", onLinkClick);
       doc.removeEventListener("keydown", onKeyDown);
+      doc.removeEventListener("mouseup", onSelection);
+      doc.removeEventListener("keyup", onSelection);
     };
   };
 

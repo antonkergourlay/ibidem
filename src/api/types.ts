@@ -755,6 +755,52 @@ export interface PersonSummaryRequest {
 }
 
 /** Download of a model, Ollama included when it comes with it. */
+/** Notebook: text that the user kept (`src-tauri/src/notebook.rs`). */
+export type NoteKind = "passage" | "summary" | "answer";
+
+/** Attached file that a source is about. */
+export interface SourceFile {
+  index: number;
+  name: string;
+}
+
+export interface NoteSource {
+  /** `M3`, as written in the text; null for a passage. */
+  reference: string | null;
+  mailbox_id: string;
+  /** Stable key of the email: finds it again after a new index, or in another mailbox. */
+  key: string;
+  from: string;
+  /** Unix seconds. */
+  date: number | null;
+  subject: string;
+  file?: SourceFile;
+}
+
+export interface Note {
+  id: string;
+  kind: NoteKind;
+  text: string;
+  /** What the text is about: the question asked, the person summed up. */
+  title: string | null;
+  /** The model that wrote the text; null for a passage. */
+  model: string | null;
+  sources: NoteSource[];
+  /** Unix milliseconds. */
+  created_at: number;
+}
+
+/** Text to keep; the backend reads the sender, date and subject of the sources. */
+export interface NewNote {
+  mailbox_id: string;
+  kind: NoteKind;
+  text: string;
+  title: string | null;
+  model: string | null;
+  /** By `id`, or by stable `key` when the id is not known. */
+  sources: ({ reference: string | null; file?: SourceFile } & ({ id: number } | { key: string }))[];
+}
+
 export interface ChatPull {
   model: string;
   done: number;

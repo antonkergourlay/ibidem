@@ -27,6 +27,8 @@ pub mod mcp;
 pub mod messages;
 pub mod model;
 mod net;
+#[cfg(feature = "gui")]
+pub mod notebook;
 pub mod query;
 pub mod settings;
 pub mod state;

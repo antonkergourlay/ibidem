@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { IndexingProgress, LabelCount, MailboxInfo, MailboxKind } from "../api";
 import { getLocale, t, tn } from "../i18n";
 import { formatNumber, formatSize } from "../lib/format";
@@ -8,6 +8,7 @@ import { indexNeedsRebuild, mailboxLabel, mailboxWarnings, sourceText, sourceTit
 import { labelTerm, queryHasTerm, selectTerm, sidebarSelectHandlers } from "../lib/query";
 import { loadJson, saveJson } from "../lib/storage";
 import { useLabelColors } from "../labelColors";
+import { useNotebook } from "../notebookStore";
 import { joinableArchives, useStore } from "../store";
 import {
   ArchiveIcon,
@@ -18,6 +19,7 @@ import {
   HelpIcon,
   ImportantIcon,
   InboxIcon,
+  KeepIcon,
   MailboxIcon,
   MaildirIcon,
   MboxIcon,
@@ -296,7 +298,12 @@ export function Sidebar() {
   const openPeople = useStore((s) => s.openPeople);
   const closePeople = useStore((s) => s.closePeople);
   const peopleCount = useStore((s) => (s.activeMailboxId !== null ? s.peopleCounts[s.activeMailboxId] : undefined));
+  const notebookOpen = useStore((s) => s.notebookOpen);
+  const openNotebook = useStore((s) => s.openNotebook);
+  const closeNotebook = useStore((s) => s.closeNotebook);
+  const noteCount = useNotebook((s) => s.notes?.length ?? 0);
   const [menu, setMenu] = useState<MenuState | null>(null);
+  useEffect(() => void useNotebook.getState().load(), []);
 
   const active = mailboxes.find((m) => m.id === activeId) ?? null;
   const labels = active?.status === "ready" ? sidebarLabels(active.labels) : [];
@@ -339,6 +346,7 @@ export function Sidebar() {
                 if (m.id === activeId) {
                   if (activeQuery) void runSearch("");
                   else if (peopleOpen) closePeople();
+                  else if (notebookOpen) closeNotebook();
                 } else selectMailbox(m.id);
               }}
               onContextMenu={(e) => {
@@ -376,8 +384,8 @@ export function Sidebar() {
 
       {labels.length > 0 && <Labels labels={labels} activeQuery={activeQuery} onSelect={applyLabel} />}
 
-      {active?.status === "ready" && (
-        <ul className="sb-list sb-people">
+      <ul className="sb-list sb-people">
+        {active?.status === "ready" && (
           <li>
             <button
               type="button"
@@ -393,8 +401,23 @@ export function Sidebar() {
               {peopleCount !== undefined && <span className="lb-count">{formatNumber(peopleCount, getLocale())}</span>}
             </button>
           </li>
-        </ul>
-      )}
+        )}
+        <li>
+          <button
+            type="button"
+            className={`lb-item${notebookOpen ? " is-active" : ""}`}
+            aria-pressed={notebookOpen}
+            data-testid="sidebar-notebook"
+            onClick={() => (notebookOpen ? closeNotebook() : openNotebook())}
+          >
+            <span className="lb-icon" aria-hidden="true" style={{ color: "var(--c-orange)" }}>
+              <KeepIcon />
+            </span>
+            <span className="lb-name">{t("notebook.title")}</span>
+            {noteCount > 0 && <span className="lb-count">{formatNumber(noteCount, getLocale())}</span>}
+          </button>
+        </li>
+      </ul>
 
       {active?.status === "ready" && <SidebarAnnotations />}
 

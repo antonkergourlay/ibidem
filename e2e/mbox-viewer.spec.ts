@@ -1627,6 +1627,45 @@ test.describe("Narrow columns", () => {
     });
   }
 
+  for (const width of [820, 1280]) {
+    test(`a passage and an answer are kept in the notebook, window of ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 760 });
+      await page.addInitScript(() => localStorage.setItem("mbox-viewer.columns", JSON.stringify({ sidebar: 180, list: null, chat: 280 })));
+      await gotoApp(page);
+      await search(page, "winter collection");
+      await rows(page).first().click();
+      // an HTML body: the selection is in the frame
+      const frame = page.getByTestId("message-html");
+      await frame.scrollIntoViewIfNeeded();
+      // the frame runs no script, not even those of a locator inside it
+      const at = await frame.evaluate((f: HTMLIFrameElement) => {
+        const p = [...f.contentDocument!.querySelectorAll("p")].find((e) => e.textContent?.includes("WINTER30"))!;
+        p.scrollIntoView({ block: "center" });
+        const [r, out, scale] = [p.getBoundingClientRect(), f.getBoundingClientRect(), f.getBoundingClientRect().width / f.offsetWidth];
+        return { x: out.left + (r.left + 40) * scale, y: out.top + (r.top + 8) * scale };
+      });
+      await page.mouse.click(at.x, at.y, { clickCount: 3 });
+      const keep = page.getByTestId("keep-selection");
+      await expect(keep).toBeInViewport({ ratio: 1 });
+      expect(await stickingOut(page, ".msg-body")).toEqual([]);
+      await keep.click();
+      await expect(keep).toHaveCount(0);
+      await page.getByTestId("toast-action").click();
+      const note = page.getByTestId("note");
+      await expect(note.getByTestId("note-text")).toHaveText(/^Enjoy 30% off with the code WINTER30\. Free shipping/);
+      await page.getByTestId("chat-toggle").click();
+      await page.getByTestId("chat-input").fill("Find my latest invoice");
+      await page.keyboard.press("Enter");
+      await page.getByTestId("chat-panel").getByTestId("keep").click();
+      await expect(note).toHaveCount(2);
+      expect(await stickingOut(page, ".notebook")).toEqual([]);
+      expect(await stickingOut(page, ".chat")).toEqual([]);
+      await note.last().getByTestId("note-source").click();
+      await page.getByTestId("back-to-notebook").click();
+      await expect(note).toHaveCount(2);
+    });
+  }
+
   test("the button that deletes is red, the menu button of a row stands out from the row", async ({ page }) => {
     await gotoApp(page);
     const background = (selector: string) => page.locator(selector).first().evaluate((e) => getComputedStyle(e).backgroundColor);

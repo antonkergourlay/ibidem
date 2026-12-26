@@ -34,6 +34,7 @@ import {
   ZoomInIcon,
   ZoomOutIcon,
 } from "./Icons";
+import { KeepSelection } from "./KeepButton";
 import { LabelChips } from "./LabelChips";
 import "./MessageView.css";
 
@@ -530,7 +531,7 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
               </button>
             </div>
           )}
-          <div className="msg-body">
+          <KeepSelection mailboxId={mailboxId} id={s.id}>
             {renderHtml ? (
               <HtmlBody html={html} inlineImages={detail.inline_images} allowRemote={allowRemote} onBlocked={onBlocked} onBlank={onBlank} />
             ) : detail.text_body?.trim() ? (
@@ -540,7 +541,7 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
             ) : (
               <p className="reader-muted">{t("reader.noBody")}</p>
             )}
-          </div>
+          </KeepSelection>
         </>
       )}
 
@@ -624,6 +625,8 @@ export function MessageView() {
   const closeMessage = useStore((s) => s.closeMessage);
   const fromPeople = useStore((s) => s.fromPeople);
   const openPeople = useStore((s) => s.openPeople);
+  const fromNotebook = useStore((s) => s.fromNotebook);
+  const openNotebook = useStore((s) => s.openNotebook);
   const openMessage = useStore((s) => s.openMessage);
   const loadMore = useStore((s) => s.loadMore);
   const scroller = useZoomInput(openId, !(openId === null || status === "idle" || !mailboxId));
@@ -651,6 +654,11 @@ export function MessageView() {
         <button type="button" className="icon-btn" onClick={closeMessage} aria-label={t("reader.close")} title={t("reader.close")} data-testid="close-message">
           <CloseIcon />
         </button>
+        {fromNotebook && (
+          <button type="button" className="btn btn-quiet" onClick={openNotebook} data-testid="back-to-notebook">
+            <span aria-hidden="true">←</span> {t("notebook.back")}
+          </button>
+        )}
         {fromPeople && (
           <button type="button" className="btn btn-quiet" onClick={openPeople} data-testid="back-to-summary">
             <span aria-hidden="true">←</span> {t("people.full.back")}

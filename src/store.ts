@@ -262,6 +262,10 @@ export interface AppState {
   peopleOpen: boolean;
   /** The message open is the source of a summary of the People view: a button goes back to it. */
   fromPeople: boolean;
+  /** The notebook is shown in place of the list and the reading pane; `notebookStore.ts` has the notes. */
+  notebookOpen: boolean;
+  /** The message open is the source of a note: a button goes back to the notebook. */
+  fromNotebook: boolean;
   /** Address of the person shown in the card. */
   peopleSelected: string | null;
   /** Filter typed above the table (applied on the client). */
@@ -379,6 +383,8 @@ export interface AppState {
   copyAddress(address: string, title?: string): Promise<void>;
   /** Copies the full summary of a person, without its marks. */
   copySummary(text: string): Promise<void>;
+  /** Copies a note as it is, with its sources written out. */
+  copyNote(text: string): Promise<void>;
   /** Link in an email: http(s) → browser, mailto: → address copied, other scheme → toast. */
   openLink(href: string | null | undefined): Promise<void>;
 
@@ -450,6 +456,8 @@ export interface AppState {
   /** Shows the People view of the active mailbox, loading its directory when needed. */
   openPeople(): void;
   closePeople(): void;
+  openNotebook(): void;
+  closeNotebook(): void;
   /**
    * Loads the whole directory of `mailboxId`, in pages of `PEOPLE_PAGE` until `total` is reached;
    * the rows are shown as they arrive. Filtering and sorting then happen on the client.
@@ -667,6 +675,8 @@ function initialData() {
     embedding: {} as Record<string, EmbeddingProgress>,
     peopleOpen: false,
     fromPeople: false,
+    notebookOpen: false,
+    fromNotebook: false,
     peopleSelected: null as string | null,
     peopleFilter: "",
     peopleSort: "messages" as PeopleSort,
@@ -869,7 +879,7 @@ export const useStore = create<AppState>()((set, get) => ({
     annotationsSeq++;
     // A search belongs to the mailbox it was typed for: kept, it would show the next one as empty.
     const cleared = id === get().activeMailboxId ? {} : { query: "", activeQuery: "" };
-    set({ activeMailboxId: id, ...cleared, ...emptyResults, annotations: null, dialog: null, tagPicker: null });
+    set({ activeMailboxId: id, notebookOpen: false, ...cleared, ...emptyResults, annotations: null, dialog: null, tagPicker: null });
     savePrefs(get());
     const mb = get().mailboxes.find((m) => m.id === id);
     if (mb?.status === "ready") void get().runSearch();
@@ -961,7 +971,7 @@ export const useStore = create<AppState>()((set, get) => ({
 
   async runSearch(query) {
     // a search typed (or picked) by the user shows its results: the People view closes
-    if (query !== undefined) set({ query, peopleOpen: false });
+    if (query !== undefined) set({ query, peopleOpen: false, notebookOpen: false });
     const s = get();
     const mailboxId = s.activeMailboxId;
     if (!mailboxId) return;
@@ -1065,6 +1075,8 @@ export const useStore = create<AppState>()((set, get) => ({
     set({
       openId: id,
       fromPeople: false,
+      notebookOpen: false,
+      fromNotebook: false,
       selectedId: inResults ? id : cur.selectedId,
       // opening a message outside the multiple selection replaces it
       ...(inResults && !cur.selectedIds.includes(id) ? { selectedIds: [id], anchorId: id } : {}),
@@ -1107,7 +1119,7 @@ export const useStore = create<AppState>()((set, get) => ({
 
   closeMessage() {
     detailSeq++;
-    set({ openId: null, fromPeople: false, detail: null, detailStatus: "idle", detailError: null });
+    set({ openId: null, fromPeople: false, fromNotebook: false, detail: null, detailStatus: "idle", detailError: null });
   },
 
   clickRow(id, mods = {}) {
@@ -1412,6 +1424,15 @@ export const useStore = create<AppState>()((set, get) => ({
     }
   },
 
+  async copyNote(text) {
+    try {
+      await (await getApi()).copyText(text);
+      get().pushToast("success", t("notebook.copied"));
+    } catch (e) {
+      get().reportError(e);
+    }
+  },
+
   async openLink(href) {
     const mail = mailtoAddress(href);
     if (mail) {
@@ -1435,13 +1456,21 @@ export const useStore = create<AppState>()((set, get) => ({
     const s = get();
     const id = s.activeMailboxId;
     if (!id) return;
-    set({ peopleOpen: true, fromPeople: false });
+    set({ peopleOpen: true, fromPeople: false, notebookOpen: false, fromNotebook: false });
     const ready = s.mailboxes.find((m) => m.id === id)?.status === "ready";
     if (ready && (s.people?.mailboxId !== id || s.people.status === "error")) void s.loadPeople(id);
   },
 
   closePeople() {
     set({ peopleOpen: false });
+  },
+
+  openNotebook() {
+    set({ notebookOpen: true, peopleOpen: false, fromPeople: false, fromNotebook: false });
+  },
+
+  closeNotebook() {
+    set({ notebookOpen: false });
   },
 
   async loadPeople(mailboxId) {

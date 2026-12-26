@@ -278,6 +278,22 @@ export const ChatIcon = (p: IconProps) => (
     <path d="M2.5 4.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7.5l-3 3v-3a2 2 0 0 1-2-2z" />
   </Svg>
 );
+/** Notebook: a bookmark, filled once the text is kept. */
+export const KeepIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M4 2.5h8v11L8 10.25 4 13.5z" />
+  </Svg>
+);
+export const KeptIcon = (p: IconProps) => (
+  <Svg {...p} fill="currentColor">
+    <path d="M4 2.5h8v11L8 10.25 4 13.5z" />
+  </Svg>
+);
+export const TrashIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M2.75 4.25h10.5M6 4.25v-1.5h4v1.5M4 4.25l.6 9h6.8l.6-9M6.75 7v3.5M9.25 7v3.5" />
+  </Svg>
+);
 /** Summary of the open email: lines that get shorter. */
 export const SummaryIcon = (p: IconProps) => (
   <Svg {...p}>

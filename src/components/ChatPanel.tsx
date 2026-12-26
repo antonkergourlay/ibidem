@@ -3,9 +3,9 @@
 // answer lists the emails it comes from, which open in the reading pane.
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import type { ChatSource, ChatStep } from "../api";
+import type { ChatStep } from "../api";
 import { getApi } from "../api";
-import { activeModel, useChat, type ChatMessage, type SummaryOf } from "../chatStore";
+import { activeModel, useChat, type ChatMessage } from "../chatStore";
 import { useDictation } from "../dictationStore";
 import { getLocale, t, tn } from "../i18n";
 import { displaySubject } from "../lib/backendText";
@@ -15,6 +15,7 @@ import { formatDate, formatDecimalSize } from "../lib/format";
 import { useStore } from "../store";
 import { DictationButton, DictationLine, DictationNotice } from "./Dictation";
 import { ArrowUpIcon, ChatIcon, CloseIcon, CopyIcon, NewChatIcon, StopIcon } from "./Icons";
+import { KeepButton } from "./KeepButton";
 import { UnreadFiles } from "./UnreadFiles";
 import "./ChatPanel.css";
 
@@ -363,7 +364,7 @@ function Conversation() {
                 {m.text}
               </p>
             ) : (
-              <AnswerView key={m.id} message={m} summary={messages[i - 1]?.summaryOf ?? null} last={i === messages.length - 1} />
+              <AnswerView key={m.id} message={m} question={messages[i - 1] ?? null} last={i === messages.length - 1} />
             ),
           )
         )}
@@ -460,11 +461,43 @@ function openSource(id: number) {
   void s.openMessage(id);
 }
 
-function AnswerView({ message: m, summary, last }: { message: ChatMessage; summary: SummaryOf | null; last: boolean }) {
+function AnswerView({ message: m, question: asked, last }: { message: ChatMessage; question: ChatMessage | null; last: boolean }) {
+  const mailboxId = useChat((s) => s.mailboxId);
+  const summary = asked?.summaryOf ?? null;
+  const question = asked?.text ?? null;
   const retry = useChat((s) => s.retry);
   const working = m.state === "working";
   const numbers = new Map(m.sources.map((s, i) => [s.reference, { n: i + 1, source: s }]));
   const cited = m.sources.some((s) => s.cited);
+  const refs = (references: string[]) =>
+    // the sources arrive with the end of the answer; an unknown reference is not shown
+    references.map((ref) => {
+      const known = numbers.get(ref);
+      if (!known) return working ? <span key={ref} className="chat-ref pending" aria-hidden="true" /> : null;
+      const label = t("chat.source", { n: known.n, subject: known.source.subject });
+      const open = () => openSource(known.source.id);
+      return (
+        // Not a <button>: WebKit leaves its text out of a selection.
+        <span
+          key={ref}
+          role="button"
+          tabIndex={0}
+          className="chat-ref"
+          data-copy={sourceText(known.source)}
+          onClick={open}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            open();
+          }}
+          aria-label={label}
+          title={known.source.subject}
+          data-testid="chat-ref"
+        >
+          {known.n}
+        </span>
+      );
+    });
   return (
     <div className="chat-answer" data-testid="chat-answer" aria-busy={working}>
       {m.steps.length > 0 && (
@@ -479,7 +512,7 @@ function AnswerView({ message: m, summary, last }: { message: ChatMessage; summa
           ))}
         </ul>
       )}
-      {m.text !== "" && <AnswerText text={m.text} numbers={numbers} working={working} />}
+      {m.text !== "" && <AnswerText text={m.text} refs={refs} />}
       {working && m.text === "" && <p className="chat-working">{t("chat.working")}</p>}
       {m.state === "stopped" && <p className="chat-note">{t("chat.stopped")}</p>}
       {m.cut && <p className="chat-note">{t("chat.cut")}</p>}
@@ -495,11 +528,28 @@ function AnswerView({ message: m, summary, last }: { message: ChatMessage; summa
           )}
         </div>
       )}
-      {summary !== null && m.text !== "" && !working && (
-        <button type="button" className="chat-copy" onClick={() => void useStore.getState().copySummary(answerToCopy(m))} data-testid="chat-copy">
-          <CopyIcon size={13} />
-          {t("reader.copyShort")}
-        </button>
+      {m.text !== "" && !working && m.state !== "error" && (
+        <div className="chat-actions">
+          {summary !== null && (
+            <button type="button" className="chat-copy" onClick={() => void useStore.getState().copySummary(answerToCopy(m))} data-testid="chat-copy">
+              <CopyIcon size={13} />
+              {t("reader.copyShort")}
+            </button>
+          )}
+          {mailboxId !== null && (
+            <KeepButton
+              className="chat-copy"
+              note={{
+                mailbox_id: mailboxId,
+                kind: summary ? "summary" : "answer",
+                text: m.text,
+                title: question,
+                model: m.model,
+                sources: m.sources.map(({ reference, id }) => ({ reference, id })),
+              }}
+            />
+          )}
+        </div>
       )}
       {m.sources.length > 0 && (
         <section className="chat-sources" aria-label={cited ? t("chat.sources") : t("chat.sourcesRead")}>
@@ -520,9 +570,8 @@ function AnswerView({ message: m, summary, last }: { message: ChatMessage; summa
   );
 }
 
-type Numbers = Map<string, { n: number; source: ChatSource }>;
-
-function AnswerText({ text, numbers, working }: { text: string; numbers: Numbers; working: boolean }) {
+/** Text of the model; `refs` draws its references (`["M3", "M12"]`). */
+export function AnswerText({ text, refs }: { text: string; refs(references: string[]): ReactNode }) {
   const inline = (list: Inline[]): ReactNode =>
     list.map((x, i) => {
       switch (x.kind) {
@@ -533,34 +582,7 @@ function AnswerText({ text, numbers, working }: { text: string; numbers: Numbers
         case "code":
           return <code key={i}>{x.text}</code>;
         case "refs":
-          // the sources arrive with the end of the answer; an unknown reference is not shown
-          return x.refs.map((ref) => {
-            const known = numbers.get(ref);
-            if (!known) return working ? <span key={ref} className="chat-ref pending" aria-hidden="true" /> : null;
-            const label = t("chat.source", { n: known.n, subject: known.source.subject });
-            const open = () => openSource(known.source.id);
-            return (
-              // Not a <button>: WebKit leaves its text out of a selection.
-              <span
-                key={ref}
-                role="button"
-                tabIndex={0}
-                className="chat-ref"
-                data-copy={sourceText(known.source)}
-                onClick={open}
-                onKeyDown={(e) => {
-                  if (e.key !== "Enter" && e.key !== " ") return;
-                  e.preventDefault();
-                  open();
-                }}
-                aria-label={label}
-                title={known.source.subject}
-                data-testid="chat-ref"
-              >
-                {known.n}
-              </span>
-            );
-          });
+          return <Fragment key={i}>{refs(x.refs)}</Fragment>;
       }
     });
   return (

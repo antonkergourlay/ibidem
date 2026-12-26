@@ -7,6 +7,8 @@ import type {
   ChatAnswer,
   ChatProgress,
   ChatPull,
+  NewNote,
+  Note,
   PersonSummary,
   PersonSummaryRequest,
   ChatQuestion,
@@ -244,6 +246,16 @@ export interface Api {
   personSource(mailboxId: string, key: string): Promise<number | null>;
   /** Stops the sentence or the part being written. */
   personSummaryStop(): Promise<void>;
+  // --- Notebook ---
+  /** Every note, the last one kept first. */
+  getNotebook(): Promise<Note[]>;
+  /** Keeps a text with its sources; the note already there when the same one was kept before. */
+  addNote(note: NewNote): Promise<Note>;
+  removeNote(id: string): Promise<void>;
+  /** Puts back a note just removed. */
+  restoreNote(note: Note): Promise<void>;
+  /** Where the email of a source is now; null when no open mailbox has it. */
+  findNoteSource(mailboxId: string, key: string): Promise<{ mailbox_id: string; id: number } | null>;
   onChatProgress(cb: (p: ChatProgress) => void): Promise<Unsubscribe>;
   onChatPull(cb: (p: ChatPull) => void): Promise<Unsubscribe>;
 
