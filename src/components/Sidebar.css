@@ -96,6 +96,9 @@
 }
 .mb-source {
   display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--text-3);
 }
 .mb-more {
@@ -140,6 +143,50 @@
 }
 .mb-status-stale {
   color: var(--warn);
+}
+
+/* Narrow sidebar: one line per mailbox, as light as the labels below. The number of messages and
+   the source are in the tooltip; an indexing in progress or a problem stays visible. The menu
+   button shows on hover, over the end of the line, so that the name has all the width. */
+.sb-mailboxes {
+  container: mailboxes / inline-size;
+}
+@container mailboxes (max-width: 199px) {
+  .mb-item {
+    border-radius: var(--radius-s);
+  }
+  .mb-main {
+    gap: 12px;
+    padding: 7px 10px;
+  }
+  .mb-detail {
+    display: none;
+  }
+  .mb-status {
+    align-items: flex-start;
+    line-height: 1.35;
+  }
+  .mb-status svg {
+    flex: none;
+    margin-top: 2px;
+  }
+  .mb-more {
+    position: absolute;
+    top: 1px;
+    right: 2px;
+    margin: 0;
+  }
+  .mb-item.is-active .mb-more:not(:focus-visible, [aria-expanded="true"]) {
+    opacity: 0;
+  }
+  .mb-item.is-active:hover .mb-more {
+    opacity: 1;
+  }
+  .mb-item:hover .mb-title,
+  .mb-item:has(.mb-more:focus-visible) .mb-title,
+  .mb-item:has(.mb-more[aria-expanded="true"]) .mb-title {
+    padding-right: 22px;
+  }
 }
 
 .sb-labels {

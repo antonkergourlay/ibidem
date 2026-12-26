@@ -114,6 +114,12 @@ function sourceLine(m: MailboxInfo): string | null {
   return m.archive_parts?.some((p) => p.entry === "") ? t("join.source") : sourceText(m.kind);
 }
 
+/** Everything about the mailbox, for its tooltip: a narrow sidebar shows the name alone. */
+function fullTitle(m: MailboxInfo): string {
+  const count = m.status === "ready" ? tn("sidebar.messages", m.message_count) : null;
+  return [mailboxLabel(m), [count, sourceLine(m)].filter(Boolean).join(" · "), sourceTitle(m)].filter(Boolean).join("\n");
+}
+
 function MailboxStatusLine({ m }: { m: MailboxInfo }) {
   switch (m.status) {
     case "indexing": {
@@ -153,10 +159,10 @@ function MailboxStatusLine({ m }: { m: MailboxInfo }) {
       }
       return (
         <>
-          <span className="mb-meta" title={formatSize(m.size_bytes, getLocale())}>
+          <span className="mb-meta mb-detail" title={formatSize(m.size_bytes, getLocale())}>
             {tn("sidebar.messages", m.message_count)}
           </span>
-          {sourceLine(m) !== null && <span className="mb-meta mb-source">{sourceLine(m)}</span>}
+          {sourceLine(m) !== null && <span className="mb-meta mb-detail mb-source">{sourceLine(m)}</span>}
         </>
       );
   }
@@ -318,7 +324,7 @@ export function Sidebar() {
           <PlusIcon />
         </button>
       </div>
-      <ul className="sb-list">
+      <ul className="sb-list sb-mailboxes">
         {mailboxes.map((m) => (
           <li key={m.id} className={`mb-item${m.id === activeId ? " is-active" : ""}`}>
             <button
@@ -342,7 +348,7 @@ export function Sidebar() {
             >
               <KindIcon kind={m.kind} />
               <span className="mb-text">
-                <span className="mb-title">
+                <span className="mb-title" title={fullTitle(m)}>
                   <span className="mb-name">{mailboxLabel(m)}</span>
                   <SourceWarningBadge m={m} />
                 </span>

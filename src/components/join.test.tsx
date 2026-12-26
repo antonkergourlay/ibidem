@@ -40,6 +40,9 @@ describe("putting the archives together", () => {
     const s = useStore.getState();
     const joined = s.mailboxes.find((m) => m.name === "All mail" && m.kind === "archive_zip");
     expect(joined).toMatchObject({ status: "ready" });
+    // a narrow sidebar shows the name alone: the rest is in its tooltip
+    const line = screen.getByText("All mail", { selector: ".mb-name" }).parentElement;
+    expect(line?.title).toMatch(/^All mail\n\d+ messages · .+\n/);
     expect(await mockApi.listMailboxes()).toHaveLength(1);
   }, 40000);
 
