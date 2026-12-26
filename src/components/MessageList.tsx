@@ -237,13 +237,14 @@ function ListHeader() {
       </span>
       <span className="list-head-spacer" />
       {(status === "ready" || status === "loading") && <FacetsToggle />}
-      <span className="list-head-break" />
-      <select className="list-sort" aria-label={t("list.sort")} title={t("list.sort")} value={sort} onChange={(e) => setSort(e.target.value as SortOrder)} data-testid="sort-select">
-        <option value="date_desc">{t("sort.date_desc")}</option>
-        <option value="date_asc">{t("sort.date_asc")}</option>
-        <option value="relevance">{t("sort.relevance")}</option>
-      </select>
-      {activeQuery && status === "ready" && total > 0 && <SaveToFolder />}
+      <div className="list-tools">
+        <select className="list-sort" aria-label={t("list.sort")} title={t("list.sort")} value={sort} onChange={(e) => setSort(e.target.value as SortOrder)} data-testid="sort-select">
+          <option value="date_desc">{t("sort.date_desc")}</option>
+          <option value="date_asc">{t("sort.date_asc")}</option>
+          <option value="relevance">{t("sort.relevance")}</option>
+        </select>
+        {activeQuery && status === "ready" && total > 0 && <SaveToFolder />}
+      </div>
     </div>
   );
 }

@@ -43,28 +43,24 @@
   background: var(--hover);
   color: var(--text);
 }
-/* One line when the column is wide, else the count and the filter above the sort and the folder. */
-.list-head-break {
-  display: none;
-  flex-basis: 100%;
+/* One line when the column is wide, else the count and the filter above the sort and the folder.
+   The sort gives way first: "Save" stays whole, on the same line. */
+.list-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.list-save {
+  flex: none;
 }
 @container list (max-width: 459px) {
-  .list-head-break {
-    display: block;
-  }
-  .list-sort {
+  .list-tools {
+    flex-basis: 100%;
     margin-left: -8px;
   }
   .list-save {
     margin-left: auto;
-  }
-}
-@container list (max-width: 299px) {
-  .list-save svg {
-    display: none;
-  }
-  .btn.list-save {
-    padding: 0 4px;
   }
 }
 
@@ -260,6 +256,13 @@
 .row .tag-dots {
   margin-right: 2px;
 }
+/* Narrowest list: the words stay, the folder icon gives its room to the sort. */
+@container list (max-width: 299px) {
+  .list-save svg {
+    display: none;
+  }
+}
+
 /* Search match found only in the text of an attachment (v0.6). */
 .row-att-match {
   display: inline-flex;
