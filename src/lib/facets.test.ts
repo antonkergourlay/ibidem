@@ -4,6 +4,7 @@ import {
   facetChips,
   facetTerms,
   hasFacet,
+  isClickedFilter,
   monthLabel,
   nextMonth,
   periodYears,
@@ -111,6 +112,11 @@ describe("quick filters and period", () => {
       { kind: "flag", value: "is:unread" },
       { kind: "flag", value: "has:attachment" },
     ]);
+  });
+
+  it("tells a clicked filter from a typed search", () => {
+    for (const q of ["label:Invoices", 'tag:"To review" is:unread', 'folder:"Trips" after:2026/03/01 before:2026/04/01']) expect(isClickedFilter(q), q).toBe(true);
+    for (const q of ["", "to:emma", "label:Invoices energy", "label:a OR label:b"]) expect(isClickedFilter(q), q).toBe(false);
   });
 
   it("replaces the period instead of adding a second one", () => {

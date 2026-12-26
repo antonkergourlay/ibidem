@@ -287,6 +287,19 @@ describe("SearchBar", () => {
   });
 });
 
+describe("AI search notice", () => {
+  it("is shown for a typed search without words, not after a click on a label", async () => {
+    await initStore();
+    const { SearchWarnings } = await import("./SearchBar");
+    render(<SearchWarnings />);
+    const warnings = [{ code: "semantic_query_empty", params: {}, message: "" }];
+    act(() => useStore.setState({ activeQuery: "to:emma", warnings }));
+    expect(screen.getByTestId("search-warnings")).toHaveTextContent("AI search is on hold");
+    act(() => useStore.setState({ activeQuery: "label:Invoices", warnings }));
+    expect(screen.queryByTestId("search-warnings")).toBeNull();
+  });
+});
+
 describe("MessageView", () => {
   it("renders the sanitized HTML in a sandboxed iframe and blocks remote images", async () => {
     await initStore();

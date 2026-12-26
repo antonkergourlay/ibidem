@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { getApi, type Suggestion } from "../api";
 import { t } from "../i18n";
 import { warningMessage } from "../lib/errors";
+import { isClickedFilter } from "../lib/facets";
 import { fold } from "../lib/fold";
 import { SEARCH_INPUT_ID } from "../lib/focus";
 import { emptyCriteria, type AdvancedCriteria } from "../lib/query";
@@ -306,7 +307,10 @@ function MeaningButton({ ready, beforeToggle }: { ready: boolean; beforeToggle()
 /** Query parser warnings (unknown operator, invalid date…) and limits of AI search. */
 export function SearchWarnings() {
   const warnings = useStore((s) => s.warnings);
-  const items = warnings.map((w) => ({
+  const activeQuery = useStore((s) => s.activeQuery);
+  // a click on a label or a filter never meant to use AI search: nothing to say
+  const useful = warnings.filter((w) => w.code !== "semantic_query_empty" || !isClickedFilter(activeQuery));
+  const items = useful.map((w) => ({
     key: `${w.code}:${JSON.stringify(w.params)}`,
     text: warningMessage(w),
     tone: w.code.startsWith("semantic_") ? ("ai" as const) : ("warn" as const),

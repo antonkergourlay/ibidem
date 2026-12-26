@@ -164,6 +164,12 @@ export function setPeriod(query: string, period: Facet | null): string {
   return period ? addFacet(q, period) : q;
 }
 
+/** True if the query holds only what a click writes: labels, tags, folders and the filters above. */
+export function isClickedFilter(query: string): boolean {
+  const typed = facetChips(query).reduce(removeFacet, query);
+  return query.trim() !== "" && splitTerms(typed).every((x) => /^(label|tag|folder):./i.test(x));
+}
+
 export function isPeriod(f: Facet): boolean {
   return f.kind === "month" || f.kind === "year";
 }
