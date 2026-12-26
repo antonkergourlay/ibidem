@@ -121,7 +121,17 @@ Pour comparer Qwen 3.5 9B, Gemma 4 12B et Qwen 3.5 4B, un script pose 13 questio
 1. Vider la recherche quand on change de boîte (bug 1).
 2. Garder le texte d'un mail et retirer seulement l'image trop lourde (bug 2).
 3. Dire clairement « Ce fichier n'est pas une boîte mail » (bug 4).
-4. Rendre la recherche du chat moins stricte : aujourd'hui, elle s'arrête au premier mail qui contient tous les mots et rate ceux qui y sont liés. Premiers essais avec Qwen 3.5 4B : 34 réponses justes sur 39 au lieu de 28. Les deux autres modèles étaient encore en cours d'essai à l'écriture de ce rapport.
+4. Rendre la recherche du chat moins stricte. Aujourd'hui, elle s'arrête au premier mail qui contient tous les mots et rate ceux qui y sont liés. Le changement est prêt, mais pas ajouté, car le gain n'est net qu'avec Qwen 3.5 4B :
+
+| Modèle | Réponses justes, recherche actuelle | Réponses justes, moins stricte | Temps moyen par question |
+|---|---|---|---|
+| Qwen 3.5 4B (3 passages) | 28 sur 39 | 34 sur 39 | 22,8 s puis 23,5 s |
+| Qwen 3.5 9B (1 passage) | 10 sur 13 | 10 sur 13 | 41,8 s puis 47,6 s |
+| Gemma 4 12B (1 passage) | 11 sur 13 | 12 sur 13 | 79,4 s puis 68,4 s |
+
+Ces essais viennent d'un serveur Linux sans carte graphique, avec 56 mails inventés. Un seul passage ne suffit pas à départager Qwen 9B et Gemma. Le mieux est de décider après la comparaison sur le Mac.
+
+Un défaut reste dans tous les cas : à « Quels rendez-vous sont prévus dans mes derniers mails ? », les trois modèles donnent l'ancienne date d'un rendez-vous déplacé.
 
 ## 7. Pas testé
 
