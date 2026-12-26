@@ -59,6 +59,8 @@ pub const STAGING_IMPORT_SUFFIX: &str = ".staging";
 pub const MAX_IMPORT_FILES: usize = 500_000;
 /// Bytes read at the start of a message file to tell whether it holds a message.
 const SNIFF_BYTES: u64 = 64 * 1024;
+/// Bytes read at most to find a first message in an mbox file ([`check_mbox_file`]).
+const MBOX_SNIFF_BYTES: u64 = 64 * 1024 * 1024;
 /// Folders visited by [`probe_folder`] before it gives up looking for a first mail file and
 /// leaves the decision to the indexing job.
 pub const PROBE_MAX_DIRS: usize = 10_000;
@@ -275,6 +277,40 @@ pub fn unsupported_file(ext: &OsStr) -> AppError {
         ErrorCode::UnsupportedFile,
         [("extension", ext.to_string_lossy().to_lowercase())],
     )
+}
+
+/// Checks that the mbox file at `path` holds a message: a file of another kind may well be named
+/// `.mbox`, or have no extension at all. `not_a_mailbox` otherwise. An empty file passes (Takeout
+/// writes one for an empty mailbox), and so does a file whose first [`MBOX_SNIFF_BYTES`] settle
+/// nothing (the middle of a cut mbox may start with a long attachment).
+pub fn check_mbox_file(path: &Path) -> Result<()> {
+    use std::io::Read;
+    let mut file = std::fs::File::open(path).map_err(|e| io_error(path, e))?;
+    let mut head = Vec::new();
+    // Most files answer with their first line: the rest is read only when it does not.
+    for limit in [SNIFF_BYTES, MBOX_SNIFF_BYTES] {
+        let wanted = limit.saturating_sub(head.len() as u64);
+        file.by_ref()
+            .take(wanted)
+            .read_to_end(&mut head)
+            .map_err(|e| io_error(path, e))?;
+        if !crate::mbox::splitter::split_mbox_bytes(&head).is_empty() {
+            return Ok(());
+        }
+    }
+    if head.trim_ascii().is_empty() || head.len() as u64 >= MBOX_SNIFF_BYTES {
+        return Ok(());
+    }
+    Err(AppError::coded(
+        ErrorCode::NotAMailbox,
+        [(
+            "name",
+            path.file_name()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .into_owned(),
+        )],
+    ))
 }
 
 /// Checks that the `.eml` / `.emlx` file at `path` starts with a message (header block);

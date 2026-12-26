@@ -65,6 +65,8 @@ pub enum ErrorCode {
     /// `AppError::Io` of a file that the system does not let the app read or write.
     FileAccessDenied,
     SourceModified,
+    /// A file named like an mbox, without a single message in it.
+    NotAMailbox,
     AttachmentRefused,
     /// Local model: meaning search without the model.
     ModelNotInstalled,
@@ -95,7 +97,7 @@ pub enum ErrorCode {
 }
 
 impl ErrorCode {
-    pub const ALL: [ErrorCode; 64] = [
+    pub const ALL: [ErrorCode; 65] = [
         ErrorCode::NameEmpty,
         ErrorCode::NameTooLong,
         ErrorCode::NameControlChars,
@@ -137,6 +139,7 @@ impl ErrorCode {
         ErrorCode::FileNotFound,
         ErrorCode::FileAccessDenied,
         ErrorCode::SourceModified,
+        ErrorCode::NotAMailbox,
         ErrorCode::AttachmentRefused,
         ErrorCode::ModelNotInstalled,
         ErrorCode::ModelInstallRunning,
@@ -310,6 +313,10 @@ impl ErrorCode {
             ErrorCode::SourceModified => (
                 "source_modified",
                 "{path} has been modified since indexing: reindex the mailbox",
+            ),
+            ErrorCode::NotAMailbox => (
+                "not_a_mailbox",
+                "\"{name}\" is not a mailbox: no message was found in it",
             ),
             ErrorCode::AttachmentRefused => (
                 "attachment_refused",

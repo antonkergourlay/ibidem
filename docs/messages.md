@@ -90,6 +90,7 @@ keeps the previous index instead).
 | file or folder that is no longer there (kind `io`: the code and this template are for the UI, `message` stays `I/O: {0}` with the path) | `file_not_found` | | `The file cannot be found: it may have been moved or deleted` |
 | file that the system does not let the app access (kind `io`, same remark) | `file_access_denied` | | `The system does not let the app access this file` |
 | message of a mailbox whose file changed since indexing | `source_modified` | `path` | `{path} has been modified since indexing: reindex the mailbox` |
+| mbox file without a single message (an empty file is accepted) | `not_a_mailbox` | `name` | `"{name}" is not a mailbox: no message was found in it` |
 | `open_attachment` on a program, a script or a disk image | `attachment_refused` | `name` | `For security reasons, "{name}" cannot be opened directly: save it first.` |
 
 ## Dynamic folders and export (v0.7), `AppError::Coded` of kind `other`

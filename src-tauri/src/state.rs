@@ -1567,12 +1567,15 @@ impl AppState {
                     &AtomicBool::new(false),
                 )?)
             }
-            MailboxKind::Mbox => Some(crate::import::source_signature(
-                canonical,
-                kind,
-                &[],
-                &AtomicBool::new(false),
-            )?),
+            MailboxKind::Mbox => {
+                crate::import::check_mbox_file(canonical)?;
+                Some(crate::import::source_signature(
+                    canonical,
+                    kind,
+                    &[],
+                    &AtomicBool::new(false),
+                )?)
+            }
         };
         if selection {
             crate::import::write_members(&self.data_dir, &id, &members)?;

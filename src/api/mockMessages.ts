@@ -67,6 +67,7 @@ export const ERRORS = {
   file_not_found: "The file cannot be found: it may have been moved or deleted",
   file_access_denied: "The system does not let the app access this file",
   source_modified: "{path} has been modified since indexing: reindex the mailbox",
+  not_a_mailbox: '"{name}" is not a mailbox: no message was found in it',
   attachment_refused: 'For security reasons, "{name}" cannot be opened directly: save it first.',
 } as const;
 

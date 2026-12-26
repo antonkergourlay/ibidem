@@ -398,6 +398,36 @@ fn symbolic_links_are_never_followed() {
 }
 
 #[test]
+fn a_file_without_messages_is_not_a_mailbox() {
+    let tmp = tempfile::tempdir().expect("tmp");
+    let path = tmp.path().join("Notes.mbox");
+    let check = |content: &[u8]| {
+        std::fs::write(&path, content).expect("write");
+        check_mbox_file(&path)
+    };
+    let message = b"From a@example.com Mon Jan  1 10:00:00 2024\nSubject: a\n\nb\n";
+    check(message).expect("mbox");
+    check(b"").expect("an empty mailbox");
+    check(b"\n\n").expect("an empty mailbox");
+    // The end of a message cut from another file, longer than the first read.
+    let mut cut = vec![b'x'; SNIFF_BYTES as usize + 10];
+    cut.extend_from_slice(b"\n\n");
+    cut.extend_from_slice(message);
+    check(&cut).expect("cut mbox");
+    for other in [
+        &b"Shopping list\nFrom here on, nothing\n"[..],
+        b"\x89PNG\r\n\x1a\n\0\0",
+    ] {
+        let err = check(other).expect_err("not a mailbox");
+        assert_eq!(err.code(), Some(ErrorCode::NotAMailbox));
+        assert_eq!(
+            err.to_string(),
+            "\"Notes.mbox\" is not a mailbox: no message was found in it"
+        );
+    }
+}
+
+#[test]
 fn folder_without_mail_files_is_refused_with_a_code() {
     let tmp = tempfile::tempdir().expect("tmp");
     copy("not-mail.eml", &tmp.path().join("notes.txt"));
