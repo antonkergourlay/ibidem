@@ -191,10 +191,8 @@
   color: #fff;
   font-weight: 600;
 }
-@media (prefers-color-scheme: dark) {
-  .btn-danger {
-    color: #2a0f0e;
-  }
+:root[data-theme="dark"] .btn-danger {
+  color: #2a0f0e;
 }
 
 /* Tag picker */

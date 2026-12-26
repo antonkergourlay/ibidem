@@ -1,4 +1,4 @@
-/* Design tokens + base styles. Light/dark theme following the system. */
+/* Design tokens + base styles. Light and dark theme: `data-theme` on the root (theme.ts). */
 
 :root {
   --bg: #f7f7f6;
@@ -37,7 +37,7 @@
   --fs-l: 16px;
   --fs-xl: 23px;
   --sidebar-w: 240px;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 @media (max-width: 1100px) {
@@ -46,34 +46,33 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141414;
-    --surface: #1b1b1b;
-    --surface-2: #1f1f1f;
-    --hover: #282828;
-    --selected: #2a2a2a;
-    --selected-strong: #303030;
-    --text: #ededeb;
-    --text-2: #b0b0ad;
-    --text-3: #91918e;
-    --border: #2b2b2b;
-    --border-strong: #454543;
-    --accent: #f2f2f0;
-    --accent-text: #161616;
-    --accent-soft: #2e2e2d;
-    --hl: rgba(255, 196, 61, 0.38);
-    --hl-text: #fff6dc;
-    --danger: #f2b8b5;
-    --danger-soft: #3d2423;
-    --warn: #f3cf7a;
-    --warn-soft: #3a3121;
-    --ok: #7fd3a0;
-    --chip-l: 26%;
-    --chip-s: 30%;
-    --chip-text-l: 84%;
-    --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141414;
+  --surface: #1b1b1b;
+  --surface-2: #1f1f1f;
+  --hover: #282828;
+  --selected: #2a2a2a;
+  --selected-strong: #303030;
+  --text: #ededeb;
+  --text-2: #b0b0ad;
+  --text-3: #91918e;
+  --border: #2b2b2b;
+  --border-strong: #454543;
+  --accent: #f2f2f0;
+  --accent-text: #161616;
+  --accent-soft: #2e2e2d;
+  --hl: rgba(255, 196, 61, 0.38);
+  --hl-text: #fff6dc;
+  --danger: #f2b8b5;
+  --danger-soft: #3d2423;
+  --warn: #f3cf7a;
+  --warn-soft: #3a3121;
+  --ok: #7fd3a0;
+  --chip-l: 26%;
+  --chip-s: 30%;
+  --chip-text-l: 84%;
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 *,
@@ -280,6 +279,18 @@ kbd {
   display: block;
   width: 24px;
   height: 24px;
+}
+
+/* Sun in the dark theme, moon in the light one: the only coloured icon of the toolbar. */
+.theme-btn {
+  color: #5b5bd6;
+}
+.theme-btn:hover:not(:disabled) {
+  color: #5b5bd6;
+}
+:root[data-theme="dark"] .theme-btn,
+:root[data-theme="dark"] .theme-btn:hover:not(:disabled) {
+  color: #fbbf24;
 }
 
 .toolbar-actions {

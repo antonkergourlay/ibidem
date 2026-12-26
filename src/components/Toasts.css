@@ -77,29 +77,27 @@
     animation: none;
   }
 }
-@media (prefers-color-scheme: dark) {
-  .toast {
-    background: #e6e8eb;
-    color: #1d2129;
-  }
-  .toast .icon-btn {
-    color: #5f6672;
-  }
-  .toast .icon-btn:hover {
-    background: rgba(0, 0, 0, 0.08);
-    color: #1d2129;
-  }
-  .toast-error {
-    background: #f2b8b5;
-    color: #410e0b;
-  }
-  .toast .toast-action {
-    color: #1f5fbf;
-  }
-  .toast .toast-action:hover {
-    background: rgba(0, 0, 0, 0.08);
-    color: #10213f;
-  }
+:root[data-theme="dark"] .toast {
+  background: #e6e8eb;
+  color: #1d2129;
+}
+:root[data-theme="dark"] .toast .icon-btn {
+  color: #5f6672;
+}
+:root[data-theme="dark"] .toast .icon-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #1d2129;
+}
+:root[data-theme="dark"] .toast-error {
+  background: #f2b8b5;
+  color: #410e0b;
+}
+:root[data-theme="dark"] .toast .toast-action {
+  color: #1f5fbf;
+}
+:root[data-theme="dark"] .toast .toast-action:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #10213f;
 }
 
 @keyframes toast-in {

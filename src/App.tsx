@@ -4,7 +4,7 @@ import { AnnotationDialogs } from "./components/AnnotationDialogs";
 import { ChatButton, ChatPanel } from "./components/ChatPanel";
 import { ColumnHandle } from "./components/ColumnHandle";
 import { HelpDialog } from "./components/HelpDialog";
-import { GearIcon, PaneIcon } from "./components/Icons";
+import { GearIcon, MoonIcon, PaneIcon, SunIcon } from "./components/Icons";
 import appIcon from "../assets/icon.svg";
 import { MailboxState } from "./components/MailboxState";
 import { MessageList } from "./components/MessageList";
@@ -24,6 +24,7 @@ import { splitFits, useColumns } from "./columns";
 import { t } from "./i18n";
 import { focusSearchInput, isEditableTarget } from "./lib/focus";
 import { connectBackendEvents, useLang, useStore, type AppState } from "./store";
+import { useTheme } from "./theme";
 import "./App.css";
 
 /** Opens the tag picker on the selection, below the current row (or centered). */
@@ -166,6 +167,17 @@ function MainPane() {
   return <section className="main">{openId !== null ? <MessageView /> : <MessageList />}</section>;
 }
 
+/** Goes from the light theme to the dark one and back; the settings also follow the system. */
+function ThemeButton() {
+  const dark = useTheme((s) => s.theme === "dark");
+  const label = dark ? t("toolbar.lightTheme") : t("toolbar.darkTheme");
+  return (
+    <button type="button" className="icon-btn theme-btn" onClick={useTheme.getState().toggle} aria-label={label} title={label} data-testid="theme-button">
+      {dark ? <SunIcon /> : <MoonIcon />}
+    </button>
+  );
+}
+
 export default function App() {
   const initialized = useStore((s) => s.initialized);
   const hasMailboxes = useStore((s) => s.mailboxes.length > 0);
@@ -226,6 +238,7 @@ export default function App() {
             </button>
           )}
           <OpenButton />
+          <ThemeButton />
           <button
             type="button"
             className="icon-btn"

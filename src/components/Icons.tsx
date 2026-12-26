@@ -114,6 +114,17 @@ export const HelpIcon = (p: IconProps) => (
     <circle cx="8" cy="11.4" r="0.6" fill="currentColor" stroke="none" />
   </Svg>
 );
+export const SunIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="8" cy="8" r="2.8" />
+    <path d="M8 1.3v1.4M8 13.3v1.4M1.3 8h1.4M13.3 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1" />
+  </Svg>
+);
+export const MoonIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M13.6 9.6A6 6 0 0 1 6.4 2.4a6 6 0 1 0 7.2 7.2z" />
+  </Svg>
+);
 export const GearIcon = (p: IconProps) => (
   <Svg {...p}>
     <circle cx="8" cy="8" r="2" />

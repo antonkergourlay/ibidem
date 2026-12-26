@@ -103,6 +103,8 @@ export interface Api {
   pickFolder(): Promise<string | null>;
   /** Opens an http(s)/mailto URL in the default browser or mail client. */
   openExternal(url: string): Promise<void>;
+  /** Theme of the title bar and the native menus; null follows the system. */
+  setWindowTheme(theme: "light" | "dark" | null): Promise<void>;
 
   onIndexingProgress(cb: (p: IndexingProgress) => void): Promise<Unsubscribe>;
   onMailboxUpdated(cb: (m: MailboxInfo) => void): Promise<Unsubscribe>;

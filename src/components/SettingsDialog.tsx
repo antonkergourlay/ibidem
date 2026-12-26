@@ -6,6 +6,7 @@
 import type { Language } from "../api";
 import { systemLang, t, type MessageKey } from "../i18n";
 import { useStore } from "../store";
+import { useTheme, type ThemeChoice } from "../theme";
 import { CloseIcon } from "./Icons";
 import { McpSection } from "./McpSection";
 import { Modal } from "./Modal";
@@ -72,6 +73,12 @@ function GeneralSection({ focusLanguage }: { focusLanguage: boolean }) {
   const showRemoteImages = useStore((s) => s.showRemoteImages);
   const setShowRemoteImages = useStore((s) => s.setShowRemoteImages);
 
+  const theme = useTheme((s) => s.choice);
+  const themes: Array<{ value: ThemeChoice; label: string }> = [
+    { value: "system", label: t("settings.theme.system") },
+    { value: "light", label: t("settings.theme.light") },
+    { value: "dark", label: t("settings.theme.dark") },
+  ];
   const options: Array<{ value: Language; label: string }> = [
     { value: "system", label: t("settings.languageSystem", { language: t(LANG_NAME[systemLang()]) }) },
     { value: "en", label: t("settings.lang.en") },
@@ -100,6 +107,18 @@ function GeneralSection({ focusLanguage }: { focusLanguage: boolean }) {
         <p id="settings-language-hint" className="dlg-hint">
           {t("settings.languageHint")}
         </p>
+      </fieldset>
+
+      <fieldset className="settings-group" role="radiogroup" aria-labelledby="settings-theme">
+        <legend id="settings-theme" className="settings-legend">
+          {t("settings.theme")}
+        </legend>
+        {themes.map((o) => (
+          <label key={o.value} className="settings-option">
+            <input type="radio" name="settings-theme" value={o.value} checked={theme === o.value} onChange={() => useTheme.getState().choose(o.value)} />
+            <span>{o.label}</span>
+          </label>
+        ))}
       </fieldset>
 
       <fieldset className="settings-group">

@@ -926,6 +926,7 @@ export const mockApi: Api = {
     return FOLDER_MAILBOX_PATH;
   },
 
+  async setWindowTheme() {},
   async openExternal(url) {
     if (typeof window !== "undefined") window.open(url, "_blank", "noopener");
   },
