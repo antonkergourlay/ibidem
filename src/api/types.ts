@@ -662,6 +662,8 @@ export interface ChatSource {
   subject: string;
   from: string;
   date: number | null;
+  /** The file attached to the email, when the reference is the one of the file. */
+  file?: { index: number; name: string };
   /** Cited in the answer; otherwise read for it. */
   cited: boolean;
 }

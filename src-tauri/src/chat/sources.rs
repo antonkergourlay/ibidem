@@ -199,6 +199,39 @@ impl Emails {
     }
 }
 
+impl Emails {
+    /// Every line of an answer, checked; its titles are left without a reference, its lists as
+    /// they are written.
+    pub(super) fn check_text(&self, text: &str) -> String {
+        let lines = text.lines().map(|line| {
+            let said = line.trim_start();
+            let bare = without(said);
+            let words = bare.trim_end_matches(':').trim_end();
+            let bold = words
+                .strip_prefix("**")
+                .and_then(|w| w.strip_suffix("**"))
+                .is_some_and(|w| !w.contains("**"));
+            if said.starts_with('#') || bold {
+                return bare;
+            }
+            let from = line.len() - said.len() + marker(said);
+            let (start, said) = line.split_at(from);
+            format!("{start}{}", self.check(said))
+        });
+        lines.collect::<Vec<_>>().join("\n")
+    }
+}
+
+/// Length of the mark of a list at the start of a line: `- `, `12. `.
+fn marker(line: &str) -> usize {
+    let rest = line.trim_start_matches(|c: char| c.is_ascii_digit());
+    let rest = match rest.strip_prefix(['-', '*', '•', '.', ')']) {
+        Some(rest) if rest.starts_with(' ') => rest.trim_start(),
+        _ => return 0,
+    };
+    line.len() - rest.len()
+}
+
 /// Adds a sentence, its references before its last mark: `Le toit fuit [M3].`
 fn push(out: &mut String, sentence: &str, refs: &[usize]) {
     let text = sentence.trim_end();
@@ -332,6 +365,18 @@ mod tests {
         assert_eq!(
             e.check("Il pleut souvent là-bas [M52]."),
             "Il pleut souvent là-bas."
+        );
+    }
+
+    #[test]
+    fn an_answer_keeps_its_titles_and_lists() {
+        assert_eq!(
+            emails().check_text(
+                "**Le marché** [M3]\n\n1. Le marché du pont date de 1883 [M7].\n   * La poutre a \
+                 été coupée en 1944\n## Fin [M4]\n**Viaduc :** quatorze arches de granit."
+            ),
+            "**Le marché**\n\n1. Le marché du pont date de 1883 [M3].\n   * La poutre a été coupée \
+             en 1944 [M4]\n## Fin\n**Viaduc :** quatorze arches de granit [M7]."
         );
     }
 

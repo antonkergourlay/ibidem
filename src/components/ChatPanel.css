@@ -230,9 +230,7 @@
 }
 .chat-source-subject,
 .chat-source-meta {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .chat-source-meta {
   font-size: var(--fs-s);

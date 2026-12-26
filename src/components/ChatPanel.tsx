@@ -474,7 +474,8 @@ function AnswerView({ message: m, question: asked, last }: { message: ChatMessag
     references.map((ref) => {
       const known = numbers.get(ref);
       if (!known) return working ? <span key={ref} className="chat-ref pending" aria-hidden="true" /> : null;
-      const label = t("chat.source", { n: known.n, subject: known.source.subject });
+      const { subject, file } = known.source;
+      const label = file ? t("chat.sourceFile", { n: known.n, file: file.name, subject }) : t("chat.source", { n: known.n, subject });
       const open = () => openSource(known.source.id);
       return (
         // Not a <button>: WebKit leaves its text out of a selection.
@@ -491,7 +492,7 @@ function AnswerView({ message: m, question: asked, last }: { message: ChatMessag
             open();
           }}
           aria-label={label}
-          title={known.source.subject}
+          title={file ? `${file.name} · ${subject}` : subject}
           data-testid="chat-ref"
         >
           {known.n}
@@ -545,7 +546,7 @@ function AnswerView({ message: m, question: asked, last }: { message: ChatMessag
                 text: m.text,
                 title: question,
                 model: m.model,
-                sources: m.sources.map(({ reference, id }) => ({ reference, id })),
+                sources: m.sources.map(({ reference, id, file }) => ({ reference, id, ...(file && { file }) })),
               }}
             />
           )}
@@ -556,10 +557,12 @@ function AnswerView({ message: m, question: asked, last }: { message: ChatMessag
           <h3>{cited ? t("chat.sources") : t("chat.sourcesRead")}</h3>
           <ol>
             {m.sources.map((s) => (
-              <li key={s.id}>
+              <li key={s.reference}>
                 <button type="button" onClick={() => openSource(s.id)} data-testid="chat-source">
-                  <span className="chat-source-subject">{displaySubject(s.subject)}</span>
-                  <span className="chat-source-meta">{[s.from, formatDate(s.date, getLocale())].filter(Boolean).join(" · ")}</span>
+                  <span className="chat-source-subject">{s.file?.name ?? displaySubject(s.subject)}</span>
+                  <span className="chat-source-meta">
+                    {[s.file && t("chat.sourceIn", { subject: displaySubject(s.subject) }), s.from, formatDate(s.date, getLocale())].filter(Boolean).join(" · ")}
+                  </span>
                 </button>
               </li>
             ))}

@@ -106,6 +106,34 @@ describe("chat panel", () => {
     expect(screen.getByTestId("summarise-mail")).toBeTruthy();
   });
 
+  it("names the attached file behind what comes from it, on the screen, in the copy and in the notebook", async () => {
+    render(<App />);
+    await waitFor(() => expect(useStore.getState().results.length).toBeGreaterThan(0));
+    const mail = (await mockApi.search(useStore.getState().activeMailboxId!, "filename:pdf", 0, 1)).items[0]!;
+    const name = mail.attachment_names.find((n) => n.endsWith(".pdf"))!;
+    await act(() => useStore.getState().openMessage(mail.id));
+    fireEvent.click(await screen.findByTestId("summarise-mail"));
+    const button = await screen.findByTestId("chat-copy", undefined, { timeout: 5000 });
+    const refs = screen.getAllByTestId("chat-ref");
+    expect(refs[0]!.title).toBe(mail.subject);
+    expect(refs[1]!.title).toBe(`${name} · ${mail.subject}`);
+    const listed = screen.getAllByTestId("chat-source");
+    expect(listed[1]).toHaveTextContent(name);
+    expect(listed[1]).toHaveTextContent(`attached to “${mail.subject}”`);
+    const copy = vi.spyOn(mockApi, "copyText");
+    fireEvent.click(button);
+    await waitFor(() => expect(copy).toHaveBeenCalled());
+    expect(copy.mock.calls[0]![0]).toContain(`${name} [attached file “${name}”, email from `);
+    const keep = vi.spyOn(mockApi, "addNote");
+    fireEvent.click(within(screen.getByTestId("chat-answer")).getByTestId("keep"));
+    await waitFor(() => expect(keep).toHaveBeenCalled());
+    expect(keep.mock.calls[0]![0].sources[1]).toMatchObject({ reference: "M2", id: mail.id, file: { name } });
+    // the file opens its email
+    act(() => useStore.setState({ openId: null }));
+    fireEvent.click(refs[1]!);
+    await waitFor(() => expect(useStore.getState().openId).toBe(mail.id));
+  });
+
   it("tells the attached files that a summary leaves out", async () => {
     render(<App />);
     await waitFor(() => expect(useStore.getState().results.length).toBeGreaterThan(0));

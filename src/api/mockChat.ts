@@ -60,11 +60,15 @@ export function resetMockChat(preset: Preset = presetFromUrl(), stepDelay = dela
 }
 resetMockChat();
 
+const UNREADABLE = /\.(jpe?g|png|fig|zip)$/i;
+
+const readFiles = (mail: MessageSummary) => mail.attachment_names.filter((name) => !UNREADABLE.test(name));
+
 /** Files that the app cannot read either, told by their names. */
 function unreadFiles(mails: MessageSummary[]): UnreadFile[] {
   return mails
     .flatMap((m) => m.attachment_names)
-    .filter((name) => /\.(jpe?g|png|fig|zip)$/i.test(name))
+    .filter((name) => UNREADABLE.test(name))
     .map((name) => ({ name, reason: /\.(jpe?g|png)$/i.test(name) ? "picture" : "format" }));
 }
 
@@ -87,6 +91,13 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
     const from = mail.from[0]?.name ?? mail.from[0]?.address ?? "";
     send({ session, kind: "step", tool: "read_mail", detail: mail.subject, count: null });
     await wait();
+    const files = readFiles(mail);
+    if (files.length > 0) {
+      const lines = files.map((name, i) => `- ${french ? "Le document dit : contenu de" : "The document says: content of"} ${name} [M${i + 2}]`);
+      const text = `${from} ${french ? "écrit" : "writes"}: ${mail.preview} [M1]\n\n${lines.join("\n")}`;
+      const sources = files.map((name, i) => ({ ...source(mail, i + 1, true), file: { index: i, name } }));
+      return say(session, text, [mail], [source(mail, 0, true), ...sources], send);
+    }
     return say(session, french ? `${from} écrit au sujet de « ${mail.subject} ».\n\n- ${mail.preview}` : `${from} writes about “${mail.subject}”.\n\n- ${mail.preview}`, [mail], [source(mail, 0, false)], send);
   }
 

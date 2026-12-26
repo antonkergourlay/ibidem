@@ -109,14 +109,17 @@ pub(super) fn plan(
     let mut room = 0;
     for item in &reading.items {
         let m = &item.mail;
-        let number = refs.number(m.id);
+        // A file has a reference of its own: its source names it, with its email.
+        let number = match &item.file {
+            Some(file) => refs.file_number(m.id, file.index, &file.name),
+            None => refs.number(m.id),
+        };
         let (texts, cut) = item.texts(most, part);
         plan.partial |= cut;
         if !plan.read.contains(&m.id) {
             plan.read.push(m.id);
         }
         for text in texts {
-            // A file has the reference of its email.
             let entry = entry(
                 number,
                 m,
@@ -197,7 +200,7 @@ fn prompt(emails: &str, titles: &[&str], last: bool, french: bool) -> String {
          - Copy figures and names exactly. Write dates in full. For \"today\" or \"this \
          evening\", give the day of the email. Never work out another date that the emails do \
          not give.\n\
-         - At the end of each line, give in brackets the reference of the email it comes from, as \
+         - At the end of each line, give in brackets the reference of the email or attached file it comes from, as \
          written after \"===\": [M1]. Two emails: [M1, M2].\n\
          - Entries marked \"attached file\" are the documents sent with the emails. They count as \
          much as the emails: keep their findings and figures.\n\
@@ -341,7 +344,11 @@ impl Turn<'_> {
         }
         // Numbered on the screen in the order of the conversation, not of the summary.
         let mut sources = self.sources(session, &text, &plan.read);
-        sources.sort_by_key(|s| plan.read.iter().position(|id| *id == s.id));
+        sources.sort_by_key(|s| {
+            let mail = plan.read.iter().position(|id| *id == s.id);
+            // an email, then its files
+            (mail, s.file.as_ref().map(|f| f.index))
+        });
         Ok(Answer {
             sources,
             text,
@@ -463,7 +470,7 @@ mod tests {
     }
 
     #[test]
-    fn the_attached_files_come_after_their_email_under_its_reference() {
+    fn the_attached_files_come_after_their_email_with_their_own_reference() {
         use super::super::files::tests::{SCAN, mail};
         let report = b"Fissure de 3 mm sous l'appui nord.";
         let mbox = mail(
@@ -479,7 +486,7 @@ mod tests {
         let go = AtomicBool::new(false);
         let p = plan(&state, &id, &mut Refs::default(), found, 20_000, 1, &go).expect("plan");
         let numbers: Vec<usize> = p.parts[0].iter().map(|(n, _)| *n).collect();
-        assert_eq!((numbers, p.read.len(), p.partial), (vec![1, 1], 1, false));
+        assert_eq!((numbers, p.read.len(), p.partial), (vec![1, 2], 1, false));
         let text = text_of(&p.parts[0]);
         assert!(
             text.contains("to marc@example.com | attached file \"CR.txt\"\nFissure de 3 mm"),
