@@ -385,6 +385,8 @@ const en = {
   "warning.missing_value": "Missing value for {op}: (ignored)",
   "warning.unsupported_value": "Unsupported value for {op}: “{value}” (ignored)",
   "warning.prefix_highlight_limited": "Highlighting of “{term}*” is limited to the most frequent matches",
+  "warning.term_ignored": "“{term}” is ignored: type at least one letter or digit",
+  "warning.prefix_too_broad": "“{term}*” is too broad: some results may be missing",
   "warning.takeout_split_part":
     "This mailbox is part {part} of a Google Takeout export split into several zip files. Open all the zip files together to see every message.",
 
@@ -1168,6 +1170,8 @@ const fr: Record<MessageKey, string> = {
   "warning.missing_value": "Valeur manquante après {op}: (opérateur ignoré)",
   "warning.unsupported_value": "Valeur non prise en charge pour {op} : « {value} » (ignorée)",
   "warning.prefix_highlight_limited": "Le surlignage de « {term}* » est limité aux correspondances les plus fréquentes",
+  "warning.term_ignored": "« {term} » est ignoré : tapez au moins une lettre ou un chiffre",
+  "warning.prefix_too_broad": "« {term}* » est trop vague : des résultats peuvent manquer",
   "warning.takeout_split_part":
     "Cette boîte mail est la partie {part} d'un export Google Takeout découpé en plusieurs fichiers zip. Ouvrez tous les fichiers zip ensemble pour voir tous les messages.",
 

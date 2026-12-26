@@ -147,10 +147,10 @@ UI, same `{ code, params, message }` shape as the search warnings).
 | missing value | `missing_value` | `op` | `Missing value for {op}: (ignored)` |
 | unsupported operator value | `unsupported_value` | `op`, `value` | `Unsupported value for {op}: "{value}" (ignored)` |
 | prefix highlight limited | `prefix_highlight_limited` | `term` | `Highlighting of "{term}*" is limited to the most frequent matches` |
+| term without letter or digit | `term_ignored` | `term` | `Term ignored (no letter or digit): "{term}"` |
+| prefix too broad in a phrase | `prefix_too_broad` | `term` | `Prefix "{term}*" too broad in a phrase: results may be incomplete` |
 | any other warning | `other` | | free wording, English, short, no trailing period |
 | `has:nouserlabels` | `other` | | `has:nouserlabels is not supported (ignored)` |
-| term without letter or digit (term in the text only) | `other` | | `Term ignored (no letter or digit): "<term>"` |
-| prefix too broad in a phrase (words in the text only) | `other` | | `Prefix "<words>*" too broad in a phrase: results may be incomplete` |
 
 Every warning site of `src-tauri/src/query/` and `src-tauri/src/index/` (and the unknown tag /
 folder resolution of the annotations layer) carries one of the codes above; the `other` rows list

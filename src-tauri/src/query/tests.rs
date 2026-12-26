@@ -534,8 +534,8 @@ fn every_warning_site_has_its_code_params_and_text() {
         ),
         (
             "subject:!!!",
-            "other",
-            p(&[]),
+            "term_ignored",
+            p(&[("term", "!!!")]),
             "Term ignored (no letter or digit): \"!!!\"",
         ),
     ];
@@ -563,10 +563,11 @@ fn warnings_are_deduplicated_by_code_and_params() {
     assert_eq!(w.len(), 2, "{w:?}");
     // Same code and params: one warning.
     assert_eq!(q("before:x after:y before:x").warnings.len(), 2);
-    // Two `other` warnings with different texts are both kept.
-    let w = q("has:nouserlabels subject:!!!").warnings;
+    // An `other` warning carries its text only, and is kept next to a coded one.
+    let w = q("has:nouserlabels has:nouserlabels subject:!!!").warnings;
     assert_eq!(w.len(), 2, "{w:?}");
-    assert!(w.iter().all(|w| w.code == "other" && w.params.is_empty()));
+    assert!(w[0].code == "other" && w[0].params.is_empty());
+    assert_eq!(w[1].code, "term_ignored");
 }
 
 #[test]

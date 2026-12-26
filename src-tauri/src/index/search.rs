@@ -580,10 +580,10 @@ impl<'a> Translator<'a> {
         let needed =
             self.max_prefix_terms_per_segment(field, last, MAX_PHRASE_PREFIX_EXPANSIONS)?;
         if needed > MAX_PHRASE_PREFIX_EXPANSIONS {
-            self.warn(Warning::other(format!(
-                "Prefix \"{}*\" too broad in a phrase: results may be incomplete",
-                tokens.join(" ")
-            )));
+            self.warn(Warning::new(
+                WarningCode::PrefixTooBroad,
+                [("term", tokens.join(" "))],
+            ));
         }
         let mut q = PhrasePrefixQuery::new(
             tokens

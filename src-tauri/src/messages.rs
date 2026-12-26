@@ -466,6 +466,8 @@ pub enum WarningCode {
     MissingValue,
     UnsupportedValue,
     PrefixHighlightLimited,
+    TermIgnored,
+    PrefixTooBroad,
     /// Mailbox warning (`MailboxInfo.warnings`, v0.8): one part of a split Takeout export.
     TakeoutSplitPart,
     /// Local model: vectors missing for part of the mailbox.
@@ -476,7 +478,7 @@ pub enum WarningCode {
 }
 
 impl WarningCode {
-    pub const ALL: [WarningCode; 21] = [
+    pub const ALL: [WarningCode; 23] = [
         WarningCode::UnknownTag,
         WarningCode::UnknownFolder,
         WarningCode::UnclosedParen,
@@ -494,6 +496,8 @@ impl WarningCode {
         WarningCode::MissingValue,
         WarningCode::UnsupportedValue,
         WarningCode::PrefixHighlightLimited,
+        WarningCode::TermIgnored,
+        WarningCode::PrefixTooBroad,
         WarningCode::TakeoutSplitPart,
         WarningCode::SemanticIndexIncomplete,
         WarningCode::SemanticQueryEmpty,
@@ -548,6 +552,14 @@ impl WarningCode {
             WarningCode::PrefixHighlightLimited => (
                 "prefix_highlight_limited",
                 "Highlighting of \"{term}*\" is limited to the most frequent matches",
+            ),
+            WarningCode::TermIgnored => (
+                "term_ignored",
+                "Term ignored (no letter or digit): \"{term}\"",
+            ),
+            WarningCode::PrefixTooBroad => (
+                "prefix_too_broad",
+                "Prefix \"{term}*\" too broad in a phrase: results may be incomplete",
             ),
             WarningCode::TakeoutSplitPart => (
                 "takeout_split_part",

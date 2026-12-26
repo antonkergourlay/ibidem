@@ -140,6 +140,8 @@ export const WARNINGS = {
   missing_value: "Missing value for {op}: (ignored)",
   unsupported_value: 'Unsupported value for {op}: "{value}" (ignored)',
   prefix_highlight_limited: 'Highlighting of "{term}*" is limited to the most frequent matches',
+  term_ignored: 'Term ignored (no letter or digit): "{term}"',
+  prefix_too_broad: 'Prefix "{term}*" too broad in a phrase: results may be incomplete',
 } as const;
 
 /** English templates of the meaning search warnings (local model), checked like `MODEL_ERRORS`. */

@@ -381,9 +381,10 @@ impl Parser<'_> {
     }
 
     fn ignored_term(&mut self, raw: &str) {
-        self.warnings.push(Warning::other(format!(
-            "Term ignored (no letter or digit): \"{raw}\""
-        )));
+        self.warnings.push(Warning::new(
+            WarningCode::TermIgnored,
+            [("term", raw.to_string())],
+        ));
     }
 }
 
