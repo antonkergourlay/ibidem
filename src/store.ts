@@ -860,7 +860,9 @@ export const useStore = create<AppState>()((set, get) => ({
     searchSeq++;
     detailSeq++;
     annotationsSeq++;
-    set({ activeMailboxId: id, ...emptyResults, annotations: null, dialog: null, tagPicker: null });
+    // A search belongs to the mailbox it was typed for: kept, it would show the next one as empty.
+    const cleared = id === get().activeMailboxId ? {} : { query: "", activeQuery: "" };
+    set({ activeMailboxId: id, ...cleared, ...emptyResults, annotations: null, dialog: null, tagPicker: null });
     savePrefs(get());
     const mb = get().mailboxes.find((m) => m.id === id);
     if (mb?.status === "ready") void get().runSearch();

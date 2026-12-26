@@ -184,6 +184,21 @@ describe("store", () => {
     expect(s().mailboxes.find((m) => m.id === s().activeMailboxId)?.path).toBe("/tmp/Archive.mbx");
   });
 
+  it("changing mailbox clears the search, selecting the same one again keeps it", async () => {
+    const first = s().activeMailboxId ?? "";
+    await s().runSearch("zzzz");
+    expect(s().total).toBe(0);
+    s().selectMailbox(first);
+    expect(s().query).toBe("zzzz");
+    await s().openPaths(["/tmp/Other.mbox"]);
+    expect(s().activeMailboxId).not.toBe(first);
+    expect([s().query, s().activeQuery]).toEqual(["", ""]);
+    await s().runSearch("zzzz");
+    s().selectMailbox(first);
+    expect([s().query, s().activeQuery]).toEqual(["", ""]);
+    await vi.waitFor(() => expect(s().total).toBeGreaterThan(0));
+  });
+
   it("at startup, the mailbox opened at launch (being indexed) is selected", async () => {
     // last mailbox viewed in the previous session
     s().selectMailbox(s().activeMailboxId ?? "");
