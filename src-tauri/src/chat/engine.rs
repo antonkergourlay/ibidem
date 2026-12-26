@@ -100,6 +100,8 @@ pub enum TurnError {
     /// The model cannot use tools.
     NoTools,
     Failed(String),
+    /// The answer stopped, was empty or made no sense.
+    NoAnswer,
 }
 
 fn system_prompt(info: &MailboxInfo, owner: Option<&str>, french: bool) -> String {
@@ -353,8 +355,10 @@ impl Turn<'_> {
                     OllamaError::Refused(_, why) if why.contains("does not support tools") => {
                         TurnError::NoTools
                     }
-                    OllamaError::Refused(_, why) | OllamaError::Broken(why) => {
-                        TurnError::Failed(why)
+                    OllamaError::Refused(_, why) => TurnError::Failed(why),
+                    OllamaError::Broken(why) => {
+                        log::warn!("chat: no usable answer: {why}");
+                        TurnError::NoAnswer
                     }
                     OllamaError::Cancelled => TurnError::Failed("cancelled".into()),
                 })
@@ -731,7 +735,7 @@ mod tests {
         assert_eq!(r.answer, Err(TurnError::NoTools));
         assert!(r.session.messages.is_empty());
         let r = run(vec![(200, String::new())], "?", false);
-        assert!(matches!(r.answer, Err(TurnError::Failed(_))));
+        assert_eq!(r.answer, Err(TurnError::NoAnswer));
         assert!(r.session.messages.is_empty());
         // a model without a reasoning mode is asked again without the option
         let r = run(

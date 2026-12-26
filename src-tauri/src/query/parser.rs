@@ -226,12 +226,6 @@ impl Parser<'_> {
             Op::Text(field) => self.text_node(field, value),
             Op::Has => match value.raw().to_lowercase().as_str() {
                 "attachment" => Some(Node::HasAttachment),
-                "nouserlabels" => {
-                    self.warnings.push(Warning::other(
-                        "has:nouserlabels is not supported (ignored)",
-                    ));
-                    None
-                }
                 _ => self.unsupported(op, &value),
             },
             Op::Is => match value.raw().to_lowercase().as_str() {

@@ -69,6 +69,10 @@ export const ERRORS = {
   source_modified: "{path} has been modified since indexing: reindex the mailbox",
   not_a_mailbox: '"{name}" is not a mailbox: no message was found in it',
   attachment_refused: 'For security reasons, "{name}" cannot be opened directly: save it first.',
+  attachment_open_failed: 'The system could not open "{name}": save it, then open it with an application',
+  too_many_attachment_versions: 'Too many different versions of "{name}" are open: close them or restart the application',
+  attachment_folder_unsafe:
+    "{path} is not a private folder of the current user, so attachments cannot be opened safely: delete it and try again",
 } as const;
 
 /**
@@ -97,6 +101,7 @@ export const CHAT_ERRORS = {
   chat_model_no_tools: "The model {model} cannot search the mail: choose another one",
   chat_busy: "An answer or a download is already in progress",
   chat_failed: "The model could not answer: {reason}",
+  chat_no_answer: "The model gave no usable answer",
   chat_download_failed: "The download of the chat model stopped: {reason}",
   chat_engine_failed: "Ollama could not start: {reason}",
   chat_no_space: "Not enough disk space for the chat model: {needed} needed, {available} available",

@@ -68,6 +68,10 @@ pub enum ErrorCode {
     /// A file named like an mbox, without a single message in it.
     NotAMailbox,
     AttachmentRefused,
+    /// The system found no application for the attachment, or could not start it.
+    AttachmentOpenFailed,
+    TooManyAttachmentVersions,
+    AttachmentFolderUnsafe,
     /// Local model: meaning search without the model.
     ModelNotInstalled,
     ModelInstallRunning,
@@ -83,6 +87,8 @@ pub enum ErrorCode {
     ChatModelNoTools,
     ChatBusy,
     ChatFailed,
+    /// Chat: the answer stopped, was empty or made no sense (the cause is in the log).
+    ChatNoAnswer,
     /// Dictation of a question.
     DictationModelMissing,
     DictationBusy,
@@ -97,7 +103,7 @@ pub enum ErrorCode {
 }
 
 impl ErrorCode {
-    pub const ALL: [ErrorCode; 65] = [
+    pub const ALL: [ErrorCode; 69] = [
         ErrorCode::NameEmpty,
         ErrorCode::NameTooLong,
         ErrorCode::NameControlChars,
@@ -141,6 +147,9 @@ impl ErrorCode {
         ErrorCode::SourceModified,
         ErrorCode::NotAMailbox,
         ErrorCode::AttachmentRefused,
+        ErrorCode::AttachmentOpenFailed,
+        ErrorCode::TooManyAttachmentVersions,
+        ErrorCode::AttachmentFolderUnsafe,
         ErrorCode::ModelNotInstalled,
         ErrorCode::ModelInstallRunning,
         ErrorCode::ModelDownloadFailed,
@@ -153,6 +162,7 @@ impl ErrorCode {
         ErrorCode::ChatModelNoTools,
         ErrorCode::ChatBusy,
         ErrorCode::ChatFailed,
+        ErrorCode::ChatNoAnswer,
         ErrorCode::DictationModelMissing,
         ErrorCode::DictationBusy,
         ErrorCode::DictationDownloadFailed,
@@ -322,6 +332,19 @@ impl ErrorCode {
                 "attachment_refused",
                 "For security reasons, \"{name}\" cannot be opened directly: save it first.",
             ),
+            ErrorCode::AttachmentOpenFailed => (
+                "attachment_open_failed",
+                "The system could not open \"{name}\": save it, then open it with an application",
+            ),
+            ErrorCode::TooManyAttachmentVersions => (
+                "too_many_attachment_versions",
+                "Too many different versions of \"{name}\" are open: close them or restart the application",
+            ),
+            ErrorCode::AttachmentFolderUnsafe => (
+                "attachment_folder_unsafe",
+                "{path} is not a private folder of the current user, so attachments cannot be opened \
+                 safely: delete it and try again",
+            ),
             ErrorCode::ModelNotInstalled => (
                 "model_not_installed",
                 "The AI search model is not installed: install it in Settings",
@@ -367,6 +390,7 @@ impl ErrorCode {
                 "An answer or a download is already in progress",
             ),
             ErrorCode::ChatFailed => ("chat_failed", "The model could not answer: {reason}"),
+            ErrorCode::ChatNoAnswer => ("chat_no_answer", "The model gave no usable answer"),
             ErrorCode::DictationModelMissing => (
                 "dictation_model_missing",
                 "The dictation model is not installed on this computer",

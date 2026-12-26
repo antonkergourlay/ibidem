@@ -291,6 +291,7 @@ impl Chat {
                     [("model", q.model.to_string())],
                 ),
                 TurnError::Failed(reason) => failed(reason),
+                TurnError::NoAnswer => AppError::coded(ErrorCode::ChatNoAnswer, []),
             })?;
         let mut sessions = lock(&self.sessions);
         if sessions.len() >= MAX_SESSIONS && !sessions.contains_key(q.session) {
@@ -399,7 +400,11 @@ fn failure(e: OllamaError, model: &str) -> AppError {
     match e {
         OllamaError::Unreachable(_) => AppError::coded(ErrorCode::OllamaUnreachable, []),
         OllamaError::Refused(404, _) => missing(model),
-        OllamaError::Refused(_, why) | OllamaError::Broken(why) => failed(why),
+        OllamaError::Refused(_, why) => failed(why),
+        OllamaError::Broken(why) => {
+            log::warn!("chat: no usable answer: {why}");
+            AppError::coded(ErrorCode::ChatNoAnswer, [])
+        }
         OllamaError::Cancelled => failed("cancelled".into()),
     }
 }

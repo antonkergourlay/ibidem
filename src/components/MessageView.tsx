@@ -3,6 +3,7 @@ import { getApi, type Address, type Attachment, type MessageDetail, type Message
 import { getLocale, t, tn } from "../i18n";
 import { folderTerm, sortByName, tagColor } from "../lib/annotations";
 import { displayFileName, visibleAttachments } from "../lib/attachments";
+import { displaySubject, translateCutBody } from "../lib/backendText";
 import { fileColor } from "../lib/colors";
 import { errorMessage } from "../lib/errors";
 import { formatAddress, formatFullDate, formatListDate, formatSize } from "../lib/format";
@@ -264,7 +265,7 @@ function SimilarMessages({ detail, mailboxId }: { detail: MessageDetail; mailbox
         <ol className="thread-list">
           {shown.map((m) => {
             const from = m.from[0] ? formatAddress(m.from[0]) : t("list.unknownSender");
-            const subject = m.subject.trim() || t("list.noSubject");
+            const subject = displaySubject(m.subject);
             return (
               <li key={m.id} className="thread-row">
                 <button type="button" className="thread-item" data-testid="similar-item" onClick={() => void openMessage(m.id)}>
@@ -402,8 +403,8 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
   const onBlocked = useCallback((n: number) => setBlocked(n), []);
   const s = detail.summary;
   const locale = getLocale();
-  const subject = s.subject.trim() || t("list.noSubject");
-  const html = detail.html_body;
+  const subject = displaySubject(s.subject);
+  const html = useMemo(() => (detail.html_body ? translateCutBody(detail.html_body) : null), [detail.html_body]);
   const tooLarge = useMemo(() => !!html && isHtmlTooLarge(html), [html]);
   const htmlTooLarge = tooLarge && !forceHtml;
   const renderHtml = !!html && !htmlTooLarge;
@@ -508,7 +509,7 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
               <HtmlBody html={html} inlineImages={detail.inline_images} allowRemote={allowRemote} onBlocked={onBlocked} />
             ) : detail.text_body?.trim() ? (
               <ZoomedText>
-                <TextBody text={detail.text_body} terms={terms} />
+                <TextBody text={translateCutBody(detail.text_body)} terms={terms} />
               </ZoomedText>
             ) : (
               <p className="reader-muted">{t("reader.noBody")}</p>

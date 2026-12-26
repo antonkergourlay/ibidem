@@ -8,6 +8,7 @@ import { getApi } from "../api";
 import { activeModel, useChat, type ChatMessage } from "../chatStore";
 import { useDictation } from "../dictationStore";
 import { getLocale, t, tn } from "../i18n";
+import { displaySubject } from "../lib/backendText";
 import { modelLabel, parseAnswer, type Inline } from "../lib/chatText";
 import { formatDate, formatDecimalSize } from "../lib/format";
 import { useStore } from "../store";
@@ -481,7 +482,7 @@ function AnswerView({ message: m, last }: { message: ChatMessage; last: boolean 
             {m.sources.map((s) => (
               <li key={s.id}>
                 <button type="button" onClick={() => openSource(s.id)} data-testid="chat-source">
-                  <span className="chat-source-subject">{s.subject || t("list.noSubject")}</span>
+                  <span className="chat-source-subject">{displaySubject(s.subject)}</span>
                   <span className="chat-source-meta">{[s.from, formatDate(s.date, getLocale())].filter(Boolean).join(" · ")}</span>
                 </button>
               </li>

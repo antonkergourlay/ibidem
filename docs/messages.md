@@ -92,6 +92,9 @@ keeps the previous index instead).
 | message of a mailbox whose file changed since indexing | `source_modified` | `path` | `{path} has been modified since indexing: reindex the mailbox` |
 | mbox file without a single message (an empty file is accepted) | `not_a_mailbox` | `name` | `"{name}" is not a mailbox: no message was found in it` |
 | `open_attachment` on a program, a script or a disk image | `attachment_refused` | `name` | `For security reasons, "{name}" cannot be opened directly: save it first.` |
+| `open_attachment`: the system has no application for the file, or could not start it (the cause is in the log) | `attachment_open_failed` | `name` | `The system could not open "{name}": save it, then open it with an application` |
+| `open_attachment`: every name tried is taken by another version of the file | `too_many_attachment_versions` | `name` | `Too many different versions of "{name}" are open: close them or restart the application` |
+| `open_attachment`: the temporary folder belongs to another user (Linux, macOS) | `attachment_folder_unsafe` | `path` | `{path} is not a private folder of the current user, so attachments cannot be opened safely: delete it and try again` |
 
 ## Dynamic folders and export (v0.7), `AppError::Coded` of kind `other`
 
@@ -151,7 +154,6 @@ UI, same `{ code, params, message }` shape as the search warnings).
 | term without letter or digit | `term_ignored` | `term` | `Term ignored (no letter or digit): "{term}"` |
 | prefix too broad in a phrase | `prefix_too_broad` | `term` | `Prefix "{term}*" too broad in a phrase: results may be incomplete` |
 | any other warning | `other` | | free wording, English, short, no trailing period |
-| `has:nouserlabels` | `other` | | `has:nouserlabels is not supported (ignored)` |
 
 Every warning site of `src-tauri/src/query/` and `src-tauri/src/index/` (and the unknown tag /
 folder resolution of the annotations layer) carries one of the codes above; the `other` rows list
@@ -201,7 +203,8 @@ Chat with a local model (`src-tauri/src/chat/`). `reason` is the English text of
 | question to a model that is not installed, or that Ollama would run on its servers | `chat_model_missing` | `model` | `The model {model} is not installed on this computer` |
 | the model does not support tools | `chat_model_no_tools` | `model` | `The model {model} cannot search the mail: choose another one` |
 | second question, or second download, before the end of the first | `chat_busy` |  | `An answer or a download is already in progress` |
-| any other failure of Ollama or of the model | `chat_failed` | `reason` | `The model could not answer: {reason}` |
+| any other error answered by Ollama | `chat_failed` | `reason` | `The model could not answer: {reason}` |
+| the answer of the model stopped, was empty or made no sense (the cause is in the log) | `chat_no_answer` | | `The model gave no usable answer` |
 | the download of a model, or of Ollama, stopped (what was downloaded is kept) | `chat_download_failed` | `reason` | `The download of the chat model stopped: {reason}` |
 | the Ollama that Ibidem installed cannot be unpacked or does not start | `chat_engine_failed` | `reason` | `Ollama could not start: {reason}` |
 | not enough free space for the model, and for Ollama when it is missing | `chat_no_space` | `needed`, `available` | `Not enough disk space for the chat model: {needed} needed, {available} available` |

@@ -3,6 +3,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type Mouse
 import type { ExportFormat, FolderInfo, MessageSummary, SortOrder, TagInfo } from "../api";
 import { beginRowDrag, cancelDrag, consumeSuppressedClick } from "../dnd";
 import { getLocale, t, tn } from "../i18n";
+import { displaySubject } from "../lib/backendText";
 import { activeFolderId, proposedFolderName, sortByName, tagColor, tagState } from "../lib/annotations";
 import { exportSelectionName } from "../lib/exportFiles";
 import { isDynamic } from "../lib/folders";
@@ -52,7 +53,7 @@ interface RowProps {
 const Row = memo(function Row({ m, selected, opened, terms, now, locale, start, tags, labelColors, onPick, onOpen, onMenu, onPointerDown }: RowProps) {
   const unread = hasSystemLabel(m.labels, "unread");
   const starred = hasSystemLabel(m.labels, "starred");
-  const subject = m.subject.trim() || t("list.noSubject");
+  const subject = displaySubject(m.subject);
   const subjectSegs = useMemo(() => highlightText(subject, terms), [subject, terms]);
   const excerpt = useMemo(
     // `preview` is HTML-escaped (contract): decoded before highlighting

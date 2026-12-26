@@ -21,6 +21,7 @@ use crate::index::{
 };
 use crate::locale::Lang;
 use crate::mcp::McpConfigSnippets;
+use crate::messages::ErrorCode;
 use crate::settings::Settings;
 use crate::state::{AppState, Emitter, ExportSelection, MailboxInfo, PeopleProgress, QueryCount};
 
@@ -421,7 +422,14 @@ pub async fn open_attachment(
         };
         app.opener()
             .open_path(path.to_string_lossy(), None::<&str>)
-            .map_err(|e| AppError::Other(format!("cannot open {}: {e}", path.display())))
+            .map_err(|e| {
+                log::warn!("cannot open {}: {e}", path.display());
+                let name = path.file_name().unwrap_or_default().to_string_lossy();
+                AppError::coded(
+                    ErrorCode::AttachmentOpenFailed,
+                    [("name", name.into_owned())],
+                )
+            })
     })
     .await
 }

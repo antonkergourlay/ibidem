@@ -2453,10 +2453,10 @@ impl AppState {
                     StatusReason::Incomplete,
                     None,
                 );
-                return Err(AppError::Other(format!(
-                    "the imported copy {} has changed since indexing: reindex the mailbox",
-                    path.display()
-                )));
+                return Err(AppError::coded(
+                    ErrorCode::SourceModified,
+                    [("path", path.display().to_string())],
+                ));
             }
             return read_message_at(&path, offset, length);
         }
@@ -2719,9 +2719,10 @@ impl AppState {
             write_private_atomic_with(&path, &bytes, mark_downloaded_best_effort)?;
             return Ok(Some(path));
         }
-        Err(AppError::Other(format!(
-            "too many different versions of \"{name}\" open: close them or restart the application"
-        )))
+        Err(AppError::coded(
+            ErrorCode::TooManyAttachmentVersions,
+            [("name", name)],
+        ))
     }
 
     // ----------------------------------------------------------- annotations
@@ -4356,11 +4357,10 @@ fn ensure_private_dir(dir: &Path) -> Result<()> {
         // SAFETY: geteuid has no precondition and cannot fail.
         let uid = unsafe { libc::geteuid() };
         if !meta.file_type().is_dir() || meta.uid() != uid {
-            return Err(AppError::Other(format!(
-                "{} is not a private folder of the current user, so attachments cannot be opened \
-                 safely. Delete it and try again.",
-                dir.display()
-            )));
+            return Err(AppError::coded(
+                ErrorCode::AttachmentFolderUnsafe,
+                [("path", dir.display().to_string())],
+            ));
         }
         if meta.mode() & 0o077 != 0 {
             std::fs::set_permissions(dir, std::fs::Permissions::from_mode(0o700))?;

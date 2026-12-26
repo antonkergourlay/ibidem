@@ -528,9 +528,9 @@ fn every_warning_site_has_its_code_params_and_text() {
         ),
         (
             "has:nouserlabels",
-            "other",
-            p(&[]),
-            "has:nouserlabels is not supported (ignored)",
+            "unsupported_value",
+            p(&[("op", "has"), ("value", "nouserlabels")]),
+            "Unsupported value for has: \"nouserlabels\" (ignored)",
         ),
         (
             "subject:!!!",
@@ -563,10 +563,10 @@ fn warnings_are_deduplicated_by_code_and_params() {
     assert_eq!(w.len(), 2, "{w:?}");
     // Same code and params: one warning.
     assert_eq!(q("before:x after:y before:x").warnings.len(), 2);
-    // An `other` warning carries its text only, and is kept next to a coded one.
+    // Other codes are kept next to it.
     let w = q("has:nouserlabels has:nouserlabels subject:!!!").warnings;
     assert_eq!(w.len(), 2, "{w:?}");
-    assert!(w[0].code == "other" && w[0].params.is_empty());
+    assert_eq!(w[0].code, "unsupported_value");
     assert_eq!(w[1].code, "term_ignored");
 }
 
