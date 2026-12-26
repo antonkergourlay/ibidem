@@ -410,6 +410,42 @@
 .an-row.is-drop-target .an-dot {
   box-shadow: 0 0 0 1.5px var(--accent-text);
 }
+/* Menu open without the mouse on the row: the count leaves the place to the button. */
+.an-row:has(.an-more:focus-visible) .an-count,
+.an-row:has(.an-more[aria-expanded="true"]) .an-count {
+  display: none;
+}
+/* Narrow sidebar: the menu button takes the place of the count instead of a column of its own, so
+   that the names keep the width. */
+.an-list {
+  container: annotations / inline-size;
+}
+@container annotations (max-width: 199px) {
+  .an-item {
+    padding-right: 10px;
+  }
+  .an-more {
+    position: absolute;
+    top: 50%;
+    right: 2px;
+    margin: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .an-row:hover .an-more,
+  .an-more:focus-visible,
+  .an-more[aria-expanded="true"] {
+    pointer-events: auto;
+  }
+  .an-row:hover .an-item,
+  .an-row:has(.an-more:focus-visible) .an-item,
+  .an-row:has(.an-more[aria-expanded="true"]) .an-item {
+    padding-right: 30px;
+  }
+  .an-row:hover .an-item[data-kind="dynamic"] {
+    padding-right: 56px;
+  }
+}
 .an-empty {
   padding: 2px 10px 6px;
   font-size: var(--fs-xs);
@@ -421,6 +457,7 @@
 }
 .an-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   /* above the sticky footer ("Help") when scrolled into view */
   scroll-margin-bottom: 52px;
@@ -440,13 +477,15 @@
   border-color: transparent;
 }
 .an-form .color-grid {
-  grid-template-columns: repeat(8, 16px);
+  /* always 8 per line (arrow keys): the circles shrink in a narrow sidebar */
+  grid-template-columns: repeat(8, minmax(0, 16px));
   gap: 5px;
-  padding: 2px 4px;
+  padding: 4px;
 }
 .an-form .color-swatch {
-  width: 16px;
-  height: 16px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
 }
 .an-error {
   margin: 0;

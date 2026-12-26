@@ -131,7 +131,7 @@ function folderWarning(folder: FolderInfo, syncing: boolean): string | null {
   return null;
 }
 
-function FolderRow({ folder, selected, onMenu, onSelect }: { folder: FolderInfo; selected: boolean; onMenu(e: MouseEvent, anchor?: boolean): void; onSelect(combine: boolean): void }) {
+function FolderRow({ folder, selected, menuOpen, onMenu, onSelect }: { folder: FolderInfo; selected: boolean; menuOpen: boolean; onMenu(e: MouseEvent, anchor?: boolean): void; onSelect(combine: boolean): void }) {
   const dynamic = isDynamic(folder);
   const drop = useDropState("folder", folder.id, dynamic);
   const refreshing = useStore((s) => s.refreshingFolderIds.includes(folder.id));
@@ -188,6 +188,7 @@ function FolderRow({ folder, selected, onMenu, onSelect }: { folder: FolderInfo;
         aria-label={t("sidebar.folderActions", { name: folder.name })}
         title={t("sidebar.folderActions", { name: folder.name })}
         aria-haspopup="menu"
+        aria-expanded={menuOpen}
         onClick={(e) => onMenu(e, true)}
       >
         <MoreIcon />
@@ -196,7 +197,7 @@ function FolderRow({ folder, selected, onMenu, onSelect }: { folder: FolderInfo;
   );
 }
 
-function TagRow({ tag, selected, onMenu, onSelect }: { tag: TagInfo; selected: boolean; onMenu(e: MouseEvent, anchor?: boolean): void; onSelect(combine: boolean): void }) {
+function TagRow({ tag, selected, menuOpen, onMenu, onSelect }: { tag: TagInfo; selected: boolean; menuOpen: boolean; onMenu(e: MouseEvent, anchor?: boolean): void; onSelect(combine: boolean): void }) {
   const drop = useDropState("tag", tag.id);
   return (
     <li className={`an-row${drop}`} {...dropTargetProps({ kind: "tag", id: tag.id })}>
@@ -222,6 +223,7 @@ function TagRow({ tag, selected, onMenu, onSelect }: { tag: TagInfo; selected: b
         aria-label={t("sidebar.tagActions", { name: tag.name })}
         title={t("sidebar.tagActions", { name: tag.name })}
         aria-haspopup="menu"
+        aria-expanded={menuOpen}
         onClick={(e) => onMenu(e, true)}
       >
         <MoreIcon />
@@ -368,6 +370,7 @@ export function SidebarAnnotations() {
                 key={folder.id}
                 folder={folder}
                 selected={queryHasTerm(activeQuery, folderTerm(folder.name))}
+                menuOpen={menu?.kind === "folder" && menu.id === folder.id}
                 onSelect={(combine) => select(folderTerm(folder.name), combine)}
                 onMenu={openMenu("folder", folder.id)}
               />
@@ -425,6 +428,7 @@ export function SidebarAnnotations() {
                 key={tag.id}
                 tag={tag}
                 selected={queryHasTerm(activeQuery, tagTerm(tag.name))}
+                menuOpen={menu?.kind === "tag" && menu.id === tag.id}
                 onSelect={(combine) => select(tagTerm(tag.name), combine)}
                 onMenu={openMenu("tag", tag.id)}
               />
