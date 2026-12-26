@@ -7,7 +7,7 @@ import { resetStore, useStore } from "../store";
 import * as framePointer from "../lib/framePointer";
 import { HtmlBody } from "./HtmlBody";
 import { MessageList, ROW_HEIGHT } from "./MessageList";
-import { HTML_AUTO_RENDER_LIMIT, MessageView } from "./MessageView";
+import { HTML_AUTO_RENDER_LIMIT, HTML_MARKUP_LIMIT, MessageView } from "./MessageView";
 import type { Attachment, MessageDetail } from "../api";
 import { SearchBar } from "./SearchBar";
 import { UpdatePrompt } from "./UpdatePrompt";
@@ -505,6 +505,17 @@ describe("large HTML", () => {
     fireEvent.click(screen.getByTestId("show-large-html"));
     expect(await screen.findByTestId("message-html")).toBeInTheDocument();
     expect(screen.queryByTestId("large-html-banner")).toBeNull();
+  });
+
+  it.each([
+    ["an image written inside it", `<img src="data:image/png;base64,${"A".repeat(HTML_MARKUP_LIMIT)}">`, false],
+    ["markup", "<b>x</b>".repeat(HTML_MARKUP_LIMIT / 8 + 1), true],
+  ])("counts the markup, not the images: %s", async (_, html, large) => {
+    patchDetail((d) => ({ ...d, html_body: html }));
+    await initStore();
+    render(<MessageView />);
+    await openFirst("subject:migration");
+    expect(screen.queryByTestId("large-html-banner") !== null).toBe(large);
   });
 
   it("truncated message (truncated: true): discreet banner, en then fr; absent otherwise", async () => {

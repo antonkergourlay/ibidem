@@ -364,10 +364,27 @@ function MessageAnnotations({ summary, details }: { summary: MessageSummary; det
 }
 
 /**
-  * Beyond this size, the HTML is not sanitized automatically: DOMPurify works synchronously
-  * on the UI thread (≈ 0.3 s per MB), the app would freeze.
+ * Beyond these sizes, the HTML is not displayed automatically: sanitizing it (≈ 0.3 s per MB) and
+ * laying it out (1 s per MB and more for tables) both happen on the UI thread, the app would
+ * freeze. The markup is what costs time: the images written inside it (`data:`) only count for the
+ * total.
  */
 export const HTML_AUTO_RENDER_LIMIT = 5 * 1024 * 1024;
+export const HTML_MARKUP_LIMIT = 1024 * 1024;
+
+function isHtmlTooLarge(html: string): boolean {
+  if (html.length <= HTML_MARKUP_LIMIT) return false;
+  if (html.length > HTML_AUTO_RENDER_LIMIT) return true;
+  let markup = html.length;
+  // a regular expression over a value of several MB may exhaust the stack of the engine
+  for (let at = html.indexOf("data:image/"); at !== -1; ) {
+    const end = html.indexOf(html[at - 1] === "'" ? "'" : '"', at);
+    if (end === -1) break;
+    markup -= end - at;
+    at = html.indexOf("data:image/", end);
+  }
+  return markup > HTML_MARKUP_LIMIT;
+}
 
 function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxId: string }) {
   const showRemoteDefault = useStore((s) => s.showRemoteImages);
@@ -387,7 +404,8 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
   const locale = getLocale();
   const subject = s.subject.trim() || t("list.noSubject");
   const html = detail.html_body;
-  const htmlTooLarge = !!html && html.length > HTML_AUTO_RENDER_LIMIT && !forceHtml;
+  const tooLarge = useMemo(() => !!html && isHtmlTooLarge(html), [html]);
+  const htmlTooLarge = tooLarge && !forceHtml;
   const renderHtml = !!html && !htmlTooLarge;
 
   const rows: Array<[string, string, readonly Address[]]> = [
@@ -460,7 +478,7 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
           {htmlTooLarge && (
             <div className="remote-banner" role="status" data-testid="large-html-banner">
               <CodeIcon />
-              <span>{t("reader.htmlTooLarge", { size: formatSize(html.length, locale) })}</span>
+              <span>{t("reader.htmlTooLarge", { size: formatSize(html?.length ?? 0, locale) })}</span>
               <button type="button" className="btn" onClick={() => setForceHtml(true)} data-testid="show-large-html">
                 {t("reader.showHtmlAnyway")}
               </button>

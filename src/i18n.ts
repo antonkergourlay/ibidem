@@ -176,8 +176,8 @@ const en = {
   "reader.htmlTitle": "Message content",
   "reader.sourceLoading": "Loading original…",
   "reader.attachment": "Attachment",
-  "reader.htmlTooLarge": "This HTML message is very large ({size}): its text version is shown to keep the app responsive.",
-  "reader.showHtmlAnyway": "Show HTML (may be slow)",
+  "reader.htmlTooLarge": "This message is very heavy ({size}): only its text is shown, so that the app does not freeze.",
+  "reader.showHtmlAnyway": "Show the full message (slow)",
   "reader.truncated": "Very large message: only the first 64 MiB were parsed, the body may be incomplete.",
   "reader.imageOmitted": "Image too large to be shown",
 
@@ -964,8 +964,8 @@ const fr: Record<MessageKey, string> = {
   "reader.htmlTitle": "Contenu du message",
   "reader.sourceLoading": "Chargement de la source…",
   "reader.attachment": "Pièce jointe",
-  "reader.htmlTooLarge": "Ce message HTML est très volumineux ({size}) : sa version texte est affichée pour garder l'application réactive.",
-  "reader.showHtmlAnyway": "Afficher le HTML (peut être lent)",
+  "reader.htmlTooLarge": "Ce mail est très lourd ({size}) : seul son texte est affiché, pour ne pas bloquer l'application.",
+  "reader.showHtmlAnyway": "Afficher le mail complet (lent)",
   "reader.truncated": "Message très volumineux : seuls les 64 premiers Mio ont été analysés, le corps peut être incomplet.",
   "reader.imageOmitted": "Image trop lourde pour être affichée",
 
