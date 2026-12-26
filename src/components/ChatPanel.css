@@ -382,6 +382,10 @@
 .chat-setup h3 {
   font-size: var(--fs-l);
 }
+/* aligned with the text above */
+.chat-setup > .btn-quiet {
+  margin-left: -13px;
+}
 .chat-setup-actions {
   display: flex;
   flex-wrap: wrap;

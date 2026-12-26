@@ -142,6 +142,7 @@
   min-height: 0;
 }
 .pp-scroll {
+  container: people-table / inline-size;
   position: relative;
   min-height: 0;
   overflow: auto;
@@ -158,7 +159,6 @@
   display: grid;
   grid-template-columns: var(--pp-cols);
   align-items: center;
-  min-width: 756px;
   padding: 0 14px 0 13px;
   border-left: 3px solid transparent;
 }
@@ -217,7 +217,6 @@
 
 .pp-inner {
   position: relative;
-  min-width: 756px;
 }
 .pp-row {
   position: absolute;
@@ -488,5 +487,37 @@
   }
   .pp-card {
     max-height: 280px;
+  }
+}
+
+/* Narrow table: fewer columns rather than a sideways scroll. The card of the person has them all.
+   Order of the cells: person, messages, from, to, first, last, conversations, attachments. */
+@container people-table (max-width: 755px) {
+  .pp-colhead,
+  .pp-row {
+    --pp-cols: minmax(160px, 1fr) 88px 52px 52px 84px 84px;
+  }
+  .pp-cell:nth-child(n + 7) {
+    display: none;
+  }
+}
+@container people-table (max-width: 549px) {
+  .pp-colhead,
+  .pp-row {
+    --pp-cols: minmax(0, 1fr) 88px 84px;
+  }
+  .pp-cell:nth-child(3),
+  .pp-cell:nth-child(4),
+  .pp-cell:nth-child(5) {
+    display: none;
+  }
+}
+@container people-table (max-width: 399px) {
+  .pp-colhead,
+  .pp-row {
+    --pp-cols: minmax(0, 1fr) 88px;
+  }
+  .pp-cell:nth-child(6) {
+    display: none;
   }
 }

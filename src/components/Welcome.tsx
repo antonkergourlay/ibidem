@@ -81,7 +81,9 @@ export function Welcome() {
         </section>
       )}
 
-      <p className="welcome-privacy">{t("welcome.privacy")}</p>
+      <p className="welcome-privacy">
+        <span className="dot" /> {t("welcome.privacy")}
+      </p>
     </main>
   );
 }

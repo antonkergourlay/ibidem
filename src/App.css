@@ -124,6 +124,14 @@ textarea {
   color: inherit;
 }
 
+input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
 button {
   cursor: default;
 }

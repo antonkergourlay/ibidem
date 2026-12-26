@@ -1497,7 +1497,7 @@ const fr: Record<MessageKey, string> = {
   "error.chat_failed": "Le modèle n'a pas pu répondre ({reason}). Réessayez ou posez la question autrement.",
   "dictation.start": "Dicter une question",
   "dictation.opening": "Ouverture du micro…",
-  "dictation.listening": "Je vous écoute",
+  "dictation.listening": "J'écoute…",
   "dictation.finish": "Terminer",
   "dictation.cancel": "Annuler la dictée",
   "dictation.writing": "J'écris…",

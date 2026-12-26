@@ -77,7 +77,7 @@
 .welcome-env-3 {
   display: grid;
   place-items: center;
-  color: var(--accent);
+  color: var(--c-blue);
   box-shadow: 0 6px 18px rgba(20, 28, 40, 0.1);
 }
 
@@ -134,6 +134,10 @@
   margin: 0;
   font-size: var(--fs-s);
   color: var(--text-3);
+}
+.welcome-privacy .dot {
+  margin-right: 4px;
+  background: var(--c-green);
 }
 
 /* The AI, offered next to the main action. */
