@@ -435,7 +435,7 @@ pub(crate) mod testing {
 
     pub(crate) const MBOX: &str = "From a@b Mon Oct  5 00:00:00 2026\n\
 From: Free <facture@free.example>\n\
-To: anton@example.com\n\
+To: marc@example.com\n\
 Date: Mon, 5 Oct 2026 09:00:00 +0000\n\
 Subject: Votre facture Free d'octobre\n\
 Message-ID: <1@x>\n\
@@ -444,7 +444,7 @@ Bonjour, votre facture de 19,99 euros est disponible.\n\
 \n\
 From a@b Thu Nov  5 00:00:00 2026\n\
 From: Free <facture@free.example>\n\
-To: anton@example.com\n\
+To: marc@example.com\n\
 Date: Thu, 5 Nov 2026 09:00:00 +0000\n\
 Subject: Votre facture Free de novembre\n\
 Message-ID: <2@x>\n\
@@ -453,15 +453,15 @@ Bonjour, votre facture de 29,99 euros est disponible.\n\
 \n\
 From a@b Fri Nov  6 00:00:00 2026\n\
 From: Lucie Martin <lucie@mem.example>\n\
-To: anton@example.com\n\
+To: marc@example.com\n\
 Date: Fri, 6 Nov 2026 10:00:00 +0000\n\
 Subject: Votre candidature de stage\n\
 Message-ID: <3@x>\n\
 \n\
-Bonjour Anton, pouvez-vous venir pour un entretien jeudi ?\n\
+Bonjour Marc, pouvez-vous venir pour un entretien jeudi ?\n\
 \n\
 From a@b Sat Nov  7 00:00:00 2026\n\
-From: Anton <anton@example.com>\n\
+From: Marc <marc@example.com>\n\
 To: Lucie Martin <lucie@mem.example>\n\
 Date: Sat, 7 Nov 2026 10:00:00 +0000\n\
 Subject: Re: Votre candidature de stage\n\

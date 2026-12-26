@@ -448,7 +448,7 @@ mod tests {
             };
             mbox.push_str(&format!(
                 "From a@b Mon Oct  5 00:00:00 2026\nFrom: Zoe <zoe@x.example>\n\
-                 To: anton@example.com\nDate: {day} {} {year} 09:00:00 +0000\n\
+                 To: marc@example.com\nDate: {day} {} {year} 09:00:00 +0000\n\
                  Subject: {subject}\nMessage-ID: <{i}@z>\n\nBonjour {i}\n\n",
                 [
                     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov",

@@ -801,7 +801,7 @@ mod tests {
         let r = go("count_mail", json!({ "group_by": "sender" }));
         assert_eq!(r.count, Some(4), "{}", r.text);
         assert!(r.text.contains("facture@free.example: 2"), "{}", r.text);
-        assert!(r.text.contains("anton@example.com: 1"), "{}", r.text);
+        assert!(r.text.contains("marc@example.com: 1"), "{}", r.text);
         let r = go("count_mail", json!({ "words": "facture licorne" }));
         assert_eq!(r.count, Some(0));
         let r = go("find_contact", json!({ "name": "lucie" }));

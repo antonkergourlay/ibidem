@@ -525,7 +525,7 @@ mod tests {
         for i in 0..n {
             let words: Vec<String> = (0..size).map(|w| format!("mot{i}x{w}")).collect();
             out.push_str(&format!(
-                "From a@b Mon Oct  5 00:00:00 2026\nFrom: Zoe <{ZOE}>\nTo: anton@example.com\n\
+                "From a@b Mon Oct  5 00:00:00 2026\nFrom: Zoe <{ZOE}>\nTo: marc@example.com\n\
                  Date: {} Jan {} 09:00:00 +0000\nSubject: Sujet {i}\nMessage-ID: <{i}@z>\n\n\
                  {}\n\n",
                 1 + i % 28,
