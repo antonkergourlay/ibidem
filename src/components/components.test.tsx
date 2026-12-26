@@ -518,6 +518,19 @@ describe("large HTML", () => {
     expect(screen.queryByTestId("large-html-banner") !== null).toBe(large);
   });
 
+  it("a message whose HTML shows nothing falls back to its text", async () => {
+    patchDetail((d) => ({ ...d, html_body: `${"<div>".repeat(600)}deep`, text_body: "deep" }));
+    await initStore();
+    render(<MessageView />);
+    await openFirst("subject:migration");
+    const frame = screen.getByTestId<HTMLIFrameElement>("message-html");
+    // jsdom has no layout: `innerText` stands for what the browser draws
+    Object.defineProperty(frame.contentDocument!.body, "innerText", { value: "\n" });
+    fireEvent.load(frame);
+    expect(await screen.findByTestId("message-text")).toHaveTextContent("deep");
+    expect(screen.queryByTestId("message-html")).toBeNull();
+  });
+
   it("truncated message (truncated: true): discreet banner, en then fr; absent otherwise", async () => {
     await initStore();
     const { unmount } = render(<MessageView />);

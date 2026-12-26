@@ -12,12 +12,22 @@ interface Props {
   inlineImages: readonly InlineImage[];
   allowRemote: boolean;
   onBlocked(count: number): void;
+  /** Nothing at all shows in the loaded message, whatever its source holds. */
+  onBlank?(): void;
 }
 
 const INITIAL_HEIGHT = 240;
 const MAX_HEIGHT = 60_000;
 /** Widest layout given to a message that does not fit its pane. */
 const MAX_WIDTH = 5_000;
+
+/**
+ * True when the loaded document shows neither text nor image: browsers stop laying out elements
+ * nested too deep, so the text of a badly built message may be there and stay invisible.
+ */
+function isBlank(doc: Document): boolean {
+  return doc.querySelector("img, svg") === null && doc.body?.innerText?.trim() === "";
+}
 
 /** Link (`a[href]`, `area[href]`) targeted by a click, including when the target is a text node. */
 function linkFromEvent(e: Event): Element | null {
@@ -50,7 +60,7 @@ function linkFromEvent(e: Event): Element | null {
  *   would scroll instead of zooming. A cover with its own `wheel` listener brings the events back
  *   (a listener on the containers or on the window does not; seen on macOS 27).
  */
-export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) {
+export function HtmlBody({ html, inlineImages, allowRemote, onBlocked, onBlank }: Props) {
   const sanitized = useMemo(() => sanitizeEmailHtml(html, { inlineImages, allowRemote }), [html, inlineImages, allowRemote]);
   const srcDoc = useMemo(() => buildSrcDoc(sanitized.html, { allowRemote }), [sanitized.html, allowRemote]);
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -173,6 +183,8 @@ export function HtmlBody({ html, inlineImages, allowRemote, onBlocked }: Props) 
     };
     measure(false);
     layout(null);
+    // reading the text takes time in a long message, which cannot be blank
+    if (tracker.height < INITIAL_HEIGHT && isBlank(doc)) onBlank?.();
     const images = Array.from(doc.images);
     for (const img of images) img.addEventListener("load", onImageLoad);
     let ro: ResizeObserver | null = null;

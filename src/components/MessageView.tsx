@@ -407,7 +407,9 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
   const html = useMemo(() => (detail.html_body ? translateCutBody(detail.html_body) : null), [detail.html_body]);
   const tooLarge = useMemo(() => !!html && isHtmlTooLarge(html), [html]);
   const htmlTooLarge = tooLarge && !forceHtml;
-  const renderHtml = !!html && !htmlTooLarge;
+  const [blank, setBlank] = useState(false);
+  const onBlank = useCallback(() => setBlank(true), []);
+  const renderHtml = !!html && !htmlTooLarge && !(blank && detail.text_body?.trim());
 
   const rows: Array<[string, string, readonly Address[]]> = [
     ["from", t("reader.from"), s.from],
@@ -506,7 +508,7 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
           )}
           <div className="msg-body">
             {renderHtml ? (
-              <HtmlBody html={html} inlineImages={detail.inline_images} allowRemote={allowRemote} onBlocked={onBlocked} />
+              <HtmlBody html={html} inlineImages={detail.inline_images} allowRemote={allowRemote} onBlocked={onBlocked} onBlank={onBlank} />
             ) : detail.text_body?.trim() ? (
               <ZoomedText>
                 <TextBody text={translateCutBody(detail.text_body)} terms={terms} />
