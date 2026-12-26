@@ -3,7 +3,8 @@
 
 import { create } from "zustand";
 import { getApi, type ChatProgress, type ChatPull, type ChatSource, type ChatStatus, type ChatStep } from "./api";
-import { getLocale } from "./i18n";
+import { getLocale, t } from "./i18n";
+import { displaySubject } from "./lib/backendText";
 import { errorMessage } from "./lib/errors";
 import { loadJson, saveJson } from "./lib/storage";
 import { useStore } from "./store";
@@ -29,7 +30,11 @@ export interface ChatMessage {
   sources: ChatSource[];
   state: "working" | "done" | "stopped" | "error";
   cut: boolean;
+  /** Summary of an email too long to be read whole. */
+  partial: boolean;
   error: string | null;
+  /** Question: the email whose summary it asks. */
+  summaryOf: number | null;
 }
 
 export interface ChatState {
@@ -53,6 +58,8 @@ export interface ChatState {
   mailboxId: string | null;
   messages: ChatMessage[];
   busy: boolean;
+  /** Email to summarise as soon as the model can answer. */
+  wanted: number | null;
 
   setOpen(open: boolean): void;
   refresh(): Promise<void>;
@@ -66,7 +73,10 @@ export interface ChatState {
   /** The conversation belongs to one mailbox: another one starts a new conversation. */
   followMailbox(id: string | null): void;
   newConversation(): void;
-  ask(text: string): Promise<void>;
+  /** `summaryOf`: the answer is a full summary of this email. */
+  ask(text: string, summaryOf?: number | null): Promise<void>;
+  /** Summarises the open email in the panel, which opens and starts the AI when needed. */
+  summariseOpenMail(): Promise<void>;
   retry(): Promise<void>;
   stop(): Promise<void>;
   applyProgress(p: ChatProgress): void;
@@ -101,7 +111,14 @@ function initial() {
     mailboxId: null,
     messages: [] as ChatMessage[],
     busy: false,
+    wanted: null as number | null,
   };
+}
+
+/** The email shown in the reading pane, once it is there. */
+function openMailId(): number | null {
+  const main = useStore.getState();
+  return main.detailStatus === "ready" && !main.peopleOpen ? main.openId : null;
 }
 
 export const useChat = create<ChatState>((set, get) => {
@@ -116,6 +133,16 @@ export const useChat = create<ChatState>((set, get) => {
       return { messages: [...s.messages.slice(0, -1), { ...last, ...f(last) }] };
     });
   const fail = (e: unknown) => set({ error: errorMessage(e) });
+  /** The summary that waited for the AI, unless another email was opened meanwhile. */
+  const summariseWanted = async () => {
+    const { wanted, status, busy, open } = get();
+    if (wanted === null || busy) return;
+    const detail = useStore.getState().detail;
+    if (!open || openMailId() !== wanted || detail?.summary.id !== wanted) return set({ wanted: null });
+    if (!status?.running || !activeModel(get())) return;
+    set({ wanted: null, picking: false });
+    await get().ask(t("chat.summarise.question", { subject: displaySubject(detail.summary.subject) }), wanted);
+  };
 
   return {
     ...initial(),
@@ -132,6 +159,7 @@ export const useChat = create<ChatState>((set, get) => {
         const [status, voice] = await Promise.all([api.chatStatus(), api.dictationStatus()]);
         set({ voice: voice.installed ? null : voice.download_bytes });
         set(status.running ? { status, error: null } : { status });
+        void summariseWanted();
       } catch (e) {
         fail(e);
       }
@@ -208,7 +236,16 @@ export const useChat = create<ChatState>((set, get) => {
       void getApi().then((api) => api.chatReset(session));
     },
 
-    async ask(raw) {
+    async summariseOpenMail() {
+      const id = openMailId();
+      if (id === null || get().busy) return;
+      set({ wanted: id });
+      if (!get().open) get().setOpen(true);
+      else if (get().status?.running && activeModel(get())) await summariseWanted();
+      else await get().refresh();
+    },
+
+    async ask(raw, summaryOf = null) {
       const text = raw.trim();
       const s = get();
       const model = activeModel(s);
@@ -217,7 +254,7 @@ export const useChat = create<ChatState>((set, get) => {
       if (!text || s.busy || !model || mailbox?.status !== "ready") return;
       get().followMailbox(mailbox.id);
       const { session } = get();
-      const blank = { steps: [], sources: [], cut: false, error: null };
+      const blank = { steps: [], sources: [], cut: false, partial: false, error: null, summaryOf };
       set((c) => ({
         busy: true,
         messages: [
@@ -226,13 +263,13 @@ export const useChat = create<ChatState>((set, get) => {
           { ...blank, id: nextId(), role: "assistant", text: "", state: "working" },
         ],
       }));
-      const openMail = main.detailStatus === "ready" && !main.peopleOpen ? main.openId : null;
+      const openMail = summaryOf ?? openMailId();
       const current = () => get().session === session;
       try {
         const french = getLocale().startsWith("fr");
-        const answer = await (await getApi()).chatAsk({ session, mailboxId: mailbox.id, model, text, openMail, french });
+        const answer = await (await getApi()).chatAsk({ session, mailboxId: mailbox.id, model, text, openMail, summary: summaryOf !== null, french });
         if (!current()) return;
-        patchLast(() => ({ text: answer.text, sources: answer.sources, cut: answer.cut, state: answer.stopped ? "stopped" : "done" }));
+        patchLast(() => ({ text: answer.text, sources: answer.sources, cut: answer.cut, partial: answer.partial, state: answer.stopped ? "stopped" : "done" }));
       } catch (e) {
         if (!current()) return;
         patchLast(() => ({ text: "", state: "error", error: errorMessage(e) }));
@@ -247,7 +284,7 @@ export const useChat = create<ChatState>((set, get) => {
       const question = messages[messages.length - 2];
       if (busy || question?.role !== "user") return;
       set({ messages: messages.slice(0, -2) });
-      await get().ask(question.text);
+      await get().ask(question.text, question.summaryOf);
     },
 
     async stop() {

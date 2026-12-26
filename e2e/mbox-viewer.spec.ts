@@ -1584,6 +1584,22 @@ test.describe("Narrow columns", () => {
     expect(await stickingOut(page, ".people-view")).toEqual([]);
   });
 
+  for (const width of [820, 1280]) {
+    test(`the open email is summarised in the chat in one click, window of ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 760 });
+      await page.addInitScript(() => localStorage.setItem("mbox-viewer.columns", JSON.stringify({ sidebar: 240, list: null, chat: 280 })));
+      await gotoApp(page);
+      await page.getByTestId("message-row").first().click();
+      const button = page.getByTestId("summarise-mail");
+      await button.click();
+      await expect(page.getByTestId("chat-question")).toContainText("Summarise the email");
+      await expect(page.getByTestId("chat-copy")).toBeVisible();
+      await expect(page.getByTestId("chat-source")).toHaveCount(1);
+      expect(await stickingOut(page, ".chat")).toEqual([]);
+      if (await button.isVisible()) expect(await stickingOut(page, ".msg-tools")).toEqual([]);
+    });
+  }
+
   test("the button that deletes is red, the menu button of a row stands out from the row", async ({ page }) => {
     await gotoApp(page);
     const background = (selector: string) => page.locator(selector).first().evaluate((e) => getComputedStyle(e).backgroundColor);

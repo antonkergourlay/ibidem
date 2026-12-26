@@ -432,3 +432,20 @@
   width: 100%;
   accent-color: var(--accent);
 }
+
+/* summary of an email: its text, for another document */
+.chat-copy {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: var(--fs-s);
+  cursor: pointer;
+}
+.chat-copy:hover {
+  color: var(--text);
+}

@@ -54,6 +54,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             model,
             text: field("question"),
             open_mail: None,
+            summary: false,
             french: true,
         };
         let begin = Instant::now();

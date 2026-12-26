@@ -4,6 +4,7 @@
 //! - [`runtime`]: finds, installs, starts and stops Ollama.
 //! - [`tools`]: what the model can do: search, read, count, find a contact. Read-only.
 //! - [`engine`]: one question, from the first search to the answer and its sources.
+//! - [`open_mail`]: the email open on the screen, and its summary.
 //! - [`person`]: one sentence on the emails exchanged with a person.
 //! - [`person_full`]: the full summary under it, from the text of the emails.
 //!
@@ -23,6 +24,7 @@ use crate::state::AppState;
 
 pub mod engine;
 pub mod ollama;
+mod open_mail;
 pub mod person;
 pub mod person_full;
 pub mod runtime;
@@ -184,6 +186,8 @@ pub struct Question<'a> {
     pub text: &'a str,
     /// Email open on the screen.
     pub open_mail: Option<u64>,
+    /// The answer is a full summary of `open_mail`.
+    pub summary: bool,
     pub french: bool,
 }
 
@@ -300,7 +304,7 @@ impl Chat {
             .take(engine::MAX_QUESTION_CHARS)
             .collect();
         let answer = turn
-            .run(&mut session, &text, q.open_mail, on)
+            .run(&mut session, &text, q.open_mail, q.summary, on)
             .map_err(|e| match e {
                 TurnError::Unreachable => AppError::coded(ErrorCode::OllamaUnreachable, []),
                 TurnError::NoTools => AppError::coded(
@@ -530,6 +534,7 @@ mod tests {
             model,
             text: "Bonjour",
             open_mail: None,
+            summary: false,
             french: true,
         }
     }

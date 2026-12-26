@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { modelLabel, parseAnswer, parseInline } from "./chatText";
+import { modelLabel, parseAnswer, parseInline, plainAnswer } from "./chatText";
 
 describe("chat answers", () => {
+  it("copies as plain text", () => {
+    expect(plainAnswer("**Appuis** : 14 mm [M1].\n- 2,35 millions [M1, M2]")).toBe("Appuis : 14 mm.\n- 2,35 millions");
+  });
+
   it("finds the references to emails and leaves the rest as text", () => {
     expect(parseInline("29,99 € [M1], voir [M2, m3] et (M4).")).toEqual([
       { kind: "text", text: "29,99 € " },

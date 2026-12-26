@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { getApi, type Address, type Attachment, type MessageDetail, type MessageSummary } from "../api";
+import { useChat } from "../chatStore";
 import { getLocale, t, tn } from "../i18n";
 import { folderTerm, sortByName, tagColor } from "../lib/annotations";
 import { displayFileName, visibleAttachments } from "../lib/attachments";
@@ -26,6 +27,7 @@ import {
   ImageIcon,
   PaperclipIcon,
   PlusIcon,
+  SummaryIcon,
   WarningIcon,
   ZoomFitIcon,
   ZoomInIcon,
@@ -387,6 +389,25 @@ function isHtmlTooLarge(html: string): boolean {
   return markup > HTML_MARKUP_LIMIT;
 }
 
+/** The summary of the email, in the chat on the right. */
+function SummariseButton() {
+  const busy = useChat((s) => s.busy);
+  const label = t(busy ? "chat.summarise.busy" : "chat.summarise.title");
+  return (
+    <button
+      type="button"
+      className="btn msg-summarise"
+      disabled={busy}
+      title={label}
+      onClick={() => void useChat.getState().summariseOpenMail()}
+      data-testid="summarise-mail"
+    >
+      <SummaryIcon />
+      {t("chat.summarise")}
+    </button>
+  );
+}
+
 function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxId: string }) {
   const showRemoteDefault = useStore((s) => s.showRemoteImages);
   const setShowRemoteImages = useStore((s) => s.setShowRemoteImages);
@@ -444,6 +465,7 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
           </div>
         </dl>
         <div className="msg-tools">
+          <SummariseButton />
           <button type="button" className="btn btn-quiet" aria-expanded={details} onClick={() => setDetails((v) => !v)} data-testid="toggle-details">
             <ChevronDownIcon size={14} />
             {details ? t("reader.hideDetails") : t("reader.details")}

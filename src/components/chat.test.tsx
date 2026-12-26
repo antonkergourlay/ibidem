@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
-import { resetMock } from "../api/mock";
+import { mockApi, resetMock } from "../api/mock";
 import { resetMockChat } from "../api/mockChat";
 import { resetChat, useChat } from "../chatStore";
 import { setLang } from "../i18n";
@@ -46,6 +46,52 @@ describe("chat panel", () => {
     // the open email is now part of the examples and of the next question
     fireEvent.click(screen.getByTestId("chat-new"));
     expect(await screen.findByText("Summarise the open email")).toBeTruthy();
+  });
+
+  it("summarises the open email in one click, from the reading pane", async () => {
+    render(<App />);
+    const id = await waitFor(() => {
+      const first = useStore.getState().results[0]?.id;
+      expect(first).toBeDefined();
+      return first!;
+    });
+    await act(() => useStore.getState().openMessage(id));
+    const { subject } = useStore.getState().detail!.summary;
+    // the panel is closed: it opens, then asks
+    fireEvent.click(await screen.findByTestId("summarise-mail"));
+    expect(await screen.findByTestId("chat-question")).toHaveTextContent(`Summarise the email “${subject}”`);
+    await waitFor(() => expect(useChat.getState().busy).toBe(false));
+    const [question, answer] = useChat.getState().messages;
+    expect(question!.summaryOf).toBe(id);
+    expect(answer!.steps.map((s) => s.tool)).toEqual(["read_mail"]);
+    expect(answer!.sources.map((s) => s.id)).toEqual([id]);
+    const copy = vi.spyOn(mockApi, "copyText");
+    fireEvent.click(screen.getByTestId("chat-copy"));
+    await waitFor(() => expect(copy).toHaveBeenCalledWith(answer!.text.trim()));
+    // with the panel open too
+    fireEvent.click(screen.getByTestId("summarise-mail"));
+    await waitFor(() => expect(screen.getAllByTestId("chat-question")).toHaveLength(2));
+  });
+
+  it("starts the AI for a summary, and forgets it when another email is opened", async () => {
+    resetMockChat("closed");
+    render(<App />);
+    await waitFor(() => expect(useStore.getState().results.length).toBeGreaterThan(1));
+    const [first, second] = useStore.getState().results;
+    await act(() => useStore.getState().openMessage(first!.id));
+    fireEvent.click(await screen.findByTestId("summarise-mail"));
+    expect(await screen.findByTestId("chat-question")).toBeTruthy();
+    await waitFor(() => expect(useChat.getState().busy).toBe(false));
+
+    act(() => useChat.setState({ status: null, messages: [] }));
+    resetMockChat("nomodel");
+    fireEvent.click(screen.getByTestId("summarise-mail"));
+    expect(await screen.findByTestId("chat-install")).toBeTruthy();
+    expect(useChat.getState().wanted).toBe(first!.id);
+    await act(() => useStore.getState().openMessage(second!.id));
+    await act(() => useChat.getState().refresh());
+    expect(useChat.getState().wanted).toBeNull();
+    expect(useChat.getState().messages).toHaveLength(0);
   });
 
   it("installs Ollama and the recommended model with one button", async () => {

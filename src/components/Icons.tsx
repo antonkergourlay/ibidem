@@ -278,6 +278,12 @@ export const ChatIcon = (p: IconProps) => (
     <path d="M2.5 4.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7.5l-3 3v-3a2 2 0 0 1-2-2z" />
   </Svg>
 );
+/** Summary of the open email: lines that get shorter. */
+export const SummaryIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M2.5 4h11M2.5 8h7.5M2.5 12h4.5" />
+  </Svg>
+);
 /** Chat: send. */
 export const ArrowUpIcon = (p: IconProps) => (
   <Svg {...p}>

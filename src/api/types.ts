@@ -671,6 +671,8 @@ export interface ChatAnswer {
   sources: ChatSource[];
   stopped: boolean;
   cut: boolean;
+  /** Summary of an email too long to be read whole. */
+  partial: boolean;
 }
 
 export interface ChatQuestion {
@@ -680,6 +682,8 @@ export interface ChatQuestion {
   text: string;
   /** Email open on the screen. */
   openMail: number | null;
+  /** The answer is a full summary of `openMail`. */
+  summary: boolean;
   /** Language of the interface, for the answers when the question does not tell. */
   french: boolean;
 }

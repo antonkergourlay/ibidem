@@ -117,6 +117,8 @@ pub struct Outcome {
     pub count: Option<u64>,
     /// The email that was read.
     pub read: Option<u64>,
+    /// The email or its attached files were too long to give whole.
+    pub partial: bool,
 }
 
 impl Outcome {
@@ -446,7 +448,7 @@ fn search(
             text,
             detail: f.detail,
             count: Some(0),
-            read: None,
+            ..Outcome::default()
         });
     };
     let how = match (any_word, order) {
@@ -465,7 +467,7 @@ fn search(
         text: out,
         detail: f.detail,
         count: Some(r.total),
-        read: None,
+        ..Outcome::default()
     })
 }
 
@@ -513,6 +515,11 @@ fn day_of(date: &str) -> String {
     date.get(..10).unwrap_or(date).to_string()
 }
 
+/// Start of the result of `read_mail` for the email `reference`.
+pub(super) fn read_header(reference: &str) -> String {
+    format!("Email {reference}\n")
+}
+
 fn read(
     state: &AppState,
     mailbox: &str,
@@ -541,7 +548,7 @@ fn read(
     let mut h = Hygiene::default();
     let reference = refs.of(id);
     let subject = h.line(&summary.subject, 200);
-    let mut out = format!("Email {reference}\nSubject: {subject}\n");
+    let mut out = format!("{}Subject: {subject}\n", read_header(&reference));
     out.push_str(&format!(
         "Date: {}\n",
         date_str(summary.date).unwrap_or_else(|| "unknown".into())
@@ -576,6 +583,7 @@ fn read(
     if body.truncated {
         out.push_str("\n[the rest of the email is not shown]");
     }
+    let mut partial = body.truncated;
     if let Some(files) = parsed
         .attachment_text
         .as_deref()
@@ -585,6 +593,7 @@ fn read(
         out.push_str("\n--- text of the attached files ---\n");
         out.push_str(&files);
         if cut {
+            partial = true;
             out.push_str("\n[the rest is not shown]");
         }
     }
@@ -594,6 +603,7 @@ fn read(
         detail: subject,
         count: None,
         read: Some(id),
+        partial,
     })
 }
 
@@ -651,7 +661,7 @@ fn count(
         text: out,
         detail: f.detail,
         count: Some(total),
-        read: None,
+        ..Outcome::default()
     })
 }
 
@@ -687,7 +697,7 @@ fn contact(state: &AppState, mailbox: &str, args: &Map<String, Value>) -> Result
         text: out,
         detail: h.line(name, 80),
         count: Some(r.total),
-        read: None,
+        ..Outcome::default()
     })
 }
 

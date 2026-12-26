@@ -8,6 +8,7 @@ use serde::Serialize;
 use serde_json::{Map, Value, json};
 
 use super::ollama::{self, OllamaError, Transport};
+use super::open_mail;
 use super::tools::{self, Refs};
 use crate::mcp::sanitize::Hygiene;
 use crate::mcp::tools::date_str;
@@ -47,6 +48,28 @@ impl Session {
             mailbox: mailbox.to_string(),
             ..Session::default()
         }
+    }
+
+    fn push_calls(&mut self, calls: &[Call]) {
+        self.messages.push(json!({
+            "role": "assistant",
+            "content": "",
+            "tool_calls": calls
+                .iter()
+                .map(|(name, args)| json!({ "function": { "name": name, "arguments": args } }))
+                .collect::<Vec<_>>(),
+        }));
+    }
+
+    /// The text of the email `reference` is in the conversation, not yet removed by [`shrink`].
+    fn holds(&self, reference: &str) -> bool {
+        let start = tools::read_header(reference);
+        self.messages.iter().any(|m| {
+            m.get("role").and_then(Value::as_str) == Some("tool")
+                && m.get("content")
+                    .and_then(Value::as_str)
+                    .is_some_and(|text| text.starts_with(&start))
+        })
     }
 }
 
@@ -91,6 +114,8 @@ pub struct Answer {
     pub stopped: bool,
     /// It reached the longest length.
     pub cut: bool,
+    /// Summary of an email too long to be read whole.
+    pub partial: bool,
 }
 
 /// Why a turn has no answer.
@@ -187,6 +212,9 @@ impl ThinkFilter {
         if self.inside { String::new() } else { rest }
     }
 }
+
+/// A tool asked for, and its arguments.
+type Call = (String, Map<String, Value>);
 
 /// One message of the model.
 #[derive(Default)]
@@ -338,12 +366,13 @@ impl Turn<'_> {
         complete(&self.transport, self.cancel, body, on)
     }
 
-    /// Answers `question`. The conversation is left as it was when there is no answer.
+    /// Answers `question`; `summary`: with a full summary of `open_mail`. The conversation is left as it was when there is no answer.
     pub fn run(
         &self,
         session: &mut Session,
         question: &str,
         open_mail: Option<u64>,
+        summary: bool,
         on: &mut dyn FnMut(Progress),
     ) -> std::result::Result<Answer, TurnError> {
         if !session.owner_known {
@@ -351,7 +380,7 @@ impl Turn<'_> {
             session.owner_known = true;
         }
         let before = session.clone();
-        let r = self.exchange(session, question, open_mail, on);
+        let r = self.exchange(session, question, open_mail, summary, on);
         match r {
             Ok(answer) if answer.stopped && answer.text.is_empty() => {
                 *session = before;
@@ -384,31 +413,58 @@ impl Turn<'_> {
         session: &mut Session,
         question: &str,
         open_mail: Option<u64>,
+        summary: bool,
         on: &mut dyn FnMut(Progress),
     ) -> std::result::Result<Answer, OllamaError> {
-        let mut content = question.to_string();
-        if let Some(note) = open_mail.and_then(|id| self.open_note(session, id)) {
-            content.push_str(&note);
+        let open = open_mail.and_then(|id| self.open_mail(session, id));
+        let summary = summary && open.is_some();
+        let (mut content, mut given) = (question.to_string(), None);
+        if let Some((reference, subject)) = &open {
+            // The email is read for the model when the question is about it, unless its text is
+            // still in the conversation.
+            let known = !summary && session.holds(reference);
+            if summary || (!known && open_mail::points_at_it(question)) {
+                given = Some(reference.clone());
+            }
+            if summary {
+                content = open_mail::summary_request(question, self.french);
+            } else {
+                let given = known || given.is_some();
+                content.push_str(&open_mail::note(reference, subject, given));
+            }
         }
         let start = session.messages.len();
         session
             .messages
             .push(json!({ "role": "user", "content": content }));
         let mut read: Vec<u64> = Vec::new();
-        let mut done: Vec<(String, Map<String, Value>)> = Vec::new();
+        let mut done: Vec<Call> = Vec::new();
+        let mut partial = false;
+        if let Some(reference) = given {
+            let mut args = Map::new();
+            args.insert("mail".into(), json!(reference));
+            let call = ("read_mail".to_string(), args);
+            let body_chars = if summary {
+                open_mail::summary_chars(self.limits.num_ctx)
+            } else {
+                self.limits.body_chars
+            };
+            session.push_calls(std::slice::from_ref(&call));
+            partial = self.call(session, body_chars, call, &mut read, &mut done, on) && summary;
+        }
         for step in 1..=MAX_STEPS {
             shrink(&mut session.messages, start, self.limits.num_ctx);
             let reply = self.ask(
                 &session.messages,
                 session.refs.owner.as_deref(),
-                step < MAX_STEPS,
+                step < MAX_STEPS && !summary,
                 on,
             )?;
             let stopped = self.cancel.load(Ordering::SeqCst);
             if reply.calls.is_empty() || step == MAX_STEPS || stopped {
                 let text = reply.text.trim().to_string();
                 if text.is_empty() && !stopped {
-                    if step < MAX_STEPS && step > 1 && !done.is_empty() {
+                    if step < MAX_STEPS && !done.is_empty() {
                         // Some small models stay silent after a tool: asked once more.
                         session.messages.push(json!({
                             "role": "user",
@@ -429,68 +485,76 @@ impl Turn<'_> {
                     text,
                     stopped,
                     cut: reply.cut,
+                    partial,
                 });
             }
             if !reply.text.is_empty() {
                 on(Progress::Reset);
             }
             let calls: Vec<_> = reply.calls.into_iter().take(MAX_CALLS).collect();
-            session.messages.push(json!({
-                "role": "assistant",
-                "content": "",
-                "tool_calls": calls
-                    .iter()
-                    .map(|(name, args)| json!({ "function": { "name": name, "arguments": args } }))
-                    .collect::<Vec<_>>(),
-            }));
+            session.push_calls(&calls);
             for call in calls {
-                let text = if done.contains(&call) {
-                    "You already did exactly this. Use the earlier result, try something else, \
-                     or answer now."
-                        .to_string()
-                } else {
-                    let (name, args) = &call;
-                    let r = tools::run(
-                        self.state,
-                        &session.mailbox,
-                        &mut session.refs,
-                        self.limits.body_chars,
-                        name,
-                        args,
-                    );
-                    on(Progress::Step(Step {
-                        tool: name.clone(),
-                        detail: r.detail,
-                        count: r.count,
-                    }));
-                    if let Some(id) = r.read
-                        && !read.contains(&id)
-                    {
-                        read.push(id);
-                    }
-                    r.text
-                };
-                session.messages.push(json!({
-                    "role": "tool",
-                    "tool_name": call.0,
-                    "content": text,
-                }));
-                done.push(call);
+                let body_chars = self.limits.body_chars;
+                self.call(session, body_chars, call, &mut read, &mut done, on);
             }
         }
         Err(OllamaError::Broken("too many steps".into()))
     }
 
-    /// Tells the model which email is open on the screen ("summarise this email").
-    fn open_note(&self, session: &mut Session, id: u64) -> Option<String> {
+    /// Runs one tool and gives its result to the model; true when an email was too long to be
+    /// given whole.
+    fn call(
+        &self,
+        session: &mut Session,
+        body_chars: usize,
+        call: Call,
+        read: &mut Vec<u64>,
+        done: &mut Vec<Call>,
+        on: &mut dyn FnMut(Progress),
+    ) -> bool {
+        let (name, args) = &call;
+        let mut partial = false;
+        let text = if done.contains(&call) {
+            "You already did exactly this. Use the earlier result, try something else, or answer \
+             now."
+                .to_string()
+        } else {
+            let r = tools::run(
+                self.state,
+                &session.mailbox,
+                &mut session.refs,
+                body_chars,
+                name,
+                args,
+            );
+            on(Progress::Step(Step {
+                tool: name.clone(),
+                detail: r.detail,
+                count: r.count,
+            }));
+            if let Some(id) = r.read
+                && !read.contains(&id)
+            {
+                read.push(id);
+            }
+            partial = r.partial;
+            r.text
+        };
+        session.messages.push(json!({
+            "role": "tool",
+            "tool_name": name,
+            "content": text,
+        }));
+        done.push(call);
+        partial
+    }
+
+    /// Reference and subject of the email open on the screen.
+    fn open_mail(&self, session: &mut Session, id: u64) -> Option<(String, String)> {
         let index = self.state.get_index(&session.mailbox).ok()?;
         let summary = index.summary(id).ok()??;
         let subject = Hygiene::default().line(&summary.subject, 120);
-        Some(format!(
-            "\n\n(App note: the email open on the screen is {}, subject \"{subject}\". Read it with \
-             read_mail only if my question is about it.)",
-            session.refs.of(id)
-        ))
+        Some((session.refs.of(id), subject))
     }
 
     /// The emails cited in the answer, then, when it cites none, those that were read for it.
@@ -615,7 +679,17 @@ mod tests {
     }
 
     fn run(answers: Vec<(u16, String)>, question: &str, stop: bool) -> Run {
-        let (state, id, _tmp) = open(MBOX);
+        run_turns(MBOX, answers, &[(question, None, false)], stop)
+    }
+
+    /// Questions of one conversation, each with the open email and whether it asks its summary.
+    fn run_turns(
+        mbox: &str,
+        answers: Vec<(u16, String)>,
+        turns: &[(&str, Option<u64>, bool)],
+        stop: bool,
+    ) -> Run {
+        let (state, id, _tmp) = open(mbox);
         let info = state
             .list()
             .into_iter()
@@ -634,7 +708,12 @@ mod tests {
         };
         let mut session = Session::new(&id);
         let mut seen = Vec::new();
-        let answer = turn.run(&mut session, question, None, &mut |p| seen.push(p));
+        let mut answer = Err(TurnError::NoAnswer);
+        for (question, open_mail, summary) in turns {
+            answer = turn.run(&mut session, question, *open_mail, *summary, &mut |p| {
+                seen.push(p)
+            });
+        }
         Run {
             answer,
             seen,
@@ -696,6 +775,67 @@ mod tests {
             messages.contains("\"tool_name\":\"read_mail\""),
             "{messages}"
         );
+    }
+
+    #[test]
+    fn the_open_email_is_read_when_the_question_is_about_it() {
+        let r = run_turns(
+            MBOX,
+            vec![says(&["19,99 € [M1]."]), says(&["Oui."]), says(&["Non."])],
+            &[
+                ("De combien est la facture de ce mail ?", Some(0), false),
+                ("Ce mail vient de Free ?", Some(0), false),
+                ("Qui m'écrit le plus ?", Some(2), false),
+            ],
+            false,
+        );
+        assert_eq!(r.answer.expect("answer").text, "Non.");
+        // read once by the app, before the first word of the model
+        assert_eq!(
+            r.seen.first(),
+            Some(&Progress::Step(Step {
+                tool: "read_mail".into(),
+                detail: "Votre facture Free d'octobre".into(),
+                count: None,
+            }))
+        );
+        let steps = r.seen.iter().filter(|p| matches!(p, Progress::Step(_)));
+        assert_eq!(steps.count(), 1);
+        let sent = r.fake.sent.lock().expect("lock");
+        let first = sent.first().expect("a call");
+        assert!(first["messages"].to_string().contains("19,99"));
+        assert!(first.get("tools").is_some());
+        // another question only names the open email
+        let last = sent.last().expect("a call")["messages"].to_string();
+        assert!(last.contains("read_mail with M2"), "{last}");
+        assert!(!last.contains("entretien jeudi"), "{last}");
+    }
+
+    #[test]
+    fn the_summary_of_an_email_is_asked_with_its_whole_text() {
+        let long = MBOX.replace(
+            "votre facture de 19,99 euros est disponible.",
+            &format!("{}FIN.", "Une ligne de texte.\n".repeat(600)),
+        );
+        let summary = |mbox: &str| {
+            run_turns(
+                mbox,
+                vec![says(&["Free annonce une facture."])],
+                &[("Résume ce mail", Some(0), true)],
+                false,
+            )
+        };
+        let r = summary(&long);
+        let answer = r.answer.expect("answer");
+        assert!(!answer.partial);
+        assert_eq!(answer.sources.len(), 1);
+        let sent = r.fake.sent.lock().expect("lock");
+        let call = sent.first().expect("a call");
+        assert!(call.get("tools").is_none());
+        assert!(call["messages"].to_string().contains("FIN."));
+        // longer than the context: the user is told
+        let r = summary(&long.replace("FIN.", &"Encore une ligne.\n".repeat(2000)));
+        assert!(r.answer.expect("answer").partial);
     }
 
     #[test]

@@ -4,7 +4,7 @@
 
 import type { Api, Unsubscribe } from "./index";
 import { codedError } from "./mockMessages";
-import type { ChatModel, ChatProgress, ChatProposal, ChatPull, ChatSource, PersonSummary, SearchResponse } from "./types";
+import type { ChatAnswer, ChatModel, ChatProgress, ChatProposal, ChatPull, ChatQuestion, ChatSource, PersonSummary, SearchResponse } from "./types";
 
 type Preset = "ready" | "off" | "unsupported" | "closed" | "nomodel";
 
@@ -68,6 +68,25 @@ function subscribe<T>(set: Set<(p: T) => void>, cb: (p: T) => void): Promise<Uns
 }
 
 export function mockChatApi(search: (mailboxId: string, query: string, limit: number) => Promise<SearchResponse>): ChatApi {
+  /** The open email is read, then told. */
+  async function tellMail({ session, mailboxId, openMail, french }: ChatQuestion, send: (p: ChatProgress) => void): Promise<ChatAnswer> {
+    const mail = (await search(mailboxId, "", 1000)).items.find((m) => m.id === openMail);
+    if (!mail) throw codedError("other", "chat_no_answer", {});
+    const from = mail.from[0]?.name ?? mail.from[0]?.address ?? "";
+    send({ session, kind: "step", tool: "read_mail", detail: mail.subject, count: null });
+    await wait();
+    const text = french ? `${from} écrit au sujet de « ${mail.subject} ».\n\n- ${mail.preview}` : `${from} writes about “${mail.subject}”.\n\n- ${mail.preview}`;
+    let said = "";
+    for (const piece of text.match(/\S+\s*/g) ?? []) {
+      if (stopped.has(session)) return { text: said, sources: [], stopped: true, cut: false, partial: false };
+      said += piece;
+      send({ session, kind: "delta", text: piece });
+      await wait();
+    }
+    const source = { reference: "M1", id: mail.id, subject: mail.subject, from, date: mail.date, cited: false };
+    return { text, sources: [source], stopped: false, cut: false, partial: false };
+  }
+
   return {
     async chatStatus() {
       return {
@@ -89,6 +108,7 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
       stopped.delete(q.session);
       const send = (p: ChatProgress) => progress.forEach((cb) => cb(p));
       const session = q.session;
+      if (q.openMail !== null && (q.summary || /this email|ce mail/i.test(q.text))) return tellMail(q, send);
       const words = /invoice|facture/i.test(q.text) ? "invoice" : "";
       const found = await search(q.mailboxId, words, 3);
       send({ session, kind: "delta", text: "Let me look." });
@@ -107,12 +127,12 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
       const text = sources.length > 0 ? `Here is what I found:\n${sources.map((s) => `- **${s.subject}** [${s.reference}]`).join("\n")}` : "I found nothing.";
       let said = "";
       for (const piece of text.match(/\S+\s*/g) ?? []) {
-        if (stopped.has(session)) return { text: said, sources: [], stopped: true, cut: false };
+        if (stopped.has(session)) return { text: said, sources: [], stopped: true, cut: false, partial: false };
         said += piece;
         send({ session, kind: "delta", text: piece });
         await wait();
       }
-      return { text, sources, stopped: false, cut: false };
+      return { text, sources, stopped: false, cut: false, partial: false };
     },
     async chatStop(session) {
       stopped.add(session);

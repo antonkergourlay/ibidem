@@ -62,3 +62,8 @@ export function modelLabel(name: string): string {
   const size = tag === "latest" ? "" : tag.replace(/-it-qat$/, "").replace(/(\d)([bm])\b/i, (_, n: string, u: string) => n + u.toUpperCase());
   return size ? `${title} ${size}` : title;
 }
+
+/** The answer as plain text, to paste elsewhere: no bold marks, no references. */
+export function plainAnswer(text: string): string {
+  return text.replace(/\*\*|__/g, "").replace(/ ?\[M\d+(?:[,; ]+M\d+)*\]/gi, "");
+}

@@ -1213,7 +1213,7 @@ mirrored in `src/api/types.ts` (`Chat*`).
 | Command | Parameters | Result |
 |---|---|---|
 | `chat_status` | | `ChatStatus` (never an error when Ollama is off: `running: false`). `installed`: `chat_open_ollama` can start it. `engine_size`: bytes of Ollama itself, downloaded by `chat_pull` when it is missing; `null` where Ibidem cannot install it |
-| `chat_ask` | `session`, `mailboxId`, `model`, `text`, `openMail`, `french` | `ChatAnswer`; errors `ollama_unreachable`, `chat_model_missing`, `chat_model_no_tools`, `chat_busy`, `chat_failed`, `mailbox_not_ready` |
+| `chat_ask` | `session`, `mailboxId`, `model`, `text`, `openMail`, `summary`, `french` | `ChatAnswer`. `summary: true`: a full summary of `openMail`, `partial` when that email is too long to be read whole; errors `ollama_unreachable`, `chat_model_missing`, `chat_model_no_tools`, `chat_busy`, `chat_failed`, `mailbox_not_ready` |
 | `chat_stop`, `chat_reset` | `session` | nothing |
 | `chat_pull` | `model` | installs Ollama when it is missing, starts it, downloads the model: `true`, or `false` when cancelled; errors `chat_download_failed`, `chat_engine_failed`, `chat_no_space`, `chat_model_missing`, `chat_busy`, `ollama_unreachable`. What was downloaded is kept for the next call |
 | `person_summaries` | `mailboxId` | `Record<address, PersonSummary>`: the sentences already written (`{ text, model, messages }`), empty when there is none |
@@ -1236,6 +1236,11 @@ attached files, in at most 12 parts that fit its context (beyond, long emails ar
 some are left out, spread over the period). `text` holds lines, `## ` for a title and `- ` for an
 item, shown as text only; sections with the same title are joined without the model. Kept with the
 sentence after each part, so it goes on after a stop or a restart.
+
+The open email (`openMail`, `chat/open_mail.rs`): when the question points at it ("this email", "le
+mail ouvert"), the app runs `read_mail` on it before the model speaks, with its `step`; otherwise the
+model is only told which email is open. For a summary the model has no tools and gets as much of the
+email as the context window holds.
 
 Sentences about people (`chat/person.rs`, `src/summaryStore.ts`): the model gets the subject and
 the first words of at most 24 emails spread over the whole period, one per conversation, never the

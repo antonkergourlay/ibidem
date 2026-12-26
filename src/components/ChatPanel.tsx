@@ -9,11 +9,11 @@ import { activeModel, useChat, type ChatMessage } from "../chatStore";
 import { useDictation } from "../dictationStore";
 import { getLocale, t, tn } from "../i18n";
 import { displaySubject } from "../lib/backendText";
-import { modelLabel, parseAnswer, type Inline } from "../lib/chatText";
+import { modelLabel, parseAnswer, plainAnswer, type Inline } from "../lib/chatText";
 import { formatDate, formatDecimalSize } from "../lib/format";
 import { useStore } from "../store";
 import { DictationButton, DictationLine, DictationNotice } from "./Dictation";
-import { ArrowUpIcon, ChatIcon, CloseIcon, NewChatIcon, StopIcon } from "./Icons";
+import { ArrowUpIcon, ChatIcon, CloseIcon, CopyIcon, NewChatIcon, StopIcon } from "./Icons";
 import "./ChatPanel.css";
 
 const OLLAMA_DOWNLOAD = "https://ollama.com/download";
@@ -333,8 +333,12 @@ function Conversation() {
   const log = useRef<HTMLDivElement>(null);
   /** The view follows the answer unless the user scrolled up. */
   const follow = useRef(true);
+  const count = useRef(messages.length);
   useEffect(() => {
     const el = log.current;
+    // a new question shows, also when it comes from the open email
+    if (messages.length !== count.current) follow.current = true;
+    count.current = messages.length;
     if (el && follow.current) el.scrollTop = el.scrollHeight;
   }, [messages]);
   return (
@@ -357,12 +361,12 @@ function Conversation() {
                 {m.text}
               </p>
             ) : (
-              <AnswerView key={m.id} message={m} last={i === messages.length - 1} />
+              <AnswerView key={m.id} message={m} summary={(messages[i - 1]?.summaryOf ?? null) !== null} last={i === messages.length - 1} />
             ),
           )
         )}
       </div>
-      <Composer onSend={() => (follow.current = true)} />
+      <Composer />
     </>
   );
 }
@@ -377,10 +381,10 @@ function PrivateNote() {
 }
 
 function Examples() {
-  const ask = useChat((s) => s.ask);
+  const { ask, summariseOpenMail } = useChat.getState();
   const mailOpen = useStore((s) => s.openId !== null && s.detailStatus === "ready");
-  const examples = [
-    ...(mailOpen ? [{ text: t("chat.example.open"), color: "var(--c-blue)" }] : []),
+  const examples: { text: string; color: string; run?: () => Promise<void> }[] = [
+    ...(mailOpen ? [{ text: t("chat.example.open"), color: "var(--ai)", run: summariseOpenMail }] : []),
     { text: t("chat.example.invoice"), color: "var(--c-green)" },
     { text: t("chat.example.sender"), color: "var(--c-pink)" },
     ...(mailOpen ? [] : [{ text: t("chat.example.meeting"), color: "var(--c-amber)" }]),
@@ -388,8 +392,8 @@ function Examples() {
   return (
     <div className="chat-empty">
       <p>{t("chat.empty")}</p>
-      {examples.map(({ text, color }) => (
-        <button key={text} type="button" className="chat-example" onClick={() => void ask(text)}>
+      {examples.map(({ text, color, run }) => (
+        <button key={text} type="button" className="chat-example" onClick={() => void (run ? run() : ask(text))}>
           <span className="dot" style={{ background: color }} />
           <span>{text}</span>
         </button>
@@ -442,7 +446,7 @@ function openSource(id: number) {
   void s.openMessage(id);
 }
 
-function AnswerView({ message: m, last }: { message: ChatMessage; last: boolean }) {
+function AnswerView({ message: m, summary, last }: { message: ChatMessage; summary: boolean; last: boolean }) {
   const retry = useChat((s) => s.retry);
   const working = m.state === "working";
   const numbers = new Map(m.sources.map((s, i) => [s.reference, { n: i + 1, source: s }]));
@@ -465,6 +469,7 @@ function AnswerView({ message: m, last }: { message: ChatMessage; last: boolean 
       {working && m.text === "" && <p className="chat-working">{t("chat.working")}</p>}
       {m.state === "stopped" && <p className="chat-note">{t("chat.stopped")}</p>}
       {m.cut && <p className="chat-note">{t("chat.cut")}</p>}
+      {m.partial && <p className="chat-note">{t("chat.summarise.partial")}</p>}
       {m.state === "error" && (
         <div className="chat-error" role="alert">
           <p>{m.error}</p>
@@ -474,6 +479,12 @@ function AnswerView({ message: m, last }: { message: ChatMessage; last: boolean 
             </button>
           )}
         </div>
+      )}
+      {summary && m.text !== "" && !working && (
+        <button type="button" className="chat-copy" onClick={() => void useStore.getState().copySummary(plainAnswer(m.text))} data-testid="chat-copy">
+          <CopyIcon size={13} />
+          {t("reader.copyShort")}
+        </button>
       )}
       {m.sources.length > 0 && (
         <section className="chat-sources" aria-label={cited ? t("chat.sources") : t("chat.sourcesRead")}>
@@ -553,7 +564,7 @@ function AnswerText({ text, numbers, working }: { text: string; numbers: Numbers
   );
 }
 
-function Composer({ onSend }: { onSend(): void }) {
+function Composer() {
   const [draft, setDraft] = useState("");
   const busy = useChat((s) => s.busy);
   const { ask, stop } = useChat.getState();
@@ -575,7 +586,6 @@ function Composer({ onSend }: { onSend(): void }) {
 
   const send = () => {
     if (busy || !ready || draft.trim() === "") return;
-    onSend();
     void ask(draft);
     setDraft("");
   };
