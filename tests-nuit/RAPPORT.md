@@ -3,11 +3,11 @@
 ## En bref
 
 - **L'interface est refaite sur les cinq points demandés** : points de couleur, colonnes étroites, bulle de recherche, filtres, bouton clair / sombre.
-- **Les tests n'ont trouvé aucun plantage.** Trois bugs sont corrigés, sept défauts restent (plus bas).
+- **Les tests n'ont trouvé aucun plantage.** Les trois bugs corrigés dans la nuit et les sept défauts restants, corrigés le lendemain matin, sont décrits plus bas.
 - **La comparaison des trois modèles est prête à lancer** sur le Mac. Aucun modèle n'y a été téléchargé.
-- **Rien n'a été essayé sur Mac ni sur Windows.** Tout a été vu sous Linux, avec des mails inventés, et l'IA était imitée pendant les tests de l'appli.
+- **Les tests n'ont pas tourné sur Mac ni sur Windows.** Tout a été vu sous Linux, avec des mails inventés, et l'IA était imitée pendant les tests de l'appli.
 
-Tout est sur la branche `tests-nuit`, un commit par changement. Rien n'est envoyé sur GitHub, rien n'est installé, aucun fichier personnel n'est supprimé. Le dossier ne contenait aucune modification non commitée au moment de créer la branche.
+Tout est sur la branche `tests-nuit`, un commit par changement. Rien n'est envoyé sur GitHub, aucun fichier personnel n'est supprimé. Le dossier ne contenait aucune modification non commitée au moment de créer la branche.
 
 ## 1. Interface
 
@@ -74,7 +74,7 @@ La liste des mails a été vérifiée de 240 à 600 pixels, en français et en a
 | Clavier | j, k, flèches, Entrée, Échap, /, ?, t, Ctrl+A, Maj+Entrée |
 | Chat | Ollama éteint, rallumé sans relancer l'appli, coupé en pleine conversation, réponses vides ou en erreur |
 
-Tests automatiques sur la version réunie : 631 tests d'interface et 63 parcours dans le navigateur réussis. Côté moteur, seuls 2 tests échouent, parce que la machine de test tourne en administrateur. Ils échouaient déjà avant cette nuit.
+Tests automatiques sur la version réunie, sept corrections comprises : 638 tests d'interface et 63 parcours dans le navigateur réussis. Côté moteur, seuls 2 tests échouent, parce que la machine de test tourne en administrateur. Ils échouaient déjà avant cette nuit.
 
 ### Performances
 
@@ -88,17 +88,24 @@ Mesurées sur un serveur Linux à 4 cœurs et 16 Go de mémoire. Un portable don
 | Ouvrir un mail | 62 ms en général, 112 ms au pire |
 | Faire défiler la liste | environ 58 images par seconde |
 
-## 3. Bugs restants
+## 3. Les sept défauts, corrigés le matin
 
-Du plus gênant au moins gênant :
+| Défaut | Maintenant |
+|---|---|
+| La recherche restait active quand on changeait de boîte, qui semblait vide | Elle se vide, et la nouvelle boîte s'affiche en entier |
+| Une très grosse image dans un mail faisait disparaître son texte | Le texte reste, une note remplace l'image |
+| Un mail énorme figeait l'appli environ 4 secondes | Son texte s'affiche tout de suite, avec un bouton « Afficher le mail complet (lent) » |
+| Un fichier qui n'est pas une boîte mail s'ouvrait vide | Un message dit que ce n'est pas une boîte mail, et rien n'est ajouté |
+| Quelques messages rares restaient en anglais | Ils sont traduits |
+| Une barre de défilement restait visible par-dessus une fenêtre | Elle est cachée tant qu'une fenêtre est ouverte |
+| Un mail très compliqué s'affichait vide | Son texte s'affiche |
 
-1. **La recherche reste active quand on change de boîte.** Une boîte pleine peut alors afficher « 0 résultat ».
-2. **Une très grosse image dans un mail (8 Mo) fait disparaître tout son texte.**
-3. **Un mail HTML énorme (2,9 Mo) fige l'appli environ 4 secondes.**
-4. **Un fichier qui n'est pas une boîte mail est accepté** et affiche « aucun message » au lieu de dire que ce n'est pas le bon fichier.
-5. **Quelques messages rares restent en anglais**, par exemple pour un mail illisible.
-6. **Une barre de défilement reste visible quelques secondes par-dessus une fenêtre ouverte.** Vu sous Linux, à regarder sur Mac et Windows.
-7. **Un mail fabriqué avec 50 000 blocs imbriqués s'affiche vide.** Très improbable en vrai.
+Ce qui reste :
+
+- Le bouton « Afficher le mail complet » fige encore l'appli quelques secondes.
+- Un fichier de plus de 64 Mo, ou un `.gz`, qui n'est pas une boîte mail n'est pas toujours refusé.
+- Les erreurs écrites par Ollama lui-même restent en anglais, entre parenthèses.
+- La barre de défilement n'a été vue et corrigée que sous Linux.
 
 ## 4. Comparaison des modèles
 
@@ -118,10 +125,7 @@ Pour comparer Qwen 3.5 9B, Gemma 4 12B et Qwen 3.5 4B, un script pose 13 questio
 
 ## 6. Propositions
 
-1. Vider la recherche quand on change de boîte (bug 1).
-2. Garder le texte d'un mail et retirer seulement l'image trop lourde (bug 2).
-3. Dire clairement « Ce fichier n'est pas une boîte mail » (bug 4).
-4. Rendre la recherche du chat moins stricte. Aujourd'hui, elle s'arrête au premier mail qui contient tous les mots et rate ceux qui y sont liés. Le changement est prêt, mais pas ajouté, car le gain n'est net qu'avec Qwen 3.5 4B :
+Rendre la recherche du chat moins stricte. Aujourd'hui, elle s'arrête au premier mail qui contient tous les mots et rate ceux qui y sont liés. Le changement est prêt, mais pas ajouté, car le gain n'est net qu'avec Qwen 3.5 4B :
 
 | Modèle | Réponses justes, recherche actuelle | Réponses justes, moins stricte | Temps moyen par question |
 |---|---|---|---|
@@ -136,7 +140,7 @@ Un défaut reste dans tous les cas : à « Quels rendez-vous sont prévus dans m
 ## 7. Pas testé
 
 - **Windows** : l'installation, l'ouverture, les fenêtres de fichiers, les pièces jointes, le zoom, les couleurs des menus.
-- **Mac** : cette version n'y a pas été construite. À regarder en premier : la barre de titre qui suit le mode clair ou sombre, les menus déroulants, le zoom au pincement.
+- **Mac** : la version de la nuit y est installée depuis le matin, mais son usage n'y est pas encore vérifié. À regarder en premier : la barre de titre qui suit le mode clair ou sombre, les menus déroulants, le zoom au pincement.
 - **L'IA dans l'appli** : une vraie réponse, l'installation automatique d'Ollama, le téléchargement d'un modèle.
 - **La recherche IA et la dictée** avec une vraie voix.
 - L'ouverture d'une pièce jointe dans un autre logiciel, le glisser-déposer d'un fichier et la vérification des mises à jour.
