@@ -175,7 +175,7 @@ pub fn install(
     progress(ModelState::Downloading, done);
     for file in files {
         let before = already_there(&staging, file);
-        let result = fetch_file(req.fetcher, req.cancel, &staging, file, &mut |bytes| {
+        let result = fetch_file(req.fetcher, req.cancel, &staging, file, 0, &mut |bytes| {
             progress(ModelState::Downloading, done - before + bytes)
         });
         match result {
@@ -304,15 +304,17 @@ impl From<std::io::Error> for FileError {
 }
 
 /// Downloads `file` into `<staging>/<name>` (through `<name>.part`), verified. `progress`
-/// receives the bytes of this file written so far.
+/// receives the bytes of this file written so far. `offset`: first byte taken in the remote file,
+/// whose end alone is then pinned; 0 for a whole file.
 ///
-/// Shared with the dictation model (`crate::dictation::install`). On a wrong checksum, `staging` is
-/// deleted.
+/// Shared with the dictation model (`crate::dictation::install`) and with Ollama
+/// (`crate::chat::runtime`). On a wrong checksum, `staging` is deleted.
 pub(crate) fn fetch_file(
     fetcher: &dyn Fetcher,
     cancel: &AtomicBool,
     staging: &Path,
     file: &PinnedFile,
+    offset: u64,
     progress: &mut dyn FnMut(u64),
 ) -> std::result::Result<(), FileError> {
     let target = staging.join(&file.name);
@@ -346,7 +348,7 @@ pub(crate) fn fetch_file(
         if cancel.load(Ordering::SeqCst) {
             return Err(AppError::Cancelled.into());
         }
-        let fetched = match fetcher.get(&file.url, have, cancel) {
+        let fetched = match fetcher.get(&file.url, offset + have, cancel) {
             Ok(_) if cancel.load(Ordering::SeqCst) => return Err(AppError::Cancelled.into()),
             Ok(f) => f,
             Err(_) if cancel.load(Ordering::SeqCst) => return Err(AppError::Cancelled.into()),
@@ -355,6 +357,8 @@ pub(crate) fn fetch_file(
         };
         let mut out = if have > 0 && fetched.partial {
             std::fs::OpenOptions::new().append(true).open(&part)?
+        } else if offset > 0 && !fetched.partial {
+            return Err(download_failed("the server cannot send a part of the file").into());
         } else {
             // A new file, or a server that ignored the range: start again from zero.
             hasher = Sha256::new();

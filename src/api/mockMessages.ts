@@ -92,6 +92,9 @@ export const CHAT_ERRORS = {
   chat_model_no_tools: "The model {model} cannot search the mail: choose another one",
   chat_busy: "An answer or a download is already in progress",
   chat_failed: "The model could not answer: {reason}",
+  chat_download_failed: "The download of the chat model stopped: {reason}",
+  chat_engine_failed: "Ollama could not start: {reason}",
+  chat_no_space: "Not enough disk space for the chat model: {needed} needed, {available} available",
 } as const;
 
 /** English templates of the dictation errors (docs/messages.md, section "Dictation"). */

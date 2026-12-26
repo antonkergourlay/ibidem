@@ -1,5 +1,5 @@
 // Chat about the active mailbox with a model that runs on this computer (Ollama). The panel first
-// makes sure that Ollama runs and that a model is installed, then shows the conversation; every
+// starts Ollama, or offers to install it with a model in one click, then shows the conversation; every
 // answer lists the emails it comes from, which open in the reading pane.
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
@@ -28,6 +28,9 @@ export function ChatPanel() {
   const followMailbox = useChat((s) => s.followMailbox);
   const mailboxId = useStore((s) => s.activeMailboxId);
   const running = status?.running ?? false;
+  const closed = status !== null && !status.running && status.installed;
+  const pulling = useChat((s) => s.pull !== null);
+  const started = useRef(false);
 
   useEffect(() => {
     void refresh();
@@ -37,12 +40,21 @@ export function ChatPanel() {
     const timer = window.setInterval(() => void refresh(), RECHECK_MS);
     return () => window.clearInterval(timer);
   }, [running, refresh]);
+  // Once by itself; after a failure, or if the user closes it meanwhile, a button does it.
+  useEffect(() => {
+    if (!closed || pulling || started.current) return;
+    started.current = true;
+    void useChat.getState().openOllama();
+  }, [closed, pulling]);
   useEffect(() => followMailbox(mailboxId), [followMailbox, mailboxId]);
 
   let content: ReactNode;
   if (!status) content = <p className="chat-note">{t("chat.checking")}</p>;
-  else if (!running) content = <Setup installed={status.installed} />;
-  else if (picking || !model) content = <ModelPicker />;
+  else if (picking) content = <ModelPicker />;
+  else if (pulling && !model) content = <Install />;
+  else if (closed) content = <Closed />;
+  else if (!running && status.engine_size === null) content = <Setup />;
+  else if (!model) content = <Install />;
   else content = <Conversation />;
 
   return (
@@ -109,27 +121,39 @@ function ErrorLine() {
   ) : null;
 }
 
-function Setup({ installed }: { installed: boolean }) {
-  const { openOllama, refresh } = useChat.getState();
+/** Ollama is on the computer and does not run yet. */
+function Closed() {
+  const starting = useChat((s) => s.starting);
+  const error = useChat((s) => s.error);
+  const { openOllama } = useChat.getState();
+  if (starting || !error) return <p className="chat-note">{t("chat.setup.starting")}</p>;
   return (
     <div className="chat-setup" data-testid="chat-setup">
-      <h3>{installed ? t("chat.setup.closed") : t("chat.setup.missing")}</h3>
-      <p>{installed ? t("chat.setup.closedText") : t("chat.setup.missingText")}</p>
+      <h3>{t("chat.setup.closed")}</h3>
+      <ErrorLine />
+      <button type="button" className="btn btn-primary" onClick={() => void openOllama()} data-testid="chat-start-ollama">
+        {t("chat.retry")}
+      </button>
+    </div>
+  );
+}
+
+/** Only where Ibidem cannot install Ollama itself. */
+function Setup() {
+  const { refresh } = useChat.getState();
+  return (
+    <div className="chat-setup" data-testid="chat-setup">
+      <h3>{t("chat.setup.missing")}</h3>
+      <p>{t("chat.setup.missingText")}</p>
       <div className="chat-setup-actions">
-        {installed ? (
-          <button type="button" className="btn btn-primary" onClick={() => void openOllama()} data-testid="chat-start-ollama">
-            {t("chat.setup.start")}
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => void getApi().then((api) => api.openExternal(OLLAMA_DOWNLOAD))}
-            data-testid="chat-get-ollama"
-          >
-            {t("chat.setup.download")}
-          </button>
-        )}
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => void getApi().then((api) => api.openExternal(OLLAMA_DOWNLOAD))}
+          data-testid="chat-get-ollama"
+        >
+          {t("chat.setup.download")}
+        </button>
         <button type="button" className="btn" onClick={() => void refresh()}>
           {t("chat.setup.recheck")}
         </button>
@@ -140,9 +164,96 @@ function Setup({ installed }: { installed: boolean }) {
   );
 }
 
+/** First use: one button installs everything that the chat needs. */
+function Install() {
+  const status = useChat((s) => s.status);
+  const pull = useChat((s) => s.pull);
+  const { setPicking } = useChat.getState();
+  if (!status) return null;
+  return (
+    <div className="chat-setup" data-testid="chat-install">
+      <h3>{pull ? t("chat.install.running") : t("chat.install.title")}</h3>
+      {!pull && <p>{t("chat.install.text")}</p>}
+      <InstallAction primary />
+      {!pull && (
+        <button type="button" className="btn btn-quiet" onClick={() => setPicking(true)}>
+          {t("chat.install.other")}
+        </button>
+      )}
+      <p className="chat-note">{pull ? t("chat.install.background") : t("chat.private")}</p>
+    </div>
+  );
+}
+
+/** The recommended model and its button, then the progress of the download. */
+function InstallAction({ primary }: { primary?: boolean }) {
+  const status = useChat((s) => s.status);
+  const pull = useChat((s) => s.pull);
+  const voice = useChat((s) => s.voice);
+  const { downloadModel, cancelDownload } = useChat.getState();
+  if (!status) return null;
+  const name = pull?.model ?? status.recommended;
+  const model = status.proposals.find((p) => p.name === name)?.size ?? 0;
+  const size = model + (status.installed ? 0 : (status.engine_size ?? 0));
+  return (
+    <>
+      <p className="chat-install-model">
+        <strong>{modelLabel(name)}</strong>
+        {!pull && ` · ${t("chat.install.size", { size: formatDecimalSize(size, getLocale()) })}`}
+      </p>
+      {!pull && voice !== null && <p className="chat-note">{t("chat.install.voice", { size: formatDecimalSize(voice, getLocale()) })}</p>}
+      {pull && <PullProgress />}
+      <ErrorLine />
+      {pull ? (
+        <button type="button" className="btn" onClick={() => void cancelDownload()}>
+          {t("chat.pick.cancel")}
+        </button>
+      ) : (
+        <button type="button" className={primary ? "btn btn-primary" : "btn"} onClick={() => void downloadModel(name)} data-testid="chat-install-go">
+          {t("chat.install.go")}
+        </button>
+      )}
+    </>
+  );
+}
+
+/** On the screen without any mailbox: the download can go on while the mail is exported. */
+export function WelcomeInstall() {
+  const status = useChat((s) => s.status);
+  const model = useChat(activeModel);
+  useEffect(() => void useChat.getState().refresh(), []);
+  // Ollama closed: its models are not known, the chat panel starts it later.
+  const missing = status !== null && !model && (status.running || (!status.installed && status.engine_size !== null));
+  const pulling = useChat((s) => s.pull !== null);
+  if (!missing && !pulling) return null;
+  return (
+    <section className="welcome-install" data-testid="welcome-install">
+      <h2>{pulling ? t("chat.install.running") : t("chat.install.welcome")}</h2>
+      <InstallAction />
+    </section>
+  );
+}
+
+function PullProgress() {
+  const pull = useChat((s) => s.pull);
+  const left = useChat((s) => s.left);
+  const locale = getLocale();
+  if (!pull) return null;
+  return (
+    <div className="chat-pull">
+      <progress aria-label={t("chat.pick.progress")} value={pull.total > 0 ? pull.done / pull.total : undefined} max={1} />
+      {pull.total > 0 && (
+        <span>
+          {formatDecimalSize(pull.done, locale)} / {formatDecimalSize(pull.total, locale)}
+          {left !== null && ` · ${tn("chat.install.left", Math.max(1, Math.round(left / 60)))}`}
+        </span>
+      )}
+    </div>
+  );
+}
+
 function ModelPicker() {
   const status = useChat((s) => s.status);
-  const current = useChat(activeModel);
   const pull = useChat((s) => s.pull);
   const { downloadModel, cancelDownload, chooseModel, setPicking } = useChat.getState();
   if (!status) return null;
@@ -201,21 +312,12 @@ function ModelPicker() {
                   {t("chat.pick.install")}
                 </button>
               )}
-              {loading && (
-                <div className="chat-pull">
-                  <progress aria-label={t("chat.pick.progress")} value={pull.total > 0 ? pull.done / pull.total : undefined} max={1} />
-                  {pull.total > 0 && (
-                    <span>
-                      {formatDecimalSize(pull.done, locale)} / {formatDecimalSize(pull.total, locale)}
-                    </span>
-                  )}
-                </div>
-              )}
+              {loading && <PullProgress />}
             </li>
           );
         })}
       </ul>
-      {current && !pull && (
+      {!pull && (
         <button type="button" className="btn btn-quiet" onClick={() => setPicking(false)}>
           {t("chat.pick.back")}
         </button>

@@ -83,10 +83,13 @@ pub enum ErrorCode {
     DictationFailed,
     MicrophoneMissing,
     MicrophoneDenied,
+    ChatDownloadFailed,
+    ChatEngineFailed,
+    ChatNoSpace,
 }
 
 impl ErrorCode {
-    pub const ALL: [ErrorCode; 57] = [
+    pub const ALL: [ErrorCode; 60] = [
         ErrorCode::NameEmpty,
         ErrorCode::NameTooLong,
         ErrorCode::NameControlChars,
@@ -144,6 +147,9 @@ impl ErrorCode {
         ErrorCode::DictationFailed,
         ErrorCode::MicrophoneMissing,
         ErrorCode::MicrophoneDenied,
+        ErrorCode::ChatDownloadFailed,
+        ErrorCode::ChatEngineFailed,
+        ErrorCode::ChatNoSpace,
     ];
 
     /// `(code, English template)`: the tables of `docs/messages.md`, sections "Annotations",
@@ -350,6 +356,17 @@ impl ErrorCode {
                 "microphone_denied",
                 "The app is not allowed to use the microphone",
             ),
+            ErrorCode::ChatDownloadFailed => (
+                "chat_download_failed",
+                "The download of the chat model stopped: {reason}",
+            ),
+            ErrorCode::ChatEngineFailed => {
+                ("chat_engine_failed", "Ollama could not start: {reason}")
+            }
+            ErrorCode::ChatNoSpace => (
+                "chat_no_space",
+                "Not enough disk space for the chat model: {needed} needed, {available} available",
+            ),
         }
     }
 
@@ -389,7 +406,9 @@ impl ErrorCode {
                 Err(_) => value.to_string(),
             },
             (
-                ErrorCode::NotEnoughDiskSpace | ErrorCode::ModelNotEnoughDiskSpace,
+                ErrorCode::NotEnoughDiskSpace
+                | ErrorCode::ModelNotEnoughDiskSpace
+                | ErrorCode::ChatNoSpace,
                 "needed" | "available",
             ) => match value.parse::<u64>() {
                 Ok(n) => format_bytes(n),

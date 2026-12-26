@@ -13,6 +13,7 @@ Windows compte autant que Mac. Une nouveauté n'est finie que si elle marche sur
 - Nom : Ibidem, « au même endroit » en latin, et le « ibid. » des notes de bas de page. Les mails restent sur l'ordinateur et chaque réponse cite ses mails. L'appli s'appelait Mbox Chat jusqu'à la v3.
 - Base : baptgb/mbox-viewer (Baptiste Gouby, MIT). Son nom et `LICENSE` restent dans le dépôt. Un autre projet proche, silvionit/mbox-viewer, a été écarté : il n'a pas de licence.
 - IA : Ollama avec Qwen 3.5. La taille dépend de la mémoire détectée : 9B dès 16 Go, 4B dès 8 Go, 2B en dessous.
+- Rien à installer à part : si Ollama manque, Ibidem télécharge la version officielle (MIT, numéro et empreinte fixés dans `src-tauri/src/chat/runtime.rs`) dans son dossier de données, puis le modèle conseillé, puis la voix de la dictée. Un Ollama déjà installé est utilisé tel quel : ni modifié, ni doublé. Sous Windows, seule la fin de l'archive est prise (38 Mo : processeur et Vulkan) ; les 1,8 Go de CUDA sont laissés.
 - L'appli ne parle qu'à `127.0.0.1`. Les modèles `:cloud` sont refusés. Le modèle dispose de 4 outils de lecture : chercher, lire, compter, trouver un contact.
 - Installation : on télécharge `Ibidem-Windows.exe` ou `Ibidem-Mac.dmg` sur la page des versions, sans Terminal. GitHub les construit (`.github/workflows/installeurs.yml`). Leurs noms ne changent jamais, pour que les liens du README donnent toujours la dernière version.
 - Pas de signature payante : Windows et macOS affichent un avertissement à la première ouverture. Le README explique quoi faire.
@@ -28,7 +29,7 @@ Windows compte autant que Mac. Une nouveauté n'est finie que si elle marche sur
 | v2 | Réunion de plusieurs archives zip en une seule boîte, sans doublons |
 | v3 | Zoom sur le mail, colonnes à glisser, réunion des `.mbox`, propriétaire de la boîte exclu des classements |
 | v4 | Nouveau nom : Ibidem |
-| v5 | Installeurs Windows et Mac construits par GitHub, README pour débutants, nouveau logo, zoom à la molette sur les mails larges, accents des mails HTML sans encodage annoncé, correction d'une petite boîte bloquée à l'indexation, interface plus sobre et plus aérée (noir et blanc, comme le logo), question dictée au micro |
+| v5 | Installeurs Windows et Mac construits par GitHub, README pour débutants, nouveau logo, zoom à la molette sur les mails larges, accents des mails HTML sans encodage annoncé, IA installée par Ibidem en un clic, correction d'une petite boîte bloquée à l'indexation, interface plus sobre et plus aérée (noir et blanc, comme le logo), question dictée au micro |
 
 Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle version : un commit sur `main`, une étiquette `vN`, une ligne dans ce tableau. Pousser l'étiquette suffit : GitHub construit les deux installeurs, les installe et les ouvre une fois, puis publie la version. L'installeur de `vN` porte le numéro `N.0.0` ; le `0.13.1` des fichiers du projet est celui du projet d'origine.
 
@@ -44,6 +45,7 @@ Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle versi
 - Sur Mac, avec le calque posé sur le mail : le pincement, un vrai clic sur un lien et la sélection en glissant.
 - Windows : l'installeur a été installé, l'appli ouverte puis désinstallée sur une machine Windows de GitHub. Les gestes, la discussion et un vrai PC restent à essayer.
 - La dictée sur un vrai PC Windows, et avec de vraies voix (essayée sous Linux avec des voix de synthèse).
+- L'installation de l'IA sur un vrai PC Windows et sur un Mac sans Ollama. Essayée sous Linux avec le vrai Ollama, et sous Wine avec le vrai fichier Windows (installation, téléchargement et réponse d'un petit modèle). Le test `the_real_ollama_installs_answers_and_ends` la refait sur les machines de GitHub.
 - Le classement « qui m'a le plus écrit » avec le vrai Qwen : il n'est couvert que par un test.
 
 ## Pièges connus
@@ -54,6 +56,7 @@ Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle versi
 - Dictée : la reconnaissance vocale tourne dans l'appli (sherpa-onnx et le modèle Parakeet de NVIDIA, 672 Mo, licence CC BY 4.0). Celles de macOS, de Windows et du navigateur intégré sont écartées : elles peuvent envoyer la voix à un serveur. La construction télécharge les bibliothèques de sherpa-onnx depuis GitHub.
 - Dictée sur Mac : il faut à la fois la phrase du micro dans `Info.plist` et l'autorisation de `Entitlements.plist`, sinon macOS refuse le micro sans rien demander. L'appli n'a pas de certificat, donc macOS peut redemander l'autorisation après une mise à jour.
 - Les fichiers de `.github` du projet d'origine sont retirés : ils publiaient ses installeurs, son image Docker et son site. Ceux d'aujourd'hui (`installeurs.yml`, `tests.yml`) sont propres à Ibidem.
+- Changer la version d'Ollama : dans `runtime.rs`, mettre à jour le numéro, les tailles, les empreintes et, pour Windows, le premier octet pris (le début du premier fichier après `cuda_v13/` dans le zip). Vérifier aussi `part_size` : Ibidem répare les téléchargements coupés, qu'Ollama refuse sinon (« EOF »).
 - La page « Mises à jour » est cachée, car elle proposerait les versions du projet d'origine.
 - `site/`, `site-src/` et une partie de `docs/` décrivent encore le projet d'origine.
 

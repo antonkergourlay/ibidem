@@ -33,4 +33,7 @@ jobs:
       # Runs even when the interface tests failed, so one run shows every failure.
       - if: ${{ !cancelled() }}
         working-directory: src-tauri
+        env:
+          # Installs the real Ollama in a temporary folder and starts it.
+          IBIDEM_ENGINE_LIVE: 1
         run: cargo test --no-fail-fast

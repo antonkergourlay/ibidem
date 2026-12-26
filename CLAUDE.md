@@ -20,7 +20,7 @@ Fork of baptgb/mbox-viewer (MIT, keep `LICENSE`). Product name "Ibidem", identif
 `com.mboxchat.app` (own data folder; kept from the former name "Mbox Chat", changing it would lose
 the mailboxes already imported). It adds a chat with a local model through Ollama:
 
-- `src-tauri/src/chat/`: `ollama.rs` (client), `tools.rs` (4 read-only tools), `engine.rs` (one
+- `src-tauri/src/chat/`: `ollama.rs` (client), `runtime.rs` (finds, installs, starts and stops Ollama), `tools.rs` (4 read-only tools), `engine.rs` (one
   turn, tested with a scripted model), `mod.rs` (sessions, model for the memory of the computer).
   Contract: `docs/contracts.md`, "Chat".
 - `src/chatStore.ts`, `src/components/ChatPanel.tsx`, `src/lib/chatText.ts`, `src/api/mockChat.ts`.

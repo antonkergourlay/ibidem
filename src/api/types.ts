@@ -628,8 +628,10 @@ export interface ChatProposal {
 export interface ChatStatus {
   /** Ollama answers on this computer. */
   running: boolean;
-  /** Ollama is on the computer but may be closed (only known on macOS). */
+  /** Ollama is on the computer but may be closed: `chatOpenOllama` starts it. */
   installed: boolean;
+  /** Bytes of Ollama itself, downloaded with the first model; null when Ibidem cannot install it here. */
+  engine_size: number | null;
   version: string | null;
   ram_bytes: number;
   /** Name of the model that suits the memory of this computer. */
@@ -682,6 +684,7 @@ export interface ChatQuestion {
   french: boolean;
 }
 
+/** Download of a model, Ollama included when it comes with it. */
 export interface ChatPull {
   model: string;
   done: number;

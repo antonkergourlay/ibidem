@@ -1211,14 +1211,16 @@ mirrored in `src/api/types.ts` (`Chat*`).
 
 | Command | Parameters | Result |
 |---|---|---|
-| `chat_status` | | `ChatStatus` (never an error when Ollama is off: `running: false`) |
+| `chat_status` | | `ChatStatus` (never an error when Ollama is off: `running: false`). `installed`: `chat_open_ollama` can start it. `engine_size`: bytes of Ollama itself, downloaded by `chat_pull` when it is missing; `null` where Ibidem cannot install it |
 | `chat_ask` | `session`, `mailboxId`, `model`, `text`, `openMail`, `french` | `ChatAnswer`; errors `ollama_unreachable`, `chat_model_missing`, `chat_model_no_tools`, `chat_busy`, `chat_failed`, `mailbox_not_ready` |
 | `chat_stop`, `chat_reset` | `session` | nothing |
-| `chat_pull` | `model` | `true`, or `false` when cancelled |
-| `chat_cancel_pull`, `chat_open_ollama` | | nothing |
+| `chat_pull` | `model` | installs Ollama when it is missing, starts it, downloads the model: `true`, or `false` when cancelled; errors `chat_download_failed`, `chat_engine_failed`, `chat_no_space`, `chat_model_missing`, `chat_busy`, `ollama_unreachable`. What was downloaded is kept for the next call |
+| `chat_open_ollama` | | nothing, once Ollama answers; errors `chat_engine_failed`, `ollama_unreachable` |
+| `chat_cancel_pull` | | nothing |
 
 Events: `chat-progress` (`{ session, kind: "delta", text }`, `{ session, kind: "reset" }`,
-`{ session, kind: "step", tool, detail, count }`) and `chat-pull` (`{ model, done, total }`).
+`{ session, kind: "step", tool, detail, count }`) and `chat-pull` (`{ model, done, total }`,
+Ollama included when it is downloaded too).
 
 A session lives in memory and belongs to one mailbox. A failed question leaves it unchanged. The
 emails have short references (`M1`, `M2`) that stay the same for the whole session.

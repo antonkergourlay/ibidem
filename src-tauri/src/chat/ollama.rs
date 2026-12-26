@@ -61,7 +61,7 @@ impl Transport for LoopbackClient {
 }
 
 /// The transport of the app.
-pub fn local_transport() -> Arc<dyn Transport> {
+pub fn local_transport() -> Arc<LoopbackClient> {
     let port = std::env::var(PORT_ENV)
         .ok()
         .and_then(|p| p.parse().ok())

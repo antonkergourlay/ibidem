@@ -14,9 +14,9 @@ L'appli est gratuite. Elle lit les mails sans jamais les modifier, en envoyer ou
 
 1. [Vérifier son ordinateur](#1-vérifier-son-ordinateur)
 2. [Demander ses mails à Google](#2-demander-ses-mails-à-google)
-3. Installer Ollama et Ibidem : [sur Windows](#3-installer-sur-windows) ou [sur Mac](#3-installer-sur-mac)
+3. Installer Ibidem : [sur Windows](#3-installer-sur-windows) ou [sur Mac](#3-installer-sur-mac)
 4. [Ouvrir ses mails dans Ibidem](#4-ouvrir-ses-mails-dans-ibidem)
-5. [Choisir le modèle et poser une question](#5-choisir-le-modèle-et-poser-une-question)
+5. [Installer l'IA et poser une question](#5-installer-lia-et-poser-une-question)
 
 Plus bas : [mettre à jour](#mettre-à-jour), [désinstaller](#désinstaller), [problèmes fréquents](#problèmes-fréquents).
 
@@ -58,16 +58,6 @@ Vous n'avez pas Gmail ? Ibidem ouvre aussi les fichiers `.mbox` et `.eml`, que b
 
 ## 3. Installer sur Windows
 
-### Ollama
-
-Ollama est l'appli gratuite qui fait tourner l'IA sur votre ordinateur. Ibidem en a besoin pour répondre aux questions.
-
-1. Allez sur [ollama.com/download](https://ollama.com/download) et téléchargez la version Windows.
-2. Ouvrez le fichier `OllamaSetup.exe` et suivez l'installation.
-3. Ollama démarre tout seul et reste ouvert en arrière-plan. Vous n'avez rien à régler dedans.
-
-### Ibidem
-
 1. Téléchargez **[Ibidem pour Windows](https://github.com/antonkergourlay/ibidem/releases/latest/download/Ibidem-Windows.exe)**.
 2. Ouvrez le fichier `Ibidem-Windows.exe`, dans votre dossier Téléchargements.
 3. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur **Informations complémentaires** (ou **Plus d'infos**), puis sur **Exécuter quand même**.
@@ -79,16 +69,6 @@ Pourquoi cet avertissement ? Windows l'affiche pour les applis dont l'auteur n'a
 Passez ensuite à [l'étape 4](#4-ouvrir-ses-mails-dans-ibidem).
 
 ## 3. Installer sur Mac
-
-### Ollama
-
-Ollama est l'appli gratuite qui fait tourner l'IA sur votre ordinateur. Ibidem en a besoin pour répondre aux questions.
-
-1. Allez sur [ollama.com/download](https://ollama.com/download) et téléchargez la version macOS.
-2. Ouvrez le fichier `Ollama.dmg` et glissez Ollama dans **Applications**.
-3. Ouvrez Ollama une fois depuis le dossier Applications. Vous n'avez rien à régler dedans.
-
-### Ibidem
 
 1. Téléchargez **[Ibidem pour Mac](https://github.com/antonkergourlay/ibidem/releases/latest/download/Ibidem-Mac.dmg)**. Le même fichier convient à tous les Mac, avec une puce Apple ou Intel.
 2. Ouvrez `Ibidem-Mac.dmg` et glissez Ibidem dans **Applications**.
@@ -120,15 +100,15 @@ Un mail présent dans plusieurs boîtes n'est gardé qu'une fois. Vos fichiers d
 
 ![Quatre boîtes ouvertes et le bouton Réunir les 4 boîtes](docs/screenshots/ibidem-reunir.png)
 
-## 5. Choisir le modèle et poser une question
+## 5. Installer l'IA et poser une question
 
-Le modèle est le « cerveau » de l'IA. Il se télécharge une seule fois.
+L'IA s'installe depuis Ibidem, une seule fois. Vous n'avez rien d'autre à installer.
 
 1. Cliquez sur **Discuter**, en haut de la fenêtre.
-2. Ibidem regarde la mémoire de l'ordinateur et marque un modèle **Conseillé**. Cliquez sur **Télécharger** à côté.
+2. Ibidem propose le modèle qui convient à la mémoire de l'ordinateur. Cliquez sur **Installer**, ou sur **Choisir un autre modèle**.
 3. À la fin du téléchargement, écrivez votre question en bas du panneau et appuyez sur Entrée.
 
-![La liste des modèles, avec celui conseillé en premier](docs/screenshots/ibidem-modele.png)
+![Le modèle conseillé et le bouton Installer](docs/screenshots/ibidem-modele.png)
 
 | Mémoire de l'ordinateur | Modèle conseillé | Téléchargement |
 |---|---|---|
@@ -165,7 +145,7 @@ Windows : **Paramètres**, puis **Applications**, puis **Applications installée
 
 Mac : mettez Ibidem à la corbeille depuis le dossier Applications. Pour effacer aussi la copie des mails, ouvrez le Finder, menu **Aller**, puis **Aller au dossier**, collez `~/Library/Application Support/com.mboxchat.app` et mettez ce dossier à la corbeille.
 
-Ollama se désinstalle à part, de la même façon. Ses modèles prennent plusieurs gigaoctets et se trouvent dans le dossier `.ollama` de votre dossier personnel.
+L'IA et ses modèles, qui prennent plusieurs gigaoctets, sont avec ces données : ils partent en même temps. Si vous aviez installé Ollama vous-même, il se désinstalle à part.
 
 Les fichiers téléchargés chez Google restent où vous les avez mis. Ils contiennent tous vos mails : gardez-les en lieu sûr ou supprimez-les.
 
@@ -175,7 +155,7 @@ Les fichiers téléchargés chez Google restent où vous les avez mis. Ils conti
 
 **« Ouvrir quand même » n'apparaît pas sur le Mac.** Essayez d'abord d'ouvrir Ibidem, puis retournez dans les réglages : le bouton reste affiché environ une heure.
 
-**Le panneau dit « Installez Ollama pour discuter » alors qu'il est installé.** Ollama est fermé. Ouvrez-le depuis le menu Démarrer (Windows) ou le dossier Applications (Mac). Ibidem le retrouve tout seul après quelques secondes.
+**Le téléchargement de l'IA s'arrête.** Vérifiez la connexion internet et cliquez de nouveau sur **Installer** : il reprend où il en était. Si vous fermez Ibidem pendant le téléchargement, il continue à la prochaine ouverture.
 
 **Le texte d'un mail est trop petit.** Utilisez les loupes − et + au-dessus du mail. Pour élargir une colonne, faites glisser la ligne qui la sépare de la suivante.
 

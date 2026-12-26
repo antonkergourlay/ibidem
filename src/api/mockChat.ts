@@ -1,11 +1,12 @@
 // Mock of the chat (browser, vitest, Playwright): no model, scripted answers over the mock search.
-// `?chat=off` (Ollama missing), `?chat=closed` (installed, not running), `?chat=nomodel`.
+// `?chat=off` (nothing installed), `?chat=unsupported` (and Ibidem cannot install Ollama),
+// `?chat=closed` (installed, not running), `?chat=nomodel`.
 
 import type { Api, Unsubscribe } from "./index";
 import { codedError } from "./mockMessages";
 import type { ChatModel, ChatProgress, ChatProposal, ChatPull, ChatSource, SearchResponse } from "./types";
 
-type Preset = "ready" | "off" | "closed" | "nomodel";
+type Preset = "ready" | "off" | "unsupported" | "closed" | "nomodel";
 
 type ChatApi = Pick<
   Api,
@@ -24,6 +25,7 @@ const progress = new Set<(p: ChatProgress) => void>();
 const pulls = new Set<(p: ChatPull) => void>();
 let running = true;
 let installed = true;
+let engineSize: number | null = 38e6;
 let models: ChatModel[] = [];
 let stopped = new Set<string>();
 let pullCancelled = false;
@@ -31,13 +33,14 @@ let delay = 0;
 
 function presetFromUrl(): Preset {
   const v = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("chat");
-  return v === "off" || v === "closed" || v === "nomodel" ? v : "ready";
+  return v === "off" || v === "unsupported" || v === "closed" || v === "nomodel" ? v : "ready";
 }
 
 export function resetMockChat(preset: Preset = presetFromUrl(), stepDelay = 0) {
   running = preset === "ready" || preset === "nomodel";
-  installed = preset !== "off";
-  models = preset === "ready" ? [{ name: "qwen3.5:9b", size: 6.6e9 }] : [];
+  installed = preset !== "off" && preset !== "unsupported";
+  engineSize = preset === "unsupported" ? null : 38e6;
+  models = preset === "ready" || preset === "closed" ? [{ name: "qwen3.5:9b", size: 6.6e9 }] : [];
   stopped = new Set();
   pullCancelled = false;
   delay = stepDelay;
@@ -57,6 +60,7 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
       return {
         running,
         installed,
+        engine_size: engineSize,
         version: running ? "0.0.0-mock" : null,
         ram_bytes: 16 * 1024 ** 3,
         recommended: "qwen3.5:9b",
@@ -111,6 +115,7 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
         pulls.forEach((cb) => cb({ model, done: (total / 10) * i, total }));
         await wait();
       }
+      running = installed = true;
       models = [...models.filter((m) => m.name !== model), { name: model, size: total }];
       return true;
     },

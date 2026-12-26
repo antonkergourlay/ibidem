@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 import { resetMock } from "../api/mock";
 import { resetMockChat } from "../api/mockChat";
@@ -48,22 +48,62 @@ describe("chat panel", () => {
     expect(await screen.findByText("Summarise the open email")).toBeTruthy();
   });
 
-  it("explains how to get Ollama, then goes on by itself once it runs", async () => {
+  it("installs Ollama and the recommended model with one button", async () => {
     resetMockChat("off");
     await openChat();
-    expect(await screen.findByText("Install Ollama to use the chat")).toBeTruthy();
-    resetMockChat("closed");
-    await act(() => useChat.getState().refresh());
-    fireEvent.click(screen.getByTestId("chat-start-ollama"));
-    // running, without any model: the one that suits the memory comes first
-    const picker = await screen.findByTestId("chat-picker");
-    const first = within(picker).getAllByRole("listitem")[0]!;
-    expect(first).toHaveTextContent("Qwen 3.5 9B");
-    expect(first).toHaveTextContent("Recommended");
-    expect(picker).toHaveTextContent("16 GB of memory");
-    fireEvent.click(within(first).getByRole("button", { name: "Download" }));
+    const install = await screen.findByTestId("chat-install");
+    expect(install).toHaveTextContent("Qwen 3.5 9B · 6.6 GB to download");
+    fireEvent.click(screen.getByTestId("chat-install-go"));
     expect(await screen.findByTestId("chat-input")).toBeTruthy();
     expect(screen.getByTestId("chat-model")).toHaveValue("qwen3.5:9b");
+  });
+
+  it("lets another model be chosen for the installation, the recommended one first", async () => {
+    resetMockChat("off");
+    await openChat();
+    fireEvent.click(await screen.findByRole("button", { name: "Choose another model" }));
+    const picker = await screen.findByTestId("chat-picker");
+    const rows = within(picker).getAllByRole("listitem");
+    expect(rows[0]).toHaveTextContent("Recommended");
+    expect(picker).toHaveTextContent("16 GB of memory");
+    fireEvent.click(within(rows[1]!).getByRole("button", { name: "Download" }));
+    expect(await screen.findByTestId("chat-input")).toBeTruthy();
+    expect(screen.getByTestId("chat-model")).toHaveValue("qwen3.5:4b");
+  });
+
+  it("starts Ollama by itself when it is closed", async () => {
+    resetMockChat("closed");
+    await openChat();
+    expect(await screen.findByTestId("chat-input")).toBeTruthy();
+  });
+
+  it("explains how to get Ollama where Ibidem cannot install it", async () => {
+    resetMockChat("unsupported");
+    await openChat();
+    expect(await screen.findByText("Install Ollama to use the chat")).toBeTruthy();
+  });
+
+  it("goes on with a download after a restart, and forgets a cancelled one", async () => {
+    resetMockChat("off", 15);
+    await openChat();
+    fireEvent.click(await screen.findByTestId("chat-install-go"));
+    const stored = () => (JSON.parse(window.localStorage.getItem("mbox-viewer.chat") ?? "{}") as { pending?: string }).pending;
+    expect(await screen.findByRole("progressbar")).toBeTruthy();
+    expect(stored()).toBe("qwen3.5:9b");
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await screen.findByTestId("chat-install-go");
+    expect(stored()).toBeNull();
+  });
+
+  it("tells the time left once the speed is known", () => {
+    useChat.setState({ pull: { model: "m", done: 0, total: 0 } });
+    const now = vi.spyOn(Date, "now").mockReturnValue(1_000_000);
+    useChat.getState().applyPull({ model: "m", done: 100, total: 1000 });
+    expect(useChat.getState().left).toBeNull();
+    now.mockReturnValue(1_010_000);
+    useChat.getState().applyPull({ model: "m", done: 200, total: 1000 });
+    expect(useChat.getState().left).toBe(80);
+    now.mockRestore();
   });
 
   it("keeps the conversation usable after a failure and a stop", async () => {

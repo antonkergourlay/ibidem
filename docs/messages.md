@@ -197,6 +197,9 @@ Chat with a local model (`src-tauri/src/chat/`). `reason` is the English text of
 | the model does not support tools | `chat_model_no_tools` | `model` | `The model {model} cannot search the mail: choose another one` |
 | second question, or second download, before the end of the first | `chat_busy` |  | `An answer or a download is already in progress` |
 | any other failure of Ollama or of the model | `chat_failed` | `reason` | `The model could not answer: {reason}` |
+| the download of a model, or of Ollama, stopped (what was downloaded is kept) | `chat_download_failed` | `reason` | `The download of the chat model stopped: {reason}` |
+| the Ollama that Ibidem installed cannot be unpacked or does not start | `chat_engine_failed` | `reason` | `Ollama could not start: {reason}` |
+| not enough free space for the model, and for Ollama when it is missing | `chat_no_space` | `needed`, `available` | `Not enough disk space for the chat model: {needed} needed, {available} available` |
 
 ## Dictation, `AppError::Coded` of kind `other`
 

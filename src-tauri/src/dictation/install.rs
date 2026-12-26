@@ -157,7 +157,7 @@ fn ensure_with(
     on_progress(done, total);
     for file in files {
         let before = already_there(&staging, file);
-        let result = fetch_file(fetcher, cancel, &staging, file, &mut |bytes| {
+        let result = fetch_file(fetcher, cancel, &staging, file, 0, &mut |bytes| {
             on_progress((done - before + bytes).min(total), total)
         });
         match result {

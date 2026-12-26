@@ -1,6 +1,7 @@
 //! The HTTP client of the app. **The only file that names the HTTP client (`ureq`)**: a test
 //! fails the build if any other module does. Used by the one-time model download
-//! (`model::install`, `dictation::install`), by the optional update check (`update`) and, for this computer only, by the
+//! (`model::install`, `dictation::install`), by the download of Ollama (`chat::runtime`), by the
+//! optional update check (`update`) and, for this computer only, by the
 //! chat ([`LoopbackClient`]).
 //!
 //! - HTTPS only, at most [`MAX_REDIRECTS`] redirects, each checked against [`allowed_url`]
@@ -242,7 +243,7 @@ impl Fetcher for HttpsFetcher {
 #[cfg(feature = "gui")]
 pub struct LoopbackClient {
     agent: ureq::Agent,
-    port: u16,
+    port: std::sync::atomic::AtomicU16,
 }
 
 #[cfg(feature = "gui")]
@@ -262,8 +263,13 @@ impl LoopbackClient {
             .build();
         LoopbackClient {
             agent: config.into(),
-            port,
+            port: port.into(),
         }
+    }
+
+    /// The next requests go to `port`; 0: to nobody (they fail at once).
+    pub fn set_port(&self, port: u16) {
+        self.port.store(port, Ordering::SeqCst);
     }
 
     /// GET (`body` = `None`) or JSON POST of `path`; the status and the body, whatever the status.
@@ -272,7 +278,11 @@ impl LoopbackClient {
         path: &str,
         body: Option<&[u8]>,
     ) -> std::result::Result<(u16, Box<dyn Read + Send>), FetchError> {
-        let url = format!("http://127.0.0.1:{}{path}", self.port);
+        let port = self.port.load(Ordering::SeqCst);
+        if port == 0 {
+            return Err(FetchError::Network("no server".into()));
+        }
+        let url = format!("http://127.0.0.1:{port}{path}");
         let response = match body {
             None => self.agent.get(&url).call(),
             Some(bytes) => self

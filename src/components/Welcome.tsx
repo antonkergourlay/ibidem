@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getApi } from "../api";
 import { t } from "../i18n";
 import { useStore } from "../store";
+import { WelcomeInstall } from "./ChatPanel";
 import { FolderIcon, FolderOpenIcon, MailboxIcon } from "./Icons";
 import "./Welcome.css";
 
@@ -60,6 +61,8 @@ export function Welcome() {
         </div>
         <p className="welcome-drop-hint">{t("welcome.drop")}</p>
       </div>
+
+      <WelcomeInstall />
 
       {recent.length > 0 && (
         <section className="welcome-recent" aria-labelledby="welcome-recent-title">

@@ -75,6 +75,7 @@ pub fn run() {
                 data_dir.display()
             );
             let speech_dir = data_dir.clone();
+            app.manage(Arc::new(crate::chat::Chat::open(&data_dir)));
             let state = AppState::load(data_dir);
             state.set_status_emitter(Arc::new(app.handle().clone()));
             state.set_semantic_emitter(Arc::new(app.handle().clone()));
@@ -90,7 +91,6 @@ pub fn run() {
                 log::warn!("cannot check the folder sources: {e}");
             }
             app.manage(state.clone());
-            app.manage(std::sync::Arc::new(crate::chat::Chat::default()));
             app.manage(std::sync::Arc::new(crate::dictation::Dictation::new(
                 speech_dir,
             )));
@@ -265,6 +265,9 @@ fn on_run_event(app: &AppHandle, event: RunEvent) {
         }
         RunEvent::Exit => {
             log::info!("application exiting");
+            if let Some(chat) = app.try_state::<Arc<crate::chat::Chat>>() {
+                chat.shutdown();
+            }
             let stopped = app
                 .try_state::<AppState>()
                 .is_none_or(|state| stop_work_before_exit(&state, EXIT_JOBS_DEADLINE));

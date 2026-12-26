@@ -13,6 +13,8 @@ const KEY_CHAT = "mbox-viewer.chat";
 interface ChatPrefs {
   open?: boolean;
   model?: string | null;
+  /** Model whose download was not finished: it goes on at the next start. */
+  pending?: string | null;
 }
 
 function loadPrefs(): ChatPrefs {
@@ -39,6 +41,12 @@ export interface ChatState {
   /** The list of models is shown instead of the conversation. */
   picking: boolean;
   pull: ChatPull | null;
+  /** Seconds left of the download; null while unknown. */
+  left: number | null;
+  /** Bytes of the speech model that follows a first installation; null when it is there. */
+  voice: number | null;
+  /** Ollama is being started. */
+  starting: boolean;
   /** Failure of the last action outside a question (download, start of Ollama). */
   error: string | null;
   session: string;
@@ -53,6 +61,8 @@ export interface ChatState {
   downloadModel(name: string): Promise<void>;
   cancelDownload(): Promise<void>;
   openOllama(): Promise<void>;
+  /** Goes on with a download that the end of the app interrupted. */
+  resumeDownload(): Promise<void>;
   /** The conversation belongs to one mailbox: another one starts a new conversation. */
   followMailbox(id: string | null): void;
   newConversation(): void;
@@ -83,6 +93,9 @@ function initial() {
     model: typeof prefs.model === "string" ? prefs.model : null,
     picking: false,
     pull: null,
+    left: null,
+    voice: null,
+    starting: false,
     error: null,
     session: newSession(),
     mailboxId: null,
@@ -92,7 +105,9 @@ function initial() {
 }
 
 export const useChat = create<ChatState>((set, get) => {
-  const save = () => saveJson(KEY_CHAT, { open: get().open, model: get().model });
+  const save = (pending = loadPrefs().pending ?? null) => saveJson(KEY_CHAT, { open: get().open, model: get().model, pending });
+  /** Start of the download, or of the part left of it: gives its speed. */
+  let since: { at: number; done: number } | null = null;
   /** Changes the answer being written (the last message). */
   const patchLast = (f: (m: ChatMessage) => Partial<ChatMessage>) =>
     set((s) => {
@@ -113,7 +128,9 @@ export const useChat = create<ChatState>((set, get) => {
 
     async refresh() {
       try {
-        const status = await (await getApi()).chatStatus();
+        const api = await getApi();
+        const [status, voice] = await Promise.all([api.chatStatus(), api.dictationStatus()]);
+        set({ voice: voice.installed ? null : voice.download_bytes });
         set(status.running ? { status, error: null } : { status });
       } catch (e) {
         fail(e);
@@ -131,15 +148,29 @@ export const useChat = create<ChatState>((set, get) => {
 
     async downloadModel(name) {
       if (get().pull) return;
-      set({ pull: { model: name, done: 0, total: 0 }, error: null });
+      since = null;
+      const first = activeModel(get()) === null;
+      // Without any model yet, the progress shows on the screen of the installation.
+      set((s) => ({ pull: { model: name, done: 0, total: 0 }, left: null, error: null, picking: s.picking && activeModel(s) !== null }));
+      save(name);
       try {
-        const done = await (await getApi()).chatPull(name);
+        const api = await getApi();
+        const done = await api.chatPull(name);
+        if (!done || !first) save(null);
         await get().refresh();
         if (done) get().chooseModel(name);
+        // The speech model comes last and in silence: the chat already works, and the microphone
+        // offers the download again if this one fails.
+        if (done && first) {
+          void api
+            .dictationInstall()
+            .catch(() => false)
+            .finally(() => save(null));
+        }
       } catch (e) {
         fail(e);
       } finally {
-        set({ pull: null });
+        set({ pull: null, left: null });
       }
     },
 
@@ -148,12 +179,21 @@ export const useChat = create<ChatState>((set, get) => {
     },
 
     async openOllama() {
+      if (get().starting) return;
+      set({ starting: true, error: null });
       try {
         await (await getApi()).chatOpenOllama();
         await get().refresh();
       } catch (e) {
         fail(e);
+      } finally {
+        set({ starting: false });
       }
+    },
+
+    async resumeDownload() {
+      const { pending } = loadPrefs();
+      if (pending) await get().downloadModel(pending);
     },
 
     followMailbox(id) {
@@ -222,7 +262,13 @@ export const useChat = create<ChatState>((set, get) => {
     },
 
     applyPull(p) {
-      if (get().pull?.model === p.model) set({ pull: p });
+      if (get().pull?.model !== p.model) return;
+      const now = Date.now();
+      if (!since || p.done < since.done) since = { at: now, done: p.done };
+      const seconds = (now - since.at) / 1000;
+      const speed = (p.done - since.done) / seconds;
+      // The first seconds say little about the speed.
+      set({ pull: p, left: seconds >= 5 && speed > 0 ? (p.total - p.done) / speed : null });
     },
   };
 });
@@ -234,6 +280,7 @@ export async function connectChatEvents(): Promise<() => void> {
     api.onChatProgress((p) => useChat.getState().applyProgress(p)),
     api.onChatPull((p) => useChat.getState().applyPull(p)),
   ]);
+  void useChat.getState().resumeDownload();
   return () => offs.forEach((off) => off());
 }
 

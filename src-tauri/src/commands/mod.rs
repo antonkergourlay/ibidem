@@ -966,7 +966,7 @@ pub async fn chat_reset(chat: State<'_, Arc<crate::chat::Chat>>, session: String
     Ok(())
 }
 
-/// Downloads a model into Ollama (`chat-pull` events); `false` when cancelled.
+/// Downloads a model, and Ollama first when it is missing (`chat-pull` events); `false` when cancelled.
 #[tauri::command]
 pub async fn chat_pull(
     app: AppHandle,
@@ -996,10 +996,11 @@ pub async fn chat_cancel_pull(chat: State<'_, Arc<crate::chat::Chat>>) -> Result
     Ok(())
 }
 
-/// Starts the Ollama application (macOS).
+/// Starts the Ollama of this computer, and waits until it answers.
 #[tauri::command]
-pub async fn chat_open_ollama() -> Result<()> {
-    blocking(crate::chat::open_ollama).await
+pub async fn chat_open_ollama(chat: State<'_, Arc<crate::chat::Chat>>) -> Result<()> {
+    let chat = Arc::clone(&chat);
+    blocking(move || chat.start_ollama()).await
 }
 
 // ------------------------------------------------------------------ dictation of a question

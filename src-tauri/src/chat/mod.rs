@@ -1,12 +1,14 @@
 //! Chat about a mailbox with a model that runs on this computer, through Ollama.
 //!
 //! - [`ollama`]: the client (this computer only, never a cloud model).
+//! - [`runtime`]: finds, installs, starts and stops Ollama.
 //! - [`tools`]: what the model can do: search, read, count, find a contact. Read-only.
 //! - [`engine`]: one question, from the first search to the answer and its sources.
 //!
 //! Conversations live in memory: nothing is written to disk, and they end with the app.
 
 use std::collections::HashMap;
+use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
@@ -18,10 +20,12 @@ use crate::state::AppState;
 
 pub mod engine;
 pub mod ollama;
+pub mod runtime;
 pub mod tools;
 
 use engine::{Answer, Limits, Progress, Session, Turn, TurnError};
 use ollama::{InstalledModel, OllamaError, Transport};
+use runtime::Runtime;
 
 const GIB: u64 = 1024 * 1024 * 1024;
 
@@ -100,8 +104,11 @@ pub fn total_memory() -> u64 {
 pub struct ChatStatus {
     /// Ollama answers.
     pub running: bool,
-    /// Ollama is on the computer (always `true` when it runs; only looked for on macOS).
+    /// Ollama is on the computer (always `true` when it runs): [`Chat::start_ollama`] starts it.
     pub installed: bool,
+    /// Bytes of Ollama itself, downloaded with the first model when it is not on the computer;
+    /// `None` when Ibidem cannot install it here.
+    pub engine_size: Option<u64>,
     pub version: Option<String>,
     pub ram_bytes: u64,
     pub recommended: &'static str,
@@ -111,7 +118,7 @@ pub struct ChatStatus {
     pub proposals: Vec<Proposal>,
 }
 
-/// Progress of the download of a model.
+/// Progress of the download of a model, Ollama included when it comes with it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct PullProgress {
     pub model: String,
@@ -122,6 +129,8 @@ pub struct PullProgress {
 /// State of the chat, managed by Tauri next to [`AppState`].
 pub struct Chat {
     transport: Arc<dyn Transport>,
+    /// `None` in the tests: Ollama is the scripted transport.
+    runtime: Option<Runtime>,
     ram: u64,
     sessions: Mutex<HashMap<String, Session>>,
     /// Flags of the turns and the download in progress.
@@ -129,6 +138,8 @@ pub struct Chat {
 }
 
 const PULL: &str = "pull";
+/// Before a download cut by the network goes on.
+const RETRY_WAIT: std::time::Duration = std::time::Duration::from_secs(3);
 
 /// Conversations kept; the panel uses one per mailbox.
 const MAX_SESSIONS: usize = 50;
@@ -157,16 +168,19 @@ pub struct Question<'a> {
     pub french: bool,
 }
 
-impl Default for Chat {
-    fn default() -> Self {
-        Self::new(ollama::local_transport(), total_memory())
-    }
-}
-
 impl Chat {
+    /// The chat of the app; `data_dir`: its data folder.
+    pub fn open(data_dir: &Path) -> Self {
+        let client = ollama::local_transport();
+        let mut chat = Self::new(client.clone(), total_memory());
+        chat.runtime = Some(Runtime::new(client, data_dir));
+        chat
+    }
+
     pub fn new(transport: Arc<dyn Transport>, ram: u64) -> Self {
         Chat {
             transport,
+            runtime: None,
             ram,
             sessions: Mutex::default(),
             running: Mutex::default(),
@@ -181,7 +195,8 @@ impl Chat {
         };
         ChatStatus {
             running: version.is_some(),
-            installed: version.is_some() || ollama_app_present(),
+            installed: version.is_some() || self.runtime.as_ref().is_some_and(Runtime::installed),
+            engine_size: self.runtime.as_ref().and_then(Runtime::download_size),
             version,
             ram_bytes: self.ram,
             recommended: recommended(self.ram),
@@ -275,23 +290,85 @@ impl Chat {
         Ok(answer)
     }
 
-    /// Downloads a model into Ollama; `Ok(false)` when it was cancelled.
+    /// Starts the Ollama of this computer and waits until it answers.
+    pub fn start_ollama(&self) -> Result<()> {
+        match &self.runtime {
+            Some(runtime) => runtime.start(&AtomicBool::new(false)),
+            None => Ok(()),
+        }
+    }
+
+    /// The app quits: the server that it started ends with it.
+    pub fn shutdown(&self) {
+        self.cancel_pull();
+        if let Some(runtime) = &self.runtime {
+            runtime.shutdown();
+        }
+    }
+
+    /// Downloads a model into Ollama, after Ollama itself when it is missing; `Ok(false)` when it
+    /// was cancelled. What was downloaded is kept: the next call goes on from there.
     pub fn pull(&self, model: &str, mut on: impl FnMut(PullProgress)) -> Result<bool> {
         if !ollama::usable_name(model) {
             return Err(missing(model));
         }
         let (_running, cancel) = self.start(PULL)?;
-        let r = ollama::pull(&self.transport, model, &cancel, |done, total| {
+        let expected = PROPOSALS
+            .iter()
+            .find(|p| p.name == model)
+            .map_or(0, |p| p.size);
+        let mut engine = 0;
+        let mut report = |done, total| {
             on(PullProgress {
                 model: model.to_string(),
                 done,
                 total,
             })
-        });
-        match r {
-            Ok(()) => Ok(true),
-            Err(OllamaError::Cancelled) => Ok(false),
-            Err(e) => Err(failure(e, model)),
+        };
+        if let Some(runtime) = &self.runtime {
+            let size = runtime.download_size().unwrap_or(0);
+            let r = runtime.ensure(expected, &cancel, &mut |done| {
+                engine = size;
+                report(done, size + expected);
+            });
+            match r {
+                Ok(()) => {}
+                Err(AppError::Cancelled) => return Ok(false),
+                Err(e) => return Err(e),
+            }
+        }
+        // The files of a model are announced one after the other: the bar counts the size known
+        // in advance from the start.
+        let mut reached = 0;
+        loop {
+            let before = reached;
+            let r = ollama::pull(&self.transport, model, &cancel, |done, total| {
+                reached = reached.max(done);
+                report(engine + done, engine + total.max(expected));
+            });
+            match r {
+                Ok(()) => return Ok(true),
+                Err(OllamaError::Cancelled) => return Ok(false),
+                Err(OllamaError::Refused(404, _)) => return Err(missing(model)),
+                Err(OllamaError::Unreachable(_)) => {
+                    return Err(AppError::coded(ErrorCode::OllamaUnreachable, []));
+                }
+                // The network dropped: as long as each try gets further, go on.
+                Err(OllamaError::Refused(500.., why) | OllamaError::Broken(why))
+                    if reached > before =>
+                {
+                    log::warn!("chat: download interrupted, trying again: {why}");
+                    for _ in 0..RETRY_WAIT.as_millis() / 100 {
+                        if cancel.load(Ordering::SeqCst) {
+                            return Ok(false);
+                        }
+                        std::thread::sleep(std::time::Duration::from_millis(100));
+                    }
+                }
+                Err(OllamaError::Refused(_, why) | OllamaError::Broken(why)) => {
+                    return Err(runtime::download_failed(why));
+                }
+            }
         }
     }
 
@@ -314,34 +391,6 @@ fn failure(e: OllamaError, model: &str) -> AppError {
         OllamaError::Refused(404, _) => missing(model),
         OllamaError::Refused(_, why) | OllamaError::Broken(why) => failed(why),
         OllamaError::Cancelled => failed("cancelled".into()),
-    }
-}
-
-/// The Ollama application is in one of the Applications folders (macOS only).
-fn ollama_app_present() -> bool {
-    cfg!(target_os = "macos")
-        && [
-            Some(std::path::PathBuf::from("/Applications")),
-            dirs::home_dir().map(|h| h.join("Applications")),
-        ]
-        .into_iter()
-        .flatten()
-        .any(|dir| dir.join("Ollama.app").is_dir())
-}
-
-/// Starts the Ollama application (macOS only; elsewhere the user starts it).
-pub fn open_ollama() -> Result<()> {
-    if !cfg!(target_os = "macos") {
-        return Err(AppError::coded(ErrorCode::OllamaUnreachable, []));
-    }
-    // `-g`: in the background, the app keeps the focus.
-    let status = std::process::Command::new("/usr/bin/open")
-        .args(["-g", "-a", "Ollama"])
-        .status()?;
-    if status.success() {
-        Ok(())
-    } else {
-        Err(AppError::coded(ErrorCode::OllamaUnreachable, []))
     }
 }
 

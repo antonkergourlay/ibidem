@@ -218,10 +218,10 @@ export interface Api {
   chatStop(session: string): Promise<void>;
   /** Forgets a conversation. */
   chatReset(session: string): Promise<void>;
-  /** Downloads a model into Ollama; false when cancelled. */
+  /** Downloads a model, and Ollama first when it is missing; false when cancelled. */
   chatPull(model: string): Promise<boolean>;
   chatCancelPull(): Promise<void>;
-  /** Starts the Ollama application (macOS). */
+  /** Starts the Ollama of this computer; resolves once it answers. */
   chatOpenOllama(): Promise<void>;
   onChatProgress(cb: (p: ChatProgress) => void): Promise<Unsubscribe>;
   onChatPull(cb: (p: ChatPull) => void): Promise<Unsubscribe>;
