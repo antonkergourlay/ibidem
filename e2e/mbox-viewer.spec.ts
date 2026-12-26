@@ -1498,3 +1498,105 @@ test.describe("People directory", () => {
     await expect(page.getByTestId("people-action-from")).toHaveText("De cette personne");
   });
 });
+
+/** Texts and controls that stick out of the padding of their column, or whose own text is cut without an ellipsis. */
+function stickingOut(page: Page, column: string) {
+  return page.locator(column).evaluate((root) => {
+    const style = getComputedStyle(root);
+    const box = root.getBoundingClientRect();
+    const left = box.left + root.clientLeft + parseFloat(style.paddingLeft);
+    const right = box.left + root.clientLeft + root.clientWidth - parseFloat(style.paddingRight);
+    const out: string[] = [];
+    for (const e of root.querySelectorAll<HTMLElement>("*")) {
+      if (e.closest("svg, .visually-hidden, .copy-btn") || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const text = [...e.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
+      if (!text && !e.matches("button, input, [role=progressbar]")) continue;
+      // the ring of the chosen colour is drawn around it
+      const ring = e.matches("[role=radio][aria-checked=true]") ? 4 : 0;
+      const r = e.getBoundingClientRect();
+      const name = `${e.className} "${e.textContent?.trim().slice(0, 30)}"`;
+      if (r.right + ring > right + 1 || r.left - ring < left - 1) out.push(`out: ${name}`);
+      const s = getComputedStyle(e);
+      if (text && s.display !== "inline" && s.textOverflow !== "ellipsis" && !e.querySelector(".copy-btn") && e.scrollWidth > e.clientWidth + 1) out.push(`cut: ${name}`);
+    }
+    return out;
+  });
+}
+
+test.describe("Narrow columns", () => {
+  const LONG = "Home and car insurance of the whole family";
+
+  for (const sidebar of [180, 205, 240]) {
+    test(`nothing sticks out of a sidebar of ${sidebar} px: creation, renaming, menus`, async ({ page }) => {
+      await page.addInitScript((w) => localStorage.setItem("mbox-viewer.columns", JSON.stringify({ sidebar: w, list: null, chat: null })), sidebar);
+      await gotoApp(page);
+      await expect.poll(async () => Math.round((await page.locator(".sidebar").boundingBox())?.width ?? 0)).toBe(sidebar);
+      const fits = async () => expect(await stickingOut(page, ".sidebar")).toEqual([]);
+      await fits();
+
+      await page.getByTestId("new-tag").click();
+      for (const last of [7, 15]) {
+        await page.locator(".color-swatch").nth(last).click();
+        await fits();
+      }
+      const swatch = await page.locator(".color-swatch").last().boundingBox();
+      expect(swatch?.width).toBeGreaterThanOrEqual(12);
+      expect(Math.abs((swatch?.width ?? 0) - (swatch?.height ?? 0))).toBeLessThan(0.5);
+      await page.getByTestId("tag-name-input").fill(LONG);
+      await fits();
+      await page.keyboard.press("Enter");
+      const tag = page.locator(`[data-testid=sidebar-tag][data-name="${LONG}"]`);
+      await expect(tag).toBeVisible();
+      await fits();
+      await tag.hover();
+      await fits();
+      await tag.click({ button: "right" });
+      await page.getByTestId("menu-rename").click();
+      await fits();
+      await page.keyboard.press("Escape");
+
+      const folder = page.getByTestId("sidebar-folder").first();
+      await folder.hover();
+      await fits();
+      await folder.click({ button: "right" });
+      await page.getByTestId("menu-rename").click();
+      await page.getByTestId("folder-name-input").fill(LONG);
+      await fits();
+      await page.keyboard.press("Enter");
+      await expect(page.locator(`[data-testid=sidebar-folder][data-name="${LONG}"]`)).toBeVisible();
+      await fits();
+    });
+  }
+
+  test("nothing sticks out of the card of a person nor of the progress of the summaries", async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 760 });
+    await page.addInitScript(() => localStorage.setItem("mbox-viewer.columns", JSON.stringify({ sidebar: 240, list: null, chat: 280 })));
+    await page.goto("/?chatDelay=40");
+    await page.getByTestId("chat-toggle").click();
+    await page.getByTestId("sidebar-people").click();
+    await page.getByTestId("people-row").nth(1).click();
+    await expect(page.getByTestId("people-summary-text")).toBeVisible();
+    await page.getByTestId("people-summarise-all").click();
+    await expect(page.getByTestId("summary-progress")).toBeVisible();
+    expect(await stickingOut(page, ".summary-progress")).toEqual([]);
+    expect(await stickingOut(page, ".pp-card-scroll")).toEqual([]);
+    expect(await stickingOut(page, ".people-view")).toEqual([]);
+  });
+
+  test("the button that deletes is red, the menu button of a row stands out from the row", async ({ page }) => {
+    await gotoApp(page);
+    const background = (selector: string) => page.locator(selector).first().evaluate((e) => getComputedStyle(e).backgroundColor);
+    const row = page.locator(".an-row:has([data-testid=sidebar-tag])").first();
+    await row.hover();
+    expect(await row.locator(".an-more").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+    await row.locator(".an-more").hover();
+    expect(await row.locator(".an-more").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgba(0, 0, 0, 0.1)");
+    await row.locator(".an-more").click();
+    await expect(row.locator(".an-more")).toHaveAttribute("aria-expanded", "true");
+    await expect.poll(() => row.locator(".an-more").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgba(0, 0, 0, 0.2)");
+    await page.getByTestId("menu-delete").click();
+    expect(await background(".btn-danger")).toBe("rgb(179, 38, 30)");
+    await page.locator(".btn-danger").hover();
+    expect(await background(".btn-danger")).toBe("rgb(179, 38, 30)");
+  });
+});

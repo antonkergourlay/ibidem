@@ -39,7 +39,13 @@ function presetFromUrl(): Preset {
   return v === "off" || v === "unsupported" || v === "closed" || v === "nomodel" ? v : "ready";
 }
 
-export function resetMockChat(preset: Preset = presetFromUrl(), stepDelay = 0) {
+/** `?chatDelay=100`: milliseconds per step, to see what shows while the model works. */
+function delayFromUrl(): number {
+  const v = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("chatDelay");
+  return Number(v) || 0;
+}
+
+export function resetMockChat(preset: Preset = presetFromUrl(), stepDelay = delayFromUrl()) {
   running = preset === "ready" || preset === "nomodel";
   installed = preset !== "off" && preset !== "unsupported";
   engineSize = preset === "unsupported" ? null : 38e6;
