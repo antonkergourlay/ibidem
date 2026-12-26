@@ -2,10 +2,12 @@ import { useState, type ReactNode } from "react";
 import type { IndexingProgress, LabelCount, MailboxInfo, MailboxKind } from "../api";
 import { getLocale, t, tn } from "../i18n";
 import { formatNumber, formatSize } from "../lib/format";
-import { sidebarLabels, splitSidebarLabels, systemLabel, type SystemLabel } from "../lib/labels";
+import { labelColor } from "../lib/colors";
+import { isAutomaticLabel, sidebarLabels, splitSidebarLabels, systemLabel, type SystemLabel } from "../lib/labels";
 import { indexNeedsRebuild, mailboxLabel, mailboxWarnings, sourceText, sourceTitle, statusText } from "../lib/mailbox";
 import { labelTerm, queryHasTerm, selectTerm, sidebarSelectHandlers } from "../lib/query";
 import { loadJson, saveJson } from "../lib/storage";
+import { useLabelColors } from "../labelColors";
 import { joinableArchives, useStore } from "../store";
 import {
   ArchiveIcon,
@@ -216,6 +218,7 @@ const MORE_LABELS_KEY = "mbox-viewer.moreLabels";
 function Labels({ labels, activeQuery, onSelect }: { labels: LabelCount[]; activeQuery: string; onSelect(label: string, combine: boolean): void }) {
   const [open, setOpen] = useState(() => loadJson(MORE_LABELS_KEY, false, (v): v is boolean => typeof v === "boolean"));
   const { main, more } = splitSidebarLabels(labels);
+  const colors = useLabelColors();
   const isSelected = (l: LabelCount) => queryHasTerm(activeQuery, labelTerm(l.label));
   // a label in use is always on the screen
   const shown = open ? [...main, ...more] : [...main, ...more.filter(isSelected)];
@@ -229,6 +232,7 @@ function Labels({ labels, activeQuery, onSelect }: { labels: LabelCount[]; activ
           const { label, count } = l;
           const sys = systemLabel(label);
           const selected = isSelected(l);
+          const color = labelColor(label, colors);
           return (
             <li key={label}>
               <button
@@ -240,8 +244,8 @@ function Labels({ labels, activeQuery, onSelect }: { labels: LabelCount[]; activ
                 title={t("sidebar.labelFilter", { label })}
                 {...sidebarSelectHandlers((combine) => onSelect(label, combine))}
               >
-                <span className="lb-icon" aria-hidden="true">
-                  {(sys && SYSTEM_ICONS[sys]) ?? <TagIcon />}
+                <span className="lb-icon" aria-hidden="true" style={{ color }}>
+                  {(sys && SYSTEM_ICONS[sys]) ?? (sys || isAutomaticLabel(label) ? <TagIcon /> : <span className="dot" style={{ background: color }} />)}
                 </span>
                 <span className="lb-name">{label}</span>
                 <span className="lb-count">{count}</span>
@@ -376,7 +380,7 @@ export function Sidebar() {
               data-testid="sidebar-people"
               onClick={() => (peopleOpen ? closePeople() : openPeople())}
             >
-              <span className="lb-icon" aria-hidden="true">
+              <span className="lb-icon" aria-hidden="true" style={{ color: "var(--c-pink)" }}>
                 <PeopleIcon />
               </span>
               <span className="lb-name">{t("sidebar.people")}</span>

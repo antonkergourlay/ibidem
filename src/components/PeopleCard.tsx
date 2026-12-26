@@ -1,15 +1,16 @@
 import type { Person } from "../api";
 import { getLocale, t, tn } from "../i18n";
+import { personColor } from "../lib/colors";
 import { formatDate } from "../lib/format";
 import { personInitials } from "../lib/people";
 import { useStore } from "../store";
 import { CopyButton } from "./AnnotationBits";
 import { PaperclipIcon, SearchIcon } from "./Icons";
 
-/** Avatar with the initials of a person, in a neutral circle. */
+/** Avatar with the initials of a person, tinted with the colour of the person. */
 export function Avatar({ person, size }: { person: Pick<Person, "name" | "address">; size: "s" | "l" }) {
   return (
-    <span className={`pp-avatar pp-avatar-${size}`} aria-hidden="true">
+    <span className={`pp-avatar pp-avatar-${size}`} style={{ background: `${personColor(person.address)}38` }} aria-hidden="true">
       {personInitials(person)}
     </span>
   );

@@ -23,10 +23,16 @@
   --warn-soft: #fff4d6;
   --ok: #1d7a46;
   --ai: #7c3aed;
+  --c-blue: #2563eb;
+  --c-amber: #d97706;
+  --c-orange: #ea580c;
+  --c-green: #16a34a;
+  --c-cyan: #0891b2;
+  --c-red: #dc2626;
+  --c-pink: #db2777;
+  --c-teal: #0d9488;
+  --c-indigo: #4f46e5;
   --ai-soft: #f4f0fe;
-  --chip-l: 92%;
-  --chip-s: 55%;
-  --chip-text-l: 28%;
   --shadow-pop: 0 12px 36px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
   --radius-s: 8px;
   --radius-m: 12px;
@@ -72,10 +78,16 @@
   --warn-soft: #3a3121;
   --ok: #7fd3a0;
   --ai: #b79cfb;
+  --c-blue: #60a5fa;
+  --c-amber: #fbbf24;
+  --c-orange: #fb923c;
+  --c-green: #4ade80;
+  --c-cyan: #22d3ee;
+  --c-red: #f87171;
+  --c-pink: #f472b6;
+  --c-teal: #2dd4bf;
+  --c-indigo: #818cf8;
   --ai-soft: #2a2438;
-  --chip-l: 26%;
-  --chip-s: 30%;
-  --chip-text-l: 84%;
   --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
@@ -223,20 +235,22 @@ mark {
   color: var(--accent);
 }
 
-/* Label chips: hue derived from the name (--chip-h). */
-.chip {
+/* Colour point in front of a name or a sentence: the colour is set inline (lib/colors.ts). */
+.dot {
   display: inline-block;
-  max-width: 160px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  vertical-align: 1px;
-  padding: 0 6px;
-  border-radius: var(--radius-s);
-  font-size: var(--fs-xs);
-  line-height: 17px;
-  background: hsl(var(--chip-h, 220) var(--chip-s) var(--chip-l));
-  color: hsl(var(--chip-h, 220) 45% var(--chip-text-l));
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+/* One colour per kind of thing, the same everywhere: AI, attachments. */
+.ai-icon {
+  color: var(--ai);
+}
+.clip-icon {
+  color: var(--c-teal);
 }
 
 kbd {
@@ -287,14 +301,14 @@ kbd {
 
 /* Sun in the dark theme, moon in the light one: the only coloured icon of the toolbar. */
 .theme-btn {
-  color: #5b5bd6;
+  color: var(--c-indigo);
 }
 .theme-btn:hover:not(:disabled) {
-  color: #5b5bd6;
+  color: var(--c-indigo);
 }
 :root[data-theme="dark"] .theme-btn,
 :root[data-theme="dark"] .theme-btn:hover:not(:disabled) {
-  color: #fbbf24;
+  color: var(--c-amber);
 }
 
 .toolbar-actions {

@@ -284,8 +284,7 @@
   place-items: center;
   flex: none;
   border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--text-2);
+  color: var(--text);
   font-weight: 600;
   letter-spacing: 0.02em;
   user-select: none;

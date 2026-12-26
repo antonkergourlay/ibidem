@@ -3,6 +3,7 @@ import { getApi, type Address, type Attachment, type MessageDetail, type Message
 import { getLocale, t, tn } from "../i18n";
 import { folderTerm, sortByName, tagColor } from "../lib/annotations";
 import { displayFileName, visibleAttachments } from "../lib/attachments";
+import { fileColor } from "../lib/colors";
 import { errorMessage } from "../lib/errors";
 import { formatAddress, formatFullDate, formatListDate, formatSize } from "../lib/format";
 import { decodeEntities, highlightText } from "../lib/highlight";
@@ -124,7 +125,7 @@ function Attachments({ detail, mailboxId }: { detail: MessageDetail; mailboxId: 
           const name = displayName(a);
           return (
             <li key={a.index} className="att" data-testid="attachment">
-              <span className="att-icon" aria-hidden="true">
+              <span className="att-icon" style={{ color: fileColor(name, a.mime_type) }} aria-hidden="true">
                 {a.mime_type.startsWith("image/") ? <ImageIcon /> : <FileIcon />}
               </span>
               <span className="att-text">
@@ -285,7 +286,7 @@ function SimilarMessages({ detail, mailboxId }: { detail: MessageDetail; mailbox
 }
 
 /** Tags (with "+" opening the picker) and folders of the message, below the subject. */
-function MessageAnnotations({ summary }: { summary: MessageSummary }) {
+function MessageAnnotations({ summary, details }: { summary: MessageSummary; details: boolean }) {
   const annotations = useStore((st) => st.annotations);
   const openTagPicker = useStore((st) => st.openTagPicker);
   const setTags = useStore((st) => st.setTags);
@@ -299,6 +300,7 @@ function MessageAnnotations({ summary }: { summary: MessageSummary }) {
 
   return (
     <div className="msg-annots" data-testid="reader-annotations">
+      <LabelChips labels={summary.labels} all={details} />
       <ul className="msg-tags" aria-label={t("reader.tags")} data-testid="reader-tags">
         {tags.map((tag) => {
           const c = tagColor(tag.color);
@@ -420,7 +422,6 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
             <dd title={detail.date_raw ?? undefined}>{formatFullDate(s.date, locale) || detail.date_raw || ""}</dd>
           </div>
         </dl>
-        {details && <LabelChips labels={s.labels} max={8} />}
         <div className="msg-tools">
           <button type="button" className="btn btn-quiet" aria-expanded={details} onClick={() => setDetails((v) => !v)} data-testid="toggle-details">
             <ChevronDownIcon size={14} />
@@ -433,7 +434,7 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
             </button>
           )}
         </div>
-        <MessageAnnotations summary={s} />
+        <MessageAnnotations summary={s} details={details} />
       </header>
 
       {detail.truncated && (

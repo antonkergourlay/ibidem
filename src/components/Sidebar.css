@@ -175,9 +175,6 @@
   width: 16px;
   color: var(--text-2);
 }
-.lb-item.is-active .lb-icon {
-  color: var(--accent);
-}
 .lb-name {
   flex: 1;
   min-width: 0;
@@ -258,10 +255,7 @@
   place-items: center;
   flex: none;
   width: 16px;
-  color: var(--text-2);
-}
-.an-item.is-active .an-icon {
-  color: var(--accent);
+  color: var(--c-indigo);
 }
 .an-dot {
   width: 10px;

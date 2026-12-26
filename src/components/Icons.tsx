@@ -45,8 +45,8 @@ export const ChevronUpIcon = (p: IconProps) => (
     <path d="M4 10l4-4 4 4" />
   </Svg>
 );
-export const PaperclipIcon = (p: IconProps) => (
-  <Svg {...p}>
+export const PaperclipIcon = ({ className = "", ...p }: IconProps) => (
+  <Svg {...p} className={`clip-icon ${className}`}>
     <path d="M13 7.5 8.2 12.3a3 3 0 0 1-4.3-4.2l5-5a2 2 0 0 1 2.9 2.8L7 10.7a1 1 0 0 1-1.4-1.4L10 5" />
   </Svg>
 );
@@ -254,8 +254,8 @@ export const RefreshIcon = (p: IconProps) => (
   </Svg>
 );
 /** Meaning search (local model): two sparkles. */
-export const MeaningIcon = (p: IconProps) => (
-  <Svg {...p}>
+export const MeaningIcon = ({ className = "", ...p }: IconProps) => (
+  <Svg {...p} className={`ai-icon ${className}`}>
     <path d="M6.5 2.5 7.6 5.9 11 7 7.6 8.1 6.5 11.5 5.4 8.1 2 7l3.4-1.1z" />
     <path d="M12 10v3.5M10.25 11.75h3.5" />
   </Svg>

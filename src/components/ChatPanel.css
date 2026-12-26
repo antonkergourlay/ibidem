@@ -13,6 +13,17 @@
   font-weight: 600;
   padding: 0 16px;
 }
+/* The violet of AI, light enough on the filled button and darker once it is only outlined. */
+.toolbar-actions .chat-toggle svg {
+  color: #c4b0ff;
+}
+.toolbar-actions .chat-toggle[aria-pressed="true"] svg,
+:root[data-theme="dark"] .toolbar-actions .chat-toggle:not([aria-pressed="true"]) svg {
+  color: #7c3aed;
+}
+:root[data-theme="dark"] .toolbar-actions .chat-toggle[aria-pressed="true"] svg {
+  color: var(--ai);
+}
 .toolbar-actions .chat-toggle:hover {
   background: var(--accent);
   opacity: 0.86;
@@ -234,6 +245,10 @@
 .chat > .chat-note {
   padding: 20px;
 }
+.chat-private .dot {
+  margin-right: 5px;
+  background: var(--c-green);
+}
 .chat-error {
   display: flex;
   flex-direction: column;
@@ -261,6 +276,9 @@
 }
 /* Full width with moderate corners: one or two lines of text sit well at any width. */
 .chat-example {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
   width: 100%;
   min-height: 44px;
   padding: 11px 16px;

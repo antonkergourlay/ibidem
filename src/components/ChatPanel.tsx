@@ -159,7 +159,7 @@ function Setup() {
         </button>
       </div>
       <ErrorLine />
-      <p className="chat-note">{t("chat.private")}</p>
+      <PrivateNote />
     </div>
   );
 }
@@ -180,7 +180,7 @@ function Install() {
           {t("chat.install.other")}
         </button>
       )}
-      <p className="chat-note">{pull ? t("chat.install.background") : t("chat.private")}</p>
+      {pull ? <p className="chat-note">{t("chat.install.background")}</p> : <PrivateNote />}
     </div>
   );
 }
@@ -322,7 +322,7 @@ function ModelPicker() {
           {t("chat.pick.back")}
         </button>
       )}
-      <p className="chat-note">{t("chat.private")}</p>
+      <PrivateNote />
     </div>
   );
 }
@@ -366,21 +366,31 @@ function Conversation() {
   );
 }
 
+/** "Everything stays on this computer." */
+function PrivateNote() {
+  return (
+    <p className="chat-note chat-private">
+      <span className="dot" /> {t("chat.private")}
+    </p>
+  );
+}
+
 function Examples() {
   const ask = useChat((s) => s.ask);
   const mailOpen = useStore((s) => s.openId !== null && s.detailStatus === "ready");
   const examples = [
-    ...(mailOpen ? [t("chat.example.open")] : []),
-    t("chat.example.invoice"),
-    t("chat.example.sender"),
-    ...(mailOpen ? [] : [t("chat.example.meeting")]),
+    ...(mailOpen ? [{ text: t("chat.example.open"), color: "var(--c-blue)" }] : []),
+    { text: t("chat.example.invoice"), color: "var(--c-green)" },
+    { text: t("chat.example.sender"), color: "var(--c-pink)" },
+    ...(mailOpen ? [] : [{ text: t("chat.example.meeting"), color: "var(--c-amber)" }]),
   ];
   return (
     <div className="chat-empty">
       <p>{t("chat.empty")}</p>
-      {examples.map((text) => (
+      {examples.map(({ text, color }) => (
         <button key={text} type="button" className="chat-example" onClick={() => void ask(text)}>
-          {text}
+          <span className="dot" style={{ background: color }} />
+          <span>{text}</span>
         </button>
       ))}
     </div>
@@ -608,7 +618,7 @@ function Composer({ onSend }: { onSend(): void }) {
           </button>
         )}
       </div>
-      <p className="chat-note">{t("chat.private")}</p>
+      <PrivateNote />
     </form>
   );
 }

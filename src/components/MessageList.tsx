@@ -9,10 +9,12 @@ import { isDynamic } from "../lib/folders";
 import { formatAddress, formatAddressList, formatFullDate, formatListDate } from "../lib/format";
 import { decodeEntities, highlightText, parseSnippet } from "../lib/highlight";
 import { isEditableTarget } from "../lib/focus";
+import type { LabelColors } from "../lib/colors";
 import { hasSystemLabel } from "../lib/labels";
+import { useLabelColors } from "../labelColors";
 import { useStore } from "../store";
 import { Highlighted } from "./Highlighted";
-import { TagDots } from "./AnnotationBits";
+import { LabelDots, TagDots } from "./AnnotationBits";
 import { ContextMenu, type MenuEntry } from "./ContextMenu";
 import { FacetChips, FacetsPanel, FacetsToggle } from "./FacetsPanel";
 import { ChevronDownIcon, CloseIcon, DynamicFolderIcon, FolderIcon, FolderPlusIcon, MeaningIcon, PaperclipIcon, StarIcon } from "./Icons";
@@ -40,13 +42,14 @@ interface RowProps {
   locale: string;
   start: number;
   tags: ReadonlyMap<string, TagInfo>;
+  labelColors: LabelColors;
   onPick(id: number, e: MouseEvent): void;
   onOpen(id: number): void;
   onMenu(id: number, e: MouseEvent): void;
   onPointerDown(id: number, e: PointerEvent): void;
 }
 
-const Row = memo(function Row({ m, selected, opened, terms, now, locale, start, tags, onPick, onOpen, onMenu, onPointerDown }: RowProps) {
+const Row = memo(function Row({ m, selected, opened, terms, now, locale, start, tags, labelColors, onPick, onOpen, onMenu, onPointerDown }: RowProps) {
   const unread = hasSystemLabel(m.labels, "unread");
   const starred = hasSystemLabel(m.labels, "starred");
   const subject = m.subject.trim() || t("list.noSubject");
@@ -82,6 +85,7 @@ const Row = memo(function Row({ m, selected, opened, terms, now, locale, start, 
           <Highlighted segments={senderSegs} />
         </span>
         <span className="row-meta">
+          <LabelDots labels={m.labels} colors={labelColors} />
           <TagDots tagIds={m.tag_ids} tags={tags} />
           {m.has_attachment && (
             <span className="row-clip" title={tn("list.attachments", m.attachment_count)}>
@@ -441,6 +445,7 @@ export function MessageList() {
 
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
   const tagMap = useMemo(() => new Map((annotations?.tags ?? []).map((x) => [x.id, x] as const)), [annotations]);
+  const labelColors = useLabelColors();
   const [menu, setMenu] = useState<{ x: number; y: number; rowId: number; ids: number[] } | null>(null);
   const onPick = useMemo(
     () => (id: number, e: MouseEvent) => {
@@ -565,6 +570,7 @@ export function MessageList() {
                 locale={locale}
                 start={vi.start}
                 tags={tagMap}
+                labelColors={labelColors}
                 onPick={onPick}
                 onOpen={openMessage}
                 onMenu={onMenu}

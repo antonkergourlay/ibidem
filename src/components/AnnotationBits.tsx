@@ -5,6 +5,7 @@ import type { TagInfo } from "../api";
 import { useDnd } from "../dnd";
 import { t, tn } from "../i18n";
 import { tagColor } from "../lib/annotations";
+import { labelColor, ownLabels, type LabelColors } from "../lib/colors";
 import { useStore } from "../store";
 import { CopyIcon, MailboxIcon } from "./Icons";
 import "./Annotations.css";
@@ -22,6 +23,21 @@ export function TagDots({ tagIds, tags, max = 3 }: { tagIds: readonly string[]; 
       ))}
       {extra > 0 && <span className="tag-more">+{extra}</span>}
       <span className="visually-hidden">{t("list.tagsTitle", { names })}</span>
+    </span>
+  );
+}
+
+/** Colour dots of the labels of the user on a row (2 at most); names in the tooltip. */
+export function LabelDots({ labels, colors }: { labels: readonly string[]; colors: LabelColors }) {
+  const own = ownLabels(labels, colors);
+  if (own.length === 0) return null;
+  const title = t("list.labelsTitle", { names: own.join(", ") });
+  return (
+    <span className="tag-dots" title={title} data-testid="row-labels">
+      {own.slice(0, 2).map((l) => (
+        <span key={l} className="tag-dot" style={{ background: labelColor(l, colors) }} />
+      ))}
+      <span className="visually-hidden">{title}</span>
     </span>
   );
 }

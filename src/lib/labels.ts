@@ -1,4 +1,4 @@
-// Gmail labels: display order, "system" labels (not shown as chips), chip hue.
+// Gmail labels: display order, "system" labels (not shown as chips).
 
 import type { LabelCount } from "../api/types";
 import { fold } from "./fold";
@@ -62,7 +62,7 @@ export function sidebarLabels(labels: readonly LabelCount[]): LabelCount[] {
 export const LABELS_SHOWN = 10;
 
 /** Labels that Gmail sets by itself ("Category Updates", "Archived"…), less useful to browse. */
-function isAutomaticLabel(label: string): boolean {
+export function isAutomaticLabel(label: string): boolean {
   const sys = systemLabel(label);
   if (sys) return sys === "unread" || sys === "spam" || sys === "trash";
   const f = fold(label).trim();
@@ -85,11 +85,4 @@ export function chipLabels(labels: readonly string[]): string[] {
 
 export function hasSystemLabel(labels: readonly string[], which: SystemLabel): boolean {
   return labels.some((l) => systemLabel(l) === which);
-}
-
-/** Stable hue (0-359) derived from the name. */
-export function labelHue(label: string): number {
-  let h = 0;
-  for (let i = 0; i < label.length; i++) h = (h * 31 + label.charCodeAt(i)) >>> 0;
-  return h % 360;
 }
