@@ -5,6 +5,9 @@
   --surface: #ffffff;
   --surface-2: #fafaf9;
   --hover: #f0f0ee;
+  /* icon buttons: over any background, a grey row included */
+  --press-1: rgba(0, 0, 0, 0.1);
+  --press-2: rgba(0, 0, 0, 0.2);
   --selected: #f0f0ee;
   --selected-strong: #e8e8e5;
   --text: #161616;
@@ -60,6 +63,8 @@
   --surface: #1b1b1b;
   --surface-2: #1f1f1f;
   --hover: #282828;
+  --press-1: rgba(255, 255, 255, 0.14);
+  --press-2: rgba(255, 255, 255, 0.26);
   --selected: #2a2a2a;
   --selected-strong: #303030;
   --text: #ededeb;
@@ -233,7 +238,12 @@ mark {
   color: var(--text-2);
 }
 .icon-btn:hover:not(:disabled) {
-  background: var(--hover);
+  background: var(--press-1);
+  color: var(--text);
+}
+.icon-btn:active:not(:disabled),
+.icon-btn[aria-expanded="true"]:not(:disabled) {
+  background: var(--press-2);
   color: var(--text);
 }
 .icon-btn:disabled {
