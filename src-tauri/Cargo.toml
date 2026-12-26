@@ -36,6 +36,11 @@ gui = [
     "dep:objc2",
 ]
 
+# Comparison of the chat models (tests-nuit/modeles).
+[[example]]
+name = "comparer_modeles"
+required-features = ["gui"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [], optional = true }
 
