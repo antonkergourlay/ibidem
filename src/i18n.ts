@@ -577,6 +577,7 @@ const en = {
   "toast.reveal": "Show in folder",
   "export.busy": "Exporting messages…",
   "mailbox.warnings": "Warnings about this mailbox",
+  "mailbox.damagedArchive": "Part of this file could not be read, so some mail may be missing. The download may have been cut: try to download it again.",
   "export.selectionName_one": "{count} message",
   "export.selectionName_other": "{count} messages",
 
@@ -1362,6 +1363,7 @@ const fr: Record<MessageKey, string> = {
   "toast.reveal": "Afficher dans le dossier",
   "export.busy": "Export des messages en cours…",
   "mailbox.warnings": "Avertissements sur cette boîte mail",
+  "mailbox.damagedArchive": "Une partie de ce fichier n'a pas pu être lue : des mails peuvent manquer. Le téléchargement a peut-être été coupé, essayez de le refaire.",
   "export.selectionName_one": "{count} message",
   "export.selectionName_other": "{count} messages",
 

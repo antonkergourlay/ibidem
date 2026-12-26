@@ -126,6 +126,15 @@ describe("mailbox kinds (v0.8)", () => {
     expect(sourceText("archive_zip")).toBe("Extrait d'une archive zip");
   });
 
+  it("an archive read with errors says that mail may be missing", () => {
+    setLang("fr");
+    const m = { warnings: [], kind: "archive_zip", status: "ready", error_count: 1 } as const;
+    expect(mailboxWarnings({ ...m, warnings: [] })).toEqual([expect.stringMatching(/des mails peuvent manquer/)]);
+    expect(mailboxWarnings({ ...m, warnings: [], error_count: 0 })).toEqual([]);
+    // an mbox file counts its damaged messages, which are still in the list
+    expect(mailboxWarnings({ ...m, warnings: [], kind: "mbox" })).toEqual([]);
+  });
+
   it("source warnings are translated by code, the English text being the fallback", () => {
     setLang("en");
     const split = { code: "takeout_split_part", params: { part: "2" }, message: "English text" };

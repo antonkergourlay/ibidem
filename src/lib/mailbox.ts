@@ -80,7 +80,14 @@ export function sourceText(kind: MailboxKind): string | null {
   return hasSourceText(kind) ? t(`sidebar.source.${kind}`) : null;
 }
 
-/** Translated warnings about the source of a mailbox (`MailboxInfo.warnings`, v0.8). */
-export function mailboxWarnings(m: Pick<MailboxInfo, "warnings">): string[] {
-  return m.warnings.map(warningMessage);
+/**
+ * Translated warnings about the source of a mailbox (`MailboxInfo.warnings`, v0.8). A zip or .gz
+ * file cut by the download opens with what could be read of it: errors there mean that mail is
+ * probably missing, and nothing else on the screen says so.
+ */
+export function mailboxWarnings(m: Pick<MailboxInfo, "warnings"> & Partial<Pick<MailboxInfo, "kind" | "status" | "error_count">>): string[] {
+  const texts = m.warnings.map(warningMessage);
+  const compressed = m.kind === "archive_zip" || m.kind === "gzip";
+  if (compressed && m.status === "ready" && (m.error_count ?? 0) > 0) texts.push(t("mailbox.damagedArchive"));
+  return texts;
 }
