@@ -3,25 +3,16 @@ import { t } from "../i18n";
 import { mailboxWarnings, statusText } from "../lib/mailbox";
 import { useStore } from "../store";
 import { WarningIcon } from "./Icons";
+import { Notices } from "./Notices";
 import "./MailboxState.css";
 
 /**
  * Warnings about the source of a mailbox (v0.8, e.g. one part of a split Takeout export opened
- * alone), shown as chips like the search warnings, above the list and in the indexing panel.
+ * alone), shown like the search warnings, above the list and in the indexing panel.
  */
 export function MailboxWarnings({ mailbox }: { mailbox: MailboxInfo }) {
-  const texts = mailboxWarnings(mailbox);
-  if (texts.length === 0) return null;
-  return (
-    <ul className="search-warnings mailbox-warnings" aria-label={t("mailbox.warnings")} data-testid="mailbox-warnings">
-      {texts.map((text) => (
-        <li key={text} className="search-warning">
-          <WarningIcon size={13} />
-          {text}
-        </li>
-      ))}
-    </ul>
-  );
+  const items = mailboxWarnings(mailbox).map((text) => ({ key: text, text, tone: "warn" as const }));
+  return <Notices items={items} label={t("mailbox.warnings")} testId="mailbox-warnings" />;
 }
 
 /** Panel shown instead of the list when the active mailbox cannot be searched. */

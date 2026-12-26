@@ -7,8 +7,9 @@ import { SEARCH_INPUT_ID } from "../lib/focus";
 import { emptyCriteria, type AdvancedCriteria } from "../lib/query";
 import { useStore } from "../store";
 import { AdvancedSearch } from "./AdvancedSearch";
-import { ChevronDownIcon, CloseIcon, MeaningIcon, SearchIcon, WarningIcon } from "./Icons";
+import { ChevronDownIcon, CloseIcon, MeaningIcon, SearchIcon } from "./Icons";
 import { isModelBusy, modelProgressPercent, modelSize } from "./ModelBits";
+import { Notices } from "./Notices";
 import "./Model.css";
 import "./SearchBar.css";
 
@@ -302,18 +303,13 @@ function MeaningButton({ ready, beforeToggle }: { ready: boolean; beforeToggle()
   );
 }
 
-/** Query parser warnings (unknown operator, invalid date…). */
+/** Query parser warnings (unknown operator, invalid date…) and limits of AI search. */
 export function SearchWarnings() {
   const warnings = useStore((s) => s.warnings);
-  if (warnings.length === 0) return null;
-  return (
-    <ul className="search-warnings" aria-label={t("search.warning")} data-testid="search-warnings">
-      {warnings.map((w) => (
-        <li key={`${w.code}:${JSON.stringify(w.params)}`} className="search-warning">
-          <WarningIcon size={13} />
-          {warningMessage(w)}
-        </li>
-      ))}
-    </ul>
-  );
+  const items = warnings.map((w) => ({
+    key: `${w.code}:${JSON.stringify(w.params)}`,
+    text: warningMessage(w),
+    tone: w.code.startsWith("semantic_") ? ("ai" as const) : ("warn" as const),
+  }));
+  return <Notices items={items} label={t("search.warning")} testId="search-warnings" />;
 }

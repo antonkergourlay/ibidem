@@ -1,0 +1,39 @@
+/* Notices above the list: one card per notice, icon on the first line, full width of the column. */
+
+.notices {
+  display: grid;
+  gap: 8px;
+  flex: none;
+  margin: 0;
+  padding: 10px 12px;
+  list-style: none;
+  border-bottom: 1px solid var(--border);
+}
+.notice {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+  padding: 10px 14px;
+  border-radius: var(--radius-m);
+  background: var(--warn-soft);
+  color: var(--text);
+  font-size: var(--fs-s);
+  line-height: 18px;
+  overflow-wrap: break-word;
+}
+.notice > svg {
+  margin-top: 1px;
+  color: var(--warn);
+}
+.notice.is-ai {
+  background: var(--ai-soft);
+}
+.notice.is-ai > svg {
+  color: var(--ai);
+}
+.mbstate .notices {
+  width: 100%;
+  padding: 0;
+  border-bottom: 0;
+}

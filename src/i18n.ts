@@ -732,7 +732,7 @@ const en = {
   "error.chat_engine_failed": "The AI could not start ({reason}). It needs Windows 10 22H2 or macOS 14, or later.",
   "error.chat_no_space": "There isn't enough disk space for the AI: {needed} needed, {available} available. Free up some space or choose a smaller model.",
   "warning.semantic_index_incomplete": "AI search covers {done} of {total} messages for now",
-  "warning.semantic_query_empty": "AI search needs words to compare: the query was searched by keywords only",
+  "warning.semantic_query_empty": "AI search is on hold: type a few words to use it",
 
   "units.enter": "Enter",
   "units.escape": "Esc",
@@ -1501,7 +1501,7 @@ const fr: Record<MessageKey, string> = {
   "error.chat_engine_failed": "L'IA n'a pas pu démarrer ({reason}). Il lui faut au moins Windows 10 22H2 ou macOS 14.",
   "error.chat_no_space": "Il n'y a pas assez d'espace disque pour l'IA : {needed} nécessaires, {available} disponibles. Libérez de l'espace ou choisissez un modèle plus léger.",
   "warning.semantic_index_incomplete": "La recherche IA couvre {done} messages sur {total} pour l'instant",
-  "warning.semantic_query_empty": "La recherche IA a besoin de mots à comparer : la requête a été cherchée par mots-clés uniquement",
+  "warning.semantic_query_empty": "Recherche IA en attente : tapez quelques mots pour l'utiliser",
 
   "units.enter": "Entrée",
   "units.escape": "Échap",

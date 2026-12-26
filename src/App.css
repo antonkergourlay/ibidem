@@ -22,6 +22,8 @@
   --warn: #8a5a00;
   --warn-soft: #fff4d6;
   --ok: #1d7a46;
+  --ai: #7c3aed;
+  --ai-soft: #f4f0fe;
   --chip-l: 92%;
   --chip-s: 55%;
   --chip-text-l: 28%;
@@ -69,6 +71,8 @@
   --warn: #f3cf7a;
   --warn-soft: #3a3121;
   --ok: #7fd3a0;
+  --ai: #b79cfb;
+  --ai-soft: #2a2438;
   --chip-l: 26%;
   --chip-s: 30%;
   --chip-text-l: 84%;

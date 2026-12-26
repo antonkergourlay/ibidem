@@ -100,23 +100,3 @@
   font-variant-numeric: tabular-nums;
   font-size: var(--fs-s);
 }
-
-.search-warnings {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 6px 12px;
-  list-style: none;
-  border-bottom: 1px solid var(--border);
-}
-.search-warning {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 1px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--warn-soft);
-  color: var(--warn);
-  font-size: var(--fs-s);
-}
