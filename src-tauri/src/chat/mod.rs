@@ -31,6 +31,7 @@ mod open_mail;
 pub mod person;
 pub mod person_full;
 pub mod runtime;
+mod quoted;
 mod sources;
 mod thread_full;
 pub mod tools;

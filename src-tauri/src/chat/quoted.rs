@@ -1,0 +1,248 @@
+//! The older messages quoted under an email, one by one, each under who wrote it and when.
+//!
+//! Answers pile up: four messages down, a small model takes the words of one person for those of
+//! another, or leaves everything out. So the pile is taken apart before the model gets it. An
+//! email that answers between the lines of the other keeps its text as it is.
+
+use std::sync::LazyLock;
+
+use regex::Regex;
+
+use super::thread_full;
+use crate::index::MessageSummary;
+use crate::mcp::sanitize::Hygiene;
+use crate::state::AppState;
+
+/// Words that must be the same at the start of an email and of its quote, and the fewest.
+const START: usize = 15;
+const MIN_START: usize = 4;
+/// Emails of the conversation compared, the last ones first, and bytes read of each.
+const MOST_MAILS: usize = 40;
+const MAIL_BYTES: u64 = 512 * 1024;
+
+/// Lines that the sentence before a quote takes at most.
+const MOST_LINES: usize = 4;
+/// Longest one, in characters.
+const MOST_CHARS: usize = 300;
+
+/// `Le 12 mars 2019 à 10:02, Paul Martin <paul@x.example> a écrit :`.
+static WROTE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?i)^(?:le|on)\b.*\d.*\b(?:a\s+écrit|wrote)\s*:$").ok());
+
+/// The first line of the headers that Outlook copies.
+static FROM: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?i)^\*?(?:de|from)\s?:\*?\s*\S").ok());
+
+static HEADER: LazyLock<Option<Regex>> = LazyLock::new(|| {
+    let names = "de|from|envoyé|sent|date|à|to|cc|objet|subject";
+    Regex::new(&format!(r"(?i)^\*?(?:{names})\s?:")).ok()
+});
+
+/// `-----Message d'origine-----`, `________`.
+static RULE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"^(?:[-_]{5,}|-{2,}.*(?i:message|forward).*-{2,})$").ok());
+
+fn is(regex: &LazyLock<Option<Regex>>, line: &str) -> bool {
+    regex.as_ref().is_some_and(|r| r.is_match(line))
+}
+
+/// How many times a line is quoted, and the line without its marks.
+fn unquoted(line: &str) -> (usize, &str) {
+    let (mut depth, mut rest) = (0, line.trim());
+    while let Some(after) = rest.strip_prefix('>') {
+        depth += 1;
+        rest = after.trim_start();
+    }
+    (depth, rest)
+}
+
+/// What announces an older message at the start of `lines`: its text, and the lines it takes.
+fn heading(lines: &[(usize, &str)]) -> Option<(String, usize)> {
+    let (depth, first) = *lines.first()?;
+    if is(&FROM, first) {
+        let found = lines
+            .iter()
+            .take(8)
+            .take_while(|(d, l)| *d == depth && is(&HEADER, l))
+            .map(|(_, l)| *l)
+            .collect::<Vec<_>>();
+        return (found.len() >= 3).then(|| (found.join(", "), found.len()));
+    }
+    let mut text = String::new();
+    for (n, (_, line)) in lines.iter().take(MOST_LINES).enumerate() {
+        if line.is_empty() {
+            return None;
+        }
+        text.push_str(if n == 0 { "" } else { " " });
+        text.push_str(line);
+        if text.chars().count() > MOST_CHARS {
+            return None;
+        }
+        if is(&WROTE, &text) {
+            return Some((text, n + 1));
+        }
+    }
+    None
+}
+
+/// A message quoted under an email.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) struct Older {
+    /// Who wrote it and when, as the email says it.
+    pub(super) head: String,
+    pub(super) text: String,
+}
+
+/// The text of the email alone, then the messages quoted under it, oldest first. `None` when
+/// nothing is quoted, or when the email answers between the lines.
+pub(super) fn apart(text: &str) -> Option<(String, Vec<Older>)> {
+    let lines: Vec<(usize, &str)> = text.lines().map(unquoted).collect();
+    // The email itself, then each message with its heading and its number of marks.
+    let mut own: Vec<&str> = Vec::new();
+    let mut older: Vec<(String, usize, Vec<&str>)> = Vec::new();
+    let mut at = 0;
+    while let Some((depth, line)) = lines.get(at).copied() {
+        let rest = lines.get(at..).unwrap_or_default();
+        if let Some((head, taken)) = heading(rest) {
+            // The message comes one mark deeper, or without any mark at all.
+            let next = rest.iter().skip(taken).find(|(_, l)| !l.is_empty());
+            let deeper = next.is_some_and(|(d, _)| *d > depth);
+            older.push((head, depth + usize::from(deeper), Vec::new()));
+            at += taken;
+            continue;
+        }
+        at += 1;
+        match older.last_mut() {
+            // Above the last message again: words written between or under the lines.
+            Some((_, from, _)) if depth < *from && !line.is_empty() => return None,
+            Some((_, _, text)) => text.push(line),
+            // A quote that nothing announces.
+            None if depth > 0 && !line.is_empty() => return None,
+            None => own.push(line),
+        }
+    }
+    if older.is_empty() {
+        return None;
+    }
+    let clean = |lines: &[&str]| {
+        let kept: Vec<&str> = lines.iter().filter(|l| !is(&RULE, l)).copied().collect();
+        kept.join("\n").trim().to_string()
+    };
+    let older = older.iter().rev().map(|(head, _, text)| Older {
+        head: head.clone(),
+        text: clean(text),
+    });
+    Some((clean(&own), older.collect()))
+}
+
+/// The first words of a text, enough to know it again.
+fn start(text: &str) -> Vec<String> {
+    text.split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .take(START)
+        .map(str::to_lowercase)
+        .collect()
+}
+
+/// For each quoted message, the same one as an email of the conversation of `mail`.
+pub(super) fn in_mailbox(
+    state: &AppState,
+    mailbox: &str,
+    mail: &MessageSummary,
+    older: &[Older],
+) -> Vec<Option<u64>> {
+    let mut found = vec![None; older.len()];
+    if older.is_empty() {
+        return found;
+    }
+    let mails = thread_full::mails(state, mailbox, mail.id).unwrap_or_default();
+    let wanted: Vec<Vec<String>> = older.iter().map(|o| start(&o.text)).collect();
+    let before = mails
+        .iter()
+        .filter(|m| m.id != mail.id && m.date <= mail.date);
+    for m in before.rev().take(MOST_MAILS) {
+        let Ok(raw) = state.raw_bytes_capped(mailbox, m.id, MAIL_BYTES) else {
+            continue;
+        };
+        let parsed =
+            std::panic::catch_unwind(|| crate::mbox::parse_message(&raw)).unwrap_or_default();
+        let text = Hygiene::default().text(parsed.text_body.as_deref().unwrap_or_default());
+        let begins = start(&text);
+        for (id, words) in found.iter_mut().zip(&wanted) {
+            if id.is_none() && words.len() >= MIN_START && begins.starts_with(words) {
+                *id = Some(m.id);
+            }
+        }
+    }
+    found
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn laid(text: &str) -> (String, Vec<(String, String)>) {
+        let (own, older) = apart(text).expect("messages");
+        (own, older.into_iter().map(|o| (o.head, o.text)).collect())
+    }
+
+    fn pair(head: &str, text: &str) -> (String, String) {
+        (head.to_string(), text.to_string())
+    }
+
+    #[test]
+    fn each_quoted_message_gets_its_author_oldest_first() {
+        let text = "Merci.\n\nLe 14 mars 2019 à 16:40, Zoe <zoe@x.example> a\nécrit :\n\
+                    > Demain aux archives.\n>\n>> Le 14 mars 2019 à 14:03, Marc a écrit :\n>>\n\
+                    >> La date est bonne.\n>>> On 14 March 2019 at 10:17, Zoe wrote:\n>>> Page 212.";
+        let (own, older) = laid(text);
+        assert_eq!(own, "Merci.");
+        assert_eq!(
+            older,
+            [
+                pair("On 14 March 2019 at 10:17, Zoe wrote:", "Page 212."),
+                pair(
+                    "Le 14 mars 2019 à 14:03, Marc a écrit :",
+                    "La date est bonne."
+                ),
+                pair(
+                    "Le 14 mars 2019 à 16:40, Zoe <zoe@x.example> a écrit :",
+                    "Demain aux archives."
+                ),
+            ]
+        );
+    }
+
+    #[test]
+    fn the_headers_of_outlook_and_quotes_without_marks_are_known() {
+        let text = "Oui.\n\n-----Message d'origine-----\nDe : Zoe\nEnvoyé : jeudi 14 mars 2019\n\
+                    À : Marc\nObjet : Pont\n\nLa plaque dit 1868.\n\n\
+                    Le 13 mars 2019 à 09:00, Marc a écrit :\n\nQui l'a dessiné ?";
+        let (own, older) = laid(text);
+        assert_eq!(own, "Oui.");
+        assert_eq!(
+            older,
+            [
+                pair(
+                    "Le 13 mars 2019 à 09:00, Marc a écrit :",
+                    "Qui l'a dessiné ?"
+                ),
+                pair(
+                    "De : Zoe, Envoyé : jeudi 14 mars 2019, À : Marc, Objet : Pont",
+                    "La plaque dit 1868."
+                ),
+            ]
+        );
+    }
+
+    #[test]
+    fn answers_between_the_lines_and_plain_emails_stay_as_they_are() {
+        for text in [
+            "Bonjour,\nLe 14 mars, Zoe a dit oui.\nDe : la colle.",
+            "Le 14 mars 2019, Zoe a écrit :\n> Quelle date ?\n1868.\n> Qui ?\nDelorme.",
+            "> une citation\nD'accord.",
+        ] {
+            assert_eq!(apart(text), None, "{text}");
+        }
+    }
+}

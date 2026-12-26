@@ -12,6 +12,7 @@ use serde_json::json;
 use super::engine::{self, Answer, Progress, Session, Step, Turn};
 use super::files::Unread;
 use super::ollama::OllamaError;
+use super::open_mail::FAITHFUL;
 use super::person_full::{self, MAX_PARTS, Reading, Sections};
 use super::sources::Emails;
 use super::tools::Refs;
@@ -65,9 +66,12 @@ fn entry(number: usize, m: &MessageSummary, file: Option<&str>, text: &str) -> S
     let from = m.from.first().map(&mut name).unwrap_or_default();
     let to: Vec<String> = m.to.iter().take(MOST_TO).map(&mut name).collect();
     let day = day(m.date);
+    // Said on each email: far from the rules, a small model takes one person for another. A file
+    // may be by someone else.
+    let says = if file.is_none() { " (\"I\")" } else { "" };
     let file = file.map_or(String::new(), |f| format!(" | attached file \"{f}\""));
     format!(
-        "=== [M{number}] {} | from {from} | to {}{file}\n{text}\n\n",
+        "=== [M{number}] {} | from {from}{says} | to {}{file}\n{text}\n\n",
         day.unwrap_or_else(|| "no date".into()),
         to.join(", "),
     )
@@ -170,10 +174,12 @@ fn prompt(emails: &str, titles: &[&str], last: bool, french: bool) -> String {
         "- No conclusion: more emails come after these."
     } else if french {
         "- End with the title \"## Où en est l'affaire\": what was settled in the end, and what \
-         stays open or without an answer in these emails, one fact per line starting with \"- \"."
+         stays open or without an answer in these emails, one fact per line starting with \"- \". \
+         A question belongs to the person who wrote the email that you cite."
     } else {
         "- End with the title \"## Where it stands\": what was settled in the end, and what stays \
-         open or without an answer in these emails, one fact per line starting with \"- \"."
+         open or without an answer in these emails, one fact per line starting with \"- \". \
+         A question belongs to the person who wrote the email that you cite."
     };
     let earlier = if last && !titles.is_empty() {
         " You do not have the earlier emails: never write that something was not done or not \
@@ -195,8 +201,8 @@ fn prompt(emails: &str, titles: &[&str], last: bool, french: bool) -> String {
          - When something changes later (a date, an amount, an opinion), give both and say who \
          changed it and when.\n\
          - In each email, \"I\" is the person after \"from\" and \"you\" the person after \"to\": \
-         write their names. \
-         What someone supposes or proposes stays a supposition or a proposal.\n\
+         write their names.\n\
+         {FAITHFUL}\
          - Copy figures and names exactly. Write dates in full. For \"today\" or \"this \
          evening\", give the day of the email. Never work out another date that the emails do \
          not give.\n\
@@ -463,7 +469,7 @@ mod tests {
         let numbers: Vec<usize> = p.parts[0].iter().map(|(n, _)| *n).collect();
         assert_eq!(numbers, [1, 2, 3]);
         let text = text_of(&p.parts[0]);
-        assert!(text.contains("=== [M1] 2000-01-01 | from Zoe | to Marc\n"));
+        assert!(text.contains("=== [M1] 2000-01-01 | from Zoe (\"I\") | to Marc\n"));
         assert!(text.find("[M2]") < text.find("[M3]"));
         // the quotes are not read again
         assert_eq!(text.matches("mot0x0 ").count(), 1);

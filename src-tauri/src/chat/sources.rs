@@ -23,14 +23,18 @@ const FOUND_WORDS: usize = 3;
 /// How close to the best email the one of the sentence before must be to stay the source.
 const SAME: f64 = 0.8;
 
-/// `[M3]`, `[M3, M12]`, `(M3 et M4)`, `[3]`.
+/// `[M3]`, `[M3, M12]`, `(M3 et M4)`, `([M3])`, `[3]`.
 static REFS: LazyLock<Option<Regex>> = LazyLock::new(|| {
     let list = r"M\s?\d+(?:\s*[,;&-]?\s*(?:et\s+|and\s+)?M?\s?\d+)*";
     Regex::new(&format!(
-        r"(?i)\s*(?:\[\s*{list}\s*\]|\(\s*{list}\s*\)|\[\s*\d+(?:\s*[,;]\s*\d+)*\s*\])"
+        r"(?i)\s*(?:\[\s*{list}\s*\]|\(\s*\[\s*{list}\s*\]\s*\)|\(\s*{list}\s*\)|\[\s*\d+(?:\s*[,;]\s*\d+)*\s*\])"
     ))
     .ok()
 });
+
+/// `M2 - `, `**[M2] : ` at the start of a line.
+static LABEL: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"^(\s*(?:[-*•#]+\s+)?(?:\*\*)?)\[?M\d+\]?\s*[-–—:]\s+").ok());
 
 fn numbers(reference: &str) -> Vec<usize> {
     reference
@@ -204,6 +208,9 @@ impl Emails {
     /// they are written.
     pub(super) fn check_text(&self, text: &str) -> String {
         let lines = text.lines().map(|line| {
+            // « M2 - Paul, le 14 mars » : a number that says nothing on the screen.
+            let named = LABEL.as_ref().map(|l| l.replace(line, "$1").into_owned());
+            let line = named.as_deref().unwrap_or(line);
             let said = line.trim_start();
             let bare = without(said);
             let words = bare.trim_end_matches(':').trim_end();
@@ -211,7 +218,8 @@ impl Emails {
                 .strip_prefix("**")
                 .and_then(|w| w.strip_suffix("**"))
                 .is_some_and(|w| !w.contains("**"));
-            if said.starts_with('#') || bold {
+            // A line that ends with a colon announces the list under it.
+            if said.starts_with('#') || bold || bare.ends_with(':') {
                 return bare;
             }
             let from = line.len() - said.len() + marker(said);
@@ -470,10 +478,10 @@ mod tests {
         assert_eq!(
             emails().check_text(
                 "**Le marché** [M3]\n\n1. Le marché du pont date de 1883 [M7].\n   * La poutre a \
-                 été coupée en 1944\n## Fin [M4]\n**Viaduc :** quatorze arches de granit."
+                 été coupée en 1944\n## Fin [M4]\n**Viaduc :** quatorze arches de granit.\nDans le fichier [M7] :\n- **M7 - Paul, 1883**"
             ),
             "**Le marché**\n\n1. Le marché du pont date de 1883 [M3].\n   * La poutre a été coupée \
-             en 1944 [M4]\n## Fin\n**Viaduc :** quatorze arches de granit [M7]."
+             en 1944 [M4]\n## Fin\n**Viaduc :** quatorze arches de granit [M7].\nDans le fichier :\n- **Paul, 1883**"
         );
     }
 

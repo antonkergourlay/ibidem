@@ -24,6 +24,7 @@ const MAX_STEPS: usize = 8;
 const MAX_CALLS: usize = 4;
 /// Longest answer, in tokens (a small model can loop).
 const MAX_ANSWER_TOKENS: u32 = 1500;
+const MAX_SUMMARY_TOKENS: u32 = 2500;
 /// Longest question kept, in characters.
 pub const MAX_QUESTION_CHARS: usize = 8000;
 
@@ -384,7 +385,8 @@ impl Turn<'_> {
             "keep_alive": "10m",
             "options": {
                 "num_ctx": self.limits.num_ctx,
-                "num_predict": MAX_ANSWER_TOKENS,
+                // Without tools: a summary, with the messages quoted under the email.
+                "num_predict": if with_tools { MAX_ANSWER_TOKENS } else { MAX_SUMMARY_TOKENS },
                 "temperature": 0.3,
             },
         });
@@ -466,9 +468,7 @@ impl Turn<'_> {
             if summary || (!known && open_mail::points_at_it(question)) {
                 given = Some(reference.clone());
             }
-            if summary {
-                content = open_mail::summary_request(question, self.french, false);
-            } else {
+            if !summary {
                 let given = known || given.is_some();
                 content.push_str(&open_mail::note(reference, subject, given));
             }
@@ -499,12 +499,13 @@ impl Turn<'_> {
             let mut out = self.call(session, body_chars, call, &mut read, &mut done, on);
             if out.texts.len() > 1 {
                 texts = std::mem::take(&mut out.texts);
-                if summary && let Some(request) = session.messages.get_mut(start) {
-                    request["content"] =
-                        json!(open_mail::summary_request(question, self.french, true));
-                }
             }
             if summary {
+                // After the email: a small model follows best what it reads last.
+                let request = open_mail::summary_request(self.french, !texts.is_empty(), out.older);
+                session
+                    .messages
+                    .push(json!({ "role": "user", "content": request }));
                 missing = out;
             }
         }
@@ -1063,6 +1064,42 @@ mod tests {
             assert!(sent.contains("note.txt\\\", reference [M2]"), "{sent}");
             assert!(!sent.contains("no reference in brackets"));
         }
+    }
+
+    #[test]
+    fn a_quoted_message_has_the_reference_of_its_own_email() {
+        let mail = |n: usize, from: &str, refs: &str, text: &str| {
+            format!(
+                "From a@b Mon Oct  5 00:00:00 2026\nFrom: {from}\nTo: x@x.example\n\
+                 Date: Thu, 14 Mar 2019 0{n}:00:00 +0000\nSubject: Le pont\nMessage-ID: <{n}@q>\n\
+                 {refs}Content-Type: text/plain; charset=utf-8\n\n{text}\n\n"
+            )
+        };
+        let first = "La plaque du pont dit Morel, 1868, sans autre nom.";
+        let answer = format!(
+            "Le cintre est en bois.\n\nLe 14 mars 2019 à 02:00, Marc a écrit :\n\
+             > Voir la revue de mai 1871, pages 88 à 91.\n>\n\
+             >> Le 14 mars 2019 à 01:00, Zoe a écrit :\n>> {first}"
+        );
+        let mbox = mail(1, "Zoe <zoe@x.example>", "", first)
+            + &mail(3, "Zoe <zoe@x.example>", "References: <1@q>\n", &answer);
+        let said = "- Le cintre est en bois [M1].\n**Dans les échanges précédents**\n\
+                    - Zoe : la plaque dit Morel, 1868.\n- Marc : revue de mai 1871, pages 88 à 91.";
+        let r = run_turns(
+            &mbox,
+            vec![says(&[said])],
+            &[("Résume ce mail", Some(1), Ask::MailSummary)],
+            false,
+        );
+        let answer = r.answer.expect("answer");
+        // Marc's message is not in the mailbox: its source is the email that quotes it
+        assert_eq!(
+            answer.text,
+            "- Le cintre est en bois [M1].\n**Dans les échanges précédents**\n\
+             - Zoe : la plaque dit Morel, 1868 [M2].\n- Marc : revue de mai 1871, pages 88 à 91 [M1]."
+        );
+        let ids: Vec<u64> = answer.sources.iter().map(|s| s.id).collect();
+        assert_eq!(ids, [1, 0]);
     }
 
     #[test]

@@ -1273,6 +1273,10 @@ mail ouvert"), the app runs `read_mail` on it before the model speaks, with its 
 model is only told which email is open. For a summary the model has no tools and gets as much of the
 email as the context window holds.
 
+Older messages quoted under an email (`chat/quoted.rs`) are given apart, oldest first, each with who
+wrote it and when. One that is also an email of the conversation has the reference of that email. An
+email that answers between the lines of the other is given as it is.
+
 A whole conversation (`chat/thread_full.rs`): its emails, oldest first, without the quoted passages, in
 at most 12 parts, as for a person. Steps: `read_thread` (subject, number of emails), then `read_part`
 (`2/3`) when there are several. The references are checked by `chat/sources.rs`. Only the summary stays
