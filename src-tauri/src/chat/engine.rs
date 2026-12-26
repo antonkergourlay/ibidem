@@ -922,6 +922,18 @@ mod tests {
             assert!(text.contains("entretien jeudi") && text.contains("jeudi me convient"));
             assert_eq!(sent[n].get("tools").is_some(), with_tools);
         }
+        // the sources follow the conversation, whatever the summary cites first
+        let r = run_turns(
+            &mbox,
+            vec![says(&[
+                "Marc accepte jeudi [M2]. Lucie propose un entretien [M1].",
+            ])],
+            &[("Résume la conversation", Some(3), Ask::ThreadSummary)],
+            false,
+        );
+        let sources = r.answer.expect("answer").sources;
+        let cited: Vec<&str> = sources.iter().map(|s| s.reference.as_str()).collect();
+        assert_eq!(cited, ["M1", "M2"]);
         // an email alone in its conversation: the summary of the email
         let r = run_turns(
             MBOX,
