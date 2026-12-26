@@ -1,14 +1,16 @@
 import { useEffect } from "react";
-import type { Person } from "../api";
+import type { Person, SummarySource } from "../api";
 import { activeModel, useChat } from "../chatStore";
 import { getLocale, t, tn } from "../i18n";
 import { modelLabel } from "../lib/chatText";
 import { personColor } from "../lib/colors";
 import { formatDate, formatNumber } from "../lib/format";
 import { personInitials } from "../lib/people";
+import { copyWithSources, withSources } from "../lib/citations";
 import { useStore } from "../store";
 import { currentFull, currentSummary, isComplete, useSummaries } from "../summaryStore";
 import { CopyButton } from "./AnnotationBits";
+import { SourcedText } from "./SourcedText";
 import { PaperclipIcon, SearchIcon } from "./Icons";
 
 /** Avatar with the initials of a person, tinted with the colour of the person. */
@@ -106,10 +108,14 @@ function SummaryError({ summary: { error, available, want } }: { summary: Summar
   );
 }
 
+type Cited = SummarySource & { reference: string };
+
 /** The lines of a full summary: titles, paragraphs and lists, as text only. */
-function FullText({ text }: { text: string }) {
+function FullText({ text, sources }: { text: string; sources: readonly Cited[] }) {
+  const openSource = useStore((s) => s.openPersonSource);
+  const sourced = (line: string) => <SourcedText text={line} sources={sources} onOpen={(s) => void openSource(s.key)} />;
   return (
-    <div className="pp-full-text" data-testid="people-full-text">
+    <div className="pp-full-text" data-testid="people-full-text" onCopy={copyWithSources}>
       {text
         .split("\n")
         .filter((line) => line !== "")
@@ -118,10 +124,10 @@ function FullText({ text }: { text: string }) {
           if (line.startsWith("- "))
             return (
               <p key={i} className="pp-full-item">
-                {line.slice(2)}
+                {sourced(line.slice(2))}
               </p>
             );
-          return <p key={i}>{line}</p>;
+          return <p key={i}>{sourced(line)}</p>;
         })}
     </div>
   );
@@ -136,6 +142,7 @@ function SummaryFull({ summary }: { summary: Summary }) {
   if (!sentence || (!full && !busy && !held && error === null)) return null;
   if (complete && full?.text === "" && !busy) return null;
   const locale = getLocale();
+  const sources = (full?.sources ?? []).map((s) => ({ ...s, reference: `M${s.number}` }));
   // Written again: the text before stays until the first part is there.
   const part = full && full.total > 0 && !complete ? full.done + 1 : null;
   let progress = t("people.full.working");
@@ -159,7 +166,7 @@ function SummaryFull({ summary }: { summary: Summary }) {
           </span>
         </div>
       )}
-      {full && <FullText text={full.text} />}
+      {full && <FullText text={full.text} sources={sources} />}
       {error !== null && <SummaryError summary={summary} />}
       {!busy && error === null && (
         <div className="pp-summary-foot">
@@ -170,7 +177,7 @@ function SummaryFull({ summary }: { summary: Summary }) {
           )}
           <span className="pp-full-actions">
             {full && full.text !== "" && (
-              <button type="button" className="pp-summary-redo" data-testid="people-full-copy" onClick={() => void copyFull(full.text)}>
+              <button type="button" className="pp-summary-redo" data-testid="people-full-copy" onClick={() => void copyFull(withSources(full.text, sources))}>
                 {t("reader.copyShort")}
               </button>
             )}
@@ -198,6 +205,23 @@ function WithSummary({ person, mailboxId, children }: { person: Person; mailboxI
   );
 }
 
+/** Where the card of a person was, for the way back from a source. */
+let lastScroll = { address: "", top: 0 };
+
+/** Puts the card back where it was, and follows it. */
+function keepScroll(address: string) {
+  return (el: HTMLElement | null) => {
+    if (!el) return;
+    if (lastScroll.address === address) el.scrollTop = lastScroll.top;
+    else lastScroll = { address, top: 0 };
+    const follow = () => {
+      lastScroll = { address, top: el.scrollTop };
+    };
+    el.addEventListener("scroll", follow, { passive: true });
+    return () => el.removeEventListener("scroll", follow);
+  };
+}
+
 /** Right pane of the People view: the selected person, its counts and the searches on it. */
 export function PeopleCard() {
   const person = useStore((s) => {
@@ -221,7 +245,7 @@ export function PeopleCard() {
 
   return (
     <aside className="pp-card" data-testid="people-card" aria-label={title}>
-      <div className="pp-card-scroll">
+      <div className="pp-card-scroll" ref={keepScroll(person.address)}>
         <div className="pp-card-head">
           <Avatar person={person} size="l" />
           <div className="pp-card-ids">

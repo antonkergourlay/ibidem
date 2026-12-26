@@ -240,6 +240,8 @@ export interface Api {
    * part. Null when it was stopped or replaced by a newer request.
    */
   personFullSummary(request: PersonSummaryRequest & { again: boolean }): Promise<PersonSummary | null>;
+  /** Id of the email that the key of a source designates; null when it is not in the mailbox any more. */
+  personSource(mailboxId: string, key: string): Promise<number | null>;
   /** Stops the sentence or the part being written. */
   personSummaryStop(): Promise<void>;
   onChatProgress(cb: (p: ChatProgress) => void): Promise<Unsubscribe>;

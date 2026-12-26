@@ -1,0 +1,325 @@
+//! The email behind each sentence of a summary.
+//!
+//! The model gives a reference after what it writes (`[M12]`), but a small one takes the wrong
+//! email, or makes a number up. So every sentence is compared with the emails that the model had
+//! before it: a reference stays when that email holds what the sentence says, another email takes
+//! its place when it clearly fits better, and a sentence that fits none is left without one.
+
+use std::collections::{BTreeSet, HashMap, HashSet};
+use std::sync::LazyLock;
+
+use regex::Regex;
+
+/// Shortest word that tells something, and how much of a word counts (its ending changes from the
+/// email to the summary).
+const MIN_WORD: usize = 4;
+const STEM: usize = 6;
+/// Part of what the sentence says that its email must hold, compared with the best email.
+const KEPT: f64 = 0.6;
+/// The same for an email that the model did not name, out of the whole sentence.
+const FOUND: f64 = 0.5;
+/// Words in common needed for that.
+const FOUND_WORDS: usize = 3;
+/// How close to the best email the one of the sentence before must be to stay the source.
+const SAME: f64 = 0.8;
+
+/// `[M3]`, `[M3, M12]`, `(M3 et M4)`, `[3]`.
+static REFS: LazyLock<Option<Regex>> = LazyLock::new(|| {
+    let list = r"M\s?\d+(?:\s*[,;&-]?\s*(?:et\s+|and\s+)?M?\s?\d+)*";
+    Regex::new(&format!(
+        r"(?i)\s*(?:\[\s*{list}\s*\]|\(\s*{list}\s*\)|\[\s*\d+(?:\s*[,;]\s*\d+)*\s*\])"
+    ))
+    .ok()
+});
+
+fn numbers(reference: &str) -> Vec<usize> {
+    reference
+        .split(|c: char| !c.is_ascii_digit())
+        .filter_map(|n| n.parse().ok())
+        .collect()
+}
+
+/// The references of a text, as [`check`] writes them.
+pub(super) fn cited(text: &str) -> BTreeSet<usize> {
+    let refs = REFS.as_ref().map(|r| r.find_iter(text));
+    refs.into_iter()
+        .flatten()
+        .flat_map(|m| numbers(m.as_str()))
+        .collect()
+}
+
+/// A line without its references.
+pub(super) fn without(text: &str) -> String {
+    match REFS.as_ref() {
+        Some(refs) => refs.replace_all(text, "").trim().to_string(),
+        None => text.to_string(),
+    }
+}
+
+/// The words of a text that tell something: the figures, and the start of the long words.
+fn words(text: &str) -> HashSet<String> {
+    text.split(|c: char| !c.is_alphanumeric())
+        .filter(|w| w.starts_with(|c: char| c.is_ascii_digit()) || w.chars().count() >= MIN_WORD)
+        .map(|w| w.to_lowercase().chars().take(STEM).collect())
+        .collect()
+}
+
+fn is_figure(word: &str) -> bool {
+    word.len() >= 2 && word.chars().all(|c| c.is_ascii_digit())
+}
+
+/// The emails of one part, ready to be compared.
+pub(super) struct Emails {
+    /// Number of the email, its words.
+    list: Vec<(usize, HashSet<String>)>,
+    /// How much a word tells: more when few emails have it.
+    weight: HashMap<String, f64>,
+}
+
+impl Emails {
+    pub(super) fn new<'a>(emails: impl Iterator<Item = (usize, &'a str)>) -> Self {
+        let list: Vec<(usize, HashSet<String>)> = emails.map(|(n, t)| (n, words(t))).collect();
+        let mut count: HashMap<String, usize> = HashMap::new();
+        for word in list.iter().flat_map(|(_, words)| words) {
+            *count.entry(word.clone()).or_default() += 1;
+        }
+        let all = list.len() as f64;
+        let weight = count
+            .into_iter()
+            .map(|(word, n)| {
+                let rare = (1.0 + all / n as f64).ln();
+                let weight = if is_figure(&word) { rare * 2.0 } else { rare };
+                (word, weight)
+            })
+            .collect();
+        Emails { list, weight }
+    }
+
+    /// The emails that a sentence comes from, given those that the model named, and the one of the
+    /// sentence before.
+    fn behind(&self, sentence: &str, named: &[usize], before: Option<usize>) -> Vec<usize> {
+        let said: Vec<(String, f64)> = words(sentence)
+            .into_iter()
+            .filter_map(|w| self.weight.get(&w).map(|k| (w, *k)))
+            .collect();
+        let whole: f64 = said.iter().map(|(_, k)| k).sum();
+        // number, part of the sentence that the email holds, words in common
+        let fits: Vec<(usize, f64, usize)> = self
+            .list
+            .iter()
+            .map(|(n, words)| {
+                let common = said.iter().filter(|(w, _)| words.contains(w));
+                let (sum, count) = common.fold((0.0, 0), |(s, c), (_, k)| (s + k, c + 1));
+                (*n, if whole > 0.0 { sum / whole } else { 0.0 }, count)
+            })
+            .collect();
+        let named: Vec<usize> = named
+            .iter()
+            .copied()
+            .filter(|n| self.list.iter().any(|(known, _)| known == n))
+            .collect();
+        let Some(best) = fits.iter().copied().max_by(|a, b| a.1.total_cmp(&b.1)) else {
+            return Vec::new();
+        };
+        if best.2 == 0 {
+            // Nothing to compare (« Vous êtes d'accord. »): the model is the only one to know.
+            return named;
+        }
+        let mut kept: Vec<usize> = fits
+            .iter()
+            // Of several emails named, each holds a part of the sentence only.
+            .filter(|(n, fit, _)| named.contains(n) && *fit * (named.len() as f64) >= best.1 * KEPT)
+            .map(|(n, ..)| *n)
+            .collect();
+        if kept.is_empty() && best.1 >= FOUND && best.2 >= FOUND_WORDS {
+            // As good as the best: the text goes on about the same email.
+            let same = fits
+                .iter()
+                .find(|(n, fit, _)| Some(*n) == before && *fit >= best.1 * SAME);
+            kept.push(same.map_or(best.0, |(n, ..)| *n));
+        }
+        // A figure that only another email has: the sentence comes from it too.
+        for (word, _) in said.iter().filter(|(w, _)| is_figure(w)) {
+            let mut with = self.list.iter().filter(|(_, words)| words.contains(word));
+            if let (Some((n, _)), None) = (with.next(), with.next())
+                && !kept.is_empty()
+                && !kept.contains(n)
+            {
+                kept.push(*n);
+            }
+        }
+        kept.sort_unstable();
+        kept
+    }
+
+    /// The line with the references that hold, one group at the end of each sentence.
+    pub(super) fn check(&self, line: &str) -> String {
+        let Some(refs) = REFS.as_ref() else {
+            return line.to_string();
+        };
+        let mut out = String::new();
+        let mut from = 0;
+        let mut before = None;
+        // What a reference is about ends where it is written.
+        let ends = refs
+            .find_iter(line)
+            .map(|m| (m.start(), m.end(), numbers(m.as_str())));
+        let ends: Vec<(usize, usize, Vec<usize>)> =
+            ends.chain([(line.len(), line.len(), Vec::new())]).collect();
+        for (start, end, named) in ends {
+            let said = line.get(from..start).unwrap_or("");
+            from = end;
+            let pieces = sentences(said);
+            let last = pieces.len().saturating_sub(1);
+            for (i, piece) in pieces.iter().enumerate() {
+                // The mark after a reference ends the sentence before it.
+                if !piece.chars().any(char::is_alphanumeric) {
+                    if !out.ends_with(['.', '!', '?', '…']) {
+                        out.push_str(piece.trim_end());
+                    }
+                    if piece.ends_with(' ') {
+                        out.push(' ');
+                    }
+                    continue;
+                }
+                let named: &[usize] = if i == last { &named } else { &[] };
+                let behind = self.behind(piece, named, before);
+                before = behind.last().copied().or(before);
+                push(&mut out, piece, &behind);
+            }
+        }
+        out.trim().to_string()
+    }
+}
+
+/// Adds a sentence, its references before its last mark: `Le toit fuit [M3].`
+fn push(out: &mut String, sentence: &str, refs: &[usize]) {
+    let text = sentence.trim_end();
+    let space = sentence.get(text.len()..).unwrap_or("");
+    if !out.is_empty() && !out.ends_with(' ') && !text.starts_with([' ', ',', ';', '.', ')']) {
+        out.push(' ');
+    }
+    let said = text.trim_end_matches(['.', '!', '?', '…', ':', ';', ',']);
+    out.push_str(said.trim_end());
+    if !refs.is_empty() {
+        let list: Vec<String> = refs.iter().map(|n| format!("M{n}")).collect();
+        out.push_str(&format!(" [{}]", list.join(", ")));
+    }
+    out.push_str(text.get(said.trim_end().len()..).unwrap_or(""));
+    out.push_str(space);
+}
+
+/// A paragraph cut after each sentence; `M. Dupont` and `n. 3` are not ends.
+fn sentences(text: &str) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut from = 0;
+    for (i, c) in text.char_indices() {
+        if !matches!(c, '.' | '!' | '?' | '…') {
+            continue;
+        }
+        let after = i + c.len_utf8();
+        let rest = text.get(after..).unwrap_or("");
+        let next = rest.trim_start_matches([' ', '\u{a0}', '»', '"']);
+        let before = text.get(from..i).unwrap_or("");
+        let word = before.rsplit([' ', '\u{a0}']).next().unwrap_or("");
+        let short = c == '.'
+            && word.chars().all(char::is_alphabetic)
+            && match word.chars().count() {
+                1 => true,
+                2 => word.starts_with(char::is_uppercase),
+                _ => false,
+            };
+        let starts = next.starts_with(|c: char| c.is_uppercase() || c.is_ascii_digit() || c == '«');
+        if next.len() < rest.len() && starts && !short {
+            let end = text.len() - next.len();
+            out.push(text.get(from..end).unwrap_or(""));
+            from = end;
+        }
+    }
+    if let Some(rest) = text.get(from..).filter(|r| !r.is_empty()) {
+        out.push(rest);
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn emails() -> Emails {
+        Emails::new(
+            [
+                (3, "2009-03-02 Odile Le marché du pont de Valserre date du 14 mai 1883, pour 318 000 francs."),
+                (4, "2009-07-01 Odile La poutre a été coupée le 19 août 1944 par quatre charges, au pont."),
+                (7, "2012-01-15 Samir Le viaduc des Orgues a quatorze arches de granit. L'eau traverse les voûtes."),
+            ]
+            .into_iter(),
+        )
+    }
+
+    #[test]
+    fn a_right_reference_stays() {
+        let e = emails();
+        assert_eq!(
+            e.check("Le marché du pont date de 1883 [M3]. La poutre a été coupée en 1944. [M4]"),
+            "Le marché du pont date de 1883 [M3]. La poutre a été coupée en 1944 [M4]."
+        );
+        assert_eq!(
+            e.check("Le marché date de 1883 [M3], et la poutre a été coupée en 1944 (M4)."),
+            "Le marché date de 1883 [M3], et la poutre a été coupée en 1944 [M4]."
+        );
+        assert_eq!(
+            e.check("Le marché de 1883 et les charges de 1944 [M3, M4]."),
+            "Le marché de 1883 et les charges de 1944 [M3, M4]."
+        );
+        assert_eq!(e.check("- Vous dites oui [M7]."), "- Vous dites oui [M7].");
+    }
+
+    #[test]
+    fn a_wrong_or_missing_one_is_put_right() {
+        let e = emails();
+        // another email, one that does not exist, none at all
+        for refs in [" [M7]", " [M52]", ""] {
+            assert_eq!(
+                e.check(&format!(
+                    "Le marché du pont de Valserre date de 1883{refs}."
+                )),
+                "Le marché du pont de Valserre date de 1883 [M3].",
+                "{refs}"
+            );
+        }
+        // a figure of a second email
+        assert_eq!(
+            e.check("Le marché du pont de Valserre a coûté 318 000 francs, la poutre fut coupée en 1944 [M3]."),
+            "Le marché du pont de Valserre a coûté 318 000 francs, la poutre fut coupée en 1944 [M3, M4]."
+        );
+        // two emails say it: the one that the text is about
+        let deaths = Emails::new(
+            [
+                (10, "Clairlieu est tombée en 1851. Vingt-trois morts."),
+                (11, "Le registre donne vingt-six morts et non vingt-trois."),
+            ]
+            .into_iter(),
+        );
+        assert_eq!(
+            deaths.check("Clairlieu est tombée en 1851 [M10]. Vingt-trois morts."),
+            "Clairlieu est tombée en 1851 [M10]. Vingt-trois morts [M10]."
+        );
+        // nothing says it
+        assert_eq!(
+            e.check("Il pleut souvent là-bas [M52]."),
+            "Il pleut souvent là-bas."
+        );
+    }
+
+    #[test]
+    fn sentences_and_references_are_read() {
+        assert_eq!(
+            sentences("Avec M. Le Goff, à 3,5 t. de là. Puis « non ». Fin"),
+            ["Avec M. Le Goff, à 3,5 t. de là. ", "Puis « non ». ", "Fin"]
+        );
+        assert_eq!(cited("a [M3, M12]. b [M3]"), BTreeSet::from([3, 12]));
+        assert_eq!(without("Le pont [M3] (M4 et M5)"), "Le pont");
+        assert_eq!(emails().check(""), "");
+    }
+}

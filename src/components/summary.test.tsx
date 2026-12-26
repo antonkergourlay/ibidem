@@ -105,6 +105,38 @@ describe("full summary of a person", () => {
     fireEvent.click(screen.getByTestId("people-full-copy"));
     await waitFor(() => expect(copy).toHaveBeenCalled());
     expect(copy.mock.calls[0]?.[0]).not.toContain("#");
+    expect(copy.mock.calls[0]?.[0]).not.toMatch(/\[M?\d+\]/);
+    expect(copy.mock.calls[0]?.[0]).toMatch(/\[email from Olivia Bennett, .+ 20\d\d, “.+”\]/);
+  });
+
+  it("opens the email behind a number, and comes back", async () => {
+    await openPeople();
+    await pick(OLIVIA);
+    await screen.findByTestId("people-full-by");
+    const [ref] = screen.getAllByTestId("source-ref");
+    expect(ref).toHaveTextContent("[1]");
+    const source = steps()?.sources?.[0];
+    fireEvent.click(ref!);
+    fireEvent.click(await screen.findByTestId("back-to-summary"));
+    expect(useStore.getState().detail?.summary.subject).toBe(source?.subject);
+    expect(screen.getByTestId("people-full-text")).toBeTruthy();
+
+    // an email removed since
+    vi.spyOn(mockApi, "personSource").mockResolvedValueOnce(null);
+    fireEvent.keyDown(screen.getAllByTestId("source-ref")[0]!, { key: "Enter" });
+    expect(await screen.findByText("This email is not in the mailbox any more.")).toBeTruthy();
+    expect(screen.getByTestId("people-full-text")).toBeTruthy();
+  });
+
+  it("gives the sources in full in a passage selected by hand", async () => {
+    await openPeople();
+    await pick(OLIVIA);
+    await screen.findByTestId("people-full-by");
+    const line = screen.getAllByTestId("source-ref")[0]!.closest("p")!;
+    window.getSelection()?.selectAllChildren(line);
+    const setData = vi.fn();
+    fireEvent.copy(line, { clipboardData: { setData } });
+    expect(setData).toHaveBeenCalledWith("text/plain", expect.stringMatching(/^The email says: .* \[email from .+”\]$/));
   });
 
   it("stops, goes on where it was, and is not lost while it is written again", async () => {

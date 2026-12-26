@@ -620,6 +620,8 @@ export function MessageView() {
   const total = useStore((s) => s.total);
   const mailboxId = useStore((s) => s.activeMailboxId);
   const closeMessage = useStore((s) => s.closeMessage);
+  const fromPeople = useStore((s) => s.fromPeople);
+  const openPeople = useStore((s) => s.openPeople);
   const openMessage = useStore((s) => s.openMessage);
   const loadMore = useStore((s) => s.loadMore);
   const scroller = useZoomInput(openId, !(openId === null || status === "idle" || !mailboxId));
@@ -647,6 +649,11 @@ export function MessageView() {
         <button type="button" className="icon-btn" onClick={closeMessage} aria-label={t("reader.close")} title={t("reader.close")} data-testid="close-message">
           <CloseIcon />
         </button>
+        {fromPeople && (
+          <button type="button" className="btn btn-quiet" onClick={openPeople} data-testid="back-to-summary">
+            <span aria-hidden="true">←</span> {t("people.full.back")}
+          </button>
+        )}
         <span className="reader-bar-spacer" />
         {status === "ready" && <ZoomButtons />}
         <span className="reader-bar-spacer" />

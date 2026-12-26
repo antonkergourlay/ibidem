@@ -6,7 +6,7 @@
 //! summing up a summary. One call writes one part and keeps it on disk: a long one can stop, let a
 //! question of the chat go first, and go on after the app was closed.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::atomic::Ordering;
 
@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 
 use super::person::{self, PersonRequest, PersonSummary};
-use super::{Chat, engine, failure, limits, lock, tools};
+use super::{Chat, engine, failure, limits, lock, sources, tools};
 use crate::error::{AppError, Result};
 use crate::index::{MAX_SEARCH_LIMIT, MessageSummary, SortOrder};
 use crate::mcp::sanitize::{Hygiene, truncate_chars};
@@ -36,16 +36,17 @@ const MAX_URL_CHARS: usize = 80;
 /// What fits the context of the model: characters of emails in a part, tokens written for it.
 fn sizes(num_ctx: usize) -> (usize, u32) {
     if num_ctx >= 16384 {
-        (20_000, 2600)
+        (20_000, 2900)
     } else {
-        (12_000, 1800)
+        (12_000, 2000)
     }
 }
 
 /// The full summary of a person, complete or in progress.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FullSummary {
-    /// Lines; a title starts with `## `, an item of a list with `- `.
+    /// Lines; a title starts with `## `, an item of a list with `- `. `[M12]` after a sentence is
+    /// the email it comes from, in `sources`.
     pub text: String,
     /// The model that wrote the last part.
     pub model: String,
@@ -56,6 +57,33 @@ pub struct FullSummary {
     /// Parts written, out of `total`.
     pub done: usize,
     pub total: usize,
+    /// The emails cited in the text, by number. Absent from the summaries of before.
+    #[serde(default)]
+    pub sources: Vec<Source>,
+}
+
+/// An email cited by a full summary.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Source {
+    /// Its place among the emails read, oldest first, from 1.
+    pub number: usize,
+    /// Stable key of the email (`annotations::message_key`): its id changes with the index.
+    pub key: String,
+    /// Unix seconds.
+    pub date: Option<i64>,
+    pub from: String,
+    pub subject: String,
+    /// The attached file that was read, when it is not the text of the email.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub file: Option<SourceFile>,
+}
+
+/// An attached file cited by a summary.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SourceFile {
+    /// Its place in the email, as for `attachment_bytes`.
+    pub index: usize,
+    pub name: String,
 }
 
 /// Emails ready to be read, cut in parts: kept from one part to the next.
@@ -64,7 +92,10 @@ pub(super) struct Plan {
     mailbox: String,
     address: String,
     messages: u64,
-    parts: Vec<String>,
+    /// Emails of each part: their number and the text that the model gets.
+    parts: Vec<Vec<(usize, String)>>,
+    /// Every email of the parts, by number.
+    sources: Vec<Source>,
     read: usize,
 }
 
@@ -163,7 +194,7 @@ fn read(state: &AppState, mailbox: &str, m: &MessageSummary, seen: &mut Seen) ->
 }
 
 /// The email as the model gets it.
-fn entry(m: &MessageSummary, own: Option<&str>, text: &str, most: usize) -> String {
+fn entry(number: usize, m: &MessageSummary, own: Option<&str>, text: &str, most: usize) -> String {
     let mut h = Hygiene::default();
     let day = date_str(m.date).and_then(|d| d.get(..10).map(str::to_string));
     let author = m.from.first();
@@ -183,7 +214,7 @@ fn entry(m: &MessageSummary, own: Option<&str>, text: &str, most: usize) -> Stri
     };
     let (text, cut) = truncate_chars(text.trim(), most);
     format!(
-        "=== {} | from {who} | {}\n{text}{}\n\n",
+        "=== M{number} | {} | from {who} | {}\n{text}{}\n\n",
         day.unwrap_or_else(|| "no date".into()),
         h.line(&m.subject, 150),
         if cut { " […]" } else { "" },
@@ -216,32 +247,38 @@ fn plan(state: &AppState, r: &PersonRequest<'_>, address: &str, part: usize) -> 
         }
     }
     let budget = part * MAX_PARTS;
-    let lengths: Vec<usize> = texts.iter().map(|(_, t)| t.chars().count() + 80).collect();
+    let lengths: Vec<usize> = texts.iter().map(|(_, t)| t.chars().count() + 100).collect();
     let most = most_per_mail(&lengths, budget);
-    let entries: Vec<String> = texts
-        .iter()
-        .map(|(m, text)| entry(m, own.as_deref(), text, most))
-        .collect();
-    let size: usize = entries.iter().map(|e| e.chars().count()).sum();
-    // Still too many: evenly spread over the whole period.
-    let (entries, read) = if size > budget {
-        let n = (entries.len() * budget / size).max(1);
-        (person::spread(entries, n), n)
+    let size: usize = lengths.iter().map(|l| (*l).min(most)).sum();
+    let (texts, read) = if size > budget {
+        // Still too many: evenly spread over the whole period.
+        let n = (texts.len() * budget / size).max(1);
+        (person::spread(texts, n), n)
     } else {
         // Those without anything new were read too.
-        (entries, all)
+        (texts, all)
     };
-    let mut parts: Vec<String> = Vec::new();
+    let ids: Vec<u64> = texts.iter().map(|(m, _)| m.id).collect();
+    let keys: HashMap<u64, String> = state
+        .get_index(r.mailbox)?
+        .keys_for_ids(&ids)?
+        .into_iter()
+        .collect();
+    let mut parts: Vec<Vec<(usize, String)>> = Vec::new();
+    let mut sources = Vec::new();
     let mut room = 0;
-    for e in entries {
+    for (i, (m, text)) in texts.iter().enumerate() {
+        let number = i + 1;
+        let e = entry(number, m, own.as_deref(), text, most);
+        sources.push(source(number, m, keys.get(&m.id)));
         let len = e.chars().count();
         match parts.last_mut() {
             Some(last) if len <= room => {
-                last.push_str(&e);
+                last.push((number, e));
                 room -= len;
             }
             _ => {
-                parts.push(e);
+                parts.push(vec![(number, e)]);
                 room = part.saturating_sub(len);
             }
         }
@@ -251,8 +288,31 @@ fn plan(state: &AppState, r: &PersonRequest<'_>, address: &str, part: usize) -> 
         address: address.to_string(),
         messages: r.messages,
         parts,
+        sources,
         read,
     })
+}
+
+fn source(number: usize, m: &MessageSummary, key: Option<&String>) -> Source {
+    let mut h = Hygiene::default();
+    let author = m.from.first();
+    let name = author.and_then(|a| a.name.as_deref()).unwrap_or("");
+    let address = author.and_then(|a| a.address.as_deref()).unwrap_or("");
+    Source {
+        number,
+        key: key.cloned().unwrap_or_default(),
+        date: m.date,
+        from: h.line(
+            if name.trim().is_empty() {
+                address
+            } else {
+                name
+            },
+            80,
+        ),
+        subject: h.line(&m.subject, 150),
+        file: None,
+    }
 }
 
 const SYSTEM: &str = "You sum up the emails exchanged between the user of a mail reading app and \
@@ -281,6 +341,9 @@ fn prompt(emails: &str, titles: &[&str], french: bool) -> String {
          - Group it by subject: one title per subject, on its own line starting with \"## \", then \
          what was said about it in full sentences, in the order of time. One title for everything \
          on the same subject.{known}\n\
+         - After each sentence, give the reference of the email it comes from, in brackets, as \
+         written at the head of that email: [M12]. Two when it comes from two: [M12, M15]. Never \
+         make a reference up, and put none in a title.\n\
          - Keep the substance: facts, dates, places, names, figures with their units, reasons, \
          explanations, stories, opinions and who gave them, decisions, and what stayed open or was \
          corrected later.\n\
@@ -414,6 +477,7 @@ impl Chat {
                 read: plan.read,
                 done: 0,
                 total,
+                sources: Vec::new(),
             },
             Some(f) if f.done == total && !again => return Ok(Some(kept)),
             Some(f) => {
@@ -422,14 +486,15 @@ impl Chat {
                 } else {
                     (sections(&f.text), f.done)
                 };
-                let emails = plan.parts.get(done).map_or("", String::as_str);
+                let mails = plan.parts.get(done).map_or(&[][..], Vec::as_slice);
+                let emails: String = mails.iter().map(|(_, text)| text.as_str()).collect();
                 let mut all = before;
                 let titles: Vec<&str> = all.iter().map(|(t, _)| t.as_str()).collect();
                 let body = json!({
                     "model": r.model,
                     "messages": [
                         { "role": "system", "content": SYSTEM },
-                        { "role": "user", "content": prompt(emails, &titles, r.french) },
+                        { "role": "user", "content": prompt(&emails, &titles, r.french) },
                     ],
                     "stream": true,
                     "think": false,
@@ -452,13 +517,29 @@ impl Chat {
                 } else {
                     &text
                 };
-                let more = sections(text);
+                let checked =
+                    sources::Emails::new(mails.iter().map(|(n, text)| (*n, text.as_str())));
+                let mut more = sections(text);
+                for (title, lines) in &mut more {
+                    *title = sources::without(title);
+                    for line in lines {
+                        *line = checked.check(line);
+                    }
+                }
                 if more.is_empty() {
                     return Err(AppError::coded(ErrorCode::ChatNoAnswer, []));
                 }
                 join(&mut all, more);
+                let text = write(&all);
+                let cited = sources::cited(&text);
                 FullSummary {
-                    text: write(&all),
+                    sources: plan
+                        .sources
+                        .iter()
+                        .filter(|s| cited.contains(&s.number))
+                        .cloned()
+                        .collect(),
+                    text,
                     model: r.model.to_string(),
                     messages: r.messages,
                     read: plan.read,
@@ -608,15 +689,60 @@ mod tests {
     fn a_huge_exchange_stays_within_the_limit() {
         let (state, id, _tmp) = testing::open(&mbox(1000, 90));
         let p = plan(&state, &request(&id, 1000), ZOE, 12_000).expect("plan");
-        assert!(p.parts.len() <= MAX_PARTS + 1, "{}", p.parts.len());
-        assert!(p.parts.iter().all(|t| t.chars().count() <= 12_000));
+        assert!(p.parts.len() <= MAX_PARTS + 2, "{}", p.parts.len());
+        assert!(
+            p.parts
+                .iter()
+                .all(|t| t.iter().map(|(_, e)| e.chars().count()).sum::<usize>() <= 12_000)
+        );
         assert!(p.read > 250 && p.read < 1000, "{}", p.read);
         // the whole period
-        assert!(p.parts[0].contains("mot0x0 "));
-        assert!(p.parts.last().expect("part").contains("mot999x0 "));
+        assert!(p.parts[0][0].1.contains("mot0x0 "));
+        assert!(
+            p.parts
+                .last()
+                .and_then(|t| t.last())
+                .expect("part")
+                .1
+                .contains("mot999x0 ")
+        );
         // long emails are shortened before any is left out
         assert!(most_per_mail(&[5000; 100], 144_000) < 1500);
         assert_eq!(most_per_mail(&[5000; 10], 144_000), MAIL_CHARS);
+    }
+
+    #[test]
+    fn each_sentence_has_its_email_even_after_a_new_index() {
+        let (state, id, _tmp) = testing::open(&mbox(3, 20));
+        let (_, c) = chat(vec![
+            says("Une phrase."),
+            says("## Sujet [M1]\nZoe parle de mot1x1, mot1x2 et mot1x3 [M9]. Rien de tel ici."),
+        ]);
+        let r = request(&id, 3);
+        c.person_summary(&state, &r).expect("sentence");
+        c.person_full_summary(&state, &r, false).expect("plan");
+        let s = c.person_full_summary(&state, &r, false).expect("ok");
+        let full = s.expect("s").full.expect("full");
+        assert_eq!(
+            full.text,
+            "## Sujet\nZoe parle de mot1x1, mot1x2 et mot1x3 [M2]. Rien de tel ici.\n"
+        );
+        assert_eq!(full.sources.len(), 1);
+        let source = &full.sources[0];
+        assert_eq!((source.number, source.from.as_str()), (2, "Zoe"));
+        assert_eq!(
+            (source.subject.as_str(), source.key.as_str()),
+            ("Sujet 1", "mid:1@z")
+        );
+        let found = state.message_for_key(&id, &source.key).expect("index");
+        assert_eq!(found, Some(1));
+        assert_eq!(state.message_for_key(&id, "mid:gone").expect("index"), None);
+        // a summary of before has none
+        let old: FullSummary = serde_json::from_str(
+            r#"{"text":"A","model":"m","messages":1,"read":1,"done":1,"total":1}"#,
+        )
+        .expect("old");
+        assert!(old.sources.is_empty());
     }
 
     #[test]

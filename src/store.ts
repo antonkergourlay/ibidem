@@ -260,6 +260,8 @@ export interface AppState {
 
   /** People view shown instead of the message list and the reading pane. */
   peopleOpen: boolean;
+  /** The message open is the source of a summary of the People view: a button goes back to it. */
+  fromPeople: boolean;
   /** Address of the person shown in the card. */
   peopleSelected: string | null;
   /** Filter typed above the table (applied on the client). */
@@ -307,6 +309,8 @@ export interface AppState {
   select(id: number | null): void;
   moveSelection(delta: number): Promise<void>;
   openMessage(id: number): Promise<void>;
+  /** Opens the email behind a source of a summary of the People view. */
+  openPersonSource(key: string): Promise<void>;
   openSelected(): void;
   closeMessage(): void;
 
@@ -662,6 +666,7 @@ function initialData() {
     sortBeforeSemantic: null as SortOrder | null,
     embedding: {} as Record<string, EmbeddingProgress>,
     peopleOpen: false,
+    fromPeople: false,
     peopleSelected: null as string | null,
     peopleFilter: "",
     peopleSort: "messages" as PeopleSort,
@@ -1059,6 +1064,7 @@ export const useStore = create<AppState>()((set, get) => ({
     const inResults = cur.results.some((m) => m.id === id);
     set({
       openId: id,
+      fromPeople: false,
       selectedId: inResults ? id : cur.selectedId,
       // opening a message outside the multiple selection replaces it
       ...(inResults && !cur.selectedIds.includes(id) ? { selectedIds: [id], anchorId: id } : {}),
@@ -1076,6 +1082,24 @@ export const useStore = create<AppState>()((set, get) => ({
     }
   },
 
+  async openPersonSource(key) {
+    const mailboxId = get().activeMailboxId;
+    if (!mailboxId) return;
+    try {
+      const id = await (await getApi()).personSource(mailboxId, key);
+      if (get().activeMailboxId !== mailboxId) return;
+      if (id === null) {
+        get().pushToast("info", t("source.gone"));
+        return;
+      }
+      get().closePeople();
+      void get().openMessage(id);
+      set({ fromPeople: true });
+    } catch (e) {
+      get().reportError(e);
+    }
+  },
+
   openSelected() {
     const id = get().selectedId;
     if (id !== null) void get().openMessage(id);
@@ -1083,7 +1107,7 @@ export const useStore = create<AppState>()((set, get) => ({
 
   closeMessage() {
     detailSeq++;
-    set({ openId: null, detail: null, detailStatus: "idle", detailError: null });
+    set({ openId: null, fromPeople: false, detail: null, detailStatus: "idle", detailError: null });
   },
 
   clickRow(id, mods = {}) {
@@ -1411,7 +1435,7 @@ export const useStore = create<AppState>()((set, get) => ({
     const s = get();
     const id = s.activeMailboxId;
     if (!id) return;
-    set({ peopleOpen: true });
+    set({ peopleOpen: true, fromPeople: false });
     const ready = s.mailboxes.find((m) => m.id === id)?.status === "ready";
     if (ready && (s.people?.mailboxId !== id || s.people.status === "error")) void s.loadPeople(id);
   },

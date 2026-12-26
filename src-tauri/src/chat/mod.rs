@@ -6,6 +6,7 @@
 //! - [`engine`]: one question, from the first search to the answer and its sources.
 //! - [`open_mail`]: the email open on the screen, and its summary.
 //! - [`person`]: one sentence on the emails exchanged with a person.
+//! - `sources`: finds the email behind each sentence of [`person_full`].
 //! - [`person_full`]: the full summary under it, from the text of the emails.
 //!
 //! Conversations live in memory: nothing is written to disk, and they end with the app. Only the
@@ -28,6 +29,7 @@ mod open_mail;
 pub mod person;
 pub mod person_full;
 pub mod runtime;
+mod sources;
 pub mod tools;
 
 use engine::{Answer, Limits, Progress, Session, Turn, TurnError};

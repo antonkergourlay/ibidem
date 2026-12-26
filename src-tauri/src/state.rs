@@ -2408,6 +2408,13 @@ impl AppState {
         self.raw_bytes_capped(mailbox_id, id, u64::MAX)
     }
 
+    /// The message that a stable key designates (`annotations::message_key`), `None` when it is
+    /// not in the mailbox any more.
+    pub fn message_for_key(&self, mailbox_id: &str, key: &str) -> Result<Option<u64>> {
+        let found = self.get_index(mailbox_id)?.ids_for_keys(&[key.to_string()])?;
+        Ok(found.first().map(|(id, _)| *id))
+    }
+
     /// Like [`AppState::raw_bytes`], limited to the first `cap` bytes of the message.
     pub(crate) fn raw_bytes_capped(&self, mailbox_id: &str, id: u64, cap: u64) -> Result<Vec<u8>> {
         let ready = self.ready_mailbox(mailbox_id)?;

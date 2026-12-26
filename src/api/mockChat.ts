@@ -4,13 +4,13 @@
 
 import type { Api, Unsubscribe } from "./index";
 import { codedError } from "./mockMessages";
-import type { ChatAnswer, ChatModel, ChatProgress, ChatProposal, ChatPull, ChatQuestion, ChatSource, PersonSummary, SearchResponse } from "./types";
+import type { ChatAnswer, ChatModel, ChatProgress, ChatProposal, ChatPull, ChatQuestion, ChatSource, PersonFullSummary, PersonSummary, SearchResponse } from "./types";
 
 type Preset = "ready" | "off" | "unsupported" | "closed" | "nomodel";
 
 type ChatApi = Pick<
   Api,
-  "chatStatus" | "chatAsk" | "chatStop" | "chatReset" | "chatPull" | "chatCancelPull" | "chatOpenOllama" | "personSummaries" | "personSummary" | "personFullSummary" | "personSummaryStop" | "onChatProgress" | "onChatPull"
+  "chatStatus" | "chatAsk" | "chatStop" | "chatReset" | "chatPull" | "chatCancelPull" | "chatOpenOllama" | "personSummaries" | "personSummary" | "personFullSummary" | "personSource" | "personSummaryStop" | "onChatProgress" | "onChatPull"
 >;
 
 const PROPOSALS: ChatProposal[] = [
@@ -184,21 +184,39 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
       const total = Math.ceil(messages / MOCK_PART);
       const before = known.full?.messages === messages ? known.full : null;
       if (before?.done === total && !again) return structuredClone(known);
-      let full = { text: "", model, messages, read: messages, done: 0, total };
+      let full: PersonFullSummary = { text: "", model, messages, read: messages, done: 0, total };
       if (before) {
         const done = again ? 0 : before.done;
         const found = await search(mailboxId, `{from:"${address}" to:"${address}" cc:"${address}"}`, 200);
         for (let i = 0; i < 12; i++) await wait();
-        const lines = found.items.slice(done * MOCK_PART, (done + 1) * MOCK_PART).map((m) => {
+        const part = found.items.slice(done * MOCK_PART, (done + 1) * MOCK_PART);
+        const lines = part.map((m, i) => {
           const said = m.preview.slice(0, 160);
-          return french ? `## ${m.subject}\nLe mail dit : ${said}` : `## ${m.subject}\nThe email says: ${said}`;
+          const ref = `[M${done * MOCK_PART + i + 1}]`;
+          return french ? `## ${m.subject}\nLe mail dit : ${said} ${ref}` : `## ${m.subject}\nThe email says: ${said} ${ref}`;
         });
-        full = { ...full, done: done + 1, text: `${again ? "" : before.text}${lines.join("\n")}\n` };
+        const sources = part.map((m, i) => ({
+          number: done * MOCK_PART + i + 1,
+          key: `mock:${m.id}`,
+          date: m.date,
+          from: m.from[0]?.name ?? m.from[0]?.address ?? "",
+          subject: m.subject,
+        }));
+        full = {
+          ...full,
+          done: done + 1,
+          text: `${again ? "" : before.text}${lines.join("\n")}\n`,
+          sources: [...(again ? [] : (before.sources ?? [])), ...sources],
+        };
       }
       if (seq !== summarySeq) return null;
       const summary: PersonSummary = { ...known, full };
       summaries[mailboxId] = { ...summaries[mailboxId], [address]: summary };
       return structuredClone(summary);
+    },
+    async personSource(_mailboxId, key) {
+      const id = Number(key.replace("mock:", ""));
+      return key.startsWith("mock:") && Number.isInteger(id) ? id : null;
     },
     async personSummaryStop() {
       summarySeq++;

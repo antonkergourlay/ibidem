@@ -1045,6 +1045,18 @@ pub async fn person_full_summary(
     .await
 }
 
+/// The email that a source of a full summary designates; `null` when it is not in the mailbox any
+/// more.
+#[tauri::command]
+pub async fn person_source(
+    state: State<'_, AppState>,
+    mailbox_id: String,
+    key: String,
+) -> Result<Option<u64>> {
+    let state = state.inner().clone();
+    blocking(move || state.message_for_key(&mailbox_id, &key)).await
+}
+
 /// Stops the summary being written (idempotent).
 #[tauri::command]
 pub async fn person_summary_stop(chat: State<'_, Arc<crate::chat::Chat>>) -> Result<()> {

@@ -165,6 +165,7 @@ export const tauriApi: Api = {
   personSummaries: (mailboxId) => invoke<Record<string, PersonSummary>>("person_summaries", { mailboxId }),
   personSummary: (r) => invoke<PersonSummary | null>("person_summary", { ...r }),
   personFullSummary: (r) => invoke<PersonSummary | null>("person_full_summary", { ...r }),
+  personSource: (mailboxId, key) => invoke<number | null>("person_source", { mailboxId, key }),
   personSummaryStop: () => invoke<void>("person_summary_stop"),
   onChatProgress: (cb) => listen<ChatProgress>(EVENTS.chatProgress, (e) => cb(e.payload)),
   onChatPull: (cb) => listen<ChatPull>(EVENTS.chatPull, (e) => cb(e.payload)),

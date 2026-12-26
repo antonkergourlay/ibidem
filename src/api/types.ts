@@ -712,6 +712,21 @@ export interface PersonFullSummary {
   /** Parts written, out of `total`; complete when they are equal. */
   done: number;
   total: number;
+  /** The emails that `[M12]` designates in the text; absent from the summaries of before. */
+  sources?: SummarySource[];
+}
+
+/** An email, or a file attached to it, cited by a summary. */
+export interface SummarySource {
+  /** `12` for `[M12]`. */
+  number: number;
+  /** Stable key of the email, see `personSource`. */
+  key: string;
+  /** Unix seconds. */
+  date: number | null;
+  from: string;
+  subject: string;
+  file?: { index: number; name: string };
 }
 
 export interface PersonSummaryRequest {

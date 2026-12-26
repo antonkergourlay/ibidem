@@ -1,0 +1,17 @@
+/* Number of an email after a sentence of the AI, in its colour. */
+.source-ref {
+  border-radius: var(--radius-s);
+  color: var(--ai);
+  font-size: 0.9em;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.source-ref:hover {
+  background: var(--ai-soft);
+  text-decoration: underline;
+}
+.source-ref:focus-visible {
+  outline: 2px solid var(--ai);
+  outline-offset: 1px;
+}

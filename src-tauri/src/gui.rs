@@ -177,6 +177,7 @@ pub fn run() {
             commands::person_summaries,
             commands::person_summary,
             commands::person_full_summary,
+            commands::person_source,
             commands::person_summary_stop,
             commands::chat_pull,
             commands::chat_cancel_pull,
