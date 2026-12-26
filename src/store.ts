@@ -43,7 +43,7 @@ import {
 } from "./lib/annotations";
 import { errorMessage, toAppError } from "./lib/errors";
 import { exportFileName } from "./lib/exportFiles";
-import { removeFacet as removeFacetFromQuery, toggleFacet as toggleFacetInQuery, type Facet } from "./lib/facets";
+import { facetChips, removeFacet as removeFacetFromQuery, setPeriod as setPeriodInQuery, toggleFacet as toggleFacetInQuery, type Facet } from "./lib/facets";
 import { hasExplicitScheme, httpUrl } from "./lib/linkify";
 import { needsAutoRebuild } from "./lib/mailbox";
 import { defaultOrder, personQueries } from "./lib/people";
@@ -383,6 +383,10 @@ export interface AppState {
   toggleFacet(f: Facet): Promise<void>;
   /** Removes the facet from the displayed query and runs the search (chip of an active filter). */
   removeFacet(f: Facet): Promise<void>;
+  /** Replaces the month or year filter of the displayed query (null: every date). */
+  setPeriod(f: Facet | null): Promise<void>;
+  /** Removes every facet from the displayed query. */
+  clearFacets(): Promise<void>;
   setHelpOpen(open: boolean): void;
   /** Loads the settings through the API and applies the language (startup, before the UI renders). */
   loadSettings(): Promise<void>;
@@ -1481,6 +1485,19 @@ export const useStore = create<AppState>()((set, get) => ({
   async removeFacet(f) {
     const q = removeFacetFromQuery(get().activeQuery, f);
     if (q === get().activeQuery) return;
+    get().addHistory(q);
+    await get().runSearch(q);
+  },
+
+  async setPeriod(f) {
+    const q = setPeriodInQuery(get().activeQuery, f);
+    if (q === get().activeQuery) return;
+    get().addHistory(q);
+    await get().runSearch(q);
+  },
+
+  async clearFacets() {
+    const q = facetChips(get().activeQuery).reduce(removeFacetFromQuery, get().activeQuery);
     get().addHistory(q);
     await get().runSearch(q);
   },

@@ -1,12 +1,18 @@
-// Facets of the current results (senders, months, labels): the query operators they stand for,
+// Facets of the current results (senders, periods, labels, quick filters): the query operators they stand for,
 // adding and removing them with AND semantics, and the chips shown for the facets of a query.
 
 import type { StatisticsBucket } from "../api/types";
 import { splitTerms } from "./query";
 
-export type FacetKind = "sender" | "month" | "label";
+export type FacetKind = "sender" | "month" | "year" | "label" | "flag";
 
-/** A facet value: a sender address, a month (`YYYY-MM`, local time like `after:`) or a Gmail label. */
+/** Quick filters: the query term is the value itself. */
+export const FLAGS = ["is:unread", "has:attachment", "is:starred"] as const;
+
+/**
+ * A facet value: a sender address, a month (`YYYY-MM`, local time like `after:`), a year (`YYYY`),
+ * a Gmail label or one of FLAGS.
+ */
 export interface Facet {
   kind: FacetKind;
   value: string;
@@ -41,10 +47,16 @@ function dateOf(key: string): string {
   return `${key.replace("-", "/")}/01`;
 }
 
-/** Query terms of a facet: `from:"…"`, `label:"…"`, or `after:` and `before:` around the month. */
+function yearAfter(year: string): string {
+  return String(Number(year) + 1).padStart(4, "0");
+}
+
+/** Query terms of a facet: `from:"…"`, `label:"…"`, the flag, or `after:` and `before:` around the period. */
 export function facetTerms(f: Facet): string[] {
   if (f.kind === "sender") return [`from:"${clean(f.value)}"`];
   if (f.kind === "label") return [`label:"${clean(f.value)}"`];
+  if (f.kind === "flag") return [f.value];
+  if (f.kind === "year") return /^\d{4}$/.test(f.value) ? [`after:${f.value}/01/01`, `before:${yearAfter(f.value)}/01/01`] : [];
   const next = nextMonth(f.value);
   if (!next) return [];
   return [`after:${dateOf(f.value)}`, `before:${dateOf(next)}`];
@@ -139,10 +151,27 @@ export function toggleFacet(query: string, f: Facet): string {
   return hasFacet(query, f) ? removeFacet(query, f) : addFacet(query, f);
 }
 
+/** Removes the month and year filters of the query. */
+export function withoutPeriod(query: string): string {
+  return facetChips(query)
+    .filter(isPeriod)
+    .reduce((q, f) => removeFacet(q, f), query);
+}
+
+/** Replaces the period of the query; null: every date. */
+export function setPeriod(query: string, period: Facet | null): string {
+  const q = withoutPeriod(query);
+  return period ? addFacet(q, period) : q;
+}
+
+export function isPeriod(f: Facet): boolean {
+  return f.kind === "month" || f.kind === "year";
+}
+
 const QUOTED_RE = /^(from|label):"([^"]+)"$/i;
 const DATE_RE = /^(after|before):(\d{4})\/(\d{2})\/01$/i;
 
-/** Sender, month and label facets of the query (the forms `facetTerms` writes), in query order. */
+/** Facets of the query (the forms `facetTerms` writes), in query order. */
 export function facetChips(query: string): Facet[] {
   const s = scan(query);
   if (s.topLevelOr) return [];
@@ -161,11 +190,17 @@ export function facetChips(query: string): Facet[] {
       if (value) out.push({ kind: (quoted[1] ?? "").toLowerCase() === "from" ? "sender" : "label", value });
       continue;
     }
+    const flag = FLAGS.find((x) => x === term.toLowerCase());
+    if (flag) {
+      out.push({ kind: "flag", value: flag });
+      continue;
+    }
     const date = DATE_RE.exec(term);
     if (!date || (date[1] ?? "").toLowerCase() !== "after") continue;
     const key = `${date[2]}-${date[3]}`;
     const next = nextMonth(key);
     if (next && befores.has(next)) out.push({ kind: "month", value: key });
+    else if (date[3] === "01" && befores.has(`${yearAfter(date[2] ?? "")}-01`)) out.push({ kind: "year", value: date[2] ?? "" });
   }
   return out;
 }
@@ -182,29 +217,31 @@ export function monthLabel(key: string, locale: string, month: "long" | "short" 
   }
 }
 
+export interface PeriodYear {
+  year: string;
+  /** Messages of the year, null when the counts do not cover all of it. */
+  count: number | null;
+  /** Months with messages, newest first. */
+  months: StatisticsBucket[];
+}
+
 /**
- * Bars of the month strip: the newest `window` months up to the latest one with messages,
- * chronological (newest last), months without messages filled with 0. Invalid keys are ignored.
+ * Years and months offered by the period filter, newest first. `complete` is false when the
+ * backend cut the oldest months: the years from `firstYear` on are then offered without a count.
  */
-export function monthStrip(buckets: readonly StatisticsBucket[], window: number): StatisticsBucket[] {
-  const counts = new Map<string, number>();
-  let latest: { y: number; m: number } | null = null;
-  let earliest: { y: number; m: number } | null = null;
-  const index = (p: { y: number; m: number }) => p.y * 12 + (p.m - 1);
+export function periodYears(buckets: readonly StatisticsBucket[], complete: boolean, firstYear: number | null): PeriodYear[] {
+  const byYear = new Map<number, StatisticsBucket[]>();
   for (const b of buckets) {
     const p = parseMonth(b.key);
-    if (!p) continue;
-    counts.set(b.key, (counts.get(b.key) ?? 0) + b.count);
-    if (!latest || index(p) > index(latest)) latest = p;
-    if (!earliest || index(p) < index(earliest)) earliest = p;
+    if (p && b.count > 0) byYear.set(p.y, [...(byYear.get(p.y) ?? []), b]);
   }
-  if (!latest || !earliest) return [];
-  const last = index(latest);
-  const first = Math.max(index(earliest), last - Math.max(1, window) + 1);
-  const out: StatisticsBucket[] = [];
-  for (let i = first; i <= last; i++) {
-    const key = monthKey(Math.floor(i / 12), (i % 12) + 1);
-    out.push({ key, count: counts.get(key) ?? 0 });
-  }
-  return out;
+  const known = [...byYear.keys()].sort((a, b) => b - a);
+  const oldest = known[known.length - 1];
+  if (oldest === undefined) return [];
+  const years = known.map((y): PeriodYear => {
+    const months = (byYear.get(y) ?? []).sort((a, b) => (a.key < b.key ? 1 : -1));
+    return { year: String(y), count: complete || y !== oldest ? months.reduce((n, b) => n + b.count, 0) : null, months };
+  });
+  if (!complete && firstYear !== null) for (let y = oldest - 1; y >= firstYear; y--) years.push({ year: String(y), count: null, months: [] });
+  return years;
 }

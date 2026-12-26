@@ -30,6 +30,11 @@ export const SearchIcon = (p: IconProps) => (
     <path d="M10.5 10.5 14 14" />
   </Svg>
 );
+export const FilterIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M2 4.5h12M4.5 8h7M6.75 11.5h2.5" />
+  </Svg>
+);
 export const CloseIcon = (p: IconProps) => (
   <Svg {...p}>
     <path d="M4 4l8 8M12 4l-8 8" />
@@ -231,12 +236,6 @@ export const DashIcon = (p: IconProps) => (
 export const ChevronRightIcon = (p: IconProps) => (
   <Svg {...p}>
     <path d="M6 4l4 4-4 4" />
-  </Svg>
-);
-export const ChartIcon = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M2.5 13.5h11" />
-    <path d="M4.5 11V8M8 11V4.5M11.5 11V6.5" />
   </Svg>
 );
 /** Dynamic folder (saved search): a folder with a magnifying glass. */

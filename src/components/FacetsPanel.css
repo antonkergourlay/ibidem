@@ -1,34 +1,39 @@
-/* Facets panel (senders, months, labels of the results) and the chips of the active filters. */
+/* Facets panel (quick filters, period, senders and labels of the results) and the chips of the active filters. */
 
-.list-facets {
+.btn.list-facets {
   height: 32px;
-  padding: 0 8px;
-  gap: 5px;
-  color: var(--text-2);
+  padding: 0 11px;
+  gap: 7px;
+  border-radius: var(--radius-pill);
+  color: var(--text);
   font-size: var(--fs-s);
 }
-.list-facets:hover {
-  color: var(--text);
+.btn.list-facets[aria-pressed="true"] {
+  background: var(--selected-strong);
+  border-color: transparent;
 }
-.list-facets[aria-pressed="true"] {
-  background: var(--accent-soft);
-  color: var(--accent);
+.list-facets-count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--c-blue);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
 }
-@container list (max-width: 560px) {
-  .list-facets-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
+:root[data-theme="dark"] .list-facets-count {
+  color: #161616;
 }
 
+/* The panel scrolls inside: some messages always stay visible under it. */
 .facets {
-  flex: none;
-  max-height: 42%;
+  flex: 0 1 auto;
+  min-height: 120px;
+  max-height: 62%;
   overflow: auto;
-  padding: 16px 18px 18px 26px;
+  padding: 14px 18px 18px 26px;
   border-bottom: 1px solid var(--border);
   background: var(--surface-2);
   font-size: var(--fs-s);
@@ -38,18 +43,27 @@
 }
 .facet-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
-  gap: 20px 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px 28px;
   transition: opacity 0.12s;
+}
+@container list (min-width: 460px) {
+  .facet-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+  }
+  .facet-group-wide {
+    grid-area: 1 / 2 / span 2;
+  }
 }
 .facet-group {
   min-width: 0;
 }
 .facet-group h3 {
-  margin: 0 0 6px;
-  font-size: var(--fs-xs);
+  margin: 0 0 7px;
+  font-size: var(--fs-s);
   font-weight: 600;
-  color: var(--text-3);
+  color: var(--text);
 }
 .facet-none,
 .facet-error {
@@ -58,6 +72,16 @@
 }
 .facet-error {
   color: var(--danger);
+}
+.facet-period {
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  font-size: var(--fs-s);
+  text-overflow: ellipsis;
 }
 
 .facet-list,
@@ -68,25 +92,23 @@
 }
 .facet-item {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  width: 100%;
-  padding: 4px 6px;
+  align-items: center;
+  gap: 9px;
+  width: calc(100% + 16px);
+  min-height: 30px;
+  margin: 0 -8px;
+  padding: 4px 8px;
   border: 0;
   border-radius: var(--radius-s);
   background: transparent;
-  color: var(--text);
-  font: inherit;
   text-align: left;
-  cursor: pointer;
 }
 .facet-item:hover {
   background: var(--hover);
 }
-.facet-item[aria-pressed="true"],
-.facet-label[aria-pressed="true"] {
-  background: var(--accent-soft);
-  color: var(--accent);
+.facet-item[aria-pressed="true"] {
+  background: var(--selected-strong);
+  font-weight: 600;
 }
 .facet-name {
   flex: 1;
@@ -97,81 +119,61 @@
 }
 .facet-count {
   flex: none;
-  color: var(--text-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.facet-strip {
-  display: flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 56px;
-  padding: 0 2px;
-  border-bottom: 1px solid var(--border-strong);
-}
-.facet-bar {
-  display: flex;
-  align-items: flex-end;
-  flex: 1;
-  min-width: 4px;
-  max-width: 18px;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.facet-bar:disabled {
-  cursor: default;
-}
-.facet-bar-fill {
-  display: block;
-  width: 100%;
-  height: max(var(--bar, 0%), 2px);
-  border-radius: 2px 2px 0 0;
-  background: var(--accent);
-  opacity: 0.55;
-}
-.facet-bar:disabled .facet-bar-fill {
-  height: 2px;
-  background: var(--border-strong);
-}
-.facet-bar:hover:not(:disabled) .facet-bar-fill,
-.facet-bar:focus-visible .facet-bar-fill {
-  opacity: 1;
-}
-.facet-bar[aria-pressed="true"] .facet-bar-fill {
-  opacity: 1;
-  box-shadow: 0 0 0 1px var(--accent);
-}
-.facet-strip-axis {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 3px;
   color: var(--text-3);
-  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
 }
 
 .facet-label-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 6px;
+}
+.facet-flags {
+  margin-bottom: 18px;
+}
+.facet-label-list > li {
+  min-width: 0;
+  max-width: 100%;
 }
 .facet-label {
   display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
+  align-items: center;
+  gap: 7px;
   max-width: 100%;
-  padding: 1px 8px;
-  border: 1px solid var(--border);
+  min-height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
   background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
+}
+.facet-label > svg {
+  flex: none;
 }
 .facet-label:hover {
   background: var(--hover);
+}
+.facet-label[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--selected-strong);
+  font-weight: 600;
+}
+.facet-clear {
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-s);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.facet-clear:hover {
+  color: var(--text);
+}
+.facet-group .facet-clear {
+  margin: 4px -6px 0;
 }
 
 .facet-chips {
@@ -180,21 +182,23 @@
   gap: 6px;
   flex: none;
   margin: 0;
-  padding: 8px 18px 8px 26px;
+  padding: 9px 18px 9px 22px;
   list-style: none;
   border-bottom: 1px solid var(--border);
 }
 .facet-chip {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
   max-width: 100%;
   height: 26px;
-  padding: 0 4px 0 11px;
+  padding: 0 4px 0 10px;
   border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--selected-strong);
   font-size: var(--fs-s);
+}
+.facet-chip > svg {
+  flex: none;
 }
 .facet-chip-text {
   overflow: hidden;
@@ -214,5 +218,5 @@
   cursor: pointer;
 }
 .facet-chip-remove:hover {
-  background: var(--selected-strong);
+  background: var(--border-strong);
 }

@@ -17,7 +17,7 @@ import { Highlighted } from "./Highlighted";
 import { LabelDots, TagDots } from "./AnnotationBits";
 import { ContextMenu, type MenuEntry } from "./ContextMenu";
 import { FacetChips, FacetsPanel, FacetsToggle } from "./FacetsPanel";
-import { ChevronDownIcon, CloseIcon, DynamicFolderIcon, FolderIcon, FolderPlusIcon, MeaningIcon, PaperclipIcon, StarIcon } from "./Icons";
+import { CloseIcon, DynamicFolderIcon, FolderIcon, FolderPlusIcon, MeaningIcon, PaperclipIcon, StarIcon } from "./Icons";
 import { MailboxWarnings } from "./MailboxState";
 import { SearchWarnings } from "./SearchBar";
 import "./MessageList.css";
@@ -202,8 +202,7 @@ function SaveToFolder() {
         }}
       >
         <FolderPlusIcon />
-        <span className="list-save-label">{t("list.saveToFolder")}</span>
-        <ChevronDownIcon size={12} />
+        {t("list.save")}
       </button>
       {menu && <ContextMenu x={menu.x} y={menu.y} label={t("list.saveToFolder")} entries={entries()} onClose={() => setMenu(null)} />}
     </>
@@ -237,16 +236,14 @@ function ListHeader() {
           : ""}
       </span>
       <span className="list-head-spacer" />
-      {activeQuery && status === "ready" && total > 0 && <SaveToFolder />}
       {(status === "ready" || status === "loading") && <FacetsToggle />}
-      <label className="list-sort">
-        <span>{t("list.sort")}</span>
-        <select value={sort} onChange={(e) => setSort(e.target.value as SortOrder)} data-testid="sort-select">
-          <option value="date_desc">{t("sort.date_desc")}</option>
-          <option value="date_asc">{t("sort.date_asc")}</option>
-          <option value="relevance">{t("sort.relevance")}</option>
-        </select>
-      </label>
+      <span className="list-head-break" />
+      <select className="list-sort" aria-label={t("list.sort")} title={t("list.sort")} value={sort} onChange={(e) => setSort(e.target.value as SortOrder)} data-testid="sort-select">
+        <option value="date_desc">{t("sort.date_desc")}</option>
+        <option value="date_asc">{t("sort.date_asc")}</option>
+        <option value="relevance">{t("sort.relevance")}</option>
+      </select>
+      {activeQuery && status === "ready" && total > 0 && <SaveToFolder />}
     </div>
   );
 }

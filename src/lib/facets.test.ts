@@ -5,9 +5,10 @@ import {
   facetTerms,
   hasFacet,
   monthLabel,
-  monthStrip,
   nextMonth,
+  periodYears,
   removeFacet,
+  setPeriod,
   toggleFacet,
   type Facet,
 } from "./facets";
@@ -103,39 +104,39 @@ describe("facetChips", () => {
   });
 });
 
-describe("monthStrip", () => {
-  it("orders the months chronologically, fills the gaps and keeps the newest window", () => {
-    const strip = monthStrip(
-      [
-        { key: "2026-03", count: 4 },
-        { key: "2025-12", count: 1 },
-        { key: "2026-01", count: 2 },
-      ],
-      24,
-    );
-    expect(strip).toEqual([
-      { key: "2025-12", count: 1 },
-      { key: "2026-01", count: 2 },
-      { key: "2026-02", count: 0 },
-      { key: "2026-03", count: 4 },
+describe("quick filters and period", () => {
+  it("reads and writes the quick filters", () => {
+    expect(addFacet("atlas", { kind: "flag", value: "is:unread" })).toBe("atlas is:unread");
+    expect(facetChips("is:unread atlas HAS:attachment -is:starred")).toEqual([
+      { kind: "flag", value: "is:unread" },
+      { kind: "flag", value: "has:attachment" },
     ]);
   });
 
-  it("caps the strip to the newest months and ignores invalid keys", () => {
-    const strip = monthStrip(
-      [
-        { key: "2020-01", count: 9 },
-        { key: "2026-03", count: 4 },
-        { key: "nonsense", count: 3 },
-      ],
-      3,
-    );
-    expect(strip).toEqual([
-      { key: "2026-01", count: 0 },
-      { key: "2026-02", count: 0 },
+  it("replaces the period instead of adding a second one", () => {
+    const year: Facet = { kind: "year", value: "2025" };
+    const q = setPeriod("atlas after:2026/03/01 before:2026/04/01", year);
+    expect(q).toBe("atlas after:2025/01/01 before:2026/01/01");
+    expect(facetChips(q)).toEqual([year]);
+    expect(setPeriod(q, march)).toBe("atlas after:2026/03/01 before:2026/04/01");
+    expect(setPeriod(q, null)).toBe("atlas");
+    // January is not a year
+    expect(facetChips("after:2025/01/01 before:2025/02/01")).toEqual([{ kind: "month", value: "2025-01" }]);
+  });
+
+  it("lists the years and their months, newest first", () => {
+    const buckets = [
+      { key: "2025-12", count: 1 },
+      { key: "2026-01", count: 2 },
       { key: "2026-03", count: 4 },
-    ]);
-    expect(monthStrip([], 24)).toEqual([]);
+      { key: "nonsense", count: 3 },
+    ];
+    const years = periodYears(buckets, true, 2010);
+    expect(years.map((y) => [y.year, y.count])).toEqual([["2026", 6], ["2025", 1]]);
+    expect(years[0]?.months.map((m) => m.key)).toEqual(["2026-03", "2026-01"]);
+    // counts cut by the backend: the older years are offered without a number
+    expect(periodYears(buckets, false, 2023).map((y) => [y.year, y.count])).toEqual([["2026", 6], ["2025", null], ["2024", null], ["2023", null]]);
+    expect(periodYears([], true, null)).toEqual([]);
   });
 });
 

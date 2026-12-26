@@ -1024,8 +1024,8 @@ test.describe("Facets, attachment text and similar messages (v0.6)", () => {
     await gotoApp(page);
     await page.getByTestId("facets-toggle").click();
     const panel = page.getByTestId("facets-panel");
-    await expect(panel.getByRole("heading", { name: "Top senders" })).toBeVisible();
-    await expect(panel.getByTestId("facet-month").first()).toBeVisible();
+    await expect(panel.getByRole("heading", { name: "Senders" })).toBeVisible();
+    await expect(panel.getByTestId("facet-period")).toBeVisible();
     await expect(panel.getByTestId("facet-label").first()).toBeVisible();
 
     const sender = panel.getByTestId("facet-sender").first();

@@ -29,15 +29,7 @@
   font-variant-numeric: tabular-nums;
 }
 .list-sort {
-  display: flex;
-  align-items: center;
-  gap: 6px;
   min-width: 0;
-  margin-left: auto;
-}
-.list-sort select {
-  min-width: 0;
-  text-overflow: ellipsis;
   height: 32px;
   padding: 0 4px;
   border: 0;
@@ -45,11 +37,35 @@
   background: transparent;
   color: var(--text-2);
   font-size: var(--fs-s);
+  text-overflow: ellipsis;
 }
-
-.list-sort select:hover {
+.list-sort:hover {
   background: var(--hover);
   color: var(--text);
+}
+/* One line when the column is wide, else the count and the filter above the sort and the folder. */
+.list-head-break {
+  display: none;
+  flex-basis: 100%;
+}
+@container list (max-width: 459px) {
+  .list-head-break {
+    display: block;
+  }
+  .list-sort {
+    margin-left: -8px;
+  }
+  .list-save {
+    margin-left: auto;
+  }
+}
+@container list (max-width: 299px) {
+  .list-save svg {
+    display: none;
+  }
+  .btn.list-save {
+    padding: 0 4px;
+  }
 }
 
 .list-scroll {
@@ -203,15 +219,6 @@
 .list-head > * {
   white-space: nowrap;
 }
-@media (max-width: 1100px) {
-  .list-sort > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-}
 
 /* Header: multiple selection and "Save to folder" */
 .list {
@@ -239,9 +246,9 @@
   border-radius: var(--radius-pill);
   color: inherit;
 }
-.list-save {
+.btn.list-save {
   height: 32px;
-  padding: 0 8px;
+  padding: 0 6px;
   gap: 5px;
   color: var(--text-2);
   font-size: var(--fs-s);
@@ -253,25 +260,6 @@
 .row .tag-dots {
   margin-right: 2px;
 }
-@container list (max-width: 560px) {
-  .list-save-label,
-  .list-sort > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-}
-
-/* Narrow list: the sort goes on its own line, under the count. */
-@container list (max-width: 300px) {
-  .list-sort {
-    flex-basis: 100%;
-    margin-left: -8px;
-  }
-}
-
 /* Search match found only in the text of an attachment (v0.6). */
 .row-att-match {
   display: inline-flex;

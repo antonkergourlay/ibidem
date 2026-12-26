@@ -45,18 +45,23 @@ describe("facets panel", () => {
     expect(screen.queryByTestId("facets-panel")).toBeNull();
   });
 
-  it("shows the top senders, the months and the labels of the current query with their counts", async () => {
+  it("shows the senders, the dates and the labels of the current query with their counts", async () => {
     const stats = vi.spyOn(mockApi, "getStatistics");
     const panel = await openPanel();
     await waitFor(() => expect(within(panel).getAllByTestId("facet-sender").length).toBeGreaterThan(0));
     const senders = within(panel).getAllByTestId("facet-sender");
-    expect(senders.length).toBeLessThanOrEqual(10);
+    expect(senders).toHaveLength(5);
     expect(senders[0]).toHaveTextContent(/@/);
     expect(senders[0]?.querySelector(".facet-count")?.textContent).toMatch(/^\d+$/);
-    const months = within(panel).getAllByTestId("facet-month");
-    expect(months.length).toBeGreaterThan(0);
-    // the newest month is on the right and its count is in the tooltip
-    expect(months[months.length - 1]?.getAttribute("title")).toMatch(/\d+ messages?$/);
+    fireEvent.click(within(panel).getByTestId("facet-more-senders"));
+    expect(within(panel).getAllByTestId("facet-sender").length).toBeGreaterThan(5);
+    const dates = [...(within(panel).getByTestId("facet-period") as HTMLSelectElement).options].map((o) => o.textContent);
+    expect(dates[0]).toBe("Any date");
+    expect(dates[1]).toMatch(/^All of \d{4} \(\d+\)$/);
+    expect(dates[2]).toMatch(/^[A-Z][a-z]+ \d{4} \(\d+\)$/);
+    // the labels of the user come first, the automatic ones behind "More labels"
+    expect(within(panel).getAllByTestId("facet-label")[0]).toHaveTextContent("Projects/Atlas");
+    fireEvent.click(within(panel).getByTestId("facet-more-labels"));
     const labels = within(panel).getAllByTestId("facet-label");
     expect(labels.some((l) => l.textContent?.includes("Category Promotions"))).toBe(true);
     // the technical "Opened" label is never offered
@@ -64,6 +69,30 @@ describe("facets panel", () => {
     const groups = stats.mock.calls.map((c) => c[2]).sort();
     expect(groups).toEqual(["label", "month", "sender"]);
     expect(stats.mock.calls.every((c) => c[1] === "")).toBe(true);
+  });
+
+  it("quick filters: unread with an attachment, shown as active, counted on the button, then all cleared", async () => {
+    const panel = await openPanel();
+    const total = useStore.getState().total;
+    const flag = (name: string) => within(panel).getByRole("button", { name });
+    await act(async () => {
+      fireEvent.click(flag("Unread"));
+    });
+    await waitFor(() => expect(useStore.getState().activeQuery).toBe("is:unread"));
+    await act(async () => {
+      fireEvent.click(flag("With attachment"));
+    });
+    await waitFor(() => expect(useStore.getState().activeQuery).toBe("is:unread has:attachment"));
+    expect(flag("Unread")).toHaveAttribute("aria-pressed", "true");
+    expect(flag("Starred")).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByTestId("facets-toggle")).toHaveTextContent("Filter2");
+    expect(screen.getAllByTestId("facet-chip").map((c) => c.textContent)).toEqual(["Unread", "With attachment"]);
+    await act(async () => {
+      fireEvent.click(screen.getByTestId("facets-clear"));
+    });
+    await waitFor(() => expect(useStore.getState().total).toBe(total));
+    expect(useStore.getState().activeQuery).toBe("");
+    expect(screen.queryByTestId("facet-chip")).toBeNull();
   });
 
   it("clicking a sender narrows the query with from:, shows a chip, and removing the chip restores the results", async () => {
@@ -94,19 +123,22 @@ describe("facets panel", () => {
     expect(screen.queryByTestId("facet-chip")).toBeNull();
   });
 
-  it("a month adds an after:/before: range, a label adds label:, both combined with AND", async () => {
+  it("a month adds an after:/before: range, a year replaces it, a label adds label:", async () => {
     const panel = await openPanel();
-    await waitFor(() => expect(within(panel).getAllByTestId("facet-month").length).toBeGreaterThan(0));
-    const month = within(panel)
-      .getAllByTestId("facet-month")
-      .filter((b) => !(b as HTMLButtonElement).disabled)
-      .pop();
-    if (!month) throw new Error("month expected");
+    const select = await within(panel).findByTestId("facet-period");
+    const month = [...(select as HTMLSelectElement).options].find((o) => o.value.length === 7)?.value ?? "";
     await act(async () => {
-      fireEvent.click(month);
+      fireEvent.change(select, { target: { value: month } });
     });
     await waitFor(() => expect(useStore.getState().activeQuery).toMatch(/^after:\d{4}\/\d{2}\/01 before:\d{4}\/\d{2}\/01$/));
-    expect(screen.getByTestId("facet-chip")).toHaveTextContent(/^Month: [A-Z][a-z]+ \d{4}/);
+    expect(screen.getByTestId("facet-chip")).toHaveTextContent(/^[A-Z][a-z]+ \d{4}$/);
+    expect(select).toHaveValue(month);
+    const year = month.slice(0, 4);
+    await act(async () => {
+      fireEvent.change(select, { target: { value: year } });
+    });
+    await waitFor(() => expect(useStore.getState().activeQuery).toBe(`after:${year}/01/01 before:${Number(year) + 1}/01/01`));
+    expect(screen.getByTestId("facet-chip")).toHaveTextContent(year);
 
     await act(async () => {
       await useStore.getState().runSearch("atlas");
@@ -136,7 +168,7 @@ describe("facets panel", () => {
     const empty: Statistics = { total: 0, group_by: "sender", buckets: [] };
     vi.spyOn(mockApi, "getStatistics").mockResolvedValue(empty);
     const panel = await openPanel();
-    await waitFor(() => expect(within(panel).getAllByText("None")).toHaveLength(3));
+    await waitFor(() => expect(within(panel).getAllByText("None")).toHaveLength(2));
   });
 });
 
