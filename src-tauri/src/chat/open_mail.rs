@@ -12,8 +12,6 @@ const POINTERS: &[&str] = &[
     "cet e-mail",
     "ce courriel",
     "ce message",
-    "ce fil",
-    "cet echange",
     "mail ouvert",
     "email ouvert",
     "e-mail ouvert",
@@ -46,7 +44,6 @@ const POINTERS: &[&str] = &[
     "this e-mail",
     "this mail",
     "this message",
-    "this thread",
     "this attachment",
     "open email",
     "open e-mail",
@@ -63,6 +60,39 @@ const POINTERS: &[&str] = &[
     "on my screen",
     "on the screen",
     "this one",
+];
+
+/// Words that point at its whole conversation. "Cette conversation" is that one too: the chat
+/// itself is seldom the subject of a question.
+const THREAD_POINTERS: &[&str] = &[
+    "ce fil",
+    "le fil",
+    "du fil",
+    "cet echange",
+    "ces echange",
+    "l'echange",
+    "cette conversation",
+    "la conversation",
+    "toute la discussion",
+    "conversation ouverte",
+    "conversation entiere",
+    "this thread",
+    "the thread",
+    "whole thread",
+    "this conversation",
+    "the conversation",
+    "whole conversation",
+    "this exchange",
+];
+
+const SUMMARY_WORDS: &[&str] = &[
+    "resume",
+    "resumer",
+    "synthese",
+    "summarise",
+    "summarize",
+    "summary",
+    "sum up",
 ];
 
 /// Lowercase, without accents, with simple apostrophes and single spaces.
@@ -87,9 +117,22 @@ fn plain(text: &str) -> String {
 
 /// The question names the open email ("summarise this email", "le mail sur lequel je suis").
 pub(super) fn points_at_it(question: &str) -> bool {
+    has(question, POINTERS) || points_at_its_thread(question)
+}
+
+/// The question names the conversation of the open email ("résume tout le fil").
+pub(super) fn points_at_its_thread(question: &str) -> bool {
+    has(question, THREAD_POINTERS)
+}
+
+pub(super) fn asks_a_summary(question: &str) -> bool {
+    has(question, SUMMARY_WORDS)
+}
+
+fn has(question: &str, list: &[&str]) -> bool {
     let text = plain(question);
     let letter = |c: Option<char>| c.is_some_and(char::is_alphanumeric);
-    POINTERS.iter().any(|words| {
+    list.iter().any(|words| {
         text.match_indices(words).any(|(at, found)| {
             let before = text.get(..at).and_then(|t| t.chars().next_back());
             let after = text.get(at + found.len()..).unwrap_or_default();

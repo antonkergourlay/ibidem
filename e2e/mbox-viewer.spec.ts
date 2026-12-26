@@ -1600,6 +1600,33 @@ test.describe("Narrow columns", () => {
     });
   }
 
+  // 900 px is the narrowest the window goes
+  for (const width of [900, 1280]) {
+    test(`a whole conversation is summarised with its sources, window of ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 760 });
+      await page.addInitScript(() => localStorage.setItem("mbox-viewer.columns", JSON.stringify({ sidebar: 200, list: null, chat: 280 })));
+      await gotoApp(page);
+      await page.getByTestId("message-row").filter({ hasText: "Soccer game" }).first().click();
+      expect(await stickingOut(page, ".msg-tools")).toEqual([]);
+      await page.getByTestId("summarise-thread").click();
+      await expect(page.getByTestId("chat-copy")).toBeVisible();
+      expect(await stickingOut(page, ".chat")).toEqual([]);
+      expect(await stickingOut(page, ".msg-tools")).toEqual([]);
+      // a selected passage is copied with its source in full
+      const copied = await page.locator(".chat-text li").last().evaluate((li) => {
+        const range = document.createRange();
+        range.selectNodeContents(li);
+        const selection = window.getSelection()!;
+        selection.removeAllRanges();
+        selection.addRange(range);
+        const data = new DataTransfer();
+        li.dispatchEvent(new ClipboardEvent("copy", { clipboardData: data, bubbles: true, cancelable: true }));
+        return data.getData("text/plain");
+      });
+      expect(copied).toMatch(/ \[email from .+Soccer game.+\]$/);
+    });
+  }
+
   test("the button that deletes is red, the menu button of a row stands out from the row", async ({ page }) => {
     await gotoApp(page);
     const background = (selector: string) => page.locator(selector).first().evaluate((e) => getComputedStyle(e).backgroundColor);

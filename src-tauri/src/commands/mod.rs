@@ -936,6 +936,7 @@ pub async fn chat_ask(
     text: String,
     open_mail: Option<u64>,
     summary: bool,
+    thread: bool,
     french: bool,
 ) -> Result<crate::chat::engine::Answer> {
     let state = state.inner().clone();
@@ -948,6 +949,7 @@ pub async fn chat_ask(
             text: &text,
             open_mail,
             summary,
+            thread,
             french,
         };
         chat.ask(&state, &question, &mut |progress| {

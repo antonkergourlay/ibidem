@@ -284,6 +284,12 @@ export const SummaryIcon = (p: IconProps) => (
     <path d="M2.5 4h11M2.5 8h7.5M2.5 12h4.5" />
   </Svg>
 );
+/** Summary of a whole conversation: two messages, one behind the other. */
+export const ThreadIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M5 3h8.5v6.5M2.5 5.5h8.5v7H2.5zM5 8.25h3.5M5 10.25h2" />
+  </Svg>
+);
 /** Chat: send. */
 export const ArrowUpIcon = (p: IconProps) => (
   <Svg {...p}>

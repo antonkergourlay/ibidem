@@ -1213,7 +1213,7 @@ mirrored in `src/api/types.ts` (`Chat*`).
 | Command | Parameters | Result |
 |---|---|---|
 | `chat_status` | | `ChatStatus` (never an error when Ollama is off: `running: false`). `installed`: `chat_open_ollama` can start it. `engine_size`: bytes of Ollama itself, downloaded by `chat_pull` when it is missing; `null` where Ibidem cannot install it |
-| `chat_ask` | `session`, `mailboxId`, `model`, `text`, `openMail`, `summary`, `french` | `ChatAnswer`. `summary: true`: a full summary of `openMail`, `partial` when that email is too long to be read whole; errors `ollama_unreachable`, `chat_model_missing`, `chat_model_no_tools`, `chat_busy`, `chat_failed`, `mailbox_not_ready` |
+| `chat_ask` | `session`, `mailboxId`, `model`, `text`, `openMail`, `summary`, `thread`, `french` | `ChatAnswer`. `summary: true`: a full summary of `openMail`, `partial` when that email is too long to be read whole; with `thread: true`, of its whole conversation, `partial` when emails were shortened or left out; errors `ollama_unreachable`, `chat_model_missing`, `chat_model_no_tools`, `chat_busy`, `chat_failed`, `mailbox_not_ready` |
 | `chat_stop`, `chat_reset` | `session` | nothing |
 | `chat_pull` | `model` | installs Ollama when it is missing, starts it, downloads the model: `true`, or `false` when cancelled; errors `chat_download_failed`, `chat_engine_failed`, `chat_no_space`, `chat_model_missing`, `chat_busy`, `ollama_unreachable`. What was downloaded is kept for the next call |
 | `person_summaries` | `mailboxId` | `Record<address, PersonSummary>`: the sentences already written (`{ text, model, messages }`), empty when there is none |
@@ -1242,6 +1242,12 @@ The open email (`openMail`, `chat/open_mail.rs`): when the question points at it
 mail ouvert"), the app runs `read_mail` on it before the model speaks, with its `step`; otherwise the
 model is only told which email is open. For a summary the model has no tools and gets as much of the
 email as the context window holds.
+
+A whole conversation (`chat/thread_full.rs`): its emails, oldest first, without the quoted passages, in
+at most 12 parts, as for a person. Steps: `read_thread` (subject, number of emails), then `read_part`
+(`2/3`) when there are several. The references are checked by `chat/sources.rs`. Only the summary stays
+in the session, not the emails. A typed question that names the conversation gets its emails, or this
+summary when it asks for one.
 
 `[M12]` in `text` is the email `number: 12` of `sources` (`{ number, key, date, from, subject, file? }`,
 `file` = `{ index, name }` of an attached file; `key` = the annotation key, which a new index does

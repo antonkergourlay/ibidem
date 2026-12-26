@@ -5,10 +5,11 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import type { ChatSource, ChatStep } from "../api";
 import { getApi } from "../api";
-import { activeModel, useChat, type ChatMessage } from "../chatStore";
+import { activeModel, useChat, type ChatMessage, type SummaryOf } from "../chatStore";
 import { useDictation } from "../dictationStore";
 import { getLocale, t, tn } from "../i18n";
 import { displaySubject } from "../lib/backendText";
+import { copyWithSources, sourceText, withSources } from "../lib/citations";
 import { modelLabel, parseAnswer, plainAnswer, type Inline } from "../lib/chatText";
 import { formatDate, formatDecimalSize } from "../lib/format";
 import { useStore } from "../store";
@@ -361,7 +362,7 @@ function Conversation() {
                 {m.text}
               </p>
             ) : (
-              <AnswerView key={m.id} message={m} summary={(messages[i - 1]?.summaryOf ?? null) !== null} last={i === messages.length - 1} />
+              <AnswerView key={m.id} message={m} summary={messages[i - 1]?.summaryOf ?? null} last={i === messages.length - 1} />
             ),
           )
         )}
@@ -384,7 +385,7 @@ function Examples() {
   const { ask, summariseOpenMail } = useChat.getState();
   const mailOpen = useStore((s) => s.openId !== null && s.detailStatus === "ready");
   const examples: { text: string; color: string; run?: () => Promise<void> }[] = [
-    ...(mailOpen ? [{ text: t("chat.example.open"), color: "var(--ai)", run: summariseOpenMail }] : []),
+    ...(mailOpen ? [{ text: t("chat.example.open"), color: "var(--ai)", run: () => summariseOpenMail() }] : []),
     { text: t("chat.example.invoice"), color: "var(--c-green)" },
     { text: t("chat.example.sender"), color: "var(--c-pink)" },
     ...(mailOpen ? [] : [{ text: t("chat.example.meeting"), color: "var(--c-amber)" }]),
@@ -431,6 +432,12 @@ function stepText(step: ChatStep): string {
   switch (step.tool) {
     case "read_mail":
       return t("chat.step.read_mail", { detail });
+    case "read_thread":
+      return t("chat.step.read_thread", { detail });
+    case "read_part": {
+      const [part = "", parts = ""] = detail.split("/");
+      return t("chat.step.read_part", { part, parts });
+    }
     case "find_contact":
       return t("chat.step.find_contact", { detail });
     case "count_mail":
@@ -440,13 +447,19 @@ function stepText(step: ChatStep): string {
   }
 }
 
+/** The text of an answer with its sources in full; those of an answer without references follow it. */
+function answerToCopy(m: ChatMessage): string {
+  const text = plainAnswer(withSources(m.text, m.sources));
+  return m.sources.some((s) => s.cited) ? text : [text.trim(), ...m.sources.map(sourceText)].join("\n\n");
+}
+
 function openSource(id: number) {
   const s = useStore.getState();
   if (s.peopleOpen) s.closePeople();
   void s.openMessage(id);
 }
 
-function AnswerView({ message: m, summary, last }: { message: ChatMessage; summary: boolean; last: boolean }) {
+function AnswerView({ message: m, summary, last }: { message: ChatMessage; summary: SummaryOf | null; last: boolean }) {
   const retry = useChat((s) => s.retry);
   const working = m.state === "working";
   const numbers = new Map(m.sources.map((s, i) => [s.reference, { n: i + 1, source: s }]));
@@ -469,7 +482,7 @@ function AnswerView({ message: m, summary, last }: { message: ChatMessage; summa
       {working && m.text === "" && <p className="chat-working">{t("chat.working")}</p>}
       {m.state === "stopped" && <p className="chat-note">{t("chat.stopped")}</p>}
       {m.cut && <p className="chat-note">{t("chat.cut")}</p>}
-      {m.partial && <p className="chat-note">{t("chat.summarise.partial")}</p>}
+      {m.partial && <p className="chat-note">{t(summary?.thread ? "chat.summarise.threadPartial" : "chat.summarise.partial")}</p>}
       {m.state === "error" && (
         <div className="chat-error" role="alert">
           <p>{m.error}</p>
@@ -480,8 +493,8 @@ function AnswerView({ message: m, summary, last }: { message: ChatMessage; summa
           )}
         </div>
       )}
-      {summary && m.text !== "" && !working && (
-        <button type="button" className="chat-copy" onClick={() => void useStore.getState().copySummary(plainAnswer(m.text))} data-testid="chat-copy">
+      {summary !== null && m.text !== "" && !working && (
+        <button type="button" className="chat-copy" onClick={() => void useStore.getState().copySummary(answerToCopy(m))} data-testid="chat-copy">
           <CopyIcon size={13} />
           {t("reader.copyShort")}
         </button>
@@ -523,24 +536,33 @@ function AnswerText({ text, numbers, working }: { text: string; numbers: Numbers
             const known = numbers.get(ref);
             if (!known) return working ? <span key={ref} className="chat-ref pending" aria-hidden="true" /> : null;
             const label = t("chat.source", { n: known.n, subject: known.source.subject });
+            const open = () => openSource(known.source.id);
             return (
-              <button
+              // Not a <button>: WebKit leaves its text out of a selection.
+              <span
                 key={ref}
-                type="button"
+                role="button"
+                tabIndex={0}
                 className="chat-ref"
-                onClick={() => openSource(known.source.id)}
+                data-copy={sourceText(known.source)}
+                onClick={open}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter" && e.key !== " ") return;
+                  e.preventDefault();
+                  open();
+                }}
                 aria-label={label}
                 title={known.source.subject}
                 data-testid="chat-ref"
               >
                 {known.n}
-              </button>
+              </span>
             );
           });
       }
     });
   return (
-    <div className="chat-text">
+    <div className="chat-text" onCopy={copyWithSources}>
       {parseAnswer(text).map((b, i) => {
         switch (b.kind) {
           case "p":

@@ -23,7 +23,7 @@ use crate::messages::ErrorCode;
 use crate::state::AppState;
 
 /// Parts of one summary: beyond, the longest emails are shortened, then some are left out.
-const MAX_PARTS: usize = 12;
+pub(super) const MAX_PARTS: usize = 12;
 /// Longest text taken from one email, in characters.
 const MAIL_CHARS: usize = 6000;
 /// Long emails are never shortened below this.
@@ -34,7 +34,7 @@ const RUN: usize = 6;
 const MAX_URL_CHARS: usize = 80;
 
 /// What fits the context of the model: characters of emails in a part, tokens written for it.
-fn sizes(num_ctx: usize) -> (usize, u32) {
+pub(super) fn sizes(num_ctx: usize) -> (usize, u32) {
     if num_ctx >= 16384 {
         (20_000, 2900)
     } else {
@@ -102,7 +102,7 @@ pub(super) struct Plan {
 /// Removes the lines already read in an older email: answers quote what they answer, and
 /// signatures come back every time. A quote of an email that is not in the mailbox stays.
 #[derive(Default)]
-struct Seen(HashSet<u64>);
+pub(super) struct Seen(HashSet<u64>);
 
 impl Seen {
     fn fresh(&mut self, text: &str) -> String {
@@ -184,7 +184,12 @@ fn mails(state: &AppState, mailbox: &str, address: &str) -> Result<Vec<MessageSu
 }
 
 /// The text of an email, without what was read before; empty when there is nothing new in it.
-fn read(state: &AppState, mailbox: &str, m: &MessageSummary, seen: &mut Seen) -> Result<String> {
+pub(super) fn read(
+    state: &AppState,
+    mailbox: &str,
+    m: &MessageSummary,
+    seen: &mut Seen,
+) -> Result<String> {
     let raw = state.raw_bytes_capped(mailbox, m.id, THREAD_READ_BYTES)?;
     // Same precaution as the MCP server: a crafted email that breaks the parser is only empty.
     let parsed =
@@ -222,7 +227,7 @@ fn entry(number: usize, m: &MessageSummary, own: Option<&str>, text: &str, most:
 }
 
 /// The longest text per email that keeps the whole under `budget`.
-fn most_per_mail(lengths: &[usize], budget: usize) -> usize {
+pub(super) fn most_per_mail(lengths: &[usize], budget: usize) -> usize {
     let fits = |most: usize| lengths.iter().map(|l| (*l).min(most)).sum::<usize>() <= budget;
     let mut most = MAIL_CHARS;
     while most > MIN_MAIL_CHARS && !fits(most) {
@@ -355,10 +360,10 @@ fn prompt(emails: &str, titles: &[&str], french: bool) -> String {
 }
 
 /// `(title, lines)`; what comes before the first title has an empty one.
-type Sections = Vec<(String, Vec<String>)>;
+pub(super) type Sections = Vec<(String, Vec<String>)>;
 
 /// The text of a model, or of [`write`], as sections: no other mark than titles and lists.
-fn sections(text: &str) -> Sections {
+pub(super) fn sections(text: &str) -> Sections {
     let mut out = Sections::new();
     for line in text.lines() {
         let line = line.replace("**", "").replace("__", "");
@@ -385,7 +390,7 @@ fn sections(text: &str) -> Sections {
 }
 
 /// Adds the sections of a part to those of the parts before, under the same titles.
-fn join(all: &mut Sections, more: Sections) {
+pub(super) fn join(all: &mut Sections, more: Sections) {
     for (title, lines) in more {
         let known = all
             .iter_mut()
@@ -418,7 +423,7 @@ fn write(all: &Sections) -> String {
 }
 
 /// Without the sentence that the longest length cut.
-fn whole_sentences(text: &str) -> &str {
+pub(super) fn whole_sentences(text: &str) -> &str {
     let end = text
         .char_indices()
         .filter(|(i, c)| {

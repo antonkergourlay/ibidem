@@ -22,6 +22,12 @@ function loadPrefs(): ChatPrefs {
   return loadJson<ChatPrefs>(KEY_CHAT, {}, (v): v is ChatPrefs => typeof v === "object" && v !== null && !Array.isArray(v));
 }
 
+/** The open email, or its whole conversation. */
+export interface SummaryOf {
+  id: number;
+  thread: boolean;
+}
+
 export interface ChatMessage {
   id: number;
   role: "user" | "assistant";
@@ -33,8 +39,8 @@ export interface ChatMessage {
   /** Summary of an email too long to be read whole. */
   partial: boolean;
   error: string | null;
-  /** Question: the email whose summary it asks. */
-  summaryOf: number | null;
+  /** Question: what it asks the summary of. */
+  summaryOf: SummaryOf | null;
 }
 
 export interface ChatState {
@@ -58,8 +64,8 @@ export interface ChatState {
   mailboxId: string | null;
   messages: ChatMessage[];
   busy: boolean;
-  /** Email to summarise as soon as the model can answer. */
-  wanted: number | null;
+  /** Summary to write as soon as the model can answer. */
+  wanted: SummaryOf | null;
 
   setOpen(open: boolean): void;
   refresh(): Promise<void>;
@@ -73,10 +79,10 @@ export interface ChatState {
   /** The conversation belongs to one mailbox: another one starts a new conversation. */
   followMailbox(id: string | null): void;
   newConversation(): void;
-  /** `summaryOf`: the answer is a full summary of this email. */
-  ask(text: string, summaryOf?: number | null): Promise<void>;
-  /** Summarises the open email in the panel, which opens and starts the AI when needed. */
-  summariseOpenMail(): Promise<void>;
+  /** `summaryOf`: the answer is a full summary of it. */
+  ask(text: string, summaryOf?: SummaryOf | null): Promise<void>;
+  /** Summarises the open email, or its whole conversation (`thread`), in the panel, which opens and starts the AI when needed. */
+  summariseOpenMail(thread?: boolean): Promise<void>;
   retry(): Promise<void>;
   stop(): Promise<void>;
   applyProgress(p: ChatProgress): void;
@@ -111,7 +117,7 @@ function initial() {
     mailboxId: null,
     messages: [] as ChatMessage[],
     busy: false,
-    wanted: null as number | null,
+    wanted: null as SummaryOf | null,
   };
 }
 
@@ -138,10 +144,10 @@ export const useChat = create<ChatState>((set, get) => {
     const { wanted, status, busy, open } = get();
     if (wanted === null || busy) return;
     const detail = useStore.getState().detail;
-    if (!open || openMailId() !== wanted || detail?.summary.id !== wanted) return set({ wanted: null });
+    if (!open || openMailId() !== wanted.id || detail?.summary.id !== wanted.id) return set({ wanted: null });
     if (!status?.running || !activeModel(get())) return;
     set({ wanted: null, picking: false });
-    await get().ask(t("chat.summarise.question", { subject: displaySubject(detail.summary.subject) }), wanted);
+    await get().ask(t(wanted.thread ? "chat.summarise.threadQuestion" : "chat.summarise.question", { subject: displaySubject(detail.summary.subject) }), wanted);
   };
 
   return {
@@ -236,10 +242,10 @@ export const useChat = create<ChatState>((set, get) => {
       void getApi().then((api) => api.chatReset(session));
     },
 
-    async summariseOpenMail() {
+    async summariseOpenMail(thread = false) {
       const id = openMailId();
       if (id === null || get().busy) return;
-      set({ wanted: id });
+      set({ wanted: { id, thread } });
       if (!get().open) get().setOpen(true);
       else if (get().status?.running && activeModel(get())) await summariseWanted();
       else await get().refresh();
@@ -263,11 +269,11 @@ export const useChat = create<ChatState>((set, get) => {
           { ...blank, id: nextId(), role: "assistant", text: "", state: "working" },
         ],
       }));
-      const openMail = summaryOf ?? openMailId();
+      const openMail = summaryOf?.id ?? openMailId();
       const current = () => get().session === session;
       try {
         const french = getLocale().startsWith("fr");
-        const answer = await (await getApi()).chatAsk({ session, mailboxId: mailbox.id, model, text, openMail, summary: summaryOf !== null, french });
+        const answer = await (await getApi()).chatAsk({ session, mailboxId: mailbox.id, model, text, openMail, summary: summaryOf !== null, thread: summaryOf?.thread === true, french });
         if (!current()) return;
         patchLast(() => ({ text: answer.text, sources: answer.sources, cut: answer.cut, partial: answer.partial, state: answer.stopped ? "stopped" : "done" }));
       } catch (e) {

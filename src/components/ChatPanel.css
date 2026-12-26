@@ -172,6 +172,7 @@
   line-height: 17px;
   text-align: center;
   vertical-align: 1px;
+  cursor: pointer;
 }
 .chat-ref:hover {
   background: var(--accent);

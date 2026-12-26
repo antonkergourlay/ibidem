@@ -88,7 +88,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin: -6px 0 0 -10px;
+  margin: -6px 0 0;
 }
 
 .msg-tools .btn {
@@ -99,7 +99,6 @@
 }
 /* the violet of the AI, as in the People view */
 .msg-tools .msg-summarise {
-  margin-left: 10px;
   border-color: transparent;
   background: var(--ai-soft);
   color: var(--ai);

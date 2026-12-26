@@ -63,7 +63,7 @@ export function modelLabel(name: string): string {
   return size ? `${title} ${size}` : title;
 }
 
-/** The answer as plain text, to paste elsewhere: no bold marks, no references. */
+/** The answer as plain text, to paste elsewhere: no bold marks. */
 export function plainAnswer(text: string): string {
-  return text.replace(/\*\*|__/g, "").replace(/ ?\[M\d+(?:[,; ]+M\d+)*\]/gi, "");
+  return text.replace(/\*\*|__/g, "");
 }

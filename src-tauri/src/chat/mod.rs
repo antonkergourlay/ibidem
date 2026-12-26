@@ -5,6 +5,7 @@
 //! - [`tools`]: what the model can do: search, read, count, find a contact. Read-only.
 //! - [`engine`]: one question, from the first search to the answer and its sources.
 //! - [`open_mail`]: the email open on the screen, and its summary.
+//! - [`thread_full`]: the summary of its whole conversation.
 //! - [`person`]: one sentence on the emails exchanged with a person.
 //! - `sources`: finds the email behind each sentence of [`person_full`].
 //! - [`person_full`]: the full summary under it, from the text of the emails.
@@ -30,9 +31,10 @@ pub mod person;
 pub mod person_full;
 pub mod runtime;
 mod sources;
+mod thread_full;
 pub mod tools;
 
-use engine::{Answer, Limits, Progress, Session, Turn, TurnError};
+use engine::{Answer, Ask, Limits, Progress, Session, Turn, TurnError};
 use ollama::{InstalledModel, OllamaError, Transport};
 use runtime::Runtime;
 
@@ -190,6 +192,8 @@ pub struct Question<'a> {
     pub open_mail: Option<u64>,
     /// The answer is a full summary of `open_mail`.
     pub summary: bool,
+    /// That summary covers the whole conversation (thread) of `open_mail`.
+    pub thread: bool,
     pub french: bool,
 }
 
@@ -305,8 +309,13 @@ impl Chat {
             .chars()
             .take(engine::MAX_QUESTION_CHARS)
             .collect();
+        let ask = match (q.summary, q.thread) {
+            (false, _) => Ask::Question,
+            (true, false) => Ask::MailSummary,
+            (true, true) => Ask::ThreadSummary,
+        };
         let answer = turn
-            .run(&mut session, &text, q.open_mail, q.summary, on)
+            .run(&mut session, &text, q.open_mail, ask, on)
             .map_err(|e| match e {
                 TurnError::Unreachable => AppError::coded(ErrorCode::OllamaUnreachable, []),
                 TurnError::NoTools => AppError::coded(
@@ -537,6 +546,7 @@ mod tests {
             text: "Bonjour",
             open_mail: None,
             summary: false,
+            thread: false,
             french: true,
         }
     }

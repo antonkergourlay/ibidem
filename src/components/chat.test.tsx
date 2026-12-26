@@ -62,15 +62,48 @@ describe("chat panel", () => {
     expect(await screen.findByTestId("chat-question")).toHaveTextContent(`Summarise the email “${subject}”`);
     await waitFor(() => expect(useChat.getState().busy).toBe(false));
     const [question, answer] = useChat.getState().messages;
-    expect(question!.summaryOf).toBe(id);
+    expect(question!.summaryOf).toEqual({ id, thread: false });
     expect(answer!.steps.map((s) => s.tool)).toEqual(["read_mail"]);
     expect(answer!.sources.map((s) => s.id)).toEqual([id]);
     const copy = vi.spyOn(mockApi, "copyText");
     fireEvent.click(screen.getByTestId("chat-copy"));
-    await waitFor(() => expect(copy).toHaveBeenCalledWith(answer!.text.trim()));
+    // the only source follows the text
+    await waitFor(() => expect(copy).toHaveBeenCalledWith(expect.stringMatching(/\n\n\[email from .+\]$/)));
     // with the panel open too
     fireEvent.click(screen.getByTestId("summarise-mail"));
     await waitFor(() => expect(screen.getAllByTestId("chat-question")).toHaveLength(2));
+  });
+
+  it("summarises a whole conversation, its emails cited and named in the copy", async () => {
+    render(<App />);
+    const id = await waitFor(() => {
+      const { results } = useStore.getState();
+      const reply = results.find((m) => results.some((o) => o.id !== m.id && o.thread_id === m.thread_id));
+      expect(reply).toBeDefined();
+      return reply!.id;
+    });
+    await act(() => useStore.getState().openMessage(id));
+    const { thread } = useStore.getState().detail!;
+    fireEvent.click(await screen.findByTestId("summarise-thread"));
+    const answer = await screen.findByTestId("chat-answer");
+    await waitFor(() => expect(useChat.getState().busy).toBe(false));
+    expect(answer).toHaveTextContent(`· ${thread.length} emails`);
+    const refs = within(answer).getAllByTestId("chat-ref");
+    expect(refs).toHaveLength(thread.length);
+    const copy = vi.spyOn(mockApi, "copyText");
+    fireEvent.click(screen.getByTestId("chat-copy"));
+    await waitFor(() => expect(copy).toHaveBeenCalled());
+    const text = copy.mock.calls[0]![0];
+    expect(text).not.toMatch(/\[M\d|##/);
+    expect(text.match(/\[email from /g)).toHaveLength(thread.length);
+    fireEvent.keyDown(refs[0]!, { key: "Enter" });
+    await waitFor(() => expect(useStore.getState().openId).toBe(thread[0]!.id));
+    // an email alone in its conversation has one button
+    const { results } = useStore.getState();
+    const alone = results.find((m) => !results.some((o) => o.id !== m.id && o.thread_id === m.thread_id))!;
+    await act(() => useStore.getState().openMessage(alone.id));
+    expect(screen.queryByTestId("summarise-thread")).toBeNull();
+    expect(screen.getByTestId("summarise-mail")).toBeTruthy();
   });
 
   it("starts the AI for a summary, and forgets it when another email is opened", async () => {
@@ -87,7 +120,7 @@ describe("chat panel", () => {
     resetMockChat("nomodel");
     fireEvent.click(screen.getByTestId("summarise-mail"));
     expect(await screen.findByTestId("chat-install")).toBeTruthy();
-    expect(useChat.getState().wanted).toBe(first!.id);
+    expect(useChat.getState().wanted?.id).toBe(first!.id);
     await act(() => useStore.getState().openMessage(second!.id));
     await act(() => useChat.getState().refresh());
     expect(useChat.getState().wanted).toBeNull();

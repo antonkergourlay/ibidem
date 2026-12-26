@@ -671,7 +671,7 @@ export interface ChatAnswer {
   sources: ChatSource[];
   stopped: boolean;
   cut: boolean;
-  /** Summary of an email too long to be read whole. */
+  /** Summary of an email, or of a conversation, too long to be read whole. */
   partial: boolean;
 }
 
@@ -684,6 +684,8 @@ export interface ChatQuestion {
   openMail: number | null;
   /** The answer is a full summary of `openMail`. */
   summary: boolean;
+  /** That summary covers the whole conversation (thread) of `openMail`. */
+  thread: boolean;
   /** Language of the interface, for the answers when the question does not tell. */
   french: boolean;
 }

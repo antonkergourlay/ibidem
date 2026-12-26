@@ -28,6 +28,7 @@ import {
   PaperclipIcon,
   PlusIcon,
   SummaryIcon,
+  ThreadIcon,
   WarningIcon,
   ZoomFitIcon,
   ZoomInIcon,
@@ -389,21 +390,21 @@ function isHtmlTooLarge(html: string): boolean {
   return markup > HTML_MARKUP_LIMIT;
 }
 
-/** The summary of the email, in the chat on the right. */
-function SummariseButton() {
+/** The summary of the email, or of its whole conversation, in the chat on the right. */
+function SummariseButton({ thread = false }: { thread?: boolean }) {
   const busy = useChat((s) => s.busy);
-  const label = t(busy ? "chat.summarise.busy" : "chat.summarise.title");
+  const label = t(busy ? "chat.summarise.busy" : thread ? "chat.summarise.threadTitle" : "chat.summarise.title");
   return (
     <button
       type="button"
       className="btn msg-summarise"
       disabled={busy}
       title={label}
-      onClick={() => void useChat.getState().summariseOpenMail()}
-      data-testid="summarise-mail"
+      onClick={() => void useChat.getState().summariseOpenMail(thread)}
+      data-testid={thread ? "summarise-thread" : "summarise-mail"}
     >
-      <SummaryIcon />
-      {t("chat.summarise")}
+      {thread ? <ThreadIcon /> : <SummaryIcon />}
+      {t(thread ? "chat.summarise.thread" : "chat.summarise")}
     </button>
   );
 }
@@ -466,6 +467,7 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
         </dl>
         <div className="msg-tools">
           <SummariseButton />
+          {detail.thread.length > 1 && <SummariseButton thread />}
           <button type="button" className="btn btn-quiet" aria-expanded={details} onClick={() => setDetails((v) => !v)} data-testid="toggle-details">
             <ChevronDownIcon size={14} />
             {details ? t("reader.hideDetails") : t("reader.details")}

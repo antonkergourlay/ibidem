@@ -32,6 +32,11 @@ pub struct Refs {
 impl Refs {
     /// Reference of the email `id`, given out on first use.
     pub fn of(&mut self, id: u64) -> String {
+        format!("M{}", self.number(id))
+    }
+
+    /// The same, without its letter.
+    pub fn number(&mut self, id: u64) -> usize {
         let n = match self.ids.iter().position(|known| *known == id) {
             Some(n) => n,
             None => {
@@ -39,7 +44,7 @@ impl Refs {
                 self.ids.len() - 1
             }
         };
-        format!("M{}", n + 1)
+        n + 1
     }
 
     /// Email behind `M3`, `[M3]`, `m3` or `3`.

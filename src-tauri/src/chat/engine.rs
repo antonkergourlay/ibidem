@@ -9,6 +9,7 @@ use serde_json::{Map, Value, json};
 
 use super::ollama::{self, OllamaError, Transport};
 use super::open_mail;
+use super::thread_full;
 use super::tools::{self, Refs};
 use crate::mcp::sanitize::Hygiene;
 use crate::mcp::tools::date_str;
@@ -32,12 +33,22 @@ pub struct Limits {
     pub body_chars: usize,
 }
 
+/// What the user asks for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Ask {
+    Question,
+    /// A full summary of the open email.
+    MailSummary,
+    /// A full summary of the conversation (thread) of the open email.
+    ThreadSummary,
+}
+
 /// One conversation about one mailbox.
 #[derive(Debug, Default, Clone)]
 pub struct Session {
     pub mailbox: String,
     messages: Vec<Value>,
-    refs: Refs,
+    pub(super) refs: Refs,
     /// The owner of the mailbox was looked for.
     owner_known: bool,
 }
@@ -48,6 +59,14 @@ impl Session {
             mailbox: mailbox.to_string(),
             ..Session::default()
         }
+    }
+
+    /// Adds a question and its answer.
+    pub(super) fn keep(&mut self, question: &str, answer: &str) {
+        self.messages
+            .push(json!({ "role": "user", "content": question }));
+        self.messages
+            .push(json!({ "role": "assistant", "content": answer }));
     }
 
     fn push_calls(&mut self, calls: &[Call]) {
@@ -114,7 +133,7 @@ pub struct Answer {
     pub stopped: bool,
     /// It reached the longest length.
     pub cut: bool,
-    /// Summary of an email too long to be read whole.
+    /// Summary of an email, or of a conversation, too long to be read whole.
     pub partial: bool,
 }
 
@@ -366,13 +385,13 @@ impl Turn<'_> {
         complete(&self.transport, self.cancel, body, on)
     }
 
-    /// Answers `question`; `summary`: with a full summary of `open_mail`. The conversation is left as it was when there is no answer.
+    /// Answers `question`, or sums up `open_mail` or its conversation. The session is left as it was when there is no answer.
     pub fn run(
         &self,
         session: &mut Session,
         question: &str,
         open_mail: Option<u64>,
-        summary: bool,
+        ask: Ask,
         on: &mut dyn FnMut(Progress),
     ) -> std::result::Result<Answer, TurnError> {
         if !session.owner_known {
@@ -380,7 +399,7 @@ impl Turn<'_> {
             session.owner_known = true;
         }
         let before = session.clone();
-        let r = self.exchange(session, question, open_mail, summary, on);
+        let r = self.exchange(session, question, open_mail, ask, on);
         match r {
             Ok(answer) if answer.stopped && answer.text.is_empty() => {
                 *session = before;
@@ -413,11 +432,23 @@ impl Turn<'_> {
         session: &mut Session,
         question: &str,
         open_mail: Option<u64>,
-        summary: bool,
+        ask: Ask,
         on: &mut dyn FnMut(Progress),
     ) -> std::result::Result<Answer, OllamaError> {
+        let about_thread = ask == Ask::Question && open_mail::points_at_its_thread(question);
+        let mut thread = Vec::new();
+        if let Some(id) = open_mail
+            && (about_thread || ask == Ask::ThreadSummary)
+        {
+            thread = thread_full::mails(self.state, &session.mailbox, id).unwrap_or_default();
+        }
+        // Alone in its conversation, an email is summed up as an email.
+        let alone = thread.len() < 2;
+        if !alone && (ask == Ask::ThreadSummary || open_mail::asks_a_summary(question)) {
+            return self.thread_summary(session, question, thread, on);
+        }
         let open = open_mail.and_then(|id| self.open_mail(session, id));
-        let summary = summary && open.is_some();
+        let summary = ask != Ask::Question && open.is_some();
         let (mut content, mut given) = (question.to_string(), None);
         if let Some((reference, subject)) = &open {
             // The email is read for the model when the question is about it, unless its text is
@@ -433,11 +464,16 @@ impl Turn<'_> {
                 content.push_str(&open_mail::note(reference, subject, given));
             }
         }
+        let mut read: Vec<u64> = Vec::new();
+        if !alone && let Some((emails, ids)) = self.thread_text(session, thread, on) {
+            content = format!("{question}{emails}");
+            given = None;
+            read = ids;
+        }
         let start = session.messages.len();
         session
             .messages
             .push(json!({ "role": "user", "content": content }));
-        let mut read: Vec<u64> = Vec::new();
         let mut done: Vec<Call> = Vec::new();
         let mut partial = false;
         if let Some(reference) = given {
@@ -558,7 +594,7 @@ impl Turn<'_> {
     }
 
     /// The emails cited in the answer, then, when it cites none, those that were read for it.
-    fn sources(&self, session: &mut Session, text: &str, read: &[u64]) -> Vec<Source> {
+    pub(super) fn sources(&self, session: &mut Session, text: &str, read: &[u64]) -> Vec<Source> {
         let Ok(index) = self.state.get_index(&session.mailbox) else {
             return Vec::new();
         };
@@ -679,14 +715,14 @@ mod tests {
     }
 
     fn run(answers: Vec<(u16, String)>, question: &str, stop: bool) -> Run {
-        run_turns(MBOX, answers, &[(question, None, false)], stop)
+        run_turns(MBOX, answers, &[(question, None, Ask::Question)], stop)
     }
 
     /// Questions of one conversation, each with the open email and whether it asks its summary.
     fn run_turns(
         mbox: &str,
         answers: Vec<(u16, String)>,
-        turns: &[(&str, Option<u64>, bool)],
+        turns: &[(&str, Option<u64>, Ask)],
         stop: bool,
     ) -> Run {
         let (state, id, _tmp) = open(mbox);
@@ -783,9 +819,13 @@ mod tests {
             MBOX,
             vec![says(&["19,99 € [M1]."]), says(&["Oui."]), says(&["Non."])],
             &[
-                ("De combien est la facture de ce mail ?", Some(0), false),
-                ("Ce mail vient de Free ?", Some(0), false),
-                ("Qui m'écrit le plus ?", Some(2), false),
+                (
+                    "De combien est la facture de ce mail ?",
+                    Some(0),
+                    Ask::Question,
+                ),
+                ("Ce mail vient de Free ?", Some(0), Ask::Question),
+                ("Qui m'écrit le plus ?", Some(2), Ask::Question),
             ],
             false,
         );
@@ -821,7 +861,7 @@ mod tests {
             run_turns(
                 mbox,
                 vec![says(&["Free annonce une facture."])],
-                &[("Résume ce mail", Some(0), true)],
+                &[("Résume ce mail", Some(0), Ask::MailSummary)],
                 false,
             )
         };
@@ -836,6 +876,52 @@ mod tests {
         // longer than the context: the user is told
         let r = summary(&long.replace("FIN.", &"Encore une ligne.\n".repeat(2000)));
         assert!(r.answer.expect("answer").partial);
+    }
+
+    #[test]
+    fn a_whole_conversation_is_summed_up_with_its_emails_cited() {
+        let mbox = MBOX.replace(
+            "Message-ID: <4@x>",
+            "Message-ID: <4@x>\nIn-Reply-To: <3@x>\nReferences: <3@x>",
+        );
+        let summary = "Lucie propose un entretien.\n\n## Entretien\n- Lucie le propose jeudi [M1].\n- Marc accepte [M2, M8].";
+        let r = run_turns(
+            &mbox,
+            vec![says(&[summary]), says(&["Marc [M2]."]), says(&["Bref."])],
+            &[
+                ("Résume la conversation", Some(3), Ask::ThreadSummary),
+                (
+                    "Qui répond dans cette conversation ?",
+                    Some(3),
+                    Ask::Question,
+                ),
+                ("Fais un résumé de tout le fil", Some(2), Ask::Question),
+            ],
+            false,
+        );
+        assert_eq!(r.answer.expect("answer").text, "Bref.");
+        let step = Progress::Step(Step {
+            tool: "read_thread".into(),
+            detail: "Votre candidature de stage".into(),
+            count: Some(2),
+        });
+        assert_eq!(r.seen.iter().filter(|p| **p == step).count(), 3);
+        let kept = json!(r.session.messages).to_string();
+        assert!(kept.contains("Marc accepte [M2]."), "{kept}");
+        let sent = r.fake.sent.lock().expect("lock");
+        for (n, with_tools) in [(0, false), (1, true), (2, false)] {
+            let text = sent[n]["messages"].to_string();
+            assert!(text.contains("entretien jeudi") && text.contains("jeudi me convient"));
+            assert_eq!(sent[n].get("tools").is_some(), with_tools);
+        }
+        // an email alone in its conversation: the summary of the email
+        let r = run_turns(
+            MBOX,
+            vec![says(&["Une facture."])],
+            &[("Résume la conversation", Some(0), Ask::ThreadSummary)],
+            false,
+        );
+        assert_eq!(r.answer.expect("answer").sources.len(), 1);
     }
 
     #[test]
