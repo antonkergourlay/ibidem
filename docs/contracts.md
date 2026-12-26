@@ -223,7 +223,8 @@ UI translates. Codes are listed in `docs/messages.md`.
 ### Structured errors
 
 `AppError` serialises as `{ kind, message, code, params }`: `code` is a stable string for
-user-facing errors (`docs/messages.md`, column "code"), `null` otherwise; `params` is an object of
+user-facing errors (`docs/messages.md`, column "code"; an `io` error has one when the file is missing
+or forbidden), `null` otherwise; `params` is an object of
 string values (always present, `{}` when there is none). `kind` and `message` keep their meaning
 (message in English). The message of a coded error (`AppError::Coded`) is the bare template of
 its code, with no kind prefix (`mailbox_not_ready`: kind `index`, message

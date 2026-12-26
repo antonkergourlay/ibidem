@@ -87,6 +87,10 @@ keeps the previous index instead).
 | `open_mailbox(path)` without `entry` on an archive holding several mailbox entries (v0.8) | `archive_entry_required` | `count` (plain digits) | `The archive contains {count} mailboxes: choose the one to open` |
 | extraction of an archive entry or a gzip file that does not fit in the free space of the app data folder with a 5 percent margin, the space reserved by the other extractions in progress counted as used, checked before extracting and while writing (v0.8) | `not_enough_disk_space` | `needed`, `available` (bytes, plain digits) | `Not enough disk space to extract this mailbox: {needed} needed, {available} available` |
 | archive with more than 500 mailbox entries, or `open_archives` call giving more than 500 mailboxes (`import::archive::MAX_ARCHIVE_MAILBOXES`, v0.8) | `too_many_archive_mailboxes` | `max` (plain digits) | `The archives contain more than {max} mailboxes, the most the app opens at once` |
+| file or folder that is no longer there (kind `io`: the code and this template are for the UI, `message` stays `I/O: {0}` with the path) | `file_not_found` | | `The file cannot be found: it may have been moved or deleted` |
+| file that the system does not let the app access (kind `io`, same remark) | `file_access_denied` | | `The system does not let the app access this file` |
+| message of a mailbox whose file changed since indexing | `source_modified` | `path` | `{path} has been modified since indexing: reindex the mailbox` |
+| `open_attachment` on a program, a script or a disk image | `attachment_refused` | `name` | `For security reasons, "{name}" cannot be opened directly: save it first.` |
 
 ## Dynamic folders and export (v0.7), `AppError::Coded` of kind `other`
 

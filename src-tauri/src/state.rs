@@ -2417,10 +2417,10 @@ impl AppState {
                         StatusReason::Modified,
                         Some(sig),
                     );
-                    return Err(AppError::Other(format!(
-                        "{} has been modified since indexing: reindex the mailbox",
-                        source.display()
-                    )));
+                    return Err(AppError::coded(
+                        ErrorCode::SourceModified,
+                        [("path", source.display().to_string())],
+                    ));
                 }
                 Err(AppError::Io(e)) if e.kind() == std::io::ErrorKind::NotFound => {
                     self.invalidate(
@@ -2469,10 +2469,10 @@ impl AppState {
                     StatusReason::Modified,
                     Some(sig),
                 );
-                return Err(AppError::Other(format!(
-                    "{} has been modified since indexing: reindex the mailbox",
-                    path.display()
-                )));
+                return Err(AppError::coded(
+                    ErrorCode::SourceModified,
+                    [("path", path.display().to_string())],
+                ));
             }
             Err(AppError::Io(e)) if e.kind() == std::io::ErrorKind::NotFound => {
                 self.invalidate(
@@ -2670,9 +2670,10 @@ impl AppState {
         );
         match attachment_risk(&name) {
             AttachmentRisk::Blocked => {
-                return Err(AppError::Other(format!(
-                    "For security reasons, \"{name}\" cannot be opened directly: save it first."
-                )));
+                return Err(AppError::coded(
+                    ErrorCode::AttachmentRefused,
+                    [("name", name)],
+                ));
             }
             AttachmentRisk::Confirm if !confirm(&name) => return Ok(None),
             AttachmentRisk::Confirm | AttachmentRisk::Safe => {}

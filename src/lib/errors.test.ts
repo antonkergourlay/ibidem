@@ -36,6 +36,10 @@ describe("errorMessage: translation by code", () => {
 
   it("French: the same codes, translated", () => {
     setLang("fr");
+    expect(errorMessage(coded("file_not_found", {}, "I/O: /a.mbox: No such file", "io"))).toMatch(/^Le fichier est introuvable/);
+    expect(errorMessage(coded("file_access_denied", {}, "I/O: /a.mbox: denied", "io"))).toMatch(/^L'ordinateur ne laisse pas Ibidem/);
+    expect(errorMessage(coded("source_modified", { path: "/a.mbox" }, "x"))).toMatch(/a changé depuis son indexation/);
+    expect(errorMessage(coded("attachment_refused", { name: "jeu.exe" }, "x"))).toMatch(/^Par sécurité, « jeu\.exe » ne s'ouvre pas d'ici/);
     expect(errorMessage(coded("name_empty", {}, "x"))).toBe("Le nom ne peut pas être vide");
     expect(errorMessage(coded("name_too_long", { max: "60" }, "x"))).toBe("Le nom ne doit pas dépasser 60 caractères");
     expect(errorMessage(coded("tag_exists", { name: "X" }, "x"))).toBe("Un tag nommé « X » existe déjà");

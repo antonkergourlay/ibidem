@@ -76,6 +76,16 @@ struct ErrorDto<'a> {
 
 static NO_PARAMS: Params = Params::new();
 
+/// Code of the I/O errors that the user can do something about; the UI translates them, while the
+/// message keeps the path and the text of the system for the log.
+fn io_code(e: &std::io::Error) -> Option<ErrorCode> {
+    match e.kind() {
+        std::io::ErrorKind::NotFound => Some(ErrorCode::FileNotFound),
+        std::io::ErrorKind::PermissionDenied => Some(ErrorCode::FileAccessDenied),
+        _ => None,
+    }
+}
+
 impl Serialize for AppError {
     fn serialize<S: serde::Serializer>(
         &self,
@@ -83,6 +93,7 @@ impl Serialize for AppError {
     ) -> std::result::Result<S::Ok, S::Error> {
         let (code, params) = match self {
             AppError::Coded { code, params } => (Some(code.as_str()), params),
+            AppError::Io(e) => (io_code(e).map(ErrorCode::as_str), &NO_PARAMS),
             _ => (None, &NO_PARAMS),
         };
         ErrorDto {
@@ -153,6 +164,23 @@ mod tests {
             serde_json::to_value(&e).expect("json"),
             json!({ "kind": "other", "message": "free text", "code": null, "params": {} })
         );
+    }
+
+    #[test]
+    fn a_missing_or_forbidden_file_has_a_code_and_keeps_its_message() {
+        use std::io::{Error, ErrorKind};
+        let json = |kind| {
+            serde_json::to_value(AppError::Io(Error::new(kind, "/a.mbox: text"))).expect("json")
+        };
+        let missing = json(ErrorKind::NotFound);
+        assert_eq!(missing["code"], "file_not_found");
+        assert_eq!(missing["message"], "I/O: /a.mbox: text");
+        assert_eq!(missing["kind"], "io");
+        assert_eq!(
+            json(ErrorKind::PermissionDenied)["code"],
+            "file_access_denied"
+        );
+        assert_eq!(json(ErrorKind::BrokenPipe)["code"], json!(null));
     }
 
     #[test]

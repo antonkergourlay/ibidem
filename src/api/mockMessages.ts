@@ -64,6 +64,10 @@ export const ERRORS = {
   archive_entry_required: "The archive contains {count} mailboxes: choose the one to open",
   not_enough_disk_space: "Not enough disk space to extract this mailbox: {needed} needed, {available} available",
   too_many_archive_mailboxes: "The archives contain more than {max} mailboxes, the most the app opens at once",
+  file_not_found: "The file cannot be found: it may have been moved or deleted",
+  file_access_denied: "The system does not let the app access this file",
+  source_modified: "{path} has been modified since indexing: reindex the mailbox",
+  attachment_refused: 'For security reasons, "{name}" cannot be opened directly: save it first.',
 } as const;
 
 /**

@@ -60,6 +60,12 @@ pub enum ErrorCode {
     ArchiveEntryRequired,
     NotEnoughDiskSpace,
     TooManyArchiveMailboxes,
+    /// `AppError::Io` of a file that is not there (given at serialisation, see `error.rs`).
+    FileNotFound,
+    /// `AppError::Io` of a file that the system does not let the app read or write.
+    FileAccessDenied,
+    SourceModified,
+    AttachmentRefused,
     /// Local model: meaning search without the model.
     ModelNotInstalled,
     ModelInstallRunning,
@@ -89,7 +95,7 @@ pub enum ErrorCode {
 }
 
 impl ErrorCode {
-    pub const ALL: [ErrorCode; 60] = [
+    pub const ALL: [ErrorCode; 64] = [
         ErrorCode::NameEmpty,
         ErrorCode::NameTooLong,
         ErrorCode::NameControlChars,
@@ -128,6 +134,10 @@ impl ErrorCode {
         ErrorCode::ArchiveEntryRequired,
         ErrorCode::NotEnoughDiskSpace,
         ErrorCode::TooManyArchiveMailboxes,
+        ErrorCode::FileNotFound,
+        ErrorCode::FileAccessDenied,
+        ErrorCode::SourceModified,
+        ErrorCode::AttachmentRefused,
         ErrorCode::ModelNotInstalled,
         ErrorCode::ModelInstallRunning,
         ErrorCode::ModelDownloadFailed,
@@ -288,6 +298,22 @@ impl ErrorCode {
             ErrorCode::TooManyArchiveMailboxes => (
                 "too_many_archive_mailboxes",
                 "The archives contain more than {max} mailboxes, the most the app opens at once",
+            ),
+            ErrorCode::FileNotFound => (
+                "file_not_found",
+                "The file cannot be found: it may have been moved or deleted",
+            ),
+            ErrorCode::FileAccessDenied => (
+                "file_access_denied",
+                "The system does not let the app access this file",
+            ),
+            ErrorCode::SourceModified => (
+                "source_modified",
+                "{path} has been modified since indexing: reindex the mailbox",
+            ),
+            ErrorCode::AttachmentRefused => (
+                "attachment_refused",
+                "For security reasons, \"{name}\" cannot be opened directly: save it first.",
             ),
             ErrorCode::ModelNotInstalled => (
                 "model_not_installed",
@@ -796,6 +822,7 @@ mod tests {
             "total",
             "reason",
             "model",
+            "path",
         ];
         for template in ErrorCode::ALL
             .iter()
