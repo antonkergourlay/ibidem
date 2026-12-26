@@ -75,10 +75,18 @@ pub enum ErrorCode {
     ChatModelNoTools,
     ChatBusy,
     ChatFailed,
+    /// Dictation of a question.
+    DictationModelMissing,
+    DictationBusy,
+    DictationDownloadFailed,
+    DictationNotEnoughDiskSpace,
+    DictationFailed,
+    MicrophoneMissing,
+    MicrophoneDenied,
 }
 
 impl ErrorCode {
-    pub const ALL: [ErrorCode; 50] = [
+    pub const ALL: [ErrorCode; 57] = [
         ErrorCode::NameEmpty,
         ErrorCode::NameTooLong,
         ErrorCode::NameControlChars,
@@ -129,6 +137,13 @@ impl ErrorCode {
         ErrorCode::ChatModelNoTools,
         ErrorCode::ChatBusy,
         ErrorCode::ChatFailed,
+        ErrorCode::DictationModelMissing,
+        ErrorCode::DictationBusy,
+        ErrorCode::DictationDownloadFailed,
+        ErrorCode::DictationNotEnoughDiskSpace,
+        ErrorCode::DictationFailed,
+        ErrorCode::MicrophoneMissing,
+        ErrorCode::MicrophoneDenied,
     ];
 
     /// `(code, English template)`: the tables of `docs/messages.md`, sections "Annotations",
@@ -313,6 +328,28 @@ impl ErrorCode {
                 "An answer or a download is already in progress",
             ),
             ErrorCode::ChatFailed => ("chat_failed", "The model could not answer: {reason}"),
+            ErrorCode::DictationModelMissing => (
+                "dictation_model_missing",
+                "The dictation model is not installed on this computer",
+            ),
+            ErrorCode::DictationBusy => (
+                "dictation_busy",
+                "A dictation or its download is already in progress",
+            ),
+            ErrorCode::DictationDownloadFailed => (
+                "dictation_download_failed",
+                "The download of the dictation model failed: {reason}",
+            ),
+            ErrorCode::DictationNotEnoughDiskSpace => (
+                "dictation_not_enough_disk_space",
+                "Not enough disk space to install the dictation model: {needed} needed, {available} available",
+            ),
+            ErrorCode::DictationFailed => ("dictation_failed", "The dictation failed: {reason}"),
+            ErrorCode::MicrophoneMissing => ("microphone_missing", "No microphone was found"),
+            ErrorCode::MicrophoneDenied => (
+                "microphone_denied",
+                "The app is not allowed to use the microphone",
+            ),
         }
     }
 

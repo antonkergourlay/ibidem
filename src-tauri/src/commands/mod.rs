@@ -82,6 +82,10 @@ impl<R: Runtime> crate::state::SemanticEmitter for AppHandle<R> {
 pub const EVENT_CHAT_PROGRESS: &str = "chat-progress";
 /// `chat-pull` event (payload `PullProgress`): download of a chat model.
 pub const EVENT_CHAT_PULL: &str = "chat-pull";
+/// `dictation-install` event (payload `DictationProgress`): download of the dictation model.
+pub const EVENT_DICTATION_INSTALL: &str = "dictation-install";
+/// `dictation-level` event (payload `DictationLevel`): what the microphone hears.
+pub const EVENT_DICTATION_LEVEL: &str = "dictation-level";
 
 /// Files to open received from the system (argv, second instance, `RunEvent::Opened`) before
 /// the frontend listens to `open-files`. The frontend sets up its listeners then calls
@@ -996,6 +1000,70 @@ pub async fn chat_cancel_pull(chat: State<'_, Arc<crate::chat::Chat>>) -> Result
 #[tauri::command]
 pub async fn chat_open_ollama() -> Result<()> {
     blocking(crate::chat::open_ollama).await
+}
+
+// ------------------------------------------------------------------ dictation of a question
+
+type DictationState<'a> = State<'a, Arc<crate::dictation::Dictation>>;
+
+/// The dictation model: installed or not, and the size of its download.
+#[tauri::command]
+pub async fn dictation_status(
+    dictation: DictationState<'_>,
+) -> Result<crate::dictation::DictationStatus> {
+    Ok(dictation.status())
+}
+
+/// Downloads the dictation model (`dictation-install` events); `false` when cancelled.
+#[tauri::command]
+pub async fn dictation_install(app: AppHandle, dictation: DictationState<'_>) -> Result<bool> {
+    let dictation = Arc::clone(&dictation);
+    blocking(move || {
+        let mut last: Option<std::time::Instant> = None;
+        dictation.install(|progress| {
+            // a few events per second are enough for a progress bar
+            if progress.done == progress.total
+                || last.is_none_or(|at| at.elapsed().as_millis() >= 200)
+            {
+                last = Some(std::time::Instant::now());
+                emit_chat(&app, EVENT_DICTATION_INSTALL, progress);
+            }
+        })
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn dictation_cancel_install(dictation: DictationState<'_>) -> Result<()> {
+    dictation.cancel_install();
+    Ok(())
+}
+
+/// Opens the microphone (`dictation-level` events). On macOS, the first call waits for the answer
+/// to the permission dialog.
+#[tauri::command]
+pub async fn dictation_start(app: AppHandle, dictation: DictationState<'_>) -> Result<()> {
+    let dictation = Arc::clone(&dictation);
+    blocking(move || dictation.start(move |level| emit_chat(&app, EVENT_DICTATION_LEVEL, level)))
+        .await
+}
+
+/// Closes the microphone and gives the text of what was said, empty when nothing was heard.
+#[tauri::command]
+pub async fn dictation_stop(dictation: DictationState<'_>) -> Result<String> {
+    let dictation = Arc::clone(&dictation);
+    blocking(move || dictation.finish()).await
+}
+
+/// Closes the microphone and forgets what was said.
+#[tauri::command]
+pub async fn dictation_cancel(dictation: DictationState<'_>) -> Result<()> {
+    let dictation = Arc::clone(&dictation);
+    blocking(move || {
+        dictation.cancel();
+        Ok(())
+    })
+    .await
 }
 
 #[tauri::command]

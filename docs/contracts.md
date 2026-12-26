@@ -1223,6 +1223,32 @@ Events: `chat-progress` (`{ session, kind: "delta", text }`, `{ session, kind: "
 A session lives in memory and belongs to one mailbox. A failed question leaves it unchanged. The
 emails have short references (`M1`, `M2`) that stay the same for the whole session.
 
+## Dictation
+
+A question of the chat can be spoken. `src-tauri/src/dictation/`, mirrored in `src/api/types.ts`
+(`Dictation*`). The microphone (cpal) and the recognition (sherpa-onnx, model Parakeet TDT 0.6B v3
+by NVIDIA, CC BY 4.0) run inside the app: the voice is never sent nor written to disk. Neither the
+speech recognition of the system nor the one of the web view is used, as they may call a server.
+
+| Command | Parameters | Result |
+|---|---|---|
+| `dictation_status` | | `DictationStatus` (`installed`, `download_bytes`) |
+| `dictation_install` | | `true`, or `false` when cancelled; errors `dictation_busy`, `dictation_download_failed`, `dictation_not_enough_disk_space` |
+| `dictation_cancel_install` | | nothing |
+| `dictation_start` | | nothing, once the microphone is open; errors `dictation_model_missing`, `dictation_busy`, `microphone_missing`, `microphone_denied`, `dictation_failed` |
+| `dictation_stop` | | the text, empty when nothing was heard; error `dictation_failed` |
+| `dictation_cancel` | | nothing |
+
+Events: `dictation-install` (`{ done, total }`, bytes) and `dictation-level` (`{ level, seconds }`,
+`level` from 0 to 1, about 12 times a second).
+
+The model is installed once in `<data dir>/dictation/`, by `dictation::install::ensure`, from files
+pinned by commit, size and SHA-256. It loads while the person speaks and leaves the memory with the
+text. A recording is limited to 120 seconds: the window stops it by itself.
+
+macOS asks for the microphone once: `NSMicrophoneUsageDescription` in `Info.plist` and the
+`com.apple.security.device.audio-input` entitlement (`Entitlements.plist`) are both required.
+
 ## Joined archives
 
 `join_archives(mailboxIds, name)` → `MailboxInfo`: one `archive_zip` mailbox with every entry of the
@@ -2146,6 +2172,7 @@ names a flag that is neither a command of the table nor an early flag (`--mcp`, 
 | `get_app_version` | `--version` |
 | `join_archives` | excluded: joining opened mailboxes, only in the window |
 | `chat_status`, `chat_ask`, `chat_stop`, `chat_reset`, `chat_pull`, `chat_cancel_pull`, `chat_open_ollama` | excluded: a conversation with a model of Ollama, only in the window |
+| `dictation_status`, `dictation_install`, `dictation_cancel_install`, `dictation_start`, `dictation_stop`, `dictation_cancel` | excluded: dictation of a question in the chat panel, only in the window |
 | `check_for_update`, `startup_update_check`, `get_update_status` | excluded (window only, v0.12): the command line and the Docker image never check for updates; compare `--version` with the releases page |
 
 ### Progress (`--progress`)

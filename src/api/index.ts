@@ -9,6 +9,9 @@ import type {
   ChatPull,
   ChatQuestion,
   ChatStatus,
+  DictationLevel,
+  DictationProgress,
+  DictationStatus,
   ExportFormat,
   ExportResult,
   ExportSelection,
@@ -222,6 +225,19 @@ export interface Api {
   chatOpenOllama(): Promise<void>;
   onChatProgress(cb: (p: ChatProgress) => void): Promise<Unsubscribe>;
   onChatPull(cb: (p: ChatPull) => void): Promise<Unsubscribe>;
+
+  // --- Dictation of a question (microphone and speech model of this computer) ---
+  dictationStatus(): Promise<DictationStatus>;
+  /** Downloads the speech model, once; false when cancelled. */
+  dictationInstall(): Promise<boolean>;
+  dictationCancelInstall(): Promise<void>;
+  /** Resolves once the microphone is open (the system may first ask for the permission). */
+  dictationStart(): Promise<void>;
+  /** Closes the microphone; the text of what was said, empty when nothing was heard. */
+  dictationStop(): Promise<string>;
+  dictationCancel(): Promise<void>;
+  onDictationInstall(cb: (p: DictationProgress) => void): Promise<Unsubscribe>;
+  onDictationLevel(cb: (p: DictationLevel) => void): Promise<Unsubscribe>;
 }
 
 export function isTauri(): boolean {

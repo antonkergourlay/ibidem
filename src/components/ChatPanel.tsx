@@ -6,10 +6,12 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import type { ChatSource, ChatStep } from "../api";
 import { getApi } from "../api";
 import { activeModel, useChat, type ChatMessage } from "../chatStore";
+import { useDictation } from "../dictationStore";
 import { getLocale, t, tn } from "../i18n";
 import { modelLabel, parseAnswer, type Inline } from "../lib/chatText";
 import { formatDate, formatDecimalSize } from "../lib/format";
 import { useStore } from "../store";
+import { DictationButton, DictationLine, DictationNotice } from "./Dictation";
 import { ArrowUpIcon, ChatIcon, CloseIcon, NewChatIcon, StopIcon } from "./Icons";
 import "./ChatPanel.css";
 
@@ -445,13 +447,18 @@ function Composer({ onSend }: { onSend(): void }) {
   const ready = useStore((s) => s.mailboxes.find((m) => m.id === s.activeMailboxId)?.status === "ready");
   const input = useRef<HTMLTextAreaElement>(null);
 
-  useEffect(() => input.current?.focus(), []);
+  const dictating = useDictation((s) => s.phase === "opening" || s.phase === "listening" || s.phase === "writing");
+
+  // on opening, and when the text comes back after a dictation
+  useEffect(() => {
+    if (!dictating) input.current?.focus();
+  }, [dictating]);
   useEffect(() => {
     const el = input.current;
     if (!el) return;
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, 140)}px`;
-  }, [draft]);
+  }, [draft, dictating]);
 
   const send = () => {
     if (busy || !ready || draft.trim() === "") return;
@@ -467,10 +474,13 @@ function Composer({ onSend }: { onSend(): void }) {
         send();
       }}
     >
+      <DictationNotice />
       <div className="chat-field">
+        {dictating && <DictationLine onText={(text) => setDraft((d) => (d.trim() === "" ? text : `${d.trimEnd()} ${text}`))} />}
         <textarea
           ref={input}
           rows={1}
+          hidden={dictating}
           value={draft}
           placeholder={ready ? t("chat.placeholder") : t("chat.notReady")}
           aria-label={t("chat.input")}
@@ -485,7 +495,8 @@ function Composer({ onSend }: { onSend(): void }) {
           }}
           data-testid="chat-input"
         />
-        {busy ? (
+        {!dictating && <DictationButton disabled={!ready} />}
+        {dictating ? null : busy ? (
           <button type="button" className="chat-send" onClick={() => void stop()} aria-label={t("chat.stop")} title={t("chat.stop")} data-testid="chat-stop">
             <StopIcon />
           </button>

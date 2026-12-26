@@ -116,7 +116,7 @@ fn remove_dir_quietly(dir: &Path) {
 
 /// Bytes already in `<staging>/<name>.part` or `<staging>/<name>` (complete file kept by an
 /// interrupted install).
-fn already_there(staging: &Path, file: &PinnedFile) -> u64 {
+pub(crate) fn already_there(staging: &Path, file: &PinnedFile) -> u64 {
     let done = staging.join(&file.name);
     if let Ok(meta) = std::fs::metadata(&done)
         && meta.len() == file.size
@@ -175,7 +175,7 @@ pub fn install(
     progress(ModelState::Downloading, done);
     for file in files {
         let before = already_there(&staging, file);
-        let result = fetch_file(req, &staging, file, &mut |bytes| {
+        let result = fetch_file(req.fetcher, req.cancel, &staging, file, &mut |bytes| {
             progress(ModelState::Downloading, done - before + bytes)
         });
         match result {
@@ -285,7 +285,8 @@ fn sync_dir(dir: &Path) {
     let _ = dir;
 }
 
-enum FileError {
+/// Failure of [`fetch_file`].
+pub(crate) enum FileError {
     Gone(u16),
     App(AppError),
 }
@@ -304,8 +305,12 @@ impl From<std::io::Error> for FileError {
 
 /// Downloads `file` into `<staging>/<name>` (through `<name>.part`), verified. `progress`
 /// receives the bytes of this file written so far.
-fn fetch_file(
-    req: &InstallRequest<'_>,
+///
+/// Shared with the dictation model (`crate::dictation::install`). On a wrong checksum, `staging` is
+/// deleted.
+pub(crate) fn fetch_file(
+    fetcher: &dyn Fetcher,
+    cancel: &AtomicBool,
     staging: &Path,
     file: &PinnedFile,
     progress: &mut dyn FnMut(u64),
@@ -338,13 +343,13 @@ fn fetch_file(
     }
     progress(have);
     if have < file.size {
-        if req.cancel.load(Ordering::SeqCst) {
+        if cancel.load(Ordering::SeqCst) {
             return Err(AppError::Cancelled.into());
         }
-        let fetched = match req.fetcher.get(&file.url, have, req.cancel) {
-            Ok(_) if req.cancel.load(Ordering::SeqCst) => return Err(AppError::Cancelled.into()),
+        let fetched = match fetcher.get(&file.url, have, cancel) {
+            Ok(_) if cancel.load(Ordering::SeqCst) => return Err(AppError::Cancelled.into()),
             Ok(f) => f,
-            Err(_) if req.cancel.load(Ordering::SeqCst) => return Err(AppError::Cancelled.into()),
+            Err(_) if cancel.load(Ordering::SeqCst) => return Err(AppError::Cancelled.into()),
             Err(FetchError::Gone(status)) => return Err(FileError::Gone(status)),
             Err(e) => return Err(download_failed(e).into()),
         };
@@ -359,7 +364,7 @@ fn fetch_file(
         let mut body = fetched.body;
         let mut buf = vec![0u8; 64 * 1024];
         loop {
-            if req.cancel.load(Ordering::SeqCst) {
+            if cancel.load(Ordering::SeqCst) {
                 out.flush()?;
                 return Err(AppError::Cancelled.into());
             }
@@ -373,7 +378,7 @@ fn fetch_file(
                 }
             };
             // A read can block for a long time: a cancel that arrived meanwhile wins.
-            if req.cancel.load(Ordering::SeqCst) {
+            if cancel.load(Ordering::SeqCst) {
                 out.flush()?;
                 return Err(AppError::Cancelled.into());
             }

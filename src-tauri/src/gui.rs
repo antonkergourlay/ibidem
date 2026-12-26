@@ -74,6 +74,7 @@ pub fn run() {
                 state::APP_VERSION,
                 data_dir.display()
             );
+            let speech_dir = data_dir.clone();
             let state = AppState::load(data_dir);
             state.set_status_emitter(Arc::new(app.handle().clone()));
             state.set_semantic_emitter(Arc::new(app.handle().clone()));
@@ -90,6 +91,9 @@ pub fn run() {
             }
             app.manage(state.clone());
             app.manage(std::sync::Arc::new(crate::chat::Chat::default()));
+            app.manage(std::sync::Arc::new(crate::dictation::Dictation::new(
+                speech_dir,
+            )));
             log::info!(
                 "settings: language {:?}, interface {:?}",
                 state.settings().language,
@@ -173,6 +177,12 @@ pub fn run() {
             commands::chat_pull,
             commands::chat_cancel_pull,
             commands::chat_open_ollama,
+            commands::dictation_status,
+            commands::dictation_install,
+            commands::dictation_cancel_install,
+            commands::dictation_start,
+            commands::dictation_stop,
+            commands::dictation_cancel,
         ]);
 
     match builder.build(tauri::generate_context!()) {

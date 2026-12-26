@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import messagesDoc from "../../docs/messages.md?raw";
-import { ERRORS, MODEL_ERRORS, SEMANTIC_WARNINGS, SOURCE_WARNINGS, UPDATE_ERRORS, WARNINGS } from "./mockMessages";
+import { DICTATION_ERRORS, ERRORS, MODEL_ERRORS, SEMANTIC_WARNINGS, SOURCE_WARNINGS, UPDATE_ERRORS, WARNINGS } from "./mockMessages";
 
 /** `[code, message]` of the rows of the docs/messages.md section starting at `heading`. */
 function rowsOf(heading: string): [string, string][] {
@@ -16,6 +16,10 @@ describe("mock message tables follow docs/messages.md", () => {
     );
     expect(rows.length).toBeGreaterThanOrEqual(28);
     expect(Object.entries(ERRORS).sort()).toEqual(rows.sort());
+  });
+
+  it("dictation codes and English templates", () => {
+    expect(Object.entries(DICTATION_ERRORS).sort()).toEqual(rowsOf("## Dictation").sort());
   });
 
   it("warning codes and English templates (`other` has no template)", () => {

@@ -274,6 +274,13 @@ export const ArrowUpIcon = (p: IconProps) => (
     <path d="M8 13V3M3.75 7.25 8 3l4.25 4.25" />
   </Svg>
 );
+/** Dictation. */
+export const MicIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <rect x="5.75" y="1.75" width="4.5" height="7.5" rx="2.25" />
+    <path d="M3.25 7.5a4.75 4.75 0 0 0 9.5 0M8 12.25v2" />
+  </Svg>
+);
 /** Chat: stop. */
 export const StopIcon = (p: IconProps) => (
   <Svg {...p} fill="currentColor">

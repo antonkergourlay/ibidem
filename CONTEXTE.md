@@ -28,7 +28,7 @@ Windows compte autant que Mac. Une nouveauté n'est finie que si elle marche sur
 | v2 | Réunion de plusieurs archives zip en une seule boîte, sans doublons |
 | v3 | Zoom sur le mail, colonnes à glisser, réunion des `.mbox`, propriétaire de la boîte exclu des classements |
 | v4 | Nouveau nom : Ibidem |
-| v5 | Installeurs Windows et Mac construits par GitHub, README pour débutants, nouveau logo, zoom à la molette sur les mails larges, accents des mails HTML sans encodage annoncé, correction d'une petite boîte bloquée à l'indexation, interface plus sobre et plus aérée (noir et blanc, comme le logo) |
+| v5 | Installeurs Windows et Mac construits par GitHub, README pour débutants, nouveau logo, zoom à la molette sur les mails larges, accents des mails HTML sans encodage annoncé, correction d'une petite boîte bloquée à l'indexation, interface plus sobre et plus aérée (noir et blanc, comme le logo), question dictée au micro |
 
 Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle version : un commit sur `main`, une étiquette `vN`, une ligne dans ce tableau. Pousser l'étiquette suffit : GitHub construit les deux installeurs, les installe et les ouvre une fois, puis publie la version. L'installeur de `vN` porte le numéro `N.0.0` ; le `0.13.1` des fichiers du projet est celui du projet d'origine.
 
@@ -43,6 +43,7 @@ Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle versi
 - Cmd + molette avec une vraie souris dans l'appli Mac (essayé seulement avec une molette simulée).
 - Sur Mac, avec le calque posé sur le mail : le pincement, un vrai clic sur un lien et la sélection en glissant.
 - Windows : l'installeur a été installé, l'appli ouverte puis désinstallée sur une machine Windows de GitHub. Les gestes, la discussion et un vrai PC restent à essayer.
+- La dictée sur un vrai PC Windows, et avec de vraies voix (essayée sous Linux avec des voix de synthèse).
 - Le classement « qui m'a le plus écrit » avec le vrai Qwen : il n'est couvert que par un test.
 
 ## Pièges connus
@@ -50,6 +51,8 @@ Le premier commit est le projet d'origine, version 0.13.1. Chaque nouvelle versi
 - L'identifiant interne reste `com.mboxchat.app`. Le changer ferait perdre les boîtes déjà importées : il faudrait d'abord déplacer le dossier de données. Le programme en ligne de commande garde aussi son nom d'origine, `mbox-viewer`.
 - Sous WebKit (Mac), aucun écouteur ne tourne dans le cadre isolé qui affiche le mail. La page autour s'occupe donc des liens, de la sélection et du zoom : `src/lib/framePointer.ts`.
 - Sous WebKit, un mail plus large que le volet défile sans que la page reçoive la molette : le calque `.html-body-cover` de `HtmlBody.tsx` sert à la récupérer.
+- Dictée : la reconnaissance vocale tourne dans l'appli (sherpa-onnx et le modèle Parakeet de NVIDIA, 672 Mo, licence CC BY 4.0). Celles de macOS, de Windows et du navigateur intégré sont écartées : elles peuvent envoyer la voix à un serveur. La construction télécharge les bibliothèques de sherpa-onnx depuis GitHub.
+- Dictée sur Mac : il faut à la fois la phrase du micro dans `Info.plist` et l'autorisation de `Entitlements.plist`, sinon macOS refuse le micro sans rien demander. L'appli n'a pas de certificat, donc macOS peut redemander l'autorisation après une mise à jour.
 - Les fichiers de `.github` du projet d'origine sont retirés : ils publiaient ses installeurs, son image Docker et son site. Ceux d'aujourd'hui (`installeurs.yml`, `tests.yml`) sont propres à Ibidem.
 - La page « Mises à jour » est cachée, car elle proposerait les versions du projet d'origine.
 - `site/`, `site-src/` et une partie de `docs/` décrivent encore le projet d'origine.

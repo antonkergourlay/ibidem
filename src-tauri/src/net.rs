@@ -1,6 +1,6 @@
 //! The HTTP client of the app. **The only file that names the HTTP client (`ureq`)**: a test
 //! fails the build if any other module does. Used by the one-time model download
-//! (`model::install`), by the optional update check (`update`) and, for this computer only, by the
+//! (`model::install`, `dictation::install`), by the optional update check (`update`) and, for this computer only, by the
 //! chat ([`LoopbackClient`]).
 //!
 //! - HTTPS only, at most [`MAX_REDIRECTS`] redirects, each checked against [`allowed_url`]

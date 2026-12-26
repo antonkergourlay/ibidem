@@ -11,6 +11,8 @@ pub mod chat;
 pub mod cli;
 #[cfg(feature = "gui")]
 pub mod commands;
+#[cfg(feature = "gui")]
+pub mod dictation;
 pub mod error;
 pub mod export;
 #[cfg(feature = "gui")]

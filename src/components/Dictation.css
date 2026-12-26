@@ -1,0 +1,98 @@
+/* Dictation of a question, in the field of the chat (ChatPanel.css). */
+
+.dictation {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 32px;
+}
+.dictation-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+/* The newest bars are on the right; the oldest ones leave when the panel is narrow. */
+.dictation-voice {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+  height: 24px;
+  overflow: hidden;
+}
+.dictation-voice i {
+  flex: none;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--text);
+}
+.dictation-time {
+  flex: none;
+  min-width: 32px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.dictation-finish {
+  flex: none;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.dictation-finish[aria-disabled="true"] {
+  background: var(--hover);
+  color: var(--text-3);
+}
+
+.dictation-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  line-height: 1.45;
+}
+.dictation-notice progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.dictation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.dictation-notice .chat-note {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+.dictation-actions .chat-note {
+  flex: 1;
+}
+.dictation-message {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 4px;
+  padding-right: 6px;
+}
+.dictation-message p {
+  flex: 1;
+}
+.dictation-message .chat-tool {
+  margin-top: -6px;
+}

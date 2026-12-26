@@ -19,6 +19,9 @@ import {
   type ChatProgress,
   type ChatPull,
   type ChatStatus,
+  type DictationLevel,
+  type DictationProgress,
+  type DictationStatus,
   type ExportResult,
   type FolderInfo,
   type McpConfigSnippets,
@@ -158,4 +161,13 @@ export const tauriApi: Api = {
   chatOpenOllama: () => invoke<void>("chat_open_ollama"),
   onChatProgress: (cb) => listen<ChatProgress>(EVENTS.chatProgress, (e) => cb(e.payload)),
   onChatPull: (cb) => listen<ChatPull>(EVENTS.chatPull, (e) => cb(e.payload)),
+
+  dictationStatus: () => invoke<DictationStatus>("dictation_status"),
+  dictationInstall: () => invoke<boolean>("dictation_install"),
+  dictationCancelInstall: () => invoke<void>("dictation_cancel_install"),
+  dictationStart: () => invoke<void>("dictation_start"),
+  dictationStop: () => invoke<string>("dictation_stop"),
+  dictationCancel: () => invoke<void>("dictation_cancel"),
+  onDictationInstall: (cb) => listen<DictationProgress>(EVENTS.dictationInstall, (e) => cb(e.payload)),
+  onDictationLevel: (cb) => listen<DictationLevel>(EVENTS.dictationLevel, (e) => cb(e.payload)),
 };

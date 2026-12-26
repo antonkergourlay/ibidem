@@ -94,9 +94,25 @@ export const CHAT_ERRORS = {
   chat_failed: "The model could not answer: {reason}",
 } as const;
 
-export type ErrorCode = keyof typeof ERRORS | keyof typeof MODEL_ERRORS | keyof typeof UPDATE_ERRORS | keyof typeof CHAT_ERRORS;
+/** English templates of the dictation errors (docs/messages.md, section "Dictation"). */
+export const DICTATION_ERRORS = {
+  dictation_model_missing: "The dictation model is not installed on this computer",
+  dictation_busy: "A dictation or its download is already in progress",
+  dictation_download_failed: "The download of the dictation model failed: {reason}",
+  dictation_not_enough_disk_space: "Not enough disk space to install the dictation model: {needed} needed, {available} available",
+  dictation_failed: "The dictation failed: {reason}",
+  microphone_missing: "No microphone was found",
+  microphone_denied: "The app is not allowed to use the microphone",
+} as const;
 
-const ALL_ERRORS: Readonly<Record<ErrorCode, string>> = { ...ERRORS, ...MODEL_ERRORS, ...UPDATE_ERRORS, ...CHAT_ERRORS };
+export type ErrorCode =
+  | keyof typeof ERRORS
+  | keyof typeof MODEL_ERRORS
+  | keyof typeof UPDATE_ERRORS
+  | keyof typeof CHAT_ERRORS
+  | keyof typeof DICTATION_ERRORS;
+
+const ALL_ERRORS: Readonly<Record<ErrorCode, string>> = { ...ERRORS, ...MODEL_ERRORS, ...UPDATE_ERRORS, ...CHAT_ERRORS, ...DICTATION_ERRORS };
 
 /** English templates per warning code (docs/messages.md, checked by mockMessages.test.ts). */
 export const WARNINGS = {

@@ -2,6 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- Shown by macOS when a question is dictated for the first time. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Ibidem écoute votre question pendant que vous la dictez. Votre voix reste sur cet ordinateur.</string>
 	<!-- Files created by the application (attachments opened or saved) are quarantined by
 	     macOS, in addition to the explicit marking (state::mark_as_downloaded). -->
 	<key>LSFileQuarantineEnabled</key>

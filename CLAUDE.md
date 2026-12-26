@@ -24,9 +24,13 @@ the mailboxes already imported). It adds a chat with a local model through Ollam
   turn, tested with a scripted model), `mod.rs` (sessions, model for the memory of the computer).
   Contract: `docs/contracts.md`, "Chat".
 - `src/chatStore.ts`, `src/components/ChatPanel.tsx`, `src/lib/chatText.ts`, `src/api/mockChat.ts`.
+- `src-tauri/src/dictation/`: dictation of a question (microphone, download of the speech model,
+  recognition inside the app). `src/dictationStore.ts`, `src/components/Dictation.tsx`,
+  `src/api/mockDictation.ts`. Contract: `docs/contracts.md`, "Dictation".
 - `src/columns.ts`, `src/components/ColumnHandle.tsx`: widths of the columns.
 - `src/readerZoom.ts`, `src/lib/framePointer.ts`: zoom of the open message. WebKit runs no listener
   in the sandboxed frame, so the page around it handles the pointer there; Chromium keeps its own.
+- Rules: the voice never leaves the app: no speech service of the system or of the web view.
 - Rules: the mail only goes to `127.0.0.1` (`net::LoopbackClient`), never to a `:cloud` model;
   the tools never write; the text of the model is never rendered as HTML, links or images.
 - Install on a Mac: `bash installer-mac.sh`.

@@ -198,6 +198,21 @@ Chat with a local model (`src-tauri/src/chat/`). `reason` is the English text of
 | second question, or second download, before the end of the first | `chat_busy` |  | `An answer or a download is already in progress` |
 | any other failure of Ollama or of the model | `chat_failed` | `reason` | `The model could not answer: {reason}` |
 
+## Dictation, `AppError::Coded` of kind `other`
+
+Dictation of a question (`src-tauri/src/dictation/`). `reason` is an English text; `needed` and
+`available` are sizes in bytes.
+
+| Situation | code | params | Message |
+|---|---|---|---|
+| dictation started before the download of its model | `dictation_model_missing` |  | `The dictation model is not installed on this computer` |
+| second dictation, or second download, before the end of the first | `dictation_busy` |  | `A dictation or its download is already in progress` |
+| the download failed, or a file is not the expected one | `dictation_download_failed` | `reason` | `The download of the dictation model failed: {reason}` |
+| not enough room for the model | `dictation_not_enough_disk_space` | `needed`, `available` | `Not enough disk space to install the dictation model: {needed} needed, {available} available` |
+| any other failure of the microphone or of the recognition | `dictation_failed` | `reason` | `The dictation failed: {reason}` |
+| no input device | `microphone_missing` |  | `No microphone was found` |
+| the system refuses the microphone to the app | `microphone_denied` |  | `The app is not allowed to use the microphone` |
+
 ## Native menus
 
 Localised at runtime through `locale::current` (`src-tauri/src/locale.rs`, single resolution

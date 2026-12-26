@@ -510,6 +510,10 @@ export const EVENTS = {
   chatProgress: "chat-progress", // payload: ChatProgress
   /** Chat: download of a model into Ollama (a few per second). */
   chatPull: "chat-pull", // payload: ChatPull
+  /** Dictation: download of its model (a few per second). */
+  dictationInstall: "dictation-install", // payload: DictationProgress
+  /** Dictation: what the microphone hears (about 12 per second). */
+  dictationLevel: "dictation-level", // payload: DictationLevel
 } as const;
 
 // --- Annotations layer (virtual folders, tags) -------------------------------------------------
@@ -682,4 +686,24 @@ export interface ChatPull {
   model: string;
   done: number;
   total: number;
+}
+
+// --- Dictation of a question, mirrors src-tauri/src/dictation/ ---------------------------------
+
+export interface DictationStatus {
+  /** The speech model is on the computer. */
+  installed: boolean;
+  /** Size of its download, in bytes. */
+  download_bytes: number;
+}
+
+export interface DictationProgress {
+  done: number;
+  total: number;
+}
+
+export interface DictationLevel {
+  /** From 0 (silence) to 1. */
+  level: number;
+  seconds: number;
 }

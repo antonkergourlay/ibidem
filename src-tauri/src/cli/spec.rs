@@ -881,6 +881,30 @@ pub static GUI_COVERAGE: &[(&str, Coverage)] = &[
         "chat_open_ollama",
         Coverage::Excluded("chat panel: a conversation with a model of Ollama, only in the window"),
     ),
+    (
+        "dictation_status",
+        Coverage::Excluded("dictation of a question in the chat panel, only in the window"),
+    ),
+    (
+        "dictation_install",
+        Coverage::Excluded("dictation of a question in the chat panel, only in the window"),
+    ),
+    (
+        "dictation_cancel_install",
+        Coverage::Excluded("dictation of a question in the chat panel, only in the window"),
+    ),
+    (
+        "dictation_start",
+        Coverage::Excluded("dictation of a question in the chat panel, only in the window"),
+    ),
+    (
+        "dictation_stop",
+        Coverage::Excluded("dictation of a question in the chat panel, only in the window"),
+    ),
+    (
+        "dictation_cancel",
+        Coverage::Excluded("dictation of a question in the chat panel, only in the window"),
+    ),
 ];
 
 /// Flags that `main` handles before the command line (`--mcp`, `--export-mcpb`).
