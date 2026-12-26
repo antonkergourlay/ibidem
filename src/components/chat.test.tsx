@@ -52,10 +52,10 @@ describe("chat panel", () => {
     resetMockChat("off");
     await openChat();
     const install = await screen.findByTestId("chat-install");
-    expect(install).toHaveTextContent("Qwen 3.5 9B · 6.6 GB to download");
+    expect(install).toHaveTextContent("Gemma 4 12B · 7.2 GB to download");
     fireEvent.click(screen.getByTestId("chat-install-go"));
     expect(await screen.findByTestId("chat-input")).toBeTruthy();
-    expect(screen.getByTestId("chat-model")).toHaveValue("qwen3.5:9b");
+    expect(screen.getByTestId("chat-model")).toHaveValue("gemma4:12b-it-qat");
   });
 
   it("lets another model be chosen for the installation, the recommended one first", async () => {
@@ -68,7 +68,7 @@ describe("chat panel", () => {
     expect(picker).toHaveTextContent("16 GB of memory");
     fireEvent.click(within(rows[1]!).getByRole("button", { name: "Download" }));
     expect(await screen.findByTestId("chat-input")).toBeTruthy();
-    expect(screen.getByTestId("chat-model")).toHaveValue("qwen3.5:4b");
+    expect(screen.getByTestId("chat-model")).toHaveValue("qwen3.5:9b");
   });
 
   it("starts Ollama by itself when it is closed", async () => {
@@ -89,7 +89,7 @@ describe("chat panel", () => {
     fireEvent.click(await screen.findByTestId("chat-install-go"));
     const stored = () => (JSON.parse(window.localStorage.getItem("mbox-viewer.chat") ?? "{}") as { pending?: string }).pending;
     expect(await screen.findByRole("progressbar")).toBeTruthy();
-    expect(stored()).toBe("qwen3.5:9b");
+    expect(stored()).toBe("gemma4:12b-it-qat");
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     await screen.findByTestId("chat-install-go");
     expect(stored()).toBeNull();

@@ -14,6 +14,7 @@ type ChatApi = Pick<
 >;
 
 const PROPOSALS: ChatProposal[] = [
+  { name: "gemma4:12b-it-qat", size: 7.2e9, min_ram_gib: 16 },
   { name: "qwen3.5:9b", size: 6.6e9, min_ram_gib: 16 },
   { name: "qwen3.5:4b", size: 3.4e9, min_ram_gib: 8 },
   { name: "qwen3.5:2b", size: 2.7e9, min_ram_gib: 0 },
@@ -40,7 +41,7 @@ export function resetMockChat(preset: Preset = presetFromUrl(), stepDelay = 0) {
   running = preset === "ready" || preset === "nomodel";
   installed = preset !== "off" && preset !== "unsupported";
   engineSize = preset === "unsupported" ? null : 38e6;
-  models = preset === "ready" || preset === "closed" ? [{ name: "qwen3.5:9b", size: 6.6e9 }] : [];
+  models = preset === "ready" || preset === "closed" ? [{ name: "gemma4:12b-it-qat", size: 7.2e9 }] : [];
   stopped = new Set();
   pullCancelled = false;
   delay = stepDelay;
@@ -63,7 +64,7 @@ export function mockChatApi(search: (mailboxId: string, query: string, limit: nu
         engine_size: engineSize,
         version: running ? "0.0.0-mock" : null,
         ram_bytes: 16 * 1024 ** 3,
-        recommended: "qwen3.5:9b",
+        recommended: "gemma4:12b-it-qat",
         low_memory: false,
         models: running ? structuredClone(models) : [],
         proposals: structuredClone(PROPOSALS),

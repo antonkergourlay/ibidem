@@ -53,12 +53,12 @@ export function parseAnswer(text: string): Block[] {
   return blocks;
 }
 
-/** `qwen3.5:9b` → `Qwen 3.5 9B`; `ministral-3:8b` → `Ministral 3 8B`. */
+/** `qwen3.5:9b` → `Qwen 3.5 9B`; `ministral-3:8b` → `Ministral 3 8B`; `gemma4:12b-it-qat` → `Gemma 4 12B`. */
 export function modelLabel(name: string): string {
   const [base = name, tag = ""] = name.split(":");
   const short = base.split("/").pop() ?? base;
   const words = short.replace(/([a-z])(\d)/gi, "$1 $2").split(/[-_\s]+/);
   const title = words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
-  const size = tag === "latest" ? "" : tag.replace(/(\d)([bm])\b/i, (_, n: string, u: string) => n + u.toUpperCase());
+  const size = tag === "latest" ? "" : tag.replace(/-it-qat$/, "").replace(/(\d)([bm])\b/i, (_, n: string, u: string) => n + u.toUpperCase());
   return size ? `${title} ${size}` : title;
 }

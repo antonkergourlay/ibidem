@@ -36,6 +36,7 @@ describe("chat answers", () => {
 
   it("names the models", () => {
     expect(modelLabel("qwen3.5:9b")).toBe("Qwen 3.5 9B");
+    expect(modelLabel("gemma4:12b-it-qat")).toBe("Gemma 4 12B");
     expect(modelLabel("ministral-3:8b")).toBe("Ministral 3 8B");
     expect(modelLabel("llama3.3:latest")).toBe("Llama 3.3");
     expect(modelLabel("user/my-model:4b-q4")).toBe("My Model 4B-q4");

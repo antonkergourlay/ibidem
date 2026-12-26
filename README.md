@@ -105,16 +105,16 @@ Un mail présent dans plusieurs boîtes n'est gardé qu'une fois. Vos fichiers d
 L'IA s'installe depuis Ibidem, une seule fois. Vous n'avez rien d'autre à installer.
 
 1. Cliquez sur **Discuter**, en haut de la fenêtre.
-2. Ibidem propose le modèle qui convient à la mémoire de l'ordinateur. Cliquez sur **Installer**, ou sur **Choisir un autre modèle**.
+2. Ibidem propose le modèle qui convient à l'ordinateur. Cliquez sur **Installer**, ou sur **Choisir un autre modèle**.
 3. À la fin du téléchargement, écrivez votre question en bas du panneau et appuyez sur Entrée.
 
 ![Le modèle conseillé et le bouton Installer](docs/screenshots/ibidem-modele.png)
 
-| Mémoire de l'ordinateur | Modèle conseillé | Téléchargement |
+| Ordinateur | Modèle conseillé | Téléchargement |
 |---|---|---|
-| 16 Go et plus | Qwen 3.5 9B | 6,6 Go |
-| 8 à 15 Go | Qwen 3.5 4B | 3,4 Go |
-| moins de 8 Go | Qwen 3.5 2B | 2,7 Go |
+| Mac à puce Apple (M1 et suivants), 16 Go de mémoire ou plus | Gemma 4 12B | 7,2 Go |
+| Autre ordinateur, 8 Go de mémoire ou plus | Qwen 3.5 4B | 3,4 Go |
+| Moins de 8 Go de mémoire | Qwen 3.5 2B | 2,7 Go |
 
 Trois questions pour commencer :
 

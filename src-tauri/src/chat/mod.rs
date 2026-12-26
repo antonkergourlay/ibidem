@@ -47,8 +47,12 @@ const fn proposal(name: &'static str, tenths_of_gb: u64, min_ram_gib: u64) -> Pr
     }
 }
 
+/// The most accurate of the models tried with the tools of Ibidem; slow without a graphics chip.
+const GEMMA_12B: &str = "gemma4:12b-it-qat";
+
 /// Models proposed, all able to use tools and to speak French.
-pub const PROPOSALS: [Proposal; 5] = [
+pub const PROPOSALS: [Proposal; 6] = [
+    proposal(GEMMA_12B, 72, 16),
     proposal("qwen3.5:9b", 66, 16),
     proposal("qwen3.5:4b", 34, 8),
     proposal("qwen3.5:2b", 27, 0),
@@ -61,13 +65,19 @@ fn gib(ram: u64) -> u64 {
     (ram + GIB / 2) / GIB
 }
 
+/// Ollama computes on the graphics chip: always on a Mac with an Apple chip. Elsewhere it is not
+/// looked for, and the answer is no: a model too small is better than minutes of waiting.
+pub const FAST_GRAPHICS: bool = cfg!(all(target_os = "macos", target_arch = "aarch64"));
+
 /// The model for a computer with `ram` bytes of memory. Unknown memory (0): the middle one.
-pub fn recommended(ram: u64) -> &'static str {
+/// Without a fast graphics chip, 16 GB do not call for a bigger model: in our tests Qwen 9B took
+/// twice the time of the 4B for no better answers.
+pub fn recommended(ram: u64, fast_graphics: bool) -> &'static str {
     match gib(ram) {
         0 => "qwen3.5:4b",
         1..=7 => "qwen3.5:2b",
-        8..=15 => "qwen3.5:4b",
-        _ => "qwen3.5:9b",
+        16.. if fast_graphics => GEMMA_12B,
+        _ => "qwen3.5:4b",
     }
 }
 
@@ -199,7 +209,7 @@ impl Chat {
             engine_size: self.runtime.as_ref().and_then(Runtime::download_size),
             version,
             ram_bytes: self.ram,
-            recommended: recommended(self.ram),
+            recommended: recommended(self.ram, FAST_GRAPHICS),
             low_memory: (1..8).contains(&gib(self.ram)),
             models,
             proposals: PROPOSALS.to_vec(),
@@ -472,16 +482,21 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_model_follows_the_memory() {
-        assert_eq!(recommended(16 * GIB), "qwen3.5:9b");
-        assert_eq!(recommended(16 * GIB - GIB / 3), "qwen3.5:9b");
-        assert_eq!(recommended(8 * GIB), "qwen3.5:4b");
-        assert_eq!(recommended(12 * GIB), "qwen3.5:4b");
-        assert_eq!(recommended(4 * GIB), "qwen3.5:2b");
-        assert_eq!(recommended(0), "qwen3.5:4b");
-        for ram in [0, 4, 8, 16, 64] {
-            let name = recommended(ram * GIB);
-            assert!(PROPOSALS.iter().any(|p| p.name == name));
+    fn the_model_follows_the_computer() {
+        for (ram, with, without) in [
+            (0, "qwen3.5:4b", "qwen3.5:4b"),
+            (4 * GIB, "qwen3.5:2b", "qwen3.5:2b"),
+            (8 * GIB, "qwen3.5:4b", "qwen3.5:4b"),
+            (12 * GIB, "qwen3.5:4b", "qwen3.5:4b"),
+            (16 * GIB - GIB / 3, GEMMA_12B, "qwen3.5:4b"),
+            (16 * GIB, GEMMA_12B, "qwen3.5:4b"),
+            (64 * GIB, GEMMA_12B, "qwen3.5:4b"),
+        ] {
+            assert_eq!(recommended(ram, true), with);
+            assert_eq!(recommended(ram, false), without);
+            for name in [with, without] {
+                assert!(PROPOSALS.iter().any(|p| p.name == name));
+            }
         }
         assert!(total_memory() > GIB / 2);
     }
