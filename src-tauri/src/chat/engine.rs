@@ -24,7 +24,6 @@ const MAX_STEPS: usize = 8;
 const MAX_CALLS: usize = 4;
 /// Longest answer, in tokens (a small model can loop).
 const MAX_ANSWER_TOKENS: u32 = 1500;
-const MAX_SUMMARY_TOKENS: u32 = 2500;
 /// Longest question kept, in characters.
 pub const MAX_QUESTION_CHARS: usize = 8000;
 
@@ -67,8 +66,16 @@ impl Session {
 
     /// Adds a question and its answer.
     pub(super) fn keep(&mut self, question: &str, answer: &str) {
+        self.ask(question);
+        self.answer(answer);
+    }
+
+    pub(super) fn ask(&mut self, question: &str) {
         self.messages
             .push(json!({ "role": "user", "content": question }));
+    }
+
+    pub(super) fn answer(&mut self, answer: &str) {
         self.messages
             .push(json!({ "role": "assistant", "content": answer }));
     }
@@ -385,8 +392,7 @@ impl Turn<'_> {
             "keep_alive": "10m",
             "options": {
                 "num_ctx": self.limits.num_ctx,
-                // Without tools: a summary, with the messages quoted under the email.
-                "num_predict": if with_tools { MAX_ANSWER_TOKENS } else { MAX_SUMMARY_TOKENS },
+                "num_predict": MAX_ANSWER_TOKENS,
                 "temperature": 0.3,
             },
         });
@@ -459,19 +465,21 @@ impl Turn<'_> {
             return self.thread_summary(session, question, thread, on);
         }
         let open = open_mail.and_then(|id| self.open_mail(session, id));
-        let summary = ask != Ask::Question && open.is_some();
+        if let Some((reference, _)) = &open
+            && ask != Ask::Question
+        {
+            return self.mail_summary(session, question, reference, on);
+        }
         let (mut content, mut given) = (question.to_string(), None);
         if let Some((reference, subject)) = &open {
             // The email is read for the model when the question is about it, unless its text is
             // still in the conversation.
-            let known = !summary && session.holds(reference);
-            if summary || (!known && open_mail::points_at_it(question)) {
+            let known = session.holds(reference);
+            if !known && open_mail::points_at_it(question) {
                 given = Some(reference.clone());
             }
-            if !summary {
-                let given = known || given.is_some();
-                content.push_str(&open_mail::note(reference, subject, given));
-            }
+            let given = known || given.is_some();
+            content.push_str(&open_mail::note(reference, subject, given));
         }
         let mut read: Vec<u64> = Vec::new();
         if !alone && let Some((emails, ids)) = self.thread_text(session, thread, on) {
@@ -484,29 +492,14 @@ impl Turn<'_> {
             .messages
             .push(json!({ "role": "user", "content": content }));
         let mut done: Vec<Call> = Vec::new();
-        let mut missing = Outcome::default();
         let mut texts = Vec::new();
         if let Some(reference) = given {
             let mut args = Map::new();
             args.insert("mail".into(), json!(reference));
-            let call = ("read_mail".to_string(), args);
-            let body_chars = if summary {
-                open_mail::summary_chars(self.limits.num_ctx)
-            } else {
-                self.limits.body_chars
-            };
-            session.push_calls(std::slice::from_ref(&call));
-            let mut out = self.call(session, body_chars, call, &mut read, &mut done, on);
+            done.push(("read_mail".to_string(), args.clone()));
+            let out = self.read_mail(session, self.limits.body_chars, args, &mut read, on);
             if out.texts.len() > 1 {
-                texts = std::mem::take(&mut out.texts);
-            }
-            if summary {
-                // After the email: a small model follows best what it reads last.
-                let request = open_mail::summary_request(self.french, !texts.is_empty(), out.older);
-                session
-                    .messages
-                    .push(json!({ "role": "user", "content": request }));
-                missing = out;
+                texts = out.texts;
             }
         }
         for step in 1..=MAX_STEPS {
@@ -514,7 +507,7 @@ impl Turn<'_> {
             let reply = self.ask(
                 &session.messages,
                 session.refs.owner.as_deref(),
-                step < MAX_STEPS && !summary,
+                step < MAX_STEPS,
                 on,
             )?;
             let stopped = self.cancel.load(Ordering::SeqCst);
@@ -547,8 +540,8 @@ impl Turn<'_> {
                     text,
                     stopped,
                     cut: reply.cut,
-                    partial: missing.partial,
-                    unread: missing.unread,
+                    partial: false,
+                    unread: Vec::new(),
                 });
             }
             if !reply.text.is_empty() {
@@ -562,6 +555,20 @@ impl Turn<'_> {
             }
         }
         Err(OllamaError::Broken("too many steps".into()))
+    }
+
+    /// Gives the email of `args` to the model before it speaks.
+    pub(super) fn read_mail(
+        &self,
+        session: &mut Session,
+        body_chars: usize,
+        args: Map<String, Value>,
+        read: &mut Vec<u64>,
+        on: &mut dyn FnMut(Progress),
+    ) -> Outcome {
+        let call = ("read_mail".to_string(), args);
+        session.push_calls(std::slice::from_ref(&call));
+        self.call(session, body_chars, call, read, &mut Vec::new(), on)
     }
 
     /// Runs one tool and gives its result to the model; what comes back is the rest of it.
@@ -915,7 +922,7 @@ mod tests {
             "Message-ID: <4@x>",
             "Message-ID: <4@x>\nIn-Reply-To: <3@x>\nReferences: <3@x>",
         );
-        let summary = "Lucie propose un entretien.\n\n## Entretien\n- Lucie le propose jeudi [M1].\n- Marc accepte [M2, M8].";
+        let summary = "Lucie propose un entretien.\n\n## Entretien\n- Lucie demande si Marc peut venir jeudi [M1].\n- Marc accepte [M2, M8].";
         let r = run_turns(
             &mbox,
             vec![says(&[summary]), says(&["Marc [M2]."]), says(&["Bref."])],
@@ -949,7 +956,7 @@ mod tests {
         let r = run_turns(
             &mbox,
             vec![says(&[
-                "Marc accepte jeudi [M2]. Lucie propose un entretien [M1].",
+                "Marc accepte jeudi [M2]. Lucie demande un entretien [M1].",
             ])],
             &[("Résume la conversation", Some(3), Ask::ThreadSummary)],
             false,
@@ -965,6 +972,48 @@ mod tests {
             false,
         );
         assert_eq!(r.answer.expect("answer").sources.len(), 1);
+    }
+
+    #[test]
+    fn what_a_summary_of_a_conversation_leaves_out_is_added() {
+        let mail = |n: usize, refs: &str, text: &str| {
+            format!(
+                "From a@b Mon Oct  5 00:00:00 2026\nFrom: Zoe <zoe@x.example>\nTo: x@x.example\n\
+                 Date: Thu, 14 Mar 2019 0{n}:00:00 +0000\nSubject: Le pont\nMessage-ID: <{n}@q>\n\
+                 {refs}Content-Type: text/plain; charset=utf-8\n\n{text}\n\n"
+            )
+        };
+        let mbox = mail(
+            1,
+            "",
+            "Le cintre du pont est en bois. Garnier avait des parts dans l'usine de Tours.",
+        ) + &mail(
+            2,
+            "References: <1@q>\n",
+            "La plaque du pont dit Morel, 1868.",
+        );
+        let summary = "Zoe parle du pont.\n\n## Pont\n- Le cintre du pont est en bois [M1].\n\
+                       - La plaque dit Morel, 1868 [M2].\n\n## Où en est l'affaire\n- Le pont a une plaque [M2].";
+        let r = run_turns(
+            &mbox,
+            vec![
+                says(&[summary]),
+                says(&["- Garnier avait des parts dans l'usine de Tours [M2]."]),
+            ],
+            &[("Résume la conversation", Some(1), Ask::ThreadSummary)],
+            false,
+        );
+        let text = r.answer.expect("answer").text;
+        let line = "## Autres points\n- Garnier avait des parts dans l'usine de Tours [M1].\n";
+        assert!(
+            text.find(line) < text.find("## Où en est") && text.contains(line),
+            "{text}"
+        );
+        let sent = r.fake.sent.lock().expect("lock");
+        let asked = sent[1]["messages"].to_string();
+        assert!(
+            asked.contains("[M1], written by Zoe: «Garnier avait") && !asked.contains("«Le cintre")
+        );
     }
 
     #[test]
@@ -1083,11 +1132,9 @@ mod tests {
         );
         let mbox = mail(1, "Zoe <zoe@x.example>", "", first)
             + &mail(3, "Zoe <zoe@x.example>", "References: <1@q>\n", &answer);
-        let said = "- Le cintre est en bois [M1].\n**Dans les échanges précédents**\n\
-                    - Zoe : la plaque dit Morel, 1868.\n- Marc : revue de mai 1871, pages 88 à 91.";
         let r = run_turns(
             &mbox,
-            vec![says(&[said])],
+            vec![says(&["- Le cintre est en bois."])],
             &[("Résume ce mail", Some(1), Ask::MailSummary)],
             false,
         );
@@ -1095,11 +1142,50 @@ mod tests {
         // Marc's message is not in the mailbox: its source is the email that quotes it
         assert_eq!(
             answer.text,
-            "- Le cintre est en bois [M1].\n**Dans les échanges précédents**\n\
-             - Zoe : la plaque dit Morel, 1868 [M2].\n- Marc : revue de mai 1871, pages 88 à 91 [M1]."
+            "- Le cintre est en bois [M1].\n\n## Dans les échanges précédents\n\n\
+             **Le 14 mars 2019 à 01:00, Zoe**\n\
+             - « La plaque du pont dit Morel, 1868, sans autre nom. » [M2]\n\n\
+             **Le 14 mars 2019 à 02:00, Marc**\n\
+             - « Voir la revue de mai 1871, pages 88 à 91. » [M1]"
         );
         let ids: Vec<u64> = answer.sources.iter().map(|s| s.id).collect();
         assert_eq!(ids, [1, 0]);
+    }
+
+    #[test]
+    fn each_older_message_is_summed_up_alone() {
+        let long =
+            "Les plans du pont sont rangés au dépôt de la mairie, dans le carton 114. ".repeat(3);
+        let mbox = format!(
+            "From a@b Mon Oct  5 00:00:00 2026\nFrom: Zoe <zoe@x.example>\nTo: x@x.example\n\
+             Date: Thu, 14 Mar 2019 03:00:00 +0000\nSubject: Le pont\nMessage-ID: <1@o>\n\
+             Content-Type: text/plain; charset=utf-8\n\nLe cintre est en bois.\n\n\
+             Le 14 mars 2019 à 02:00, Marc <marc@x.example> a écrit :\n> {long}\n>\n\
+             >> Le 13 mars 2019 à 01:00, Zoe a écrit :\n>> {long}\n\n"
+        );
+        let r = run_turns(
+            &mbox,
+            vec![
+                says(&["- Le cintre est en bois."]),
+                says(&[
+                    "**Plans** [M7]\n- Zoe dit que les plans du pont sont au dépôt de la mairie, carton 114 [M9].",
+                ]),
+                says(&["- Marc dit que les plans du pont sont rangés à la mairie, au dépôt."]),
+                // the box was left out
+                says(&["- Les plans sont dans le carton 114."]),
+            ],
+            &[("Résume ce mail", Some(0), Ask::MailSummary)],
+            false,
+        );
+        assert_eq!(
+            r.answer.expect("answer").text,
+            "- Le cintre est en bois [M1].\n\n## Dans les échanges précédents\n\n\
+             **Le 13 mars 2019 à 01:00, Zoe**\n\
+             - Zoe dit que les plans du pont sont au dépôt de la mairie, carton 114 [M1].\n\n\
+             **Le 14 mars 2019 à 02:00, Marc**\n\
+             - Marc dit que les plans du pont sont rangés à la mairie, au dépôt [M1].\n\
+             - Les plans sont dans le carton 114 [M1]."
+        );
     }
 
     #[test]

@@ -1287,6 +1287,13 @@ Older messages quoted under an email (`chat/quoted.rs`) are given apart, oldest 
 wrote it and when. One that is also an email of the conversation has the reference of that email. An
 email that answers between the lines of the other is given as it is.
 
+The summary of the open email (`chat/mail_full.rs`) is written in several calls: the email with its
+files, then each older message alone (the last 12; a short one is quoted as it is). The app writes
+the headings (author, date) and the references of these parts. `chat/left_out.rs` then looks for
+sentences whose words, names or figures are not in the summary, and asks the model about those alone
+(once per part, also for a conversation: "Other points"). `chat/exact.rs` puts back the abbreviations
+and the whole dates of the text.
+
 A whole conversation (`chat/thread_full.rs`): its emails, oldest first, without the quoted passages, in
 at most 12 parts, as for a person. Steps: `read_thread` (subject, number of emails), then `read_part`
 (`2/3`) when there are several. The references are checked by `chat/sources.rs`. Only the summary stays

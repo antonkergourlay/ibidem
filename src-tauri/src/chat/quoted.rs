@@ -25,9 +25,13 @@ const MOST_LINES: usize = 4;
 /// Longest one, in characters.
 const MOST_CHARS: usize = 300;
 
-/// `Le 12 mars 2019 à 10:02, Paul Martin <paul@x.example> a écrit :`.
-static WROTE: LazyLock<Option<Regex>> =
-    LazyLock::new(|| Regex::new(r"(?i)^(?:le|on)\b.*\d.*\b(?:a\s+écrit|wrote)\s*:$").ok());
+/// `Le 12 mars 2019 à 10:02, Paul Martin <paul@x.example> a écrit :`, and what Gmail wrote before,
+/// `2012-03-12 10:02 GMT+01:00 Paul Martin <paul@x.example>:`.
+static WROTE: LazyLock<Option<Regex>> = LazyLock::new(|| {
+    let now = r"(?:le|on)\b.*\d.*\b(?:a\s+écrit|wrote)";
+    let before = r"\d{4}[-/]\d\d?[-/]\d\d?\b.*<[^<>]*@[^<>]*>";
+    Regex::new(&format!(r"(?i)^(?:{now}|{before})\s*:$")).ok()
+});
 
 /// The first line of the headers that Outlook copies.
 static FROM: LazyLock<Option<Regex>> =
@@ -41,6 +45,16 @@ static HEADER: LazyLock<Option<Regex>> = LazyLock::new(|| {
 /// `-----Message d'origine-----`, `________`.
 static RULE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^(?:[-_]{5,}|-{2,}.*(?i:message|forward).*-{2,})$").ok());
+
+/// `<paul@x.example>`.
+static ADDRESS: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"\s*[<(\[][^<>()\[\]]*@[^<>()\[\]]*[>)\]]").ok());
+/// Who and when are enough: the end of the sentence, the other headers, their names.
+static REST: LazyLock<Option<Regex>> = LazyLock::new(|| {
+    Regex::new(r"(?i)[\s,]*\b(?:a\s+écrit|wrote)$|, \*?(?:à|to|cc|objet|subject)\s?:.*$").ok()
+});
+static NAMES: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?i)(^|, )\*?(?:de|from|envoyé|sent|date)\s?:\*?\s*").ok());
 
 fn is(regex: &LazyLock<Option<Regex>>, line: &str) -> bool {
     regex.as_ref().is_some_and(|r| r.is_match(line))
@@ -93,6 +107,19 @@ pub(super) struct Older {
     pub(super) text: String,
 }
 
+impl Older {
+    /// `Le 14 mars 2019 à 10:17, Zoe`: the app writes it over the summary of the message.
+    pub(super) fn title(&self) -> String {
+        let mut title = self.head.trim().trim_end_matches(':').trim().to_string();
+        for (find, by) in [(&ADDRESS, ""), (&REST, ""), (&NAMES, "$1")] {
+            if let Some(find) = find.as_ref() {
+                title = find.replace_all(&title, by).trim().to_string();
+            }
+        }
+        title
+    }
+}
+
 /// The text of the email alone, then the messages quoted under it, oldest first. `None` when
 /// nothing is quoted, or when the email answers between the lines.
 pub(super) fn apart(text: &str) -> Option<(String, Vec<Older>)> {
@@ -101,6 +128,8 @@ pub(super) fn apart(text: &str) -> Option<(String, Vec<Older>)> {
     let mut own: Vec<&str> = Vec::new();
     let mut older: Vec<(String, usize, Vec<&str>)> = Vec::new();
     let mut at = 0;
+    // Words came back above a quote: under it all, or between its lines if it goes on.
+    let mut back = false;
     while let Some((depth, line)) = lines.get(at).copied() {
         let rest = lines.get(at..).unwrap_or_default();
         if let Some((head, taken)) = heading(rest) {
@@ -113,8 +142,12 @@ pub(super) fn apart(text: &str) -> Option<(String, Vec<Older>)> {
         }
         at += 1;
         match older.last_mut() {
-            // Above the last message again: words written between or under the lines.
-            Some((_, from, _)) if depth < *from && !line.is_empty() => return None,
+            Some((_, from, _)) if depth < *from && !line.is_empty() => {
+                back = true;
+                let above = older.iter_mut().rev().find(|(_, from, _)| *from <= depth);
+                above.map_or(&mut own, |(_, _, text)| text).push(line);
+            }
+            Some(_) if back && !line.is_empty() => return None,
             Some((_, _, text)) => text.push(line),
             // A quote that nothing announces.
             None if depth > 0 && !line.is_empty() => return None,
@@ -236,11 +269,43 @@ mod tests {
     }
 
     #[test]
+    fn a_message_is_named_by_its_author_and_its_date() {
+        for (head, title) in [
+            (
+                "Le jeu. 14 mars 2019 à 10:17, Zoe Le Goff <zoe@x.example> a écrit :",
+                "Le jeu. 14 mars 2019 à 10:17, Zoe Le Goff",
+            ),
+            (
+                "On 14 March 2019 at 10:17, Zoe wrote:",
+                "On 14 March 2019 at 10:17, Zoe",
+            ),
+            (
+                "De : Zoe [mailto:zoe@x.example], Envoyé : jeudi 14 mars 2019, À : Marc, Objet : Pont",
+                "Zoe, jeudi 14 mars 2019",
+            ),
+        ] {
+            let (head, text) = (head.to_string(), String::new());
+            assert_eq!(Older { head, text }.title(), title);
+        }
+    }
+
+    #[test]
+    fn an_answer_or_a_note_under_the_quote_is_kept() {
+        let text = "Le 14 mars 2019, Zoe a écrit :\n> Quelle date ?\n> 2012-03-12 10:02 GMT+01:00 Marc <m@x.example>:\n\
+                    >> Le pont.\n>\n> Zoe\n\n1868.\n--\nListe des ponts";
+        let (own, older) = laid(text);
+        assert_eq!(own, "1868.\n--\nListe des ponts");
+        assert_eq!(older[0].1, "Le pont.");
+        assert_eq!(older[1].1, "Quelle date ?\nZoe");
+    }
+
+    #[test]
     fn answers_between_the_lines_and_plain_emails_stay_as_they_are() {
         for text in [
             "Bonjour,\nLe 14 mars, Zoe a dit oui.\nDe : la colle.",
             "Le 14 mars 2019, Zoe a écrit :\n> Quelle date ?\n1868.\n> Qui ?\nDelorme.",
             "> une citation\nD'accord.",
+            "Le 14 mars 2019, Zoe a écrit :\n> Le 13 mars 2019, Marc a écrit :\n>> Qui ?\n> Moi.\n>> Et où ?",
         ] {
             assert_eq!(apart(text), None, "{text}");
         }

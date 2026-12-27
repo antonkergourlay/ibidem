@@ -61,14 +61,14 @@ pub(super) fn without(text: &str) -> String {
 }
 
 /// The words of a text that tell something: the figures, and the start of the long words.
-fn words(text: &str) -> HashSet<String> {
+pub(super) fn words(text: &str) -> HashSet<String> {
     text.split(|c: char| !c.is_alphanumeric())
         .filter(|w| w.starts_with(|c: char| c.is_ascii_digit()) || w.chars().count() >= MIN_WORD)
         .map(|w| w.to_lowercase().chars().take(STEM).collect())
         .collect()
 }
 
-fn is_figure(word: &str) -> bool {
+pub(super) fn is_figure(word: &str) -> bool {
     word.len() >= 2 && word.chars().all(|c| c.is_ascii_digit())
 }
 
@@ -241,6 +241,22 @@ fn marker(line: &str) -> usize {
 }
 
 /// Adds a sentence, its references before its last mark: `Le toit fuit [M3].`
+/// Every line of a text that comes from one email alone, with its reference; not the titles.
+pub(super) fn mark(text: &str, number: usize) -> String {
+    let lines = text.lines().map(|line| {
+        let bare = without(line);
+        let title = bare.starts_with('#') || bare.ends_with(':') || bare.ends_with(":**");
+        let bold = bare.starts_with("**") && bare.ends_with("**");
+        if bare.is_empty() || title || bold {
+            return bare;
+        }
+        let mut out = String::new();
+        push(&mut out, &bare, &[number]);
+        out
+    });
+    lines.collect::<Vec<_>>().join("\n")
+}
+
 fn push(out: &mut String, sentence: &str, refs: &[usize]) {
     let text = sentence.trim_end();
     let space = sentence.get(text.len()..).unwrap_or("");
@@ -265,12 +281,13 @@ fn push(out: &mut String, sentence: &str, refs: &[usize]) {
 }
 
 /// Words cut short: their point ends no sentence.
-const SHORT: [&str; 62] = [
-    "adr", "app", "approx", "art", "av", "bat", "bibl", "bld", "boul", "bull", "cap", "cf", "chap",
-    "coll", "col", "dept", "dir", "doc", "éd", "ed", "env", "ép", "ex", "fasc", "fig", "figs",
-    "fol", "hab", "ing", "imp", "inv", "jr", "lib", "max", "min", "mme", "mlle", "mm", "ms", "no",
-    "nos", "obs", "op", "p", "par", "pl", "pp", "prof", "réf", "ref", "rev", "rép", "sér", "ser",
-    "st", "ste", "sect", "tab", "tél", "tel", "tom", "vol",
+const SHORT: [&str; 74] = [
+    "acad", "adr", "ann", "app", "approx", "arch", "art", "av", "bat", "bibl", "bld", "boul",
+    "bull", "cap", "cf", "chap", "col", "coll", "dept", "dir", "doc", "dép", "ed", "env", "ex",
+    "fasc", "fig", "figs", "fol", "gén", "hab", "hist", "imp", "impr", "ind", "ing", "inv", "jr",
+    "lib", "max", "min", "mlle", "mm", "mme", "ms", "mém", "nat", "no", "nos", "obs", "op", "p",
+    "par", "pl", "pp", "prof", "ref", "rev", "réf", "rép", "sect", "ser", "soc", "st", "ste",
+    "sér", "tab", "tel", "tom", "tél", "univ", "vol", "éd", "ép",
 ];
 /// Those that can also be the last word of a sentence.
 const SHORT_AT_END: [&str; 7] = ["al", "cit", "etc", "ibid", "id", "seq", "suiv"];
@@ -315,7 +332,7 @@ fn inside(before: &str, rest: &str) -> bool {
 }
 
 /// A paragraph cut after each sentence; `M. Dupont`, `vol. 12` and `(p. 207 et suiv.)` hold none.
-fn sentences(text: &str) -> Vec<&str> {
+pub(super) fn sentences(text: &str) -> Vec<&str> {
     let mut out = Vec::new();
     let mut from = 0;
     for (i, c) in text.char_indices() {
@@ -433,6 +450,10 @@ mod tests {
         assert_eq!(
             e.check("Annales des mines, article de M. L. Grüner, p. 207 et suiv."),
             "Annales des mines, article de M. L. Grüner, p. 207 et suiv. [M1]"
+        );
+        assert_eq!(
+            sentences("Ann. Ponts et Ch., 1888. Voir Bull. Soc. Ind., t. 7.").len(),
+            2
         );
     }
 

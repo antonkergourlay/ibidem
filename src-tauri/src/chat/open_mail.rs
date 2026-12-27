@@ -166,39 +166,28 @@ pub(super) fn note(reference: &str, subject: &str, given: bool) -> String {
 /// What small models get wrong in a summary, of an email or of a conversation.
 pub(super) const FAITHFUL: &str = "\
          - A question, a doubt or a guess of the writer (\"is it him?\", \"no?\", \"probably\") is never \
-         a fact: write that this person asks whether, supposes or thinks it probable. A proposal \
-         stays a proposal, and what is still to be found or checked is said to be so.\n\
-         - When the text says that something found is not the right one (another place of the same \
-         name, no connection), say so plainly.\n\
-         - Keep every reference to a book, a paper or an archive, with its title, author, date and \
-         pages, also at the top of an attached file.\n\
+         a fact: write that this person asks whether, supposes or thinks it probable. When the \
+         writer answers the question (\"is it him? probably\"), give the question and the answer. \
+         \"Would be\" (\"serait\") is not \"is\": keep it. \
+         But what the writer read or found in a document is not a guess: say what the document says.\n\
+         - Every \"to find\", \"to check\" or \"not seen\" stays with the thing it is about.\n\
+         - A \"not\" bears on one thing only. \"Not this place, but a link with this person\": the \
+         place is ruled out, the link stands. Give both.\n\
+         - Keep every reference to a book, a paper or an archive, with its title, author, pages \
+         and whole date (day, month and year when it has them), also at the top of an attached \
+         file. Copy an abbreviation as it is written, never spell it out.\n\
          - Before you name someone, check who writes and who is spoken of. The same person cannot \
-         be on both sides of an action. If the text does not say who, do not name anyone.\n";
+         be on both sides of an action. A name set apart by a comma (\"Luc, yes for the photos\") is \
+         the person spoken to: the writer says yes, not Luc. If the text does not say who, do not name anyone.\n";
 
 /// The request behind the button "Summarise" of an email, which comes after its text.
-/// `references`: attached files or older messages were read, so each line says which one it comes
-/// from. `older`: older messages are quoted under the email.
-pub(super) fn summary_request(french: bool, references: bool, older: bool) -> String {
-    let (language, title) = if french {
-        ("French", "Dans les échanges précédents")
-    } else {
-        ("English", "In the earlier messages")
-    };
-    let older = if older {
-        format!(
-            "- Messages under a line \"older message\" are not the email: other people may have \
-             written them, at another date. Say nothing of them in the summary of the email. Sum \
-             them up at the very end, under the title **{title}**: for each message, in the \
-             order of their numbers, one line with its author and its date in bold, then a list of what it says, \
-             with its reasoning, figures, references and pages.\n"
-        )
-    } else {
-        String::new()
-    };
-    let references = if references {
+/// `files`: attached files were read, so each line says whether it comes from one of them.
+pub(super) fn summary_request(french: bool, files: bool) -> String {
+    let language = if french { "French" } else { "English" };
+    let references = if files {
         "- At the very end of each line, and nowhere else, give in brackets the reference of what \
          it comes from: the one of the email, written after \"Email\", or the one written on the line \
-         of the older message or attached file. Example: [M1]. Not after a title.\n\
+         of the attached file. Example: [M1]. Not after a title.\n\
          - No introduction, no conclusion, no offer of help."
     } else {
         "- No introduction, no conclusion, no reference in brackets, no offer of help."
@@ -219,7 +208,6 @@ pub(super) fn summary_request(french: bool, references: bool, older: bool) -> St
          starting with \"- \" for each point. Leave out no point, figure, reason or example.\n\
          - Attached files with a text are part of it, often the main part: sum up each one with the \
          same care, under its name in bold. Say nothing about those that you cannot read.\n\
-         {older}\
          {FAITHFUL}\
          - Write only what the email says. Copy names, figures and dates exactly. Do not explain, \
          comment, complete or correct.\n\
