@@ -31,6 +31,8 @@ pub struct Known {
     pub id: u64,
     /// The file attached to it, when the reference is the one of the file.
     pub file: Option<SourceFile>,
+    /// Who wrote the message, and when, for one that is only quoted under the email.
+    pub quoted: Option<String>,
 }
 
 /// Emails of the conversation and files attached to them, by short reference: `M1` is `known[0]`.
@@ -49,17 +51,23 @@ impl Refs {
 
     /// The same, without its letter.
     pub fn number(&mut self, id: u64) -> usize {
-        self.place(id, None)
+        self.place(id, None, None)
     }
 
     /// Number of a file attached to the email `id`.
     pub fn file_number(&mut self, id: u64, index: usize, name: &str) -> usize {
         let name = name.to_string();
-        self.place(id, Some(SourceFile { index, name }))
+        self.place(id, Some(SourceFile { index, name }), None)
     }
 
-    fn place(&mut self, id: u64, file: Option<SourceFile>) -> usize {
-        let new = Known { id, file };
+    /// Number of a message that is only there quoted under the email `id`; `label` says who wrote
+    /// it and when.
+    pub fn quoted_number(&mut self, id: u64, label: String) -> usize {
+        self.place(id, None, Some(label))
+    }
+
+    fn place(&mut self, id: u64, file: Option<SourceFile>, quoted: Option<String>) -> usize {
+        let new = Known { id, file, quoted };
         let n = match self.known.iter().position(|known| *known == new) {
             Some(n) => n,
             None => {
@@ -826,7 +834,11 @@ mod tests {
 
     #[test]
     fn references_are_short_stable_and_checked() {
-        let mail = |id| Known { id, file: None };
+        let mail = |id| Known {
+            id,
+            file: None,
+            quoted: None,
+        };
         let mut refs = Refs::default();
         assert_eq!(refs.of(900), "M1");
         assert_eq!(refs.of(7), "M2");

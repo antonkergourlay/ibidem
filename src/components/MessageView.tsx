@@ -391,6 +391,13 @@ function isHtmlTooLarge(html: string): boolean {
   return markup > HTML_MARKUP_LIMIT;
 }
 
+/** `Le 14 mars 2019, Zoe a écrit :`, the headers copied by Outlook: older messages under the email. */
+function quotesOlder(detail: MessageDetail): boolean {
+  const text = detail.text_body ?? "";
+  if (text.trim() === "") return /gmail_quote|divRplyFwdMsg|<blockquote/i.test(detail.html_body ?? "");
+  return /^[> ]*(?:(?:le|on)\b[^\n]*\d[\s\S]{0,200}?\b(?:a\s+écrit|wrote)\s*:|\*?(?:de|from)\s?:.*\n[> ]*\*?(?:envoyé|sent|date)\s?:|\d{4}[-/]\d\d?[-/]\d\d?.*<[^<>]*@[^<>]*>\s*:)/im.test(text.slice(0, 200_000));
+}
+
 /** The summary of the email, or of its whole conversation, in the chat on the right. */
 function SummariseButton({ thread = false }: { thread?: boolean }) {
   const busy = useChat((s) => s.busy);
@@ -468,7 +475,7 @@ function MessageContent({ detail, mailboxId }: { detail: MessageDetail; mailboxI
         </dl>
         <div className="msg-tools">
           <SummariseButton />
-          {detail.thread.length > 1 && <SummariseButton thread />}
+          {(detail.thread.length > 1 || quotesOlder(detail)) && <SummariseButton thread />}
           <button type="button" className="btn btn-quiet" aria-expanded={details} onClick={() => setDetails((v) => !v)} data-testid="toggle-details">
             <ChevronDownIcon size={14} />
             {details ? t("reader.hideDetails") : t("reader.details")}

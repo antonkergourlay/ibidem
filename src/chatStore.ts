@@ -38,6 +38,7 @@ export interface ChatMessage {
   cut: boolean;
   /** Summary of an email too long to be read whole. */
   partial: boolean;
+  older?: boolean;
   /** Attached files of that email that could not be read. */
   unread: UnreadFile[];
   error: string | null;
@@ -279,7 +280,7 @@ export const useChat = create<ChatState>((set, get) => {
         const french = getLocale().startsWith("fr");
         const answer = await (await getApi()).chatAsk({ session, mailboxId: mailbox.id, model, text, openMail, summary: summaryOf !== null, thread: summaryOf?.thread === true, french });
         if (!current()) return;
-        patchLast(() => ({ text: answer.text, sources: answer.sources, cut: answer.cut, partial: answer.partial, unread: answer.unread, state: answer.stopped ? "stopped" : "done" }));
+        patchLast(() => ({ text: answer.text, sources: answer.sources, cut: answer.cut, partial: answer.partial, older: answer.older ?? false, unread: answer.unread, state: answer.stopped ? "stopped" : "done" }));
       } catch (e) {
         if (!current()) return;
         patchLast(() => ({ text: "", state: "error", error: errorMessage(e) }));

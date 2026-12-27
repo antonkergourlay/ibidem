@@ -20,6 +20,12 @@ const REPEATED: f64 = 0.85;
 /// The same for a line and the question it takes for a fact, `confirmed` being a word more.
 const SAME: f64 = 0.75;
 
+/// Sentences quoted as they are at most, their longest length, and the names and figures that
+/// each one must bring.
+const MOST_QUOTES: usize = 4;
+const LONGEST_QUOTE: usize = 320;
+const NEW_MARKS: usize = 2;
+
 /// Lines written by the app over the texts.
 const HEADERS: [&str; 9] = [
     "===",
@@ -33,6 +39,23 @@ const HEADERS: [&str; 9] = [
     "Cc: ",
 ];
 
+/// `p. 641`, `t. 7`, `vol. 2`, `n° 1204`, `pages 88 à 91`.
+static REFERENCE: LazyLock<Option<Regex>> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(?:pp?\.|pages?|t\.|tomes?|vol\.?|volumes?|n[°o]\.?|fol\.|carton|cote)\s*\d")
+        .ok()
+});
+
+/// The sentences of a document that name a book, a paper or a box of archives: a summary may
+/// leave out the rest.
+pub(super) fn references(text: &str) -> String {
+    let named = |s: &&str| REFERENCE.as_ref().is_some_and(|r| r.is_match(s));
+    text.lines()
+        .flat_map(sentences)
+        .filter(named)
+        .map(|s| format!("{}\n", s.trim()))
+        .collect()
+}
+
 /// Words that tell nothing by themselves.
 const SMALL: &str = "bonjour bonsoir cher chère merci mille cordialement amitiés bien vous nous \
     elle elles leur leurs votre notre dans pour avec sans sous chez plus aussi mais donc comme \
@@ -40,7 +63,7 @@ const SMALL: &str = "bonjour bonsoir cher chère merci mille cordialement amiti�
     hello dear thanks thank regards with from this that these your have would could will about";
 
 /// Names, and figures long enough to be one: not the `09` of a date written otherwise.
-fn marks(sentence: &str) -> HashSet<String> {
+pub(super) fn marks(sentence: &str) -> HashSet<String> {
     let mut names = HashSet::new();
     let list = sentence.split(|c: char| !c.is_alphanumeric());
     for (n, word) in list.filter(|w| !w.is_empty()).enumerate() {
@@ -57,7 +80,7 @@ const REPORTED: &str = "demande interroge question savoir indique précise menti
     explique confirmée établie explained asks wonders whether says writes tells supposes";
 
 /// The words of a sentence that tell something.
-fn telling(sentence: &str) -> HashSet<String> {
+pub(super) fn telling(sentence: &str) -> HashSet<String> {
     let (small, reported) = (words(SMALL), words(REPORTED));
     let mut has = words(sentence);
     has.retain(|word| !small.contains(word) && !reported.contains(word));
@@ -65,7 +88,7 @@ fn telling(sentence: &str) -> HashSet<String> {
 }
 
 /// The line tells a question or a doubt.
-fn asks(line: &str) -> bool {
+pub(super) fn asks(line: &str) -> bool {
     const SAID: [&str; 9] = [
         "demande",
         "question",
@@ -94,7 +117,7 @@ fn part_in(some: &HashSet<String>, all: &HashSet<String>) -> f64 {
     some.intersection(all).count() as f64 / some.len().max(1) as f64
 }
 
-/// The sentences of `texts` that `summary` does not tell, with the number of their text.
+/// The sentences of `texts` that `summary` does not tell, with the place of their text in the list.
 pub(super) fn left_out<'a>(
     texts: impl Iterator<Item = (usize, &'a str)>,
     summary: &str,
@@ -143,7 +166,7 @@ pub(super) fn left_out<'a>(
 }
 
 /// Who writes an email, from the line that the app puts over it.
-fn author(text: &str) -> Option<&str> {
+pub(super) fn author(text: &str) -> Option<&str> {
     let line = text.lines().take(8).find_map(|line| {
         let from = line.strip_prefix("From: ");
         from.or_else(|| {
@@ -163,15 +186,13 @@ pub(super) fn request(
     references: bool,
 ) -> String {
     let mut list = String::new();
-    for (number, sentence) in left {
-        let reference = if references {
-            let text = texts.iter().find(|(n, _)| n == number);
-            match text.and_then(|(_, text)| author(text)) {
+    for (place, sentence) in left {
+        let reference = match texts.get(*place).filter(|_| references) {
+            Some((number, text)) => match author(text) {
                 Some(name) => format!("[M{number}], written by {name}: "),
                 None => format!("[M{number}] "),
-            }
-        } else {
-            String::new()
+            },
+            None => String::new(),
         };
         list.push_str(&format!("{reference}«{sentence}»\n"));
     }
@@ -221,6 +242,37 @@ pub(super) fn added(reply: &str, summary: &str) -> Vec<String> {
         }
     }
     out
+}
+
+/// What the model did not add either, though it holds names or figures that are nowhere in the
+/// summary: the sentences themselves, in quotes.
+pub(super) fn quoted_as_they_are(
+    left: &[(usize, String)],
+    texts: &[(usize, String)],
+    summary: &str,
+    references: bool,
+) -> Vec<String> {
+    let told = words(summary);
+    let strong = left.iter().filter(|(_, sentence)| {
+        let new = marks(sentence).difference(&told).count();
+        new >= NEW_MARKS && sentence.chars().count() <= LONGEST_QUOTE && !sentence.contains('«')
+    });
+    strong
+        .take(MOST_QUOTES)
+        .filter_map(|(place, sentence)| {
+            let (number, text) = texts.get(*place)?;
+            let who = author(text).map_or(String::new(), |name| format!("{name} : "));
+            let end = if references {
+                format!(" [M{number}]")
+            } else {
+                String::new()
+            };
+            Some(format!(
+                "- {who}« {} »{end}.",
+                sentence.trim_end_matches('.')
+            ))
+        })
+        .collect()
 }
 
 /// `text` without the lines of a list that tell as a fact what `source` only asks, when another
@@ -317,6 +369,34 @@ mod tests {
             left("Delorme designed the Valserre bridge (review of 14 May 1871, page 88).").len(),
             1
         );
+    }
+
+    #[test]
+    fn the_references_of_a_document_are_known() {
+        assert_eq!(
+            references(
+                "Ann. Ponts et Ch., 1888, p. 641.\nTrois travées de 38 mètres. Voir Bull. Soc. Ind., t. 7."
+            ),
+            "Ann. Ponts et Ch., 1888, p. 641.\nVoir Bull. Soc. Ind., t. 7.\n"
+        );
+    }
+
+    #[test]
+    fn what_the_model_leaves_out_twice_is_quoted() {
+        let texts = [(3, TEXT.to_string())];
+        let quote = "L'entreprise Garnier avait aussi des parts dans la fonderie de Brévent.";
+        let left = [
+            (0, quote.to_string()),
+            (0, "Le pont est ouvert.".to_string()),
+        ];
+        let lines = |summary| quoted_as_they_are(&left, &texts, summary, true);
+        assert_eq!(
+            lines("Le pont."),
+            [
+                "- Zoe : « L'entreprise Garnier avait aussi des parts dans la fonderie de Brévent » [M3]."
+            ]
+        );
+        assert!(lines("Garnier et Brévent.").is_empty());
     }
 
     #[test]

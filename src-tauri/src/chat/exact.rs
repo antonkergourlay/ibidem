@@ -10,6 +10,14 @@ use regex::Regex;
 static CUT: LazyLock<Option<Regex>> = LazyLock::new(|| {
     Regex::new(r"\b(\p{Lu}\p{L}{1,5}\.)\s+((?:\p{Ll}+\s+){0,2})(\p{Lu}\p{L}+)").ok()
 });
+/// `Ponts et Ch.`: the word before it tells which one it was.
+static CUT_LAST: LazyLock<Option<Regex>> = LazyLock::new(|| {
+    Regex::new(r"\b(\p{Lu}\p{L}+)\s+((?:\p{Ll}+\s+){0,2})(\p{Lu}\p{L}{0,5})\.").ok()
+});
+/// The same with the word whole: `Ponts et Chaussées`.
+static WHOLE_LAST: LazyLock<Option<Regex>> = LazyLock::new(|| {
+    Regex::new(r"\b(\p{Lu}\p{L}+)(\s+(?:\p{Ll}+\s+){0,2})(\p{Lu}\p{L}{3,})\b\.?").ok()
+});
 /// The same with the word whole: `Annales des Ponts`.
 static WHOLE: LazyLock<Option<Regex>> = LazyLock::new(|| {
     Regex::new(r"\b(\p{Lu}\p{L}{3,})\s+((?:(?:de|des|du|la|le|les|et|of|the)\s+|[dl]['’]){0,3})(\p{Lu}\p{L}+)")
@@ -24,8 +32,64 @@ static DATE: LazyLock<Option<Regex>> = LazyLock::new(|| {
     .ok()
 });
 
+/// `Le pont de la Motte`.
+static BRIDGE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"\b[Ll]e (?:pont|viaduc) (de la (\p{Lu}[\p{L}-]+))").ok());
+
+/// The bridges that are a person in `source`: `M. de la Motte`, `Jean de la Motte`, and never
+/// `pont de la Motte`.
+fn people_not_bridges(text: &str, source: &str) -> String {
+    let Some(bridge) = BRIDGE.as_ref() else {
+        return text.to_string();
+    };
+    let one = |found: &regex::Captures| {
+        let (all, [name, last]) = found.extract();
+        let last = regex::escape(last);
+        let said = |start: &str| {
+            Regex::new(&format!(r"{start}\s+(?i:de\s+la)\s+{last}\b"))
+                .is_ok_and(|r| r.is_match(source))
+        };
+        let person = said(r"(?:\bM\.|\bMme|\bMr|\bMonsieur|\bMadame|\b\p{Lu}\.|\b\p{Lu}\p{Ll}+)");
+        let place = said(r"\b(?i:ponts?|viaducs?|rue|place|route|village|lieu)");
+        if person && !place {
+            name.to_string()
+        } else {
+            all.to_string()
+        }
+    };
+    let text = bridge.replace_all(text, one).into_owned();
+    match text.strip_prefix("- de la ") {
+        Some(rest) => format!("- De la {rest}"),
+        None => text,
+    }
+}
+
 fn whole_words(text: &str) -> HashSet<&str> {
     text.split(|c: char| !c.is_alphanumeric()).collect()
+}
+
+/// The last word of a title, short again when `source` never has it whole.
+fn last_words(text: &str, source: &str) -> String {
+    let (Some(cut), Some(whole)) = (&*CUT_LAST, &*WHOLE_LAST) else {
+        return text.to_string();
+    };
+    let short: HashSet<(&str, &str)> = cut
+        .captures_iter(source)
+        .map(|found| {
+            let (_, [before, _, word]) = found.extract();
+            (before, word)
+        })
+        .collect();
+    let known = whole_words(source);
+    let one = |found: &regex::Captures| {
+        let (all, [before, between, word]) = found.extract();
+        let same = |(b, w): &&(&str, &str)| *b == before && word.starts_with(w);
+        match short.iter().find(same) {
+            Some((_, w)) if !known.contains(word) => format!("{before}{between}{w}."),
+            _ => all.to_string(),
+        }
+    };
+    whole.replace_all(text, one).into_owned()
 }
 
 /// `text`, with the abbreviations and the dates of `source`.
@@ -79,12 +143,32 @@ pub(super) fn as_written(text: &str, source: &str) -> String {
             _ => part(0).to_string(),
         }
     });
-    dated.into_owned()
+    people_not_bridges(&last_words(&dated, source), source)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_person_is_not_a_bridge() {
+        let said = "- Le pont de la Motte a été réquisitionné en 1914.";
+        let person = "- De la Motte a été réquisitionné en 1914.";
+        assert_eq!(
+            as_written(said, "M. de la Motte a été réquisitionné."),
+            person
+        );
+        assert_eq!(
+            as_written(said, "Yves de la Motte a été réquisitionné."),
+            person
+        );
+        for source in [
+            "Le pont de la Motte et Yves de la Motte.",
+            "La crue de la Motte.",
+        ] {
+            assert_eq!(as_written(said, source), said);
+        }
+    }
 
     #[test]
     fn an_abbreviation_and_a_whole_date_are_put_back() {
@@ -102,6 +186,10 @@ mod tests {
             (
                 "Article paru en novembre 1888.",
                 "Article paru le 12 novembre 1888.",
+            ),
+            (
+                "Les Ann. Ponts et Chaussées du 12 novembre 1888.",
+                "Les Ann. Ponts et Ch. du 12 novembre 1888.",
             ),
             // nothing to put back
             (

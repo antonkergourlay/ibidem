@@ -4,13 +4,16 @@
 //! another, or leaves everything out. So the pile is taken apart before the model gets it. An
 //! email that answers between the lines of the other keeps its text as it is.
 
+use std::collections::HashSet;
 use std::sync::LazyLock;
 
 use regex::Regex;
 
+use super::sources::words;
 use super::thread_full;
 use crate::index::MessageSummary;
 use crate::mcp::sanitize::Hygiene;
+use crate::mcp::tools::body_text;
 use crate::state::AppState;
 
 /// Words that must be the same at the start of an email and of its quote, and the fewest.
@@ -19,6 +22,8 @@ const MIN_START: usize = 4;
 /// Emails of the conversation compared, the last ones first, and bytes read of each.
 const MOST_MAILS: usize = 40;
 const MAIL_BYTES: u64 = 512 * 1024;
+/// Characters of an email where a quote is looked for.
+const MAIL_CHARS: usize = 50_000;
 
 /// Lines that the sentence before a quote takes at most.
 const MOST_LINES: usize = 4;
@@ -55,6 +60,9 @@ static REST: LazyLock<Option<Regex>> = LazyLock::new(|| {
 });
 static NAMES: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?i)(^|, )\*?(?:de|from|envoyé|sent|date)\s?:\*?\s*").ok());
+
+/// The title starts with the date.
+static DATED: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"^(?:Le|On)\s.*\d").ok());
 
 fn is(regex: &LazyLock<Option<Regex>>, line: &str) -> bool {
     regex.as_ref().is_some_and(|r| r.is_match(line))
@@ -118,6 +126,41 @@ impl Older {
         }
         title
     }
+
+    /// `Zoe Le Goff, 14 mars 2019 à 10:17`, for the list of the sources.
+    pub(super) fn label(&self) -> String {
+        let (title, author) = (self.title(), self.author());
+        let rest: Vec<&str> = title
+            .split(',')
+            .map(str::trim)
+            .filter(|p| *p != author)
+            .collect();
+        let rest = rest.join(", ");
+        let when = rest
+            .strip_prefix("Le ")
+            .or_else(|| rest.strip_prefix("On "))
+            .unwrap_or(&rest);
+        let label = if when.is_empty() {
+            author
+        } else {
+            format!("{author}, {when}")
+        };
+        Hygiene::default().line(&label, 150)
+    }
+
+    /// The name alone, without the date.
+    pub(super) fn author(&self) -> String {
+        let title = self.title();
+        let parts: Vec<&str> = title.split(',').map(str::trim).collect();
+        // `Le 14 mars 2019 à 10:17, Zoe Le Goff`, `Zoe, jeudi 14 mars 2019`
+        let named = |part: &&&str| !part.is_empty() && !part.contains(|c: char| c.is_ascii_digit());
+        let name = if title.starts_with(|c: char| c.is_ascii_digit()) || is(&DATED, &title) {
+            parts.iter().rev().find(named)
+        } else {
+            parts.iter().find(named)
+        };
+        name.map_or(title.clone(), |name| name.to_string())
+    }
 }
 
 /// The text of the email alone, then the messages quoted under it, oldest first. `None` when
@@ -168,6 +211,19 @@ pub(super) fn apart(text: &str) -> Option<(String, Vec<Older>)> {
     Some((clean(&own), older.collect()))
 }
 
+/// The email quotes older messages under its text.
+pub(super) fn under(state: &AppState, mailbox: &str, id: u64) -> bool {
+    let Ok(raw) = state.raw_bytes_capped(mailbox, id, MAIL_BYTES) else {
+        return false;
+    };
+    let parsed = std::panic::catch_unwind(|| crate::mbox::parse_message(&raw)).unwrap_or_default();
+    apart(&body_text(&mut Hygiene::default(), &parsed, MAIL_CHARS).text).is_some()
+}
+
+/// Part of the words of a quote that its email has, whatever its first ones, and the fewest.
+const SAME: f64 = 0.9;
+const MIN_SAME: usize = 8;
+
 /// The first words of a text, enough to know it again.
 fn start(text: &str) -> Vec<String> {
     text.split(|c: char| !c.is_alphanumeric())
@@ -189,7 +245,10 @@ pub(super) fn in_mailbox(
         return found;
     }
     let mails = thread_full::mails(state, mailbox, mail.id).unwrap_or_default();
-    let wanted: Vec<Vec<String>> = older.iter().map(|o| start(&o.text)).collect();
+    let wanted: Vec<(Vec<String>, HashSet<String>)> = older
+        .iter()
+        .map(|o| (start(&o.text), words(&o.text)))
+        .collect();
     let before = mails
         .iter()
         .filter(|m| m.id != mail.id && m.date <= mail.date);
@@ -201,8 +260,13 @@ pub(super) fn in_mailbox(
             std::panic::catch_unwind(|| crate::mbox::parse_message(&raw)).unwrap_or_default();
         let text = Hygiene::default().text(parsed.text_body.as_deref().unwrap_or_default());
         let begins = start(&text);
-        for (id, words) in found.iter_mut().zip(&wanted) {
-            if id.is_none() && words.len() >= MIN_START && begins.starts_with(words) {
+        // Not the messages that it quotes itself.
+        let own = words(&apart(&text).map_or(text, |(own, _)| own));
+        for (id, (first, all)) in found.iter_mut().zip(&wanted) {
+            let begins = first.len() >= MIN_START && begins.starts_with(first);
+            let common = all.intersection(&own).count() as f64;
+            let same = all.len() >= MIN_SAME && common >= SAME * all.len() as f64;
+            if id.is_none() && (begins || same) {
                 *id = Some(m.id);
             }
         }
@@ -285,7 +349,10 @@ mod tests {
             ),
         ] {
             let (head, text) = (head.to_string(), String::new());
-            assert_eq!(Older { head, text }.title(), title);
+            let older = Older { head, text };
+            assert_eq!(older.title(), title);
+            assert!(["Zoe", "Zoe Le Goff"].contains(&older.author().as_str()));
+            assert!(older.label().starts_with("Zoe") && older.label().ends_with(['7', '9']));
         }
     }
 

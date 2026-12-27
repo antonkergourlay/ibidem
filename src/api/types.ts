@@ -675,6 +675,8 @@ export interface ChatAnswer {
   cut: boolean;
   /** Summary of an email, or of a conversation, too long to be read whole, attached files included. */
   partial: boolean;
+  /** Summary of an email that quotes older messages: they are in the summary of the conversation. */
+  older?: boolean;
   /** Attached files of that email that could not be read. */
   unread: UnreadFile[];
 }

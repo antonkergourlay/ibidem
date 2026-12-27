@@ -38,6 +38,7 @@ mod person_mails;
 pub mod runtime;
 mod quoted;
 mod sources;
+mod tidy;
 mod thread_full;
 pub mod tools;
 

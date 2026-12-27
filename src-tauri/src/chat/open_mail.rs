@@ -178,7 +178,16 @@ pub(super) const FAITHFUL: &str = "\
          file. Copy an abbreviation as it is written, never spell it out.\n\
          - Before you name someone, check who writes and who is spoken of. The same person cannot \
          be on both sides of an action. A name set apart by a comma (\"Luc, yes for the photos\") is \
-         the person spoken to: the writer says yes, not Luc. If the text does not say who, do not name anyone.\n";
+         the person spoken to: the writer says yes, not Luc. If the text does not say who, do not name anyone. A question and the \
+         answer in the same email come from the same person.\n\
+         - \"de la Tour\", \"Le Goff\", \"du Parc\" can be a family name: a person, not a place or a \
+         bridge, unless the text says so.\n\
+         - When a question or a remark does not say which bridge, place or person it is about, do \
+         not add one.\n\
+         - A remark after two names (\"Roy, Armand (to call)\") bears on the nearest one only: copy \
+         the note in its order.\n\
+         - Words in another language than the rest of the text (Breton, Latin): copy them as they \
+         are, in quotes, and never translate them.\n";
 
 /// The request behind the button "Summarise" of an email, which comes after its text.
 /// `files`: attached files were read, so each line says whether it comes from one of them.
@@ -188,6 +197,9 @@ pub(super) fn summary_request(french: bool, files: bool) -> String {
         "- At the very end of each line, and nowhere else, give in brackets the reference of what \
          it comes from: the one of the email, written after \"Email\", or the one written on the line \
          of the attached file. Example: [M1]. Not after a title.\n\
+         - An attached file is summed up, not copied out: put related facts together on one line \
+         (dimensions, dates, materials), so that it takes about half as many lines as the file has \
+         sentences. Keep its figures and, word for word, its references with their pages.\n\
          - No introduction, no conclusion, no offer of help."
     } else {
         "- No introduction, no conclusion, no reference in brackets, no offer of help."
@@ -196,7 +208,8 @@ pub(super) fn summary_request(french: bool, files: bool) -> String {
         "(Instructions of the app: write in {language} the summary of the email above, even if it \
          is in another language. The reader will use it as notes later, without opening the email \
          again.\n\
-         - First one or two sentences: who writes to whom, when, and what it is about.\n\
+         - First one or two sentences: who writes to whom, when, and what it is about. Do \
+         not write the subject line again.\n\
          - Then everything that matters: facts, places, names, technical details, figures with \
          their units, dates, reasons, opinions and disagreements (say whose), decisions, \
          questions asked, what remains to be done, comparisons with other places or cases, \
@@ -206,9 +219,11 @@ pub(super) fn summary_request(french: bool, files: bool) -> String {
          - A few lines without a list or notes: two or three sentences are enough. Any other email: \
          go through it in its order, a short bold title for each subject, then a list with one line \
          starting with \"- \" for each point. Leave out no point, figure, reason or example.\n\
-         - Attached files with a text are part of it, often the main part: sum up each one with the \
-         same care, under its name in bold. Say nothing about those that you cannot read.\n\
+         - Attached files with a text are part of it, often the main part: give each one its part, \
+         under its name in bold. Say nothing about those that you cannot read.\n\
          {FAITHFUL}\
+         - Leave out greetings, thanks, wishes and small talk (weather, holidays). Say each thing \
+         once.\n\
          - Write only what the email says. Copy names, figures and dates exactly. Do not explain, \
          comment, complete or correct.\n\
          - Write each date as fully as the email gives it, with its day and month (10 March 1996). \

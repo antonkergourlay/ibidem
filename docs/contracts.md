@@ -1287,12 +1287,17 @@ Older messages quoted under an email (`chat/quoted.rs`) are given apart, oldest 
 wrote it and when. One that is also an email of the conversation has the reference of that email. An
 email that answers between the lines of the other is given as it is.
 
-The summary of the open email (`chat/mail_full.rs`) is written in several calls: the email with its
-files, then each older message alone (the last 12; a short one is quoted as it is). The app writes
-the headings (author, date) and the references of these parts. `chat/left_out.rs` then looks for
-sentences whose words, names or figures are not in the summary, and asks the model about those alone
-(once per part, also for a conversation: "Other points"). `chat/exact.rs` puts back the abbreviations
-and the whole dates of the text.
+The summary of the open email (`chat/mail_full.rs`) covers the email and its files only. When it quotes
+older messages, `older` is true in the answer and the window says that the summary of the conversation
+covers them. In that one, a quoted message that is not an email of the conversation is an entry of
+its own, with its author and date, before the email that quotes it. Its reference opens that email, and
+`from` in its source names both ("Zoe, 14 mars 2019 à 10:17, cité par Marc"). So an email alone in its conversation has the second button too when it quotes something.
+
+After a summary, `chat/left_out.rs` looks for sentences whose words, names or figures are not in it,
+and asks the model about those alone; one with several names or figures that is still missing is
+quoted as it is. `chat/tidy.rs` puts each added line next to its subject, removes
+thanks and repeated lines, and gives a question the name of who wrote the email cited. `chat/exact.rs`
+puts back the abbreviations and the whole dates of the text.
 
 A whole conversation (`chat/thread_full.rs`): its emails, oldest first, without the quoted passages, in
 at most 12 parts, as for a person. Steps: `read_thread` (subject, number of emails), then `read_part`

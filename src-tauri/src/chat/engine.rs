@@ -11,9 +11,10 @@ use super::files::Unread;
 use super::ollama::{self, OllamaError, Transport};
 use super::open_mail;
 use super::person_full::SourceFile;
+use super::quoted;
 use super::sources::Emails;
 use super::thread_full;
-use super::tools::{self, Outcome, Refs};
+use super::tools::{self, Known, Outcome, Refs};
 use crate::mcp::sanitize::Hygiene;
 use crate::mcp::tools::date_str;
 use crate::state::{AppState, MailboxInfo};
@@ -152,6 +153,8 @@ pub struct Answer {
     pub partial: bool,
     /// Attached files of that email that could not be read.
     pub unread: Vec<Unread>,
+    /// Summary of an email that quotes older messages: they are left to the conversation.
+    pub older: bool,
 }
 
 /// Why a turn has no answer.
@@ -460,7 +463,12 @@ impl Turn<'_> {
             thread = thread_full::mails(self.state, &session.mailbox, id).unwrap_or_default();
         }
         // Alone in its conversation, an email is summed up as an email.
-        let alone = thread.len() < 2;
+        // Unless it quotes messages, which may be nowhere else.
+        let alone = match thread.as_slice() {
+            [] => true,
+            [mail] => !quoted::under(self.state, &session.mailbox, mail.id),
+            _ => false,
+        };
         if !alone && (ask == Ask::ThreadSummary || open_mail::asks_a_summary(question)) {
             return self.thread_summary(session, question, thread, on);
         }
@@ -542,6 +550,7 @@ impl Turn<'_> {
                     cut: reply.cut,
                     partial: false,
                     unread: Vec::new(),
+                    older: false,
                 });
             }
             if !reply.text.is_empty() {
@@ -633,32 +642,46 @@ impl Turn<'_> {
             return Vec::new();
         };
         let cited = session.refs.cited(text);
-        let list: Vec<(String, u64, Option<SourceFile>, bool)> = if cited.is_empty() {
+        let list: Vec<(String, Known, bool)> = if cited.is_empty() {
             read.iter()
-                .map(|id| (session.refs.of(*id), *id, None, false))
+                .map(|id| {
+                    let mail = Known {
+                        id: *id,
+                        file: None,
+                        quoted: None,
+                    };
+                    (session.refs.of(*id), mail, false)
+                })
                 .collect()
         } else {
             cited
                 .into_iter()
-                .map(|(r, known)| (r, known.id, known.file, true))
+                .map(|(r, known)| (r, known, true))
                 .collect()
         };
         list.into_iter()
-            .filter_map(|(reference, id, file, cited)| {
+            .filter_map(|(reference, Known { id, file, quoted }, cited)| {
                 let m = index.summary(id).ok()??;
                 let mut h = Hygiene::default();
+                let from = m
+                    .from
+                    .first()
+                    .map(|a| {
+                        let name = a.name.as_deref().map(str::trim).filter(|n| !n.is_empty());
+                        h.line(name.or(a.address.as_deref()).unwrap_or_default(), 100)
+                    })
+                    .unwrap_or_default();
+                // The words of one person never go under the name of another.
+                let from = match quoted {
+                    Some(who) if self.french => format!("{who}, cité par {from}"),
+                    Some(who) => format!("{who}, quoted by {from}"),
+                    None => from,
+                };
                 Some(Source {
                     reference,
                     id,
                     subject: h.line(&m.subject, 200),
-                    from: m
-                        .from
-                        .first()
-                        .map(|a| {
-                            let name = a.name.as_deref().map(str::trim).filter(|n| !n.is_empty());
-                            h.line(name.or(a.address.as_deref()).unwrap_or_default(), 100)
-                        })
-                        .unwrap_or_default(),
+                    from,
                     date: m.date,
                     file,
                     cited,
@@ -1004,9 +1027,9 @@ mod tests {
             false,
         );
         let text = r.answer.expect("answer").text;
-        let line = "## Autres points\n- Garnier avait des parts dans l'usine de Tours [M1].\n";
+        let line = "- Le cintre du pont est en bois [M1].\n- Garnier avait des parts dans l'usine de Tours [M1].\n";
         assert!(
-            text.find(line) < text.find("## Où en est") && text.contains(line),
+            text.contains(line) && !text.contains("Autres points"),
             "{text}"
         );
         let sent = r.fake.sent.lock().expect("lock");
@@ -1115,23 +1138,26 @@ mod tests {
         }
     }
 
-    #[test]
-    fn a_quoted_message_has_the_reference_of_its_own_email() {
-        let mail = |n: usize, from: &str, refs: &str, text: &str| {
-            format!(
-                "From a@b Mon Oct  5 00:00:00 2026\nFrom: {from}\nTo: x@x.example\n\
-                 Date: Thu, 14 Mar 2019 0{n}:00:00 +0000\nSubject: Le pont\nMessage-ID: <{n}@q>\n\
-                 {refs}Content-Type: text/plain; charset=utf-8\n\n{text}\n\n"
-            )
-        };
-        let first = "La plaque du pont dit Morel, 1868, sans autre nom.";
-        let answer = format!(
-            "Le cintre est en bois.\n\nLe 14 mars 2019 à 02:00, Marc a écrit :\n\
+    /// Zoe's first message is in the mailbox, Marc's answer is only quoted under her second one.
+    fn quoted_mail(n: usize, refs: &str, text: &str) -> String {
+        format!(
+            "From a@b Mon Oct  5 00:00:00 2026\nFrom: Zoe <zoe@x.example>\nTo: marc@x.example\n\
+             Date: Thu, 14 Mar 2019 0{n}:00:00 +0000\nSubject: Le pont\nMessage-ID: <{n}@q>\n\
+             {refs}Content-Type: text/plain; charset=utf-8\n\n{text}\n\n"
+        )
+    }
+    const FIRST: &str = "La plaque du pont dit Morel, 1868, sans autre nom.";
+    fn second() -> String {
+        format!(
+            "Le cintre est en bois.\n\nLe 14 mars 2019 à 02:00, Marc Roy <marc@x.example> a écrit :\n\
              > Voir la revue de mai 1871, pages 88 à 91.\n>\n\
-             >> Le 14 mars 2019 à 01:00, Zoe a écrit :\n>> {first}"
-        );
-        let mbox = mail(1, "Zoe <zoe@x.example>", "", first)
-            + &mail(3, "Zoe <zoe@x.example>", "References: <1@q>\n", &answer);
+             >> Le 14 mars 2019 à 01:00, Zoe a écrit :\n>> {FIRST}"
+        )
+    }
+
+    #[test]
+    fn the_summary_of_an_email_leaves_the_messages_that_it_quotes() {
+        let mbox = quoted_mail(1, "", FIRST) + &quoted_mail(3, "References: <1@q>\n", &second());
         let r = run_turns(
             &mbox,
             vec![says(&["- Le cintre est en bois."])],
@@ -1139,53 +1165,47 @@ mod tests {
             false,
         );
         let answer = r.answer.expect("answer");
-        // Marc's message is not in the mailbox: its source is the email that quotes it
-        assert_eq!(
-            answer.text,
-            "- Le cintre est en bois [M1].\n\n## Dans les échanges précédents\n\n\
-             **Le 14 mars 2019 à 01:00, Zoe**\n\
-             - « La plaque du pont dit Morel, 1868, sans autre nom. » [M2]\n\n\
-             **Le 14 mars 2019 à 02:00, Marc**\n\
-             - « Voir la revue de mai 1871, pages 88 à 91. » [M1]"
-        );
-        let ids: Vec<u64> = answer.sources.iter().map(|s| s.id).collect();
-        assert_eq!(ids, [1, 0]);
+        assert_eq!(answer.text, "- Le cintre est en bois.");
+        assert!(answer.older);
+        let sent = r.fake.sent.lock().expect("lock");
+        assert_eq!(sent.len(), 1);
+        let sent = sent[0]["messages"].to_string();
+        assert!(!sent.contains("1871") && !sent.contains("Morel"), "{sent}");
     }
 
     #[test]
-    fn each_older_message_is_summed_up_alone() {
-        let long =
-            "Les plans du pont sont rangés au dépôt de la mairie, dans le carton 114. ".repeat(3);
-        let mbox = format!(
-            "From a@b Mon Oct  5 00:00:00 2026\nFrom: Zoe <zoe@x.example>\nTo: x@x.example\n\
-             Date: Thu, 14 Mar 2019 03:00:00 +0000\nSubject: Le pont\nMessage-ID: <1@o>\n\
-             Content-Type: text/plain; charset=utf-8\n\nLe cintre est en bois.\n\n\
-             Le 14 mars 2019 à 02:00, Marc <marc@x.example> a écrit :\n> {long}\n>\n\
-             >> Le 13 mars 2019 à 01:00, Zoe a écrit :\n>> {long}\n\n"
-        );
-        let r = run_turns(
-            &mbox,
-            vec![
-                says(&["- Le cintre est en bois."]),
-                says(&[
-                    "**Plans** [M7]\n- Zoe dit que les plans du pont sont au dépôt de la mairie, carton 114 [M9].",
-                ]),
-                says(&["- Marc dit que les plans du pont sont rangés à la mairie, au dépôt."]),
-                // the box was left out
-                says(&["- Les plans sont dans le carton 114."]),
-            ],
-            &[("Résume ce mail", Some(0), Ask::MailSummary)],
-            false,
-        );
-        assert_eq!(
-            r.answer.expect("answer").text,
-            "- Le cintre est en bois [M1].\n\n## Dans les échanges précédents\n\n\
-             **Le 13 mars 2019 à 01:00, Zoe**\n\
-             - Zoe dit que les plans du pont sont au dépôt de la mairie, carton 114 [M1].\n\n\
-             **Le 14 mars 2019 à 02:00, Marc**\n\
-             - Marc dit que les plans du pont sont rangés à la mairie, au dépôt [M1].\n\
-             - Les plans sont dans le carton 114 [M1]."
-        );
+    fn a_message_that_is_only_quoted_is_in_the_summary_of_the_conversation() {
+        let both = quoted_mail(1, "", FIRST) + &quoted_mail(3, "References: <1@q>\n", &second());
+        // the same without the first one: an email alone, that quotes two messages
+        let said =
+            "Marc cite la revue de mai 1871, pages 88 à 91 [M2].\nLe cintre est en bois [M3].";
+        for (mbox, open) in [(both, 1), (quoted_mail(3, "", &second()), 0)] {
+            let r = run_turns(
+                &mbox,
+                vec![says(&[said]), says(&["OK"])],
+                &[("Résume la conversation", Some(open), Ask::ThreadSummary)],
+                false,
+            );
+            let answer = r.answer.expect("answer");
+            assert!(!answer.older);
+            let names: Vec<&str> = answer.sources.iter().map(|s| s.from.as_str()).collect();
+            assert!(
+                names.contains(&"Marc Roy, 14 mars 2019 à 02:00, cité par Zoe"),
+                "{names:?}"
+            );
+            assert!(names.contains(&"Zoe"), "{names:?}");
+            let sent = r.fake.sent.lock().expect("lock");
+            let text = sent[0]["messages"][1]["content"].as_str().expect("text");
+            let emails = text.split("</emails>").next().expect("emails");
+            // each one once, under its author, before the email that quotes it
+            assert_eq!(emails.matches("Morel, 1868").count(), 1, "{emails}");
+            let marc = emails.find("| from Marc Roy (\"I\")").expect("Marc");
+            let review = emails.find("revue de mai 1871").expect("review");
+            let arch = emails.find("cintre est en bois").expect("arch");
+            assert!(marc < review && review < arch, "{emails}");
+            assert!(emails.find("Morel, 1868") < Some(marc));
+            assert!(!emails.contains("a écrit :"), "{emails}");
+        }
     }
 
     #[test]

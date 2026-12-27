@@ -107,6 +107,27 @@ describe("chat panel", () => {
     await act(() => useStore.getState().openMessage(alone.id));
     expect(screen.queryByTestId("summarise-thread")).toBeNull();
     expect(screen.getByTestId("summarise-mail")).toBeTruthy();
+    // unless it quotes older messages, which may be nowhere else
+    const quoting = async (text_body: string | null, html_body: string | null = null) => {
+      await act(async () => useStore.setState((s) => ({ detail: { ...s.detail!, text_body, html_body } })));
+      return screen.queryByTestId("summarise-thread") !== null;
+    };
+    expect(await quoting("Oui.\n\nLe 14 mars 2019 à 10:17, Zoe <zoe@x.example> a\nécrit :\n> Qui ?")).toBe(true);
+    expect(await quoting("Oui.\n\nDe : Zoe\nEnvoyé : jeudi 14 mars 2019\nÀ : Marc\n\nQui ?")).toBe(true);
+    expect(await quoting(null, "<div class='gmail_quote'>Qui ?</div>")).toBe(true);
+    expect(await quoting("Le 14 mars, Zoe a dit oui.\nDe : la colle.")).toBe(false);
+  });
+
+  it("tells that an email quotes older messages", async () => {
+    render(<App />);
+    await waitFor(() => expect(useStore.getState().results.length).toBeGreaterThan(0));
+    await act(() => useStore.getState().openMessage(useStore.getState().results[0]!.id));
+    fireEvent.click(await screen.findByTestId("summarise-mail"));
+    await screen.findByTestId("chat-copy", undefined, { timeout: 5000 });
+    const note = () => screen.queryByText(/quotes older messages/);
+    expect(note()).toBeNull();
+    await act(async () => useChat.setState((s) => ({ messages: s.messages.map((m) => ({ ...m, older: true })) })));
+    expect(note()).toBeTruthy();
   });
 
   it("names the attached file behind what comes from it, on the screen, in the copy and in the notebook", async () => {

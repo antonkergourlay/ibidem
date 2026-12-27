@@ -17,6 +17,7 @@ use serde_json::json;
 use super::files::{self, FileText, Unread};
 use super::person::{self, PersonRequest, PersonSummary};
 use super::person_mails::{self, Role, Who};
+use super::quoted::{self, Older};
 use super::{Chat, engine, failure, limits, lock, sources, tools};
 use crate::error::{AppError, Result};
 use crate::index::MessageSummary;
@@ -142,6 +143,8 @@ pub(super) struct Plan {
 pub(super) struct Item {
     pub(super) mail: MessageSummary,
     pub(super) file: Option<SourceFile>,
+    /// A message that is only there, quoted under `mail`: who wrote it, and when.
+    pub(super) older: Option<Older>,
     text: String,
     /// The end of the file was not read.
     truncated: bool,
@@ -167,6 +170,8 @@ impl Reading {
         found: Vec<MessageSummary>,
         // Without the messages quoted under the one answered.
         no_pile: &dyn Fn(&MessageSummary) -> bool,
+        // The messages that are only there quoted, one by one.
+        apart: bool,
         cancel: &AtomicBool,
     ) -> Result<Option<Reading>> {
         let mut seen = Seen::default();
@@ -175,16 +180,17 @@ impl Reading {
             if cancel.load(Ordering::SeqCst) {
                 return Ok(None);
             }
-            let (text, files) = match read(state, mailbox, &mail, no_pile(&mail), &mut seen) {
-                Ok(found) => found,
-                // One unreadable email does not hold the others back.
-                Err(AppError::MessageNotFound(id)) => {
-                    log::warn!("summary: email {id} is gone");
-                    out.lost += 1;
-                    continue;
-                }
-                Err(e) => return Err(e),
-            };
+            let (text, files, older) =
+                match read(state, mailbox, &mail, no_pile(&mail), apart, &mut seen) {
+                    Ok(found) => found,
+                    // One unreadable email does not hold the others back.
+                    Err(AppError::MessageNotFound(id)) => {
+                        log::warn!("summary: email {id} is gone");
+                        out.lost += 1;
+                        continue;
+                    }
+                    Err(e) => return Err(e),
+                };
             out.files += files.read.len();
             for file in files.unread {
                 // The same one comes back with each answer.
@@ -192,9 +198,20 @@ impl Reading {
                     out.unread.push(file);
                 }
             }
+            // Before the email that answers them.
+            for (older, text) in older {
+                out.items.push(Item {
+                    mail: mail.clone(),
+                    file: None,
+                    older: Some(older),
+                    text,
+                    truncated: false,
+                });
+            }
             out.items.push(Item {
                 mail: mail.clone(),
                 file: None,
+                older: None,
                 text,
                 truncated: false,
             });
@@ -208,6 +225,7 @@ impl Reading {
                 out.items.push(Item {
                     mail: mail.clone(),
                     file: Some(SourceFile { index, name }),
+                    older: None,
                     text,
                     truncated,
                 });
@@ -375,6 +393,12 @@ fn without_links(text: &str) -> String {
         .join("\n")
 }
 
+/// A message quoted under an email, and what it has that is new.
+type Quoted = (Older, String);
+
+/// Fewest new words of a quoted message.
+const MIN_QUOTED: usize = RUN;
+
 /// The text of an email, without what was read before (empty when there is nothing new in it),
 /// and its attached files.
 fn read(
@@ -382,8 +406,9 @@ fn read(
     mailbox: &str,
     m: &MessageSummary,
     no_pile: bool,
+    apart: bool,
     seen: &mut Seen,
-) -> Result<(String, files::Files)> {
+) -> Result<(String, files::Files, Vec<Quoted>)> {
     let raw = state.raw_bytes_capped(mailbox, m.id, tools::READ_BYTES)?;
     // Same precaution as the MCP server: a crafted email that breaks the parser is only empty.
     let parsed = std::panic::catch_unwind(|| crate::mbox::parse_message(&raw)).unwrap_or_default();
@@ -391,13 +416,25 @@ fn read(
     let short = no_pile
         .then(|| person_mails::without_pile(&body.text))
         .flatten();
-    let text = seen.fresh(&without_links(short.as_deref().unwrap_or(&body.text)));
+    let mut text = short.unwrap_or(body.text);
+    let mut older = Vec::new();
+    if apart && let Some((own, quoted)) = quoted::apart(&text) {
+        for message in quoted {
+            // Nothing new when it is an email of the conversation too.
+            let new = seen.fresh(&without_links(&message.text));
+            if new.split_whitespace().count() >= MIN_QUOTED {
+                older.push((message, new));
+            }
+        }
+        text = own;
+    }
+    let text = seen.fresh(&without_links(&text));
     let mut files = files::of(&raw);
     // A file sent again, or a new version of it: only what changed.
     for file in &mut files.read {
         file.text = seen.fresh(&without_links(&file.text));
     }
-    Ok((text, files))
+    Ok((text, files, older))
 }
 
 /// The email, or the file attached to it, as the model gets it.
@@ -494,7 +531,7 @@ fn plan(
     let no_pile = |m: &MessageSummary| {
         !who.is_owner() && role(m) != Role::Received && m.to.len() + m.cc.len() > 1
     };
-    let reading = Reading::of(state, r.mailbox, chosen.mails, &no_pile, cancel)?;
+    let reading = Reading::of(state, r.mailbox, chosen.mails, &no_pile, false, cancel)?;
     let Some(mut reading) = reading else {
         return Ok(None);
     };

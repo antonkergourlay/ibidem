@@ -518,6 +518,7 @@ function AnswerView({ message: m, question: asked, last }: { message: ChatMessag
       {m.state === "stopped" && <p className="chat-note">{t("chat.stopped")}</p>}
       {m.cut && <p className="chat-note">{t("chat.cut")}</p>}
       {m.partial && <p className="chat-note">{t(summary?.thread ? "chat.summarise.threadPartial" : "chat.summarise.partial")}</p>}
+      {m.older && <p className="chat-note">{t("chat.summarise.older")}</p>}
       <UnreadFiles files={m.unread} />
       {m.state === "error" && (
         <div className="chat-error" role="alert">

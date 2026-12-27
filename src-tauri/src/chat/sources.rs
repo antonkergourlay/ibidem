@@ -241,22 +241,6 @@ fn marker(line: &str) -> usize {
 }
 
 /// Adds a sentence, its references before its last mark: `Le toit fuit [M3].`
-/// Every line of a text that comes from one email alone, with its reference; not the titles.
-pub(super) fn mark(text: &str, number: usize) -> String {
-    let lines = text.lines().map(|line| {
-        let bare = without(line);
-        let title = bare.starts_with('#') || bare.ends_with(':') || bare.ends_with(":**");
-        let bold = bare.starts_with("**") && bare.ends_with("**");
-        if bare.is_empty() || title || bold {
-            return bare;
-        }
-        let mut out = String::new();
-        push(&mut out, &bare, &[number]);
-        out
-    });
-    lines.collect::<Vec<_>>().join("\n")
-}
-
 fn push(out: &mut String, sentence: &str, refs: &[usize]) {
     let text = sentence.trim_end();
     let space = sentence.get(text.len()..).unwrap_or("");
