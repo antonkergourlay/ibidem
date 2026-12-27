@@ -137,7 +137,9 @@ pub fn owner(state: &AppState, mailbox: &str) -> Option<String> {
     };
     let people = state.people(mailbox, &filter, None).ok()?;
     let top = people.people.first()?;
-    (total >= 10 && top.messages * 10 > total * 8).then(|| top.address.to_lowercase())
+    // Someone who only receives the emails of a group is not the owner of the mailbox.
+    (total >= 10 && top.from_count > 0 && top.messages * 10 > total * 8)
+        .then(|| top.address.to_lowercase())
 }
 
 /// What a tool did: the text for the model, and what the panel shows.

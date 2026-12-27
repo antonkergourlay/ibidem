@@ -104,10 +104,10 @@ pub(super) fn plan(
             .zip(found.iter().rev().find_map(|m| day(m.date))),
         ..Plan::default()
     };
-    let Some(mut reading) = Reading::of(state, mailbox, found, cancel)? else {
+    let Some(mut reading) = Reading::of(state, mailbox, found, &|_| false, cancel)? else {
         return Ok(plan);
     };
-    let (most, thinned) = reading.fit(part, most_parts);
+    let (most, thinned) = reading.fit(part, most_parts, &|_| false);
     plan.partial |= thinned || reading.lost > 0;
     plan.unread = reading.unread;
     let mut room = 0;

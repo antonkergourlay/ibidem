@@ -171,6 +171,11 @@ function SummaryFull({ summary, person, mailboxId }: { summary: Summary; person:
       {full && <FullText text={full.text} sources={sources} />}
       {full && full.text !== "" && !busy && (
         <>
+          {full.aside ? (
+            <p className="chat-note" data-testid="people-full-aside">
+              {tn("people.full.aside", full.aside)}
+            </p>
+          ) : null}
           {full.files_cut ? <p className="chat-note">{tn("people.full.cut", full.files_cut)}</p> : null}
           <UnreadFiles files={full.unread ?? []} />
         </>

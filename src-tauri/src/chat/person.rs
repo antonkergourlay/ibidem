@@ -15,7 +15,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 
 use super::person_full::FullSummary;
-use super::{Chat, engine, failure, limits, lock, tools};
+use super::person_mails::{self, Who};
+use super::{Chat, engine, failure, limits, lock};
 use crate::error::{AppError, Result};
 use crate::index::{MAX_SEARCH_LIMIT, MessageSummary, SortOrder};
 use crate::mcp::sanitize::{Hygiene, truncate_chars};
@@ -101,7 +102,12 @@ enum Way {
     Own,
     Both,
     FromThem,
+    /// Written by the owner of the mailbox, who got no answer.
     ToThem,
+    /// Written by several people, without any answer.
+    Received,
+    /// Talks of other people, the person being only one of those who got them.
+    Aside,
 }
 
 /// The search that finds every email exchanged with a person.
@@ -110,29 +116,35 @@ pub(super) fn query(address: &str) -> String {
     format!("{{from:{q} to:{q} cc:{q}}}")
 }
 
-/// Emails exchanged with the person, oldest first, one per conversation, and who wrote them.
-fn sample(state: &AppState, mailbox: &str, address: &str) -> Result<(Vec<MessageSummary>, Way)> {
-    let query = query(address);
-    let page =
-        |offset, limit| state.search(mailbox, &query, offset, limit, Some(SortOrder::DateAsc));
-    let first = page(0, MAX_SEARCH_LIMIT)?;
-    let total = usize::try_from(first.total).unwrap_or(usize::MAX);
-    let mut found = first.items;
-    if total > MAX_SEARCH_LIMIT {
-        let size = MAX_SEARCH_LIMIT / WINDOWS;
-        found.clear();
-        for i in 0..WINDOWS {
-            found.extend(page((total - size) / (WINDOWS - 1) * i, size)?.items);
-        }
-    }
+/// Emails that concern the person, oldest first, one per conversation, and who wrote them.
+fn sample(state: &AppState, mailbox: &str, who: &Who) -> Result<(Vec<MessageSummary>, Way)> {
+    let quoted = format!("\"{}\"", who.address.replace('"', ""));
+    // Their own emails apart: many emails of others never hide them.
+    let mut found = over_period(state, mailbox, &format!("from:{quoted}"))?;
+    let wrote = !found.is_empty();
+    let theirs: HashSet<u64> = found.iter().map(|m| m.id).collect();
+    found.extend(over_period(state, mailbox, &query(&who.address))?);
+    let mut ids = HashSet::new();
+    found.retain(|m| ids.insert(m.id));
+    found.sort_by_key(|m| (m.date, m.id));
+    let go_on = AtomicBool::new(false);
+    let chosen = person_mails::choose(state, mailbox, who, found, false, &go_on)?;
+    let chosen = chosen.unwrap_or_default();
+    let mut found = chosen.mails;
+    let all_from = |address: Option<&str>| address.is_some_and(|a| found.iter().all(|m| is(m, a)));
     // Before the answers go: they have the subject of the email they answer.
-    let theirs = found.iter().filter(|m| is(m, address)).count();
-    let way = if theirs == found.len() {
+    let way = if who.is_owner() {
+        Way::Own
+    } else if chosen.only_aside {
+        Way::Aside
+    } else if found.iter().all(|m| theirs.contains(&m.id)) {
         Way::FromThem
-    } else if theirs == 0 {
+    } else if wrote {
+        Way::Both
+    } else if all_from(who.own.as_deref()) {
         Way::ToThem
     } else {
-        Way::Both
+        Way::Received
     };
     let (mut threads, mut subjects) = (HashSet::new(), HashSet::new());
     found.retain(|m| {
@@ -140,6 +152,23 @@ fn sample(state: &AppState, mailbox: &str, address: &str) -> Result<(Vec<Message
         new_thread && subjects.insert(base_subject(&m.subject))
     });
     Ok((spread(found, SAMPLE), way))
+}
+
+/// The emails that a query finds, or some all along the period when there are many.
+fn over_period(state: &AppState, mailbox: &str, query: &str) -> Result<Vec<MessageSummary>> {
+    let page =
+        |offset, limit| state.search(mailbox, query, offset, limit, Some(SortOrder::DateAsc));
+    let first = page(0, MAX_SEARCH_LIMIT)?;
+    let total = usize::try_from(first.total).unwrap_or(usize::MAX);
+    if total <= MAX_SEARCH_LIMIT {
+        return Ok(first.items);
+    }
+    let size = MAX_SEARCH_LIMIT / WINDOWS;
+    let mut found = Vec::new();
+    for i in 0..WINDOWS {
+        found.extend(page((total - size) / (WINDOWS - 1) * i, size)?.items);
+    }
+    Ok(found)
 }
 
 fn is(m: &MessageSummary, address: &str) -> bool {
@@ -170,7 +199,24 @@ fn prompt(mails: &[MessageSummary], way: Way, french: bool) -> String {
         ),
         Way::ToThem => (
             "These emails were sent by the user to one correspondent, who did not answer.",
-            ["Vous écrivez surtout au sujet de", "You mostly write about"],
+            [
+                "Vous lui écrivez surtout au sujet de",
+                "You mostly write to them about",
+            ],
+        ),
+        Way::Received => (
+            "These emails were sent to one correspondent, who did not answer.",
+            [
+                "On lui écrit surtout au sujet de",
+                "People mostly write to them about",
+            ],
+        ),
+        Way::Aside => (
+            "These emails were sent to a group of people. The correspondent only received them.",
+            [
+                "Les mails reçus avec d'autres parlent surtout de",
+                "The emails received with others are mostly about",
+            ],
         ),
         Way::Both => (
             "These emails were exchanged between the user and one correspondent.",
@@ -270,12 +316,11 @@ impl Chat {
         let cancel = self.new_summary();
         let address = r.address.trim().to_lowercase();
         self.check_model(r.model)?;
-        let (mails, way) = sample(state, r.mailbox, &address)?;
+        let who = Who::of(state, r.mailbox, &address)?;
+        let (mails, way) = sample(state, r.mailbox, &who)?;
         if mails.is_empty() {
             return Err(AppError::coded(ErrorCode::ChatNoAnswer, []));
         }
-        let own = tools::owner(state, r.mailbox).is_some_and(|o| o == address);
-        let way = if own { Way::Own } else { way };
         let body = json!({
             "model": r.model,
             "messages": [
@@ -304,7 +349,10 @@ impl Chat {
             return Err(AppError::coded(ErrorCode::ChatNoAnswer, []));
         }
         let mut summary = PersonSummary {
-            text,
+            text: match who.silent(r.french) {
+                Some(first) => format!("{first} {text}"),
+                None => text,
+            },
             model: r.model.to_string(),
             messages: r.messages,
             full: None,
@@ -457,7 +505,10 @@ mod tests {
             ));
         }
         let (state, id, _tmp) = testing::open(&mbox);
-        let (mails, _) = sample(&state, &id, "zoe@x.example").expect("sample");
+        let (mails, _) = {
+            let who = Who::of(&state, &id, "zoe@x.example").expect("who");
+            sample(&state, &id, &who).expect("sample")
+        };
         assert_eq!(mails.len(), SAMPLE);
         let years: HashSet<String> = mails
             .iter()

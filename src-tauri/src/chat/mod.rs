@@ -7,6 +7,7 @@
 //! - [`open_mail`]: the email open on the screen, and its summary.
 //! - [`thread_full`]: the summary of its whole conversation.
 //! - [`person`]: one sentence on the emails exchanged with a person.
+//! - `person_mails`: which emails concern a person, for both summaries.
 //! - `sources`: finds the email behind each sentence of [`person_full`].
 //! - [`person_full`]: the full summary under it, from the text of the emails.
 //!
@@ -30,6 +31,7 @@ pub mod ollama;
 mod open_mail;
 pub mod person;
 pub mod person_full;
+mod person_mails;
 pub mod runtime;
 mod quoted;
 mod sources;

@@ -94,6 +94,17 @@ describe("full summary of a person", () => {
   const steps = () => useSummaries.getState().kept[useStore.getState().activeMailboxId ?? ""]?.[OLIVIA]?.full;
   const wait = (ms: number) => act(() => new Promise((r) => setTimeout(r, ms)));
 
+  it("tells how many emails between other people were left out", async () => {
+    const real = mockApi.personFullSummary.bind(mockApi);
+    vi.spyOn(mockApi, "personFullSummary").mockImplementation(async (r) => {
+      const s = await real(r);
+      return s?.full ? { ...s, full: { ...s.full, aside: 65 } } : s;
+    });
+    await openPeople();
+    await pick(OLIVIA);
+    expect(await screen.findByTestId("people-full-aside")).toHaveTextContent("65 group emails between other people were left out.");
+  });
+
   it("follows the sentence, says from how many emails, and is copied", async () => {
     await openPeople();
     await pick(OLIVIA);

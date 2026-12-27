@@ -728,6 +728,8 @@ export interface PersonFullSummary {
   files_cut?: number;
   /** Attached files that could not be read. */
   unread?: UnreadFile[];
+  /** Emails between other people, the person only in copy, left out. */
+  aside?: number;
   /** Parts written, out of `total`; complete when they are equal. */
   done: number;
   total: number;
